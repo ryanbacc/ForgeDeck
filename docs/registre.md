@@ -129,12 +129,17 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `aco-perc-003` qcm n2 [3] : [masquage fréquentiel, asymétrie, membrane basilaire] Quelle situation donne le plus fort masquage ?
   - `aco-perc-004` numerique n1 [4] : [exposition quotidienne, LEX8h, valeurs d'action] Quel est son niveau d'exposition quotidien $L_{EX,8h}$ ?
 
-### acoustique / mesure — Mesures acoustiques
+### acoustique / mesure — Mesures acoustiques  (fiche : cours-mesure)
 
-- 1. ○ microphones : types, sensibilité, champ libre, pression, diffus
-- 2. ○ sonomètre : classes, pondérations temporelles et fréquentielles, étalonnage
-- 3. ○ intensimétrie : sonde p-p, erreur de phase, indice pression-intensité
-- 4. ○ détermination de la puissance acoustique : pression (ISO 3744) et intensité (ISO 9614)
+- 1. · microphones : types, sensibilité, champ libre, pression, diffus — aco-mes-001, aco-mes-002
+- 2. · sonomètre : classes, pondérations temporelles et fréquentielles, étalonnage — aco-mes-003
+- 3. · intensimétrie : sonde p-p, erreur de phase, indice pression-intensité — aco-mes-004
+- 4. · détermination de la puissance acoustique : pression (ISO 3744) et intensité (ISO 9614) — aco-mes-005
+  - `aco-mes-001` qcm n1 [1] : [microphone, champ libre, incidence] Quel microphone choisir, et comment l'orienter ?
+  - `aco-mes-002` numerique n1 [1] : [sensibilité, microphone, tension] Quel est le niveau de pression acoustique, en dB re 20 µPa ?
+  - `aco-mes-003` qcm n2 [2] : [sonomètre, bruit impulsionnel, niveau crête] Quelle grandeur faut-il lire sur le sonomètre ?
+  - `aco-mes-004` numerique n3 [3] : [intensimétrie, erreur de phase, indice pression-intensité] Quel est l'indice pression-intensité résiduel $\delta_{pI0}$ de la so…
+  - `aco-mes-005` numerique n1 [4] : [puissance acoustique, ISO 3744, surface de mesure] Quel est son niveau de puissance acoustique ?
 
 ## vibrations
 
@@ -228,18 +233,26 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `vib-exp-005` numerique n2 [3] : [MAC, corrélation calcul-essai, déformée] Quelle est la valeur du MAC entre ces deux vecteurs ?
   - `vib-exp-006` numerique n1 [4] : [accéléromètre, masse ajoutée, effet de charge] Quelle fréquence mesure-t-on ?
 
-### vibrations / rotors — Dynamique des machines tournantes
+### vibrations / rotors — Dynamique des machines tournantes  (fiche : cours-rotors)
 
-- 1. ○ balourd, force tournante, équilibrage statique et dynamique
-- 2. ○ vitesse critique, rotor de Jeffcott
-- 3. ○ effets gyroscopiques, diagramme de Campbell
-- 4. ○ raies caractéristiques : 1×, 2×, engrènement, roulements
+- 1. · balourd, force tournante, équilibrage statique et dynamique — vib-rot-001, vib-rot-002
+- 2. · vitesse critique, rotor de Jeffcott — vib-rot-003
+- 3. · effets gyroscopiques, diagramme de Campbell — vib-rot-004
+- 4. · raies caractéristiques : 1×, 2×, engrènement, roulements — vib-rot-005
+  - `vib-rot-001` numerique n1 [1] : [balourd, force tournante, vitesse de rotation] Quelle force tournante ce balourd exerce-t-il sur les paliers ?
+  - `vib-rot-002` qcm n1 [1] : [équilibrage dynamique, balourd de couple, plans de correction] Que conclure ?
+  - `vib-rot-003` numerique n1 [2] : [vitesse critique, rotor de Jeffcott, autocentrage] Quelle est la vitesse critique ?
+  - `vib-rot-004` qcm n2 [3] : [effet gyroscopique, Campbell, précession directe et rétrograde] Quel phénomène cause cette séparation ?
+  - `vib-rot-005` numerique n1 [4] : [engrènement, raie, bandes latérales] À quelle fréquence apparaît la raie d'engrènement ?
 
-### vibrations / chocs — Chocs et transitoires
+### vibrations / chocs — Chocs et transitoires  (fiche : cours-chocs)
 
-- 1. ○ réponse d'un oscillateur à une impulsion, réponse indicielle
-- 2. ○ spectre de réponse au choc (SRS)
-- 3. ○ durée d'impulsion et contenu fréquentiel
+- 1. · réponse d'un oscillateur à une impulsion, réponse indicielle — vib-choc-001
+- 2. · spectre de réponse au choc (SRS) — vib-choc-002
+- 3. · durée d'impulsion et contenu fréquentiel — vib-choc-003
+  - `vib-choc-001` code n1 [1] : [réponse impulsionnelle, impulsion, déplacement maximal] Qu'affiche ce code ?
+  - `vib-choc-002` qcm n2 [2] : [SRS, spectre de réponse au choc, haute fréquence] Vers quoi tend le SRS pour des fréquences propres très supérieures à …
+  - `vib-choc-003` ordre-grandeur n2 [3] : [demi-sinus, durée de choc, spectre de Fourier] À quelle fréquence tombe le premier zéro de son spectre de Fourier ?
 
 ## maths
 

@@ -1239,6 +1239,189 @@
   },
   {
    "schema_version": 0,
+   "id": "aco-mes-001",
+   "type": "qcm",
+   "domaine": "acoustique",
+   "sous_domaine": "mesure",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-mesure",
+   "tags": [
+    "microphone",
+    "champ libre",
+    "incidence"
+   ],
+   "choix": [
+    {
+     "texte": "Un micro à incidence aléatoire (champ diffus)",
+     "pourquoi": "Il est corrigé pour des ondes venant de toutes les directions, comme en salle réverbérante."
+    },
+    {
+     "texte": "Un micro de pression, membrane face à la source",
+     "pourquoi": "Face à la source, la membrane subit une surpression due à la réflexion sur le micro. Sans correction, on surestime en haute fréquence."
+    },
+    {
+     "texte": "Un micro de champ libre, pointé vers la source",
+     "correct": true
+    },
+    {
+     "texte": "Le type n'a pas d'importance avec un micro de 1/2 pouce",
+     "pourquoi": "Au-dessus de quelques kHz, un micro de 1/2 pouce n'est plus petit devant λ. L'écart entre types atteint plusieurs dB."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/acoustique/aco-mes-001.md",
+   "hash": "44f56548df",
+   "chapitre": "Mesures acoustiques",
+   "enonce": "On mesure en chambre anéchoïque le bruit d'un équipement jusqu'à $16\\,\\mathrm{kHz}$. Le micro est à $1\\,\\mathrm{m}$, dans l'axe de la source.",
+   "question": "Quel microphone choisir, et comment l'orienter ?",
+   "explication": "Le micro perturbe le champ qu'il mesure. Sur la membrane, la pression dépasse celle du champ sans micro quand $\\lambda$ devient comparable à son diamètre.\n\nUn micro de champ libre a une réponse corrigée pour compenser cet effet à 0°. Il donne la pression du champ non perturbé, à condition de le pointer vers la source.",
+   "pratique": "Un micro de champ libre pointé à 90° de la source, ou un micro diffus utilisé à 0°, donne quelques dB d'erreur à $10\\,\\mathrm{kHz}$.",
+   "reference": "Brüel & Kjær, *Microphone Handbook*."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-mes-002",
+   "type": "numerique",
+   "domaine": "acoustique",
+   "sous_domaine": "mesure",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-mesure",
+   "tags": [
+    "sensibilité",
+    "microphone",
+    "tension"
+   ],
+   "reponse": 106.02,
+   "unite": "\\mathrm{dB}",
+   "tolerance": 0.02,
+   "xp": 10,
+   "fichier": "cards/acoustique/aco-mes-002.md",
+   "hash": "b77fd5c002",
+   "chapitre": "Mesures acoustiques",
+   "enonce": "Un microphone a une sensibilité de $50\\,\\mathrm{mV/Pa}$. Son préamplificateur a un gain unitaire. On lit une tension efficace de $0{,}2\\,\\mathrm{V}$.",
+   "question": "Quel est le niveau de pression acoustique, en dB re 20 µPa ?",
+   "formule": "$$L_p = 20\\log_{10}\\frac{V/S}{p_0}$$",
+   "explication": "$p = 0{,}2/0{,}05 = 4\\,\\mathrm{Pa}$.\n\n$L_p = 20\\log_{10}(4/20\\cdot10^{-6}) = 106{,}0\\,\\mathrm{dB}$.\n\nRepère : $1\\,\\mathrm{Pa}$ donne $94\\,\\mathrm{dB}$. $4\\,\\mathrm{Pa}$ ajoute $20\\log_{10}4 = 12\\,\\mathrm{dB}$.",
+   "pratique": "Le calibreur à 94 dB permet de vérifier directement la sensibilité : il doit donner 50 mV sur ce micro.",
+   "reference": "Brüel & Kjær, *Microphone Handbook*."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-mes-003",
+   "type": "qcm",
+   "domaine": "acoustique",
+   "sous_domaine": "mesure",
+   "notions": [
+    2
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-mesure",
+   "tags": [
+    "sonomètre",
+    "bruit impulsionnel",
+    "niveau crête"
+   ],
+   "choix": [
+    {
+     "texte": "Le niveau Fast maximal, L_AFmax",
+     "pourquoi": "La constante de 125 ms lisse un choc de quelques ms. Elle sous-estime le crête de 10 à 20 dB."
+    },
+    {
+     "texte": "Le niveau Slow maximal, L_ASmax",
+     "pourquoi": "Avec 1 s, le lissage est encore plus fort que Fast."
+    },
+    {
+     "texte": "Le niveau équivalent L_Aeq sur la journée",
+     "pourquoi": "Il sert à l'exposition quotidienne. Il ne dit rien du pic d'un choc isolé."
+    },
+    {
+     "texte": "Le niveau crête pondéré C, L_Cpeak",
+     "correct": true
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/acoustique/aco-mes-003.md",
+   "hash": "c1495f3c12",
+   "chapitre": "Mesures acoustiques",
+   "enonce": "Dans un atelier, un marteau frappe une tôle. Chaque coup dure quelques millisecondes. On veut comparer ce bruit à la valeur limite de pression crête.",
+   "question": "Quelle grandeur faut-il lire sur le sonomètre ?",
+   "explication": "Les pondérations temporelles Fast (125 ms) et Slow (1 s) sont des moyennes exponentielles. Elles lissent un choc bref.\n\n$L_{Cpeak}$ donne la pression instantanée maximale, en pondération C. C'est la grandeur que vise la réglementation : valeurs d'action à 135 et 137 dB(C), valeur limite à 140 dB(C).",
+   "pratique": "Pour un bruit impulsionnel, noter à la fois $L_{Aeq}$ pour l'exposition et $L_{Cpeak}$ pour le risque de traumatisme.",
+   "reference": "CEI 61672-1, *Sonomètres* ; Code du travail, article R4431-2."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-mes-004",
+   "type": "numerique",
+   "domaine": "acoustique",
+   "sous_domaine": "mesure",
+   "notions": [
+    3
+   ],
+   "niveau": 3,
+   "statut": "brouillon",
+   "cours": "cours-mesure",
+   "tags": [
+    "intensimétrie",
+    "erreur de phase",
+    "indice pression-intensité"
+   ],
+   "reponse": 14.01,
+   "unite": "\\mathrm{dB}",
+   "tolerance": 0.02,
+   "xp": 20,
+   "fichier": "cards/acoustique/aco-mes-004.md",
+   "hash": "4813afad1c",
+   "chapitre": "Mesures acoustiques",
+   "enonce": "Une sonde d'intensité p-p a un espaceur $\\Delta r = 12\\,\\mathrm{mm}$. L'erreur de phase entre ses deux voies vaut $0{,}05{}^\\circ$. On mesure à $100\\,\\mathrm{Hz}$. Air : $c = 343\\,\\mathrm{m/s}$.",
+   "question": "Quel est l'indice pression-intensité résiduel $\\delta_{pI0}$ de la sonde ?",
+   "formule": "$$\\delta_{pI0} = 10\\log_{10}\\frac{k\\,\\Delta r}{\\varphi_e}$$",
+   "explication": "La sonde estime le gradient de pression par la différence de phase entre les micros. Cette différence vaut $k\\Delta r$ pour une onde plane axiale.\n\n$k\\Delta r = 1{,}83 \\times 0{,}012 = 0{,}0220\\,\\mathrm{rad}$. $\\varphi_e = 8{,}73\\cdot10^{-4}\\,\\mathrm{rad}$.\n\nRapport : 25,2, soit $\\delta_{pI0} = 14{,}0\\,\\mathrm{dB}$.\n\nAvec $K = 7\\,\\mathrm{dB}$, le champ mesuré doit avoir $\\delta_{pI} < 7\\,\\mathrm{dB}$. Sinon l'erreur dépasse ±1 dB.",
+   "pratique": "En basse fréquence, on prend un espaceur plus long (50 mm). En haute fréquence, un plus court, pour que $k\\Delta r$ reste petit.",
+   "reference": "Fahy, *Sound Intensity*, 2e éd. ; ISO 9614-1."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-mes-005",
+   "type": "numerique",
+   "domaine": "acoustique",
+   "sous_domaine": "mesure",
+   "notions": [
+    4
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-mesure",
+   "tags": [
+    "puissance acoustique",
+    "ISO 3744",
+    "surface de mesure"
+   ],
+   "reponse": 89.0,
+   "unite": "\\mathrm{dB}",
+   "tolerance": 0.02,
+   "xp": 10,
+   "fichier": "cards/acoustique/aco-mes-005.md",
+   "hash": "f801f76165",
+   "chapitre": "Mesures acoustiques",
+   "enonce": "Une machine est posée sur un sol réfléchissant. On mesure la pression sur un hémisphère de rayon $r = 2\\,\\mathrm{m}$ qui l'entoure. Niveau moyen énergétique, corrigé du bruit de fond : $\\bar L_p = 75\\,\\mathrm{dB}$. Correction d'environnement nulle.",
+   "question": "Quel est son niveau de puissance acoustique ?",
+   "formule": "$$L_W = \\bar L_p + 10\\log_{10}\\frac{S}{S_0}$$",
+   "explication": "$S = 2\\pi r^2 = 25{,}1\\,\\mathrm{m^2}$, et $S_0 = 1\\,\\mathrm{m^2}$.\n\n$L_W = 75 + 10\\log_{10}25{,}1 = 75 + 14{,}0 = 89{,}0\\,\\mathrm{dB}$.\n\nLa moyenne de $L_p$ est énergétique : on moyenne les $10^{L_i/10}$, pas les niveaux.",
+   "pratique": "Si le bruit de fond est fort ou non stationnaire, l'ISO 9614 (intensité) est plus robuste : une source extérieure stationnaire apporte un flux net nul à travers la surface.",
+   "reference": "ISO 3744, *Détermination des niveaux de puissance acoustique — Méthode d'expertise*."
+  },
+  {
+   "schema_version": 0,
    "id": "aco-mod-001",
    "type": "numerique",
    "domaine": "acoustique",
@@ -2369,6 +2552,38 @@
     {
      "titre": "Notation complexe",
      "texte": "1. Convention $p(t) = \\mathrm{Re}(\\hat p\\, e^{j\\omega t})$, $\\hat p$ amplitude crête complexe.\n2. Moyenne d'un produit : $\\langle p u \\rangle = \\tfrac12 \\mathrm{Re}(\\hat p\\, \\hat u^*)$.\n3. Avec des amplitudes efficaces, le facteur $\\tfrac12$ disparaît.\n4. $\\tfrac12 |\\hat p\\,\\hat u|$ est l'intensité **apparente**. Elle ignore le déphasage."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
+   "id": "cours-mesure",
+   "type": "cours",
+   "titre": "Mesures acoustiques",
+   "domaine": "acoustique",
+   "sous_domaine": "mesure",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/acoustique/cours-mesure.md",
+   "hash": "c2ac4a88ea",
+   "chapitre": "Mesures acoustiques",
+   "sections": [
+    {
+     "titre": "Microphones",
+     "texte": "1. Condensateur polarisé ou prépolarisé (électret). Sensibilité typique : 10 à 50 mV/Pa.\n2. Champ libre : corrigé pour la perturbation qu'il crée lui-même. On le pointe vers la source (0°).\n3. Pression : mesure la pression sur sa membrane. Pour les coupleurs et les parois.\n4. Diffus (incidence aléatoire) : pour les salles réverbérantes.\n5. Un micro de $1/2''$ perturbe le champ au-dessus de quelques kHz : le choix du type compte en haute fréquence."
+    },
+    {
+     "titre": "Sonomètre",
+     "texte": "1. Classes 1 et 2 (CEI 61672) : tolérances différentes.\n2. Pondérations fréquentielles : A, C, Z. Pondérations temporelles : Fast (125 ms), Slow (1 s).\n3. Bruits impulsionnels : utiliser $L_{Cpeak}$, pas Fast ni Slow.\n4. Étalonnage avant et après chaque série : calibreur à 94 dB (1 Pa) ou 114 dB, à 1 kHz."
+    },
+    {
+     "titre": "Intensimétrie",
+     "texte": "1. Sonde p-p : deux micros à distance $\\Delta r$. $u \\approx -\\frac{1}{\\rho}\\int \\frac{p_2 - p_1}{\\Delta r}\\,dt$.\n2. Erreur de phase entre voies : limite en basse fréquence. Indice résiduel : $\\delta_{pI0} = 10\\log_{10}(k\\Delta r/\\varphi_e)$.\n3. Mesure fiable si l'indice pression-intensité du champ $\\delta_{pI}$ reste sous $\\delta_{pI0} - K$ (K = 7 dB pour ±1 dB).\n4. En haute fréquence : erreur de différence finie quand $k\\Delta r$ n'est plus petit."
+    },
+    {
+     "titre": "Puissance acoustique",
+     "texte": "1. Par la pression (ISO 3744) : $L_W = \\bar L_p + 10\\log_{10}(S/S_0)$, $S_0 = 1\\,\\mathrm{m^2}$, avec corrections de bruit de fond et d'environnement.\n2. Par l'intensité (ISO 9614) : on intègre le flux d'intensité sur une surface fermée. Fonctionne in situ, avec un bruit de fond stationnaire."
     }
    ]
   },
@@ -7582,6 +7797,34 @@
   },
   {
    "schema_version": 0,
+   "id": "cours-chocs",
+   "type": "cours",
+   "titre": "Chocs et transitoires",
+   "domaine": "vibrations",
+   "sous_domaine": "chocs",
+   "niveau": 2,
+   "statut": "brouillon",
+   "xp": 15,
+   "fichier": "cards/vibrations/cours-chocs.md",
+   "hash": "3676f1eef4",
+   "chapitre": "Chocs et transitoires",
+   "sections": [
+    {
+     "titre": "Réponse impulsionnelle",
+     "texte": "$$h(t) = \\frac{1}{m\\,\\omega_d}\\,e^{-\\zeta\\omega_0 t}\\sin\\omega_d t$$\n\n1. Une impulsion $I = \\int F\\,dt$ brève devant la période propre donne une vitesse initiale $v_0 = I/m$.\n2. Sans amortissement : $x_\\mathrm{max} = I/(m\\,\\omega_0)$.\n3. Réponse indicielle (échelon $F_0$) : $x$ oscille entre 0 et $2F_0/k$. Facteur dynamique 2."
+    },
+    {
+     "titre": "Spectre de réponse au choc (SRS)",
+     "texte": "1. On applique le choc à une série d'oscillateurs de fréquences $f_n$ et d'amortissement fixé (souvent $Q = 10$).\n2. Le SRS trace la réponse maximale de chacun en fonction de $f_n$.\n3. Hautes fréquences : l'oscillateur suit l'entrée. Le SRS en accélération tend vers l'accélération crête du choc.\n4. Basses fréquences : l'oscillateur ne voit qu'une impulsion. Le SRS croît avec $f_n$ (pente liée à la variation de vitesse).\n5. Le SRS ne se réduit pas à un spectre de Fourier : il perd la phase et ne permet pas de reconstruire le signal."
+    },
+    {
+     "titre": "Durée et contenu fréquentiel",
+     "texte": "1. Une impulsion de durée $T$ a un spectre à peu près plat jusqu'à environ $1/T$.\n2. Demi-sinus : premier zéro du spectre à $1{,}5/T$.\n3. Un choc bref devant la période propre agit par son impulsion ; un choc long agit comme une charge quasi statique."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
    "id": "cours-continus",
    "type": "cours",
    "titre": "Milieux continus",
@@ -7733,6 +7976,38 @@
     {
      "titre": "Superposition modale",
      "texte": "1. $x = \\sum q_i \\varphi_i$ : chaque $q_i$ suit un oscillateur à 1 DDL.\n2. Troncature : on garde les modes jusqu'à 1,5 à 2 fois la fréquence max d'intérêt.\n3. Les modes écartés répondent de façon quasi statique. La correction statique ajoute cette souplesse résiduelle."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
+   "id": "cours-rotors",
+   "type": "cours",
+   "titre": "Dynamique des machines tournantes",
+   "domaine": "vibrations",
+   "sous_domaine": "rotors",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/vibrations/cours-rotors.md",
+   "hash": "c0ee7cf154",
+   "chapitre": "Dynamique des machines tournantes",
+   "sections": [
+    {
+     "titre": "Balourd",
+     "texte": "1. Force tournante : $F = m\\,e\\,\\Omega^2$. Elle croît comme le carré de la vitesse.\n2. Balourd statique : centre de gravité hors de l'axe. Un seul plan de correction suffit.\n3. Balourd dynamique (couple) : axe principal d'inertie incliné. Il faut deux plans de correction.\n4. Qualité d'équilibrage : classes G de l'ISO 21940 (G 2,5 pour les turbines, G 6,3 pour les machines courantes)."
+    },
+    {
+     "titre": "Rotor de Jeffcott",
+     "texte": "$$\\Omega_c = \\sqrt{k/m}$$\n\n1. Disque de masse $m$ sur un arbre souple de raideur $k$, sans masse.\n2. Sous $\\Omega_c$ : le centre de gravité est à l'extérieur. Phase 0°.\n3. À $\\Omega_c$ : amplitude maximale, phase 90°.\n4. Au-dessus : autocentrage. Le centre de gravité passe à l'intérieur, l'amplitude tend vers $e$. Phase 180°."
+    },
+    {
+     "titre": "Effets gyroscopiques",
+     "texte": "1. Un disque qui bascule en tournant crée un moment gyroscopique.\n2. Chaque mode de flexion se sépare en deux : précession directe (fréquence qui monte avec $\\Omega$) et rétrograde (qui baisse).\n3. Diagramme de Campbell : fréquences propres en fonction de $\\Omega$. Les croisements avec la droite 1× donnent les vitesses critiques."
+    },
+    {
+     "titre": "Raies caractéristiques",
+     "texte": "1. 1× : balourd, faux-rond. 2× : désalignement, fissure.\n2. Engrènement : $f_e = Z\\,f_r$, avec $Z$ le nombre de dents. Bandes latérales à $\\pm f_r$.\n3. Roulements : fréquences de défaut de bague extérieure, intérieure, de billes. Non entières par rapport à $f_r$."
     }
    ]
   },
@@ -7991,6 +8266,114 @@
    "explication": "Le signal n'est pas stationnaire. La DSP moyenne pondère la piste pavée par $5/60$. Son niveau baisse d'environ 11 dB par rapport au pavé seul.\n\nUn essai à ce niveau moyen n'excite pas les mêmes contraintes maximales. Les dommages par fatigue ne s'additionnent pas linéairement avec le niveau.",
    "pratique": "Découpe l'enregistrement en tronçons stationnaires. Spécifie chaque tronçon à part, ou utilise une méthode d'équivalence de dommage.",
    "reference": "Bendat, Piersol, *Random Data*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-choc-001",
+   "type": "code",
+   "mode": "sortie",
+   "langage": "python",
+   "domaine": "vibrations",
+   "sous_domaine": "chocs",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-chocs",
+   "tags": [
+    "réponse impulsionnelle",
+    "impulsion",
+    "déplacement maximal"
+   ],
+   "sortie": "1.59",
+   "xp": 10,
+   "fichier": "cards/vibrations/vib-choc-001.md",
+   "hash": "bccb9a47f1",
+   "chapitre": "Chocs et transitoires",
+   "enonce": "Un oscillateur non amorti de masse $2\\,\\mathrm{kg}$ et de fréquence propre $50\\,\\mathrm{Hz}$ reçoit une impulsion brève de $1\\,\\mathrm{N{\\cdot}s}$. Le code trace sa réponse et affiche le déplacement maximal en mm.",
+   "question": "Qu'affiche ce code ?",
+   "formule": "$$x_\\mathrm{max} = \\frac{I}{m\\,\\omega_0}$$",
+   "explication": "L'impulsion donne une vitesse initiale $v_0 = I/m = 0{,}5\\,\\mathrm{m/s}$. La masse oscille ensuite librement.\n\n$x_\\mathrm{max} = v_0/\\omega_0 = 0{,}5/314{,}2 = 1{,}59\\,\\mathrm{mm}$.\n\nLa grille de 0 à 50 ms couvre 2,5 périodes : le maximum est bien atteint.",
+   "pratique": "Ce modèle vaut si le choc dure nettement moins qu'un quart de période, ici 5 ms. Au-delà, il faut le profil du choc.",
+   "reference": "Harris, Piersol, *Harris' Shock and Vibration Handbook*, 6e éd.",
+   "code": "import numpy as np\nm, f, I = 2.0, 50.0, 1.0\nw = 2*np.pi*f\nt = np.linspace(0, 0.05, 50001)\nx = I/(m*w)*np.sin(w*t)\nprint(round(1000*x.max(), 2))"
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-choc-002",
+   "type": "qcm",
+   "domaine": "vibrations",
+   "sous_domaine": "chocs",
+   "notions": [
+    2
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-chocs",
+   "tags": [
+    "SRS",
+    "spectre de réponse au choc",
+    "haute fréquence"
+   ],
+   "choix": [
+    {
+     "texte": "Vers zéro, l'oscillateur raide ne bouge plus",
+     "pourquoi": "Son déplacement relatif tend vers zéro, mais son accélération absolue suit celle de la base."
+    },
+    {
+     "texte": "Vers Q fois l'accélération crête du choc",
+     "pourquoi": "L'amplification par Q n'apparaît que pour une excitation longue et harmonique à la résonance."
+    },
+    {
+     "texte": "Vers l'accélération crête du choc d'entrée",
+     "correct": true
+    },
+    {
+     "texte": "Vers une valeur qui croît sans limite avec la fréquence",
+     "pourquoi": "Le SRS croît en basse fréquence, puis se stabilise sur un plateau en haute fréquence."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/vibrations/vib-choc-002.md",
+   "hash": "b590a4d2b8",
+   "chapitre": "Chocs et transitoires",
+   "enonce": "On calcule le spectre de réponse au choc (SRS) en accélération absolue maximale d'un choc demi-sinus de durée $T$. Amortissement : $Q = 10$.",
+   "question": "Vers quoi tend le SRS pour des fréquences propres très supérieures à $1/T$ ?",
+   "explication": "Un oscillateur très raide suit sa base sans se déformer. Son accélération absolue égale celle de l'entrée.\n\nLe SRS tend donc vers l'accélération crête du choc. On parle d'accélération à période nulle (ZPA).\n\nEntre les deux, vers $f_n \\approx 1/T$, le SRS passe par un maximum d'environ 1,5 à 1,8 fois la crête.",
+   "pratique": "Un équipement très raide subit simplement l'accélération crête. Un équipement dont la fréquence propre tombe près de $1/T$ subit le plus.",
+   "reference": "Lalanne, *Mechanical Vibration and Shock Analysis*, vol. 2, *Mechanical Shock*."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-choc-003",
+   "type": "ordre-grandeur",
+   "domaine": "vibrations",
+   "sous_domaine": "chocs",
+   "notions": [
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-chocs",
+   "tags": [
+    "demi-sinus",
+    "durée de choc",
+    "spectre de Fourier"
+   ],
+   "reponse": 136.4,
+   "unite": "\\mathrm{Hz}",
+   "facteur": 2,
+   "xp": 15,
+   "fichier": "cards/vibrations/vib-choc-003.md",
+   "hash": "1370a5f735",
+   "chapitre": "Chocs et transitoires",
+   "enonce": "Un essai de qualification applique un choc demi-sinus de $11\\,\\mathrm{ms}$.",
+   "question": "À quelle fréquence tombe le premier zéro de son spectre de Fourier ?",
+   "formule": "$$f_1 = \\frac{1{,}5}{T}$$",
+   "explication": "Le spectre d'un demi-sinus de durée $T$ est presque plat en basse fréquence. Il s'annule pour la première fois à $3/(2T)$.\n\n$f_1 = 1{,}5/0{,}011 = 136\\,\\mathrm{Hz}$.\n\nAu-delà, le choc apporte peu d'énergie. Un mode à $500\\,\\mathrm{Hz}$ ne sera presque pas excité par ce choc.",
+   "pratique": "Plus le choc est court, plus il excite haut. Un choc pyrotechnique, très bref, excite jusqu'à plusieurs kHz.",
+   "reference": "Lalanne, *Mechanical Vibration and Shock Analysis*, vol. 2, *Mechanical Shock*."
   },
   {
    "schema_version": 0,
@@ -8979,6 +9362,190 @@
    "explication": "Pour $\\omega \\ll \\omega_i$, un mode écarté répond comme un ressort : $q_i \\approx \\varphi_i^T F/k_i$. Au point d'excitation, chaque terme $\\varphi_i\\varphi_i^T/k_i$ est positif. Les oublier rend la structure trop raide.\n\nL'erreur est forte au point d'excitation. Elle l'est aussi pour les contraintes locales, qui demandent beaucoup de modes.",
    "pratique": "On ajoute des modes d'accélération (correction statique) : un calcul statique par cas de charge suffit.",
    "reference": "Géradin, Rixen, *Mechanical Vibrations*, 3e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-rot-001",
+   "type": "numerique",
+   "domaine": "vibrations",
+   "sous_domaine": "rotors",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-rotors",
+   "tags": [
+    "balourd",
+    "force tournante",
+    "vitesse de rotation"
+   ],
+   "reponse": 98.7,
+   "unite": "\\mathrm{N}",
+   "tolerance": 0.02,
+   "xp": 10,
+   "fichier": "cards/vibrations/vib-rot-001.md",
+   "hash": "0e606e93bb",
+   "chapitre": "Dynamique des machines tournantes",
+   "enonce": "Un rotor tourne à $3000\\,\\mathrm{tr/min}$. Il porte un balourd de $10\\,\\mathrm{g}$ à $100\\,\\mathrm{mm}$ de l'axe.",
+   "question": "Quelle force tournante ce balourd exerce-t-il sur les paliers ?",
+   "formule": "$$F = m\\,e\\,\\Omega^2$$",
+   "explication": "$\\Omega = 3000 \\times 2\\pi/60 = 314{,}2\\,\\mathrm{rad/s}$.\n\n$F = 0{,}01 \\times 0{,}1 \\times 314{,}2^2 = 98{,}7\\,\\mathrm{N}$.\n\nDix grammes produisent environ 10 kg-force tournants, à 50 Hz.",
+   "pratique": "À $6000\\,\\mathrm{tr/min}$, la même masse donne 4 fois plus. C'est pourquoi les rotors rapides exigent une classe d'équilibrage plus fine.",
+   "reference": "Vance, Zeidan, Murphy, *Machinery Vibration and Rotordynamics*."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-rot-002",
+   "type": "qcm",
+   "domaine": "vibrations",
+   "sous_domaine": "rotors",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-rotors",
+   "tags": [
+    "équilibrage dynamique",
+    "balourd de couple",
+    "plans de correction"
+   ],
+   "choix": [
+    {
+     "texte": "Le rotor est équilibré, il ne vibrera pas",
+     "pourquoi": "Le banc statique détecte seulement le décalage du centre de gravité, pas l'inclinaison de l'axe d'inertie."
+    },
+    {
+     "texte": "Il peut rester un balourd de couple, à corriger dans deux plans",
+     "correct": true
+    },
+    {
+     "texte": "Il faut refaire l'équilibrage statique à vitesse nominale",
+     "pourquoi": "Un balourd de couple ne crée aucun moment au repos. Le même essai ne le verra jamais."
+    },
+    {
+     "texte": "Il suffit d'ajouter une masse au milieu du rotor",
+     "pourquoi": "Une masse unique corrige une force, pas un couple. Il faut deux masses opposées dans deux plans."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/vibrations/vib-rot-002.md",
+   "hash": "611e9d88c1",
+   "chapitre": "Dynamique des machines tournantes",
+   "enonce": "Un rotor long ($L/D = 4$) reste immobile dans toutes les positions sur un banc à couteaux. On le monte et il vibre fort à $1\\times$, avec des paliers en opposition de phase.",
+   "question": "Que conclure ?",
+   "explication": "Le banc à couteaux prouve seulement que le centre de gravité est sur l'axe : équilibrage statique.\n\nDeux balourds égaux, opposés, dans deux plans distants, créent un couple tournant. Le centre de gravité reste sur l'axe. En rotation, les paliers vibrent en opposition de phase.\n\nOn corrige sur une équilibreuse, avec des masses dans deux plans.",
+   "pratique": "Un disque mince se corrige dans un plan. Un rotor long exige deux plans.",
+   "reference": "ISO 21940-11, *Vibrations mécaniques — Équilibrage des rotors rigides*."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-rot-003",
+   "type": "numerique",
+   "domaine": "vibrations",
+   "sous_domaine": "rotors",
+   "notions": [
+    2
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-rotors",
+   "tags": [
+    "vitesse critique",
+    "rotor de Jeffcott",
+    "autocentrage"
+   ],
+   "reponse": 3020,
+   "unite": "\\mathrm{tr/min}",
+   "tolerance": 0.02,
+   "xp": 10,
+   "fichier": "cards/vibrations/vib-rot-003.md",
+   "hash": "d5519a1906",
+   "chapitre": "Dynamique des machines tournantes",
+   "enonce": "Un disque de $20\\,\\mathrm{kg}$ est monté au milieu d'un arbre souple sur paliers rigides. La raideur en flexion de l'arbre au droit du disque vaut $k = 2\\cdot10^6\\,\\mathrm{N/m}$. On néglige la masse de l'arbre et les effets gyroscopiques.",
+   "question": "Quelle est la vitesse critique ?",
+   "formule": "$$\\Omega_c = \\sqrt{k/m}$$",
+   "explication": "$\\Omega_c = \\sqrt{2\\cdot10^6/20} = 316{,}2\\,\\mathrm{rad/s}$, soit $50{,}3\\,\\mathrm{Hz}$ ou $3020\\,\\mathrm{tr/min}$.\n\nÀ cette vitesse, la force de balourd excite la flexion à sa fréquence propre. Amplitude maximale, phase de 90°.\n\nAu-dessus, le rotor s'autocentre : le centre de gravité se rapproche de l'axe des paliers.",
+   "pratique": "Un rotor surcritique traverse sa critique au démarrage. Il faut la passer vite et avoir de l'amortissement aux paliers.",
+   "reference": "Vance, Zeidan, Murphy, *Machinery Vibration and Rotordynamics*."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-rot-004",
+   "type": "qcm",
+   "domaine": "vibrations",
+   "sous_domaine": "rotors",
+   "notions": [
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-rotors",
+   "tags": [
+    "effet gyroscopique",
+    "Campbell",
+    "précession directe et rétrograde"
+   ],
+   "choix": [
+    {
+     "texte": "L'assouplissement centrifuge de l'arbre",
+     "pourquoi": "Cet effet existe pour les aubes, et il raidit plutôt. Il ne sépare pas un mode en deux."
+    },
+    {
+     "texte": "L'anisotropie des paliers",
+     "pourquoi": "Elle sépare les modes même à l'arrêt, en deux directions. Ici les fréquences sont confondues à vitesse nulle."
+    },
+    {
+     "texte": "L'effet gyroscopique du disque",
+     "detail": "directe ↗, rétrograde ↘",
+     "correct": true
+    },
+    {
+     "texte": "L'amortissement interne de l'arbre",
+     "pourquoi": "Il peut déstabiliser la précession directe au-dessus de la critique, mais il ne sépare pas les fréquences."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/vibrations/vib-rot-004.md",
+   "hash": "5335bc93ac",
+   "chapitre": "Dynamique des machines tournantes",
+   "enonce": "Un rotor porte un disque en porte-à-faux, sur paliers isotropes. Sur le diagramme de Campbell, le premier mode de flexion a une seule fréquence à l'arrêt. Quand la vitesse monte, il se sépare en deux branches : l'une monte, l'autre descend.",
+   "question": "Quel phénomène cause cette séparation ?",
+   "explication": "Le disque bascule pendant la flexion. En rotation, ce basculement crée un moment gyroscopique, proportionnel à $\\Omega$.\n\nEn précession directe, ce moment raidit le mode : la fréquence monte. En précession rétrograde, il l'assouplit : la fréquence baisse.\n\nLes vitesses critiques se lisent aux croisements des branches avec la droite $1\\times$. Un balourd excite surtout la précession directe.",
+   "pratique": "Un disque en porte-à-faux (hélice, roue de pompe) a un fort effet gyroscopique. Un modèle sans gyroscopie se trompe sur les vitesses critiques.",
+   "reference": "Lalanne, Ferraris, *Rotordynamics Prediction in Engineering*, 2e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-rot-005",
+   "type": "numerique",
+   "domaine": "vibrations",
+   "sous_domaine": "rotors",
+   "notions": [
+    4
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-rotors",
+   "tags": [
+    "engrènement",
+    "raie",
+    "bandes latérales"
+   ],
+   "reponse": 575,
+   "unite": "\\mathrm{Hz}",
+   "tolerance": 0.02,
+   "xp": 10,
+   "fichier": "cards/vibrations/vib-rot-005.md",
+   "hash": "fd95f48301",
+   "chapitre": "Dynamique des machines tournantes",
+   "enonce": "Un pignon de 23 dents tourne à $1500\\,\\mathrm{tr/min}$. Il engrène avec une roue de 61 dents.",
+   "question": "À quelle fréquence apparaît la raie d'engrènement ?",
+   "formule": "$$f_e = Z_1\\,f_{r1} = Z_2\\,f_{r2}$$",
+   "explication": "$f_{r1} = 1500/60 = 25\\,\\mathrm{Hz}$. $f_e = 23 \\times 25 = 575\\,\\mathrm{Hz}$.\n\nLa roue donne le même résultat : elle tourne à $25 \\times 23/61 = 9{,}43\\,\\mathrm{Hz}$, et $61 \\times 9{,}43 = 575\\,\\mathrm{Hz}$.\n\nUn défaut sur une dent du pignon module l'engrènement à chaque tour : bandes latérales à $575 \\pm 25\\,\\mathrm{Hz}$.",
+   "pratique": "L'espacement des bandes latérales identifie l'arbre défectueux : 25 Hz pour le pignon, 9,4 Hz pour la roue.",
+   "reference": "Randall, *Vibration-based Condition Monitoring*."
   },
   {
    "schema_version": 0,
