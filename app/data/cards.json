@@ -5835,6 +5835,34 @@
   },
   {
    "schema_version": 0,
+   "id": "cours-analyse-vectorielle",
+   "type": "cours",
+   "titre": "Analyse vectorielle",
+   "domaine": "maths",
+   "sous_domaine": "analyse-vectorielle",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/maths/cours-analyse-vectorielle.md",
+   "hash": "a2d609652e",
+   "chapitre": "Analyse vectorielle",
+   "sections": [
+    {
+     "titre": "Opérateurs",
+     "texte": "1. Gradient : champ scalaire vers champ vectoriel. Divergence : vecteur vers scalaire.\n2. Rotationnel : vecteur vers vecteur. Laplacien : $\\Delta = \\mathrm{div}\\,\\mathrm{grad}$.\n3. Laplacien en sphérique, symétrie radiale :\n\n$$\\Delta p = \\frac{1}{r}\\frac{\\partial^2 (rp)}{\\partial r^2}$$\n\n4. En cylindrique, symétrie radiale :\n\n$$\\Delta p = \\frac{1}{r}\\frac{\\partial}{\\partial r}\\left(r\\frac{\\partial p}{\\partial r}\\right)$$"
+    },
+    {
+     "titre": "Flux et divergence",
+     "texte": "1. Green-Ostrogradski : le flux sortant d'une surface fermée égale l'intégrale de la divergence dans le volume.\n\n$$\\oint_S \\mathbf{v}\\cdot\\mathbf{n}\\,\\mathrm{d}S = \\int_V \\mathrm{div}\\,\\mathbf{v}\\,\\mathrm{d}V$$\n\n2. En acoustique, une source de débit est une divergence de vitesse non nulle."
+    },
+    {
+     "titre": "Rotationnel et potentiel",
+     "texte": "1. Stokes : la circulation sur un contour égale le flux du rotationnel.\n2. Un champ irrotationnel dérive d'un potentiel : $\\mathbf{v} = \\mathrm{grad}\\,\\varphi$.\n3. Identités : $\\mathrm{rot}\\,\\mathrm{grad} = 0$ et $\\mathrm{div}\\,\\mathrm{rot} = 0$."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
    "id": "cours-complexes",
    "type": "cours",
    "titre": "Nombres complexes et notation harmonique",
@@ -5926,6 +5954,38 @@
     {
      "titre": "Résolution",
      "texte": "1. Durée d'observation $T = N/f_s$. Résolution : $\\Delta f = 1/T = f_s/N$.\n2. Augmenter $f_s$ à $N$ fixé dégrade la résolution.\n3. Le zéro-padding interpole le spectre. Il n'améliore pas la résolution."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
+   "id": "cours-systemes-lineaires",
+   "type": "cours",
+   "titre": "Systèmes linéaires et transformées",
+   "domaine": "maths",
+   "sous_domaine": "systemes-lineaires",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/maths/cours-systemes-lineaires.md",
+   "hash": "b851aa59a7",
+   "chapitre": "Systèmes linéaires et transformées",
+   "sections": [
+    {
+     "titre": "Distribution de Dirac",
+     "texte": "1. $\\int \\delta(t)\\,\\mathrm{d}t = 1$. Si $t$ est en secondes, $\\delta(t)$ est en $\\mathrm{s^{-1}}$.\n2. Filtrage : $\\int f(t)\\,\\delta(t - t_0)\\,\\mathrm{d}t = f(t_0)$.\n3. Changement d'échelle : $\\delta(at) = \\delta(t)/|a|$.\n4. La réponse impulsionnelle $h(t)$ est la réponse à $\\delta(t)$."
+    },
+    {
+     "titre": "Convolution",
+     "texte": "1. Système linéaire invariant : $y = h * x$.\n\n$$(h*x)(t) = \\int h(\\tau)\\,x(t-\\tau)\\,\\mathrm{d}\\tau$$\n\n2. Théorème : la convolution devient un produit en fréquence, $Y = H X$.\n3. En discret, la FFT donne une convolution circulaire. Il faut compléter par des zéros jusqu'à $N + M - 1$."
+    },
+    {
+     "titre": "Transformée de Laplace",
+     "texte": "1. $H(s) = Y(s)/X(s)$, conditions initiales nulles.\n2. Pôles : racines du dénominateur. Stable si tous les pôles ont une partie réelle négative.\n3. Oscillateur : $s = -\\zeta\\omega_0 \\pm j\\omega_0\\sqrt{1-\\zeta^2}$.\n4. Sur l'axe imaginaire, $s = j\\omega$ donne la FRF."
+    },
+    {
+     "titre": "Corrélation et Wiener-Khintchine",
+     "texte": "1. Autocorrélation : $R_{xx}(\\tau) = E[x(t)\\,x(t+\\tau)]$.\n2. Wiener-Khintchine : la DSP est la transformée de Fourier de $R_{xx}$.\n3. Bruit blanc : $R_{xx}$ est un Dirac. Bande limitée $B$ : sinus cardinal, premier zéro en $1/(2B)$.\n4. Intercorrélation : son pic donne le retard entre deux signaux."
     }
    ]
   },
@@ -6237,6 +6297,85 @@
    "explication": "$50 = 100/2$. Donc $10\\log_{10}50 = 20 - 3 = 17\\,\\mathrm{dB}$.\n\nAutres repères : ×2 = 3 dB, ×4 = 6 dB, ×5 = 7 dB, ×10 = 10 dB.",
    "pratique": "En amplitude (pression, tension), le même rapport 50 donne 34 dB, car on prend $20\\log_{10}$.",
    "reference": "Kreyszig, *Advanced Engineering Mathematics*, 10e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-av-001",
+   "type": "qcm",
+   "domaine": "maths",
+   "sous_domaine": "analyse-vectorielle",
+   "notions": [
+    1
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-analyse-vectorielle",
+   "tags": [
+    "laplacien sphérique",
+    "onde sphérique",
+    "d'Alembert"
+   ],
+   "choix": [
+    {
+     "texte": "Parce que le laplacien radial s'écrit (1/r) ∂²(rp)/∂r²",
+     "detail": "rp vérifie l'équation des ondes 1D",
+     "correct": true
+    },
+    {
+     "texte": "Parce qu'en sphérique le laplacien radial vaut ∂²p/∂r²",
+     "pourquoi": "On oublie le terme (2/r) ∂p/∂r. Sans lui, la solution serait une onde plane."
+    },
+    {
+     "texte": "Parce que c'est une approximation valable en champ lointain",
+     "pourquoi": "La solution est exacte pour tout r > 0. Le champ proche apparaît dans la vitesse, pas dans la forme de p."
+    },
+    {
+     "texte": "Parce que le champ de vitesse est irrotationnel",
+     "pourquoi": "C'est vrai, mais cela ne fixe pas la loi en 1/r. Une onde plane est aussi irrotationnelle."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/maths/mat-av-001.md",
+   "hash": "33ea2cecad",
+   "chapitre": "Analyse vectorielle",
+   "enonce": "Une onde acoustique a une symétrie sphérique : $p$ ne dépend que de $r$ et $t$. On écrit souvent la solution sortante $p = f(t - r/c)/r$.",
+   "question": "Pourquoi cette forme est-elle une solution exacte de l'équation des ondes ?",
+   "formule": "$$\\Delta p = \\frac{1}{r^2}\\frac{\\partial}{\\partial r}\\left(r^2\\frac{\\partial p}{\\partial r}\\right)$$\n\n$$\\Delta p = \\frac{1}{r}\\frac{\\partial^2 (rp)}{\\partial r^2}$$",
+   "explication": "En développant, $\\Delta p = p'' + (2/r)p'$. Ce n'est autre que $(rp)''/r$.\n\nL'équation des ondes devient donc $\\partial^2(rp)/\\partial r^2 = (1/c^2)\\,\\partial^2(rp)/\\partial t^2$. Le produit $rp$ vérifie l'équation de d'Alembert à une dimension.\n\nSa solution sortante est $rp = f(t - r/c)$. D'où $p = f(t - r/c)/r$, exacte pour tout $r > 0$.\n\nEn cylindrique, aucun changement de variable de ce type n'existe. Les solutions font intervenir les fonctions de Hankel.",
+   "pratique": "La décroissance en $1/r$ donne la perte de 6 dB par doublement de distance d'une source ponctuelle.",
+   "reference": "Pierce, *Acoustics: An Introduction to Its Physical Principles and Applications*, 3e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-av-002",
+   "type": "ordre-grandeur",
+   "domaine": "maths",
+   "sous_domaine": "analyse-vectorielle",
+   "notions": [
+    2
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-analyse-vectorielle",
+   "tags": [
+    "Green-Ostrogradski",
+    "flux",
+    "débit volumique",
+    "monopole"
+   ],
+   "reponse": 31.42,
+   "unite": "\\mathrm{cm^3/s}",
+   "facteur": 2,
+   "xp": 10,
+   "fichier": "cards/maths/mat-av-002.md",
+   "hash": "c686ea1e59",
+   "chapitre": "Analyse vectorielle",
+   "enonce": "Une petite sphère de rayon $a = 5\\,\\mathrm{cm}$ pulse dans l'eau. Sa surface vibre radialement, avec une vitesse d'amplitude $v_0 = 1\\,\\mathrm{mm/s}$, uniforme sur toute la sphère.",
+   "question": "Quel est l'ordre de grandeur de l'amplitude du débit volumique de la source, en $\\mathrm{cm^3/s}$ ?",
+   "formule": "$$Q = \\oint_S \\mathbf{v}\\cdot\\mathbf{n}\\,\\mathrm{d}S$$\n\n$$Q = 4\\pi a^2 v_0$$",
+   "explication": "Le débit est le flux de la vitesse à travers la surface. La vitesse est normale et uniforme : le flux vaut aire fois vitesse.\n\n$Q = 4\\pi \\times (0{,}05)^2 \\times 10^{-3} = 3{,}1 \\times 10^{-5}\\,\\mathrm{m^3/s}$, soit environ $31\\,\\mathrm{cm^3/s}$.\n\nPar Green-Ostrogradski, ce flux égale l'intégrale de $\\mathrm{div}\\,\\mathbf{v}$ dans le volume. Ce débit est le terme source de l'équation des ondes. On peut donc remplacer la sphère par un monopole ponctuel.",
+   "pratique": "Seul le débit compte pour une source compacte ($ka \\ll 1$). Une forme quelconque qui déplace le même volume rayonne la même pression en champ lointain.",
+   "reference": "Pierce, *Acoustics: An Introduction to Its Physical Principles and Applications*, 3e éd."
   },
   {
    "schema_version": 0,
@@ -7030,6 +7169,192 @@
    "pratique": "C'est la base de la localisation de sources (différence de temps d'arrivée) et de l'alignement de voies de mesure. Pour de longs signaux, utilise `scipy.signal.correlate`, qui passe par la FFT.",
    "reference": "Bendat, Piersol, *Random Data*, 4e éd.",
    "code": "import numpy as np\nrng = np.random.default_rng(0)\nx = rng.standard_normal(1000)\ny = np.roll(x, 25)\nc = np.correlate(y, x, \"full\")\nprint(np.argmax(c) - (len(x) - 1))"
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-sl-001",
+   "type": "qcm",
+   "domaine": "maths",
+   "sous_domaine": "systemes-lineaires",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-systemes-lineaires",
+   "tags": [
+    "Dirac",
+    "dimension",
+    "réponse impulsionnelle"
+   ],
+   "choix": [
+    {
+     "texte": "Sans dimension",
+     "pourquoi": "L'intégrale de δ sur t vaut 1, sans dimension. Comme dt est en s, δ est en 1/s."
+    },
+    {
+     "texte": "La seconde",
+     "pourquoi": "C'est l'inverse : δ(t) dt doit être sans dimension."
+    },
+    {
+     "texte": "L'inverse de la seconde",
+     "correct": true
+    },
+    {
+     "texte": "Celle de la grandeur d'entrée",
+     "pourquoi": "δ(t) seul est une distribution normée. C'est l'impulsion F₀ δ(t) qui porte l'unité de l'entrée."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/maths/mat-sl-001.md",
+   "hash": "df36e351a4",
+   "chapitre": "Systèmes linéaires et transformées",
+   "enonce": "Le temps $t$ est exprimé en secondes. On note $\\delta(t)$ la distribution de Dirac.",
+   "question": "Quelle est l'unité de $\\delta(t)$ ?",
+   "formule": "$$\\int_{-\\infty}^{+\\infty} \\delta(t)\\,\\mathrm{d}t = 1$$",
+   "explication": "L'intégrale vaut 1, nombre pur. L'élément $\\mathrm{d}t$ est en secondes. Donc $\\delta(t)$ est en $\\mathrm{s^{-1}}$.\n\nConséquence : une force impulsionnelle s'écrit $I\\,\\delta(t)$, avec $I$ en $\\mathrm{N{\\cdot}s}$. La réponse impulsionnelle en déplacement $h(t)$ est alors en $\\mathrm{m/(N{\\cdot}s)}$.\n\nDe même, $\\delta(f)$ est en $\\mathrm{Hz^{-1}} = \\mathrm{s}$. C'est l'unité d'une raie dans une transformée de Fourier continue.",
+   "pratique": "Vérifier les unités de $h(t)$ évite les erreurs de facteur $f_s$ entre réponse impulsionnelle continue et discrète.",
+   "reference": "Papoulis, *The Fourier Integral and Its Applications*."
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-sl-002",
+   "type": "numerique",
+   "domaine": "maths",
+   "sous_domaine": "systemes-lineaires",
+   "notions": [
+    2
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-systemes-lineaires",
+   "tags": [
+    "convolution",
+    "FFT",
+    "convolution circulaire",
+    "zéro-padding"
+   ],
+   "reponse": 52095,
+   "unite": "\\text{échantillons}",
+   "tolerance": 0.0001,
+   "xp": 15,
+   "fichier": "cards/maths/mat-sl-002.md",
+   "hash": "94b8a5df21",
+   "chapitre": "Systèmes linéaires et transformées",
+   "enonce": "On filtre un signal de $N = 48\\,000$ échantillons par une réponse impulsionnelle de $M = 4096$ échantillons. On veut faire la convolution par FFT : produit des spectres, puis FFT inverse.",
+   "question": "Quelle longueur minimale de FFT évite le repliement circulaire ?",
+   "formule": "$$L \\ge N + M - 1$$",
+   "explication": "La convolution linéaire de deux suites de longueurs $N$ et $M$ a $N + M - 1$ termes. Ici $L = 52\\,095$.\n\nLe produit de deux FFT de longueur $L$ donne une convolution circulaire de période $L$. Si $L < N + M - 1$, la queue du résultat revient s'ajouter au début.\n\nOn complète donc les deux suites par des zéros jusqu'à $L$. En pratique on prend souvent la puissance de 2 suivante : $65\\,536$.",
+   "pratique": "Pour un signal très long, on découpe en blocs (overlap-add) : chaque bloc utilise la même règle de longueur.",
+   "reference": "Oppenheim, Schafer, *Discrete-Time Signal Processing*, 3e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-sl-003",
+   "type": "numerique",
+   "domaine": "maths",
+   "sous_domaine": "systemes-lineaires",
+   "notions": [
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-systemes-lineaires",
+   "tags": [
+    "Laplace",
+    "pôles",
+    "amortissement réduit"
+   ],
+   "reponse": 0.06353,
+   "unite": "",
+   "tolerance": 0.01,
+   "xp": 15,
+   "fichier": "cards/maths/mat-sl-003.md",
+   "hash": "dc53b50358",
+   "chapitre": "Systèmes linéaires et transformées",
+   "enonce": "Une identification modale donne une paire de pôles :\n\n$$s = -20 \\pm j\\,314{,}16\\ \\mathrm{s^{-1}}$$",
+   "question": "Quel est l'amortissement réduit $\\zeta$ du mode ?",
+   "formule": "$$s = -\\zeta\\omega_0 \\pm j\\omega_0\\sqrt{1-\\zeta^2}$$\n\n$$\\omega_0 = |s|, \\quad \\zeta = -\\mathrm{Re}(s)/|s|$$",
+   "explication": "Le module du pôle donne la pulsation propre non amortie : $\\omega_0 = \\sqrt{20^2 + 314{,}16^2} = 314{,}8\\,\\mathrm{rad/s}$, soit $50{,}1\\,\\mathrm{Hz}$.\n\nLa partie réelle vaut $-\\zeta\\omega_0$. Donc $\\zeta = 20/314{,}8 = 0{,}0635$, soit environ $6{,}4\\,\\%$.\n\nLa partie imaginaire est la pulsation amortie, ici exactement $2\\pi \\times 50\\,\\mathrm{Hz}$. La partie réelle négative indique un mode stable.",
+   "pratique": "$1/|\\mathrm{Re}(s)| = 50\\,\\mathrm{ms}$ est la constante de temps de décroissance de l'enveloppe.",
+   "reference": "Ewins, *Modal Testing: Theory, Practice and Application*, 2e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-sl-004",
+   "type": "qcm",
+   "domaine": "maths",
+   "sous_domaine": "systemes-lineaires",
+   "notions": [
+    4
+   ],
+   "niveau": 3,
+   "statut": "brouillon",
+   "cours": "cours-systemes-lineaires",
+   "tags": [
+    "Wiener-Khintchine",
+    "autocorrélation",
+    "bruit à bande limitée"
+   ],
+   "choix": [
+    {
+     "texte": "Un sinus cardinal, premier zéro à 1 ms",
+     "pourquoi": "On oublie que la DSP bilatérale s'étend de −B à +B : largeur 2B, premier zéro en 1/(2B)."
+    },
+    {
+     "texte": "Un Dirac en τ = 0",
+     "pourquoi": "Seul un bruit blanc de bande infinie a une autocorrélation de Dirac."
+    },
+    {
+     "texte": "Une exponentielle décroissante, constante 1 ms",
+     "pourquoi": "C'est le cas d'un filtre du premier ordre (DSP lorentzienne), pas d'un passe-bas idéal."
+    },
+    {
+     "texte": "Un sinus cardinal, premier zéro à 0,5 ms",
+     "correct": true
+    }
+   ],
+   "xp": 20,
+   "fichier": "cards/maths/mat-sl-004.md",
+   "hash": "b916e26002",
+   "chapitre": "Systèmes linéaires et transformées",
+   "enonce": "Un bruit blanc passe dans un filtre passe-bas idéal de bande $B = 1\\,\\mathrm{kHz}$. Sa DSP est donc constante entre $0$ et $B$, nulle au-delà.",
+   "question": "Quelle est la forme de son autocorrélation $R_{xx}(\\tau)$ ?",
+   "formule": "$$R_{xx}(\\tau) = \\int_{-B}^{B} S_0\\,e^{j2\\pi f\\tau}\\,\\mathrm{d}f$$\n\n$$R_{xx}(\\tau) = 2BS_0\\,\\frac{\\sin(2\\pi B\\tau)}{2\\pi B\\tau}$$",
+   "explication": "Wiener-Khintchine : l'autocorrélation est la transformée de Fourier inverse de la DSP. Une DSP rectangulaire donne un sinus cardinal.\n\nLa DSP bilatérale va de $-B$ à $+B$. Le premier zéro vérifie $2\\pi B\\tau = \\pi$, soit $\\tau = 1/(2B) = 0{,}5\\,\\mathrm{ms}$.\n\nDeux échantillons distants de $1/(2B)$ sont décorrélés. C'est le pas de Shannon pour cette bande.",
+   "pratique": "Plus la bande est large, plus le pic d'autocorrélation est étroit. C'est pourquoi on mesure un retard avec un signal large bande.",
+   "reference": "Bendat, Piersol, *Random Data: Analysis and Measurement Procedures*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-sl-005",
+   "type": "ordre-grandeur",
+   "domaine": "maths",
+   "sous_domaine": "systemes-lineaires",
+   "notions": [
+    4
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-systemes-lineaires",
+   "tags": [
+    "intercorrélation",
+    "retard",
+    "localisation de fuite"
+   ],
+   "reponse": 35,
+   "unite": "\\mathrm{m}",
+   "facteur": 1.5,
+   "xp": 15,
+   "fichier": "cards/maths/mat-sl-005.md",
+   "hash": "3d62f136ed",
+   "chapitre": "Systèmes linéaires et transformées",
+   "enonce": "Une conduite d'eau porte deux accéléromètres, A et B, distants de $L = 100\\,\\mathrm{m}$. Une fuite se trouve entre eux. Le bruit de fuite se propage dans la conduite à environ $c = 1200\\,\\mathrm{m/s}$. L'intercorrélation des deux signaux a son pic à $\\tau = 25\\,\\mathrm{ms}$ : A reçoit le bruit en premier.",
+   "question": "À quelle distance de A se trouve la fuite ?",
+   "formule": "$$\\tau = \\frac{(L - x) - x}{c}$$\n\n$$x = \\frac{L - c\\tau}{2}$$",
+   "explication": "Le bruit parcourt $x$ jusqu'à A et $L - x$ jusqu'à B. Le pic d'intercorrélation donne la différence des temps d'arrivée.\n\nIci $c\\tau = 30\\,\\mathrm{m}$. Donc $x = (100 - 30)/2 = 35\\,\\mathrm{m}$.\n\nL'erreur vient surtout de $c$. Une erreur de 10 % sur $c$ déplace la fuite de $1{,}5\\,\\mathrm{m}$.",
+   "pratique": "On calcule souvent l'intercorrélation par FFT : $R_{AB} = \\mathcal{F}^{-1}[X_A^* X_B]$. Un blanchiment du spectre affine le pic.",
+   "reference": "Bendat, Piersol, *Engineering Applications of Correlation and Spectral Analysis*, 2e éd."
   },
   {
    "schema_version": 0,
@@ -9914,6 +10239,38 @@
   },
   {
    "schema_version": 0,
+   "id": "cours-dynamique",
+   "type": "cours",
+   "titre": "Principes de la dynamique",
+   "domaine": "vibrations",
+   "sous_domaine": "fondements",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/vibrations/cours-dynamique.md",
+   "hash": "a065422d19",
+   "chapitre": "Principes de la dynamique",
+   "sections": [
+    {
+     "titre": "Équations de Lagrange",
+     "texte": "1. On écrit l'énergie cinétique $T$ et l'énergie potentielle $V$ en coordonnées généralisées $q_i$.\n2. Pour chaque $q_i$ :\n\n$$\\frac{\\mathrm{d}}{\\mathrm{d}t}\\frac{\\partial L}{\\partial \\dot q_i} - \\frac{\\partial L}{\\partial q_i} = Q_i$$\n\n3. $L = T - V$. $Q_i$ regroupe les forces non conservatives.\n4. Les liaisons parfaites ne travaillent pas : elles disparaissent des équations."
+    },
+    {
+     "titre": "Réciprocité de Maxwell-Betti",
+     "texte": "1. Si $M$, $C$ et $K$ sont symétriques, la matrice des FRF est symétrique : $H_{ij} = H_{ji}$.\n2. On peut donc permuter le point d'excitation et le point de mesure.\n3. Effets gyroscopiques ou écoulement : matrices non symétriques, réciprocité perdue."
+    },
+    {
+     "titre": "Intégrale de Duhamel",
+     "texte": "1. Un système linéaire invariant est décrit par sa réponse impulsionnelle $h(t)$.\n2. Réponse à une force quelconque, au repos au départ :\n\n$$x(t) = \\int_0^t h(t-\\tau)\\,F(\\tau)\\,\\mathrm{d}\\tau$$\n\n3. Oscillateur non amorti : $h(t) = \\sin(\\omega_0 t)/(m\\omega_0)$."
+    },
+    {
+     "titre": "FRF comme somme modale",
+     "texte": "1. Réceptance, modes normés par rapport à la masse :\n\n$$H_{jk} = \\sum_r \\frac{\\phi_{jr}\\phi_{kr}}{\\omega_r^2 - \\omega^2 + 2j\\zeta_r\\omega_r\\omega}$$\n\n2. Le numérateur $\\phi_{jr}\\phi_{kr}$ est le résidu du mode $r$.\n3. Point direct ($j = k$) : résidus tous positifs, une antirésonance entre deux résonances.\n4. Transfert : résidus de signes variés, antirésonances pas garanties."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
    "id": "cours-experimental",
    "type": "cours",
    "titre": "Mesure et identification",
@@ -10846,6 +11203,194 @@
    "explication": "$m_a/m = 0{,}01/0{,}2 = 0{,}05$. $f' = 500/\\sqrt{1{,}05} = 488\\,\\mathrm{Hz}$.\n\nLe décalage de 12 Hz dépasse la précision attendue d'une analyse modale.",
    "pratique": "Sur une structure légère, utilise un capteur miniature (moins de 1 g) ou un vibromètre laser. Sinon, déplace le capteur et vérifie que la fréquence ne bouge pas.",
    "reference": "Ewins, *Modal Testing*, 2e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-fond-001",
+   "type": "numerique",
+   "domaine": "vibrations",
+   "sous_domaine": "fondements",
+   "notions": [
+    1
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-dynamique",
+   "tags": [
+    "Lagrange",
+    "roulement sans glissement",
+    "masse équivalente"
+   ],
+   "reponse": 5.033,
+   "unite": "\\mathrm{Hz}",
+   "tolerance": 0.02,
+   "xp": 15,
+   "fichier": "cards/vibrations/vib-fond-001.md",
+   "hash": "273c5098d1",
+   "chapitre": "Principes de la dynamique",
+   "enonce": "Un cylindre plein homogène, de masse $m = 2\\,\\mathrm{kg}$, roule sans glisser sur un plan horizontal. Son axe est relié à un mur par un ressort de raideur $k = 3000\\,\\mathrm{N/m}$. On note $x$ le déplacement de l'axe.",
+   "question": "Quelle est la fréquence propre du système, en Hz ?",
+   "formule": "$$T = \\tfrac12 m\\dot x^2 + \\tfrac12 J\\dot\\theta^2 = \\tfrac34 m\\dot x^2$$\n\n$$\\tfrac32 m\\,\\ddot x + kx = 0$$",
+   "explication": "Le roulement sans glissement impose $\\dot\\theta = \\dot x / R$. Avec $J = mR^2/2$, l'énergie cinétique vaut $\\tfrac34 m\\dot x^2$. L'énergie potentielle vaut $\\tfrac12 kx^2$.\n\nLagrange donne une masse équivalente $3m/2 = 3\\,\\mathrm{kg}$. Donc $\\omega_0 = \\sqrt{2k/(3m)} = 31{,}6\\,\\mathrm{rad/s}$ et $f_0 = 5{,}03\\,\\mathrm{Hz}$.\n\nLa force de contact ne travaille pas : elle n'apparaît pas dans l'équation. C'est l'intérêt de Lagrange par rapport à Newton.",
+   "pratique": "Toute inertie liée par une cinématique (rotor, engrenage, bielle) s'ajoute à la masse équivalente, pondérée par le carré du rapport de vitesse.",
+   "reference": "Géradin, Rixen, *Mechanical Vibrations*, 3e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-fond-002",
+   "type": "qcm",
+   "domaine": "vibrations",
+   "sous_domaine": "fondements",
+   "notions": [
+    2
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-dynamique",
+   "tags": [
+    "Maxwell-Betti",
+    "réciprocité",
+    "gyroscopique"
+   ],
+   "choix": [
+    {
+     "texte": "Toujours, même sur un rotor en rotation",
+     "pourquoi": "Les termes gyroscopiques donnent une matrice antisymétrique. La réciprocité est perdue."
+    },
+    {
+     "texte": "Seulement si la structure n'a aucun amortissement",
+     "pourquoi": "Un amortissement visqueux ou structural à matrice symétrique garde la réciprocité."
+    },
+    {
+     "texte": "Si le système est linéaire et que M, C et K sont symétriques",
+     "correct": true
+    },
+    {
+     "texte": "Seulement si A et B sont symétriques par rapport à un plan de la structure",
+     "pourquoi": "La réciprocité ne demande aucune symétrie géométrique."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/vibrations/vib-fond-002.md",
+   "hash": "933dfb4fa3",
+   "chapitre": "Principes de la dynamique",
+   "enonce": "On mesure une FRF sur une structure : marteau au point A, accéléromètre au point B. Le point A est difficile d'accès pour le capteur. On veut taper en B et mesurer en A.",
+   "question": "Quand obtient-on la même FRF ?",
+   "formule": "$$Z = K - \\omega^2 M + j\\omega C$$\n\n$$H = Z^{-1}$$\n\n$$Z^T = Z \\Rightarrow H^T = H$$",
+   "explication": "La matrice des FRF est l'inverse de la raideur dynamique. Si $M$, $C$ et $K$ sont symétriques, cet inverse est symétrique : $H_{AB} = H_{BA}$, en module et en phase.\n\nL'amortissement ne casse rien tant que sa matrice est symétrique. Les termes gyroscopiques d'un rotor et le couplage avec un écoulement donnent des matrices non symétriques.\n\nUne non-linéarité (jeu, contact) casse aussi la réciprocité. Elle sert donc de contrôle de qualité d'une mesure.",
+   "pratique": "Comparer $H_{AB}$ et $H_{BA}$ mesurés est un test simple de linéarité et de qualité des fixations.",
+   "reference": "Ewins, *Modal Testing: Theory, Practice and Application*, 2e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-fond-003",
+   "type": "numerique",
+   "domaine": "vibrations",
+   "sous_domaine": "fondements",
+   "notions": [
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-dynamique",
+   "tags": [
+    "Duhamel",
+    "impulsion rectangulaire",
+    "spectre de choc"
+   ],
+   "reponse": 4.794,
+   "unite": "\\mathrm{mm}",
+   "tolerance": 0.02,
+   "xp": 15,
+   "fichier": "cards/vibrations/vib-fond-003.md",
+   "hash": "df9d12543d",
+   "chapitre": "Principes de la dynamique",
+   "enonce": "Un oscillateur non amorti a une masse $m = 10\\,\\mathrm{kg}$ et une raideur $k = 10^5\\,\\mathrm{N/m}$. Il est au repos. On applique une force constante $F_0 = 500\\,\\mathrm{N}$ pendant $t_d = 10\\,\\mathrm{ms}$, puis on la coupe.",
+   "question": "Quel est le déplacement maximal, en mm ?",
+   "formule": "$$x(t) = \\int_0^t \\frac{\\sin\\omega_0(t-\\tau)}{m\\omega_0}F(\\tau)\\,\\mathrm{d}\\tau$$\n\n$$x_\\mathrm{max} = \\frac{2F_0}{k}\\sin\\frac{\\pi t_d}{T}$$",
+   "explication": "Ici $f_0 = 15{,}9\\,\\mathrm{Hz}$ et $T = 62{,}8\\,\\mathrm{ms}$. Donc $t_d/T = 0{,}159$, inférieur à $1/2$.\n\nPendant la force, la masse n'a pas le temps d'atteindre son maximum. Le maximum arrive en vibration libre. Duhamel donne une amplitude résiduelle $(2F_0/k)\\sin(\\pi t_d/T)$.\n\nAvec $F_0/k = 5\\,\\mathrm{mm}$ et $\\sin(0{,}5) = 0{,}479$, on trouve $x_\\mathrm{max} = 4{,}79\\,\\mathrm{mm}$.\n\nPour $t_d \\ge T/2$, le maximum vaut $2F_0/k$ : c'est le facteur 2 de l'échelon.",
+   "pratique": "Une impulsion courte devant $T$ n'agit que par son impulsion $F_0 t_d$. Ici $x \\approx F_0 t_d/(m\\omega_0) = 5{,}0\\,\\mathrm{mm}$, proche du résultat exact.",
+   "reference": "Harris, Piersol, *Harris' Shock and Vibration Handbook*, 5e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-fond-004",
+   "type": "qcm",
+   "domaine": "vibrations",
+   "sous_domaine": "fondements",
+   "notions": [
+    4
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-dynamique",
+   "tags": [
+    "somme modale",
+    "résidus",
+    "antirésonance",
+    "point direct"
+   ],
+   "choix": [
+    {
+     "texte": "Une antirésonance, ou un minimum, selon la position du point",
+     "pourquoi": "C'est le cas d'une FRF de transfert. Au point direct, l'antirésonance est garantie."
+    },
+    {
+     "texte": "Toujours une antirésonance",
+     "detail": "résidus de même signe",
+     "correct": true
+    },
+    {
+     "texte": "Jamais d'antirésonance : la FRF reste au-dessus de la ligne de raideur",
+     "pourquoi": "Entre deux résonances, les contributions de deux modes de même signe se compensent."
+    },
+    {
+     "texte": "Une antirésonance seulement si l'amortissement est nul",
+     "pourquoi": "L'amortissement arrondit le creux mais ne le supprime pas s'il reste faible."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/vibrations/vib-fond-004.md",
+   "hash": "00ac046e3f",
+   "chapitre": "Principes de la dynamique",
+   "enonce": "On mesure la réceptance au point direct d'une structure peu amortie : force et réponse au même point, même direction.",
+   "question": "Que trouve-t-on entre deux résonances successives ?",
+   "formule": "$$H_{jj} = \\sum_r \\frac{\\phi_{jr}^2}{\\omega_r^2 - \\omega^2}$$",
+   "explication": "Au point direct, chaque résidu vaut $\\phi_{jr}^2$ : il est positif. Juste au-dessus de $\\omega_r$, le mode $r$ donne un terme négatif. Juste en dessous de $\\omega_{r+1}$, le mode suivant donne un terme positif.\n\nLa somme change donc de signe entre les deux résonances. Elle passe par zéro : c'est l'antirésonance.\n\nExemple : deux modes à 100 et 300 Hz, de résidus égaux. L'antirésonance est à $\\sqrt{(100^2 + 300^2)/2} = 224\\,\\mathrm{Hz}$.\n\nPour une FRF de transfert, les résidus $\\phi_{jr}\\phi_{kr}$ changent de signe. Les termes peuvent s'ajouter : on voit alors un simple minimum.",
+   "pratique": "Une FRF au point direct sans antirésonance entre deux pics signale une erreur : mauvais point, direction croisée ou capteur décollé.",
+   "reference": "Ewins, *Modal Testing: Theory, Practice and Application*, 2e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-fond-005",
+   "type": "code",
+   "mode": "bug",
+   "langage": "python",
+   "domaine": "vibrations",
+   "sous_domaine": "fondements",
+   "notions": [
+    3
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-dynamique",
+   "tags": [
+    "Duhamel",
+    "convolution discrète",
+    "pas de temps"
+   ],
+   "ligne_bug": 7,
+   "xp": 10,
+   "fichier": "cards/vibrations/vib-fond-005.md",
+   "hash": "e140b26ebb",
+   "chapitre": "Principes de la dynamique",
+   "enonce": "On calcule la réponse d'un système à un échelon unité par convolution discrète. La réponse impulsionnelle vaut $h(t) = e^{-5t}$. La valeur attendue à $t = 1\\,\\mathrm{s}$ est environ $0{,}199$. Le code affiche $199{,}149$.",
+   "question": "Quelle ligne contient l'erreur ?",
+   "formule": "$$x(t_n) \\approx \\Delta t\\sum_k h(t_n - t_k)\\,f(t_k)$$",
+   "explication": "`np.convolve` calcule une somme, pas une intégrale. Il manque le facteur $\\Delta t$ de la ligne 7.\n\nCorrigé : `x = dt * np.convolve(f, h)[:t.size]`. On obtient $0{,}199$, proche de la valeur exacte $(1 - e^{-5})/5 = 0{,}1987$.\n\nSans $\\Delta t$, le résultat dépend de $f_s$ : doubler $f_s$ double la réponse.",
+   "pratique": "Contrôle rapide : changer $f_s$ ne doit pas changer le résultat. Pour de longs signaux, `scipy.signal.fftconvolve` est plus rapide, avec le même facteur $\\Delta t$.",
+   "reference": "Oppenheim, Schafer, *Discrete-Time Signal Processing*, 3e éd.",
+   "code": "import numpy as np\nfs = 1000.0\ndt = 1 / fs\nt = np.arange(0, 1, dt)\nh = np.exp(-5 * t)\nf = np.ones_like(t)\nx = np.convolve(f, h)[:t.size]\nprint(round(x[-1], 3))"
   },
   {
    "schema_version": 0,

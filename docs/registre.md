@@ -289,12 +289,17 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `vib-choc-002` qcm n2 [2] : [SRS, spectre de réponse au choc, haute fréquence] Vers quoi tend le SRS pour des fréquences propres très supérieures à …
   - `vib-choc-003` ordre-grandeur n2 [3] : [demi-sinus, durée de choc, spectre de Fourier] À quelle fréquence tombe le premier zéro de son spectre de Fourier ?
 
-### vibrations / fondements — Principes de la dynamique
+### vibrations / fondements — Principes de la dynamique  (fiche : cours-dynamique)
 
-- 1. ○ équations de Lagrange, principe de Hamilton
-- 2. ○ réciprocité de Maxwell-Betti : symétrie des fonctions de transfert, H_ij = H_ji
-- 3. ○ intégrale de Duhamel : réponse par convolution avec la réponse impulsionnelle
-- 4. ○ FRF comme somme modale : résidus, antirésonances
+- 1. · équations de Lagrange, principe de Hamilton — vib-fond-001
+- 2. · réciprocité de Maxwell-Betti : symétrie des fonctions de transfert, H_ij = H_ji — vib-fond-002
+- 3. · intégrale de Duhamel : réponse par convolution avec la réponse impulsionnelle — vib-fond-003, vib-fond-005
+- 4. · FRF comme somme modale : résidus, antirésonances — vib-fond-004
+  - `vib-fond-001` numerique n2 [1] : [Lagrange, roulement sans glissement, masse équivalente] Quelle est la fréquence propre du système, en Hz ?
+  - `vib-fond-002` qcm n2 [2] : [Maxwell-Betti, réciprocité, gyroscopique] Quand obtient-on la même FRF ?
+  - `vib-fond-003` numerique n2 [3] : [Duhamel, impulsion rectangulaire, spectre de choc] Quel est le déplacement maximal, en mm ?
+  - `vib-fond-004` qcm n2 [4] : [somme modale, résidus, antirésonance, point direct] Que trouve-t-on entre deux résonances successives ?
+  - `vib-fond-005` code n1 [3] : [Duhamel, convolution discrète, pas de temps] Quelle ligne contient l'erreur ?
 
 ## maths
 
@@ -377,19 +382,26 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `mat-proba-003` numerique n2 [2] : [propagation des incertitudes, intensité, incertitude relative] Quelle est l'incertitude relative sur $I$ ?
   - `mat-proba-004` code n2 [4] : [intercorrélation, estimation de retard] Qu'affiche ce code ?
 
-### maths / analyse-vectorielle — Analyse vectorielle
+### maths / analyse-vectorielle — Analyse vectorielle  (fiche : cours-analyse-vectorielle)
 
-- 1. ○ gradient, divergence, rotationnel, laplacien en coordonnées cartésiennes, cylindriques, sphériques
-- 2. ○ théorème de Green-Ostrogradski (flux-divergence)
+- 1. · gradient, divergence, rotationnel, laplacien en coordonnées cartésiennes, cylindriques, sphériques — mat-av-001
+- 2. · théorème de Green-Ostrogradski (flux-divergence) — mat-av-002
 - 3. ○ théorème de Stokes, champs irrotationnels et potentiel des vitesses
 - 4. ○ identités : rot grad = 0, div rot = 0, rot rot = grad div − Δ
+  - `mat-av-001` qcm n2 [1] : [laplacien sphérique, onde sphérique, d'Alembert] Pourquoi cette forme est-elle une solution exacte de l'équation des o…
+  - `mat-av-002` ordre-grandeur n1 [2] : [Green-Ostrogradski, flux, débit volumique, monopole] Quel est l'ordre de grandeur de l'amplitude du débit volumique de la …
 
-### maths / systemes-lineaires — Systèmes linéaires et transformées
+### maths / systemes-lineaires — Systèmes linéaires et transformées  (fiche : cours-systemes-lineaires)
 
-- 1. ○ distribution de Dirac, réponse impulsionnelle
-- 2. ○ produit de convolution, théorème de convolution
-- 3. ○ transformée de Laplace : fonction de transfert, pôles, stabilité
-- 4. ○ autocorrélation, intercorrélation, théorème de Wiener-Khintchine
+- 1. · distribution de Dirac, réponse impulsionnelle — mat-sl-001
+- 2. · produit de convolution, théorème de convolution — mat-sl-002
+- 3. · transformée de Laplace : fonction de transfert, pôles, stabilité — mat-sl-003
+- 4. · autocorrélation, intercorrélation, théorème de Wiener-Khintchine — mat-sl-004, mat-sl-005
+  - `mat-sl-001` qcm n1 [1] : [Dirac, dimension, réponse impulsionnelle] Quelle est l'unité de $\delta(t)$ ?
+  - `mat-sl-002` numerique n2 [2] : [convolution, FFT, convolution circulaire, zéro-padding] Quelle longueur minimale de FFT évite le repliement circulaire ?
+  - `mat-sl-003` numerique n2 [3] : [Laplace, pôles, amortissement réduit] Quel est l'amortissement réduit $\zeta$ du mode ?
+  - `mat-sl-004` qcm n3 [4] : [Wiener-Khintchine, autocorrélation, bruit à bande limitée] Quelle est la forme de son autocorrélation $R_{xx}(\tau)$ ?
+  - `mat-sl-005` ordre-grandeur n2 [4] : [intercorrélation, retard, localisation de fuite] À quelle distance de A se trouve la fuite ?
 
 ### maths / fonctions-speciales — Fonctions spéciales
 
