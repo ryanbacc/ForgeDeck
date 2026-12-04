@@ -53,3 +53,23 @@ Niveau visé : mathématiques de classe préparatoire, appliquées à la physiqu
 - incertitudes de mesure, propagation des incertitudes
 - moyennage et réduction du bruit en racine de N
 - corrélation
+
+## analyse-vectorielle — Analyse vectorielle
+
+- gradient, divergence, rotationnel, laplacien en coordonnées cartésiennes, cylindriques, sphériques
+- théorème de Green-Ostrogradski (flux-divergence)
+- théorème de Stokes, champs irrotationnels et potentiel des vitesses
+- identités : rot grad = 0, div rot = 0, rot rot = grad div − Δ
+
+## systemes-lineaires — Systèmes linéaires et transformées
+
+- distribution de Dirac, réponse impulsionnelle
+- produit de convolution, théorème de convolution
+- transformée de Laplace : fonction de transfert, pôles, stabilité
+- autocorrélation, intercorrélation, théorème de Wiener-Khintchine
+
+## fonctions-speciales — Fonctions spéciales
+
+- fonctions de Bessel J₀, J₁ : zéros, modes d'une membrane circulaire
+- fonctions de Hankel : onde cylindrique sortante, comportement asymptotique en 1/√r
+- directivité du piston : 2J₁(x)/x

@@ -11,6 +11,7 @@ poids: 12
 - flèches usuelles de poutres (console, bi-appuyée)
 - critères de résistance : von Mises, limite élastique, coefficient de sécurité
 - concentrations de contraintes et fatigue : courbe de Wöhler, limite d'endurance
+- tenseur des contraintes, contraintes principales, cercle de Mohr
 
 ## elements-finis — Méthode des éléments finis
 

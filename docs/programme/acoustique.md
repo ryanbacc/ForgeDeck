@@ -9,6 +9,7 @@ poids: 22
 - équation des ondes, célérité adiabatique (Laplace) contre isotherme (Newton)
 - célérité dans l'air selon la température, dans l'eau, dans les solides
 - longueur d'onde, nombre d'onde, période, pulsation
+- absorption dans l'air : viscosité, conduction thermique, relaxation de O₂ et N₂
 
 ## grandeurs — Grandeurs acoustiques
 
@@ -84,3 +85,24 @@ poids: 22
 - sonomètre : classes, pondérations temporelles et fréquentielles, étalonnage
 - intensimétrie : sonde p-p, erreur de phase, indice pression-intensité
 - détermination de la puissance acoustique : pression (ISO 3744) et intensité (ISO 9614)
+
+## fondements — Théorèmes fondamentaux
+
+- conservation de l'énergie acoustique : ∂e/∂t + div I = 0
+- fonction de Green en champ libre : e^{−jkr}/4πr, source ponctuelle
+- intégrale de Kirchhoff-Helmholtz, intégrale de Rayleigh pour une surface plane bafflée
+- réciprocité acoustique (Rayleigh) : échange de la source et du récepteur
+- effet Doppler : source mobile, récepteur mobile
+
+## guides — Guides d'ondes et conduits
+
+- modes d'un conduit rectangulaire ou circulaire, fréquence de coupure
+- mode plan, modes évanescents sous la coupure
+- vitesse de phase et vitesse de groupe d'un mode guidé
+- matrices de transfert, perte en transmission d'une chambre d'expansion
+
+## aeroacoustique — Aéroacoustique
+
+- analogie de Lighthill : équation des ondes avec un terme source, tenseur de Lighthill
+- lois de puissance : monopôle en U⁴, dipôle en U⁶, quadripôle en U⁸ (Lighthill, Curle)
+- surfaces mobiles (Ffowcs Williams-Hawkings) : bruit d'épaisseur, bruit de charge

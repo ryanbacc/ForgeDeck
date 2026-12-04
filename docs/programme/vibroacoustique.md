@@ -9,6 +9,7 @@ poids: 13
 - facteur de rayonnement : sous et au-dessus de la fréquence critique, effets de bord et de coin
 - court-circuit acoustique, modes de bord et de coin
 - puissance rayonnée par une plaque excitée ponctuellement
+- réciprocité vibroacoustique (Lyamshev) : mesure indirecte du rayonnement
 
 ## transmission — Transmission sonore
 
@@ -48,3 +49,10 @@ poids: 13
 - vérification et validation : convergence en maillage, cas analytique, bilan d'énergie
 - calcul harmonique : pas en fréquence et amortissement, résonances manquées
 - calcul temporel : pas de temps, condition CFL, durée et résolution fréquentielle
+
+## couche-limite — Excitation par écoulement turbulent
+
+- pression pariétale sous couche limite turbulente : niveau, vitesse de convection
+- modèle de Corcos : longueurs de corrélation longitudinale et transversale
+- pic convectif et domaine sous-convectif, filtrage en nombre d'onde par la structure
+- bruit d'écoulement sur un hydrophone : effet de la taille du capteur, moyennage spatial

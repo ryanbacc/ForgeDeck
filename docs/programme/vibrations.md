@@ -30,6 +30,7 @@ poids: 18
 - relations de dispersion, vitesse de phase et de groupe des ondes de flexion
 - conditions aux limites, fréquences propres de poutres et de plaques simples
 - densité modale
+- ondes dans les solides : compression, cisaillement, ondes de Rayleigh et de Lamb
 
 ## aleatoire — Vibrations aléatoires
 
@@ -64,3 +65,10 @@ poids: 18
 - réponse d'un oscillateur à une impulsion, réponse indicielle
 - spectre de réponse au choc (SRS)
 - durée d'impulsion et contenu fréquentiel
+
+## fondements — Principes de la dynamique
+
+- équations de Lagrange, principe de Hamilton
+- réciprocité de Maxwell-Betti : symétrie des fonctions de transfert, H_ij = H_ji
+- intégrale de Duhamel : réponse par convolution avec la réponse impulsionnelle
+- FRF comme somme modale : résidus, antirésonances

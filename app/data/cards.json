@@ -15,14 +15,18 @@
     "sources": "Sources sonores et directivité",
     "materiaux": "Matériaux et traitements acoustiques",
     "perception": "Perception et pondérations",
-    "mesure": "Mesures acoustiques"
+    "mesure": "Mesures acoustiques",
+    "fondements": "Théorèmes fondamentaux",
+    "guides": "Guides d'ondes et conduits",
+    "aeroacoustique": "Aéroacoustique"
    },
    "notions": {
     "ondes": [
      "linéarisation : petites perturbations, équations d'Euler et de continuité",
      "équation des ondes, célérité adiabatique (Laplace) contre isotherme (Newton)",
      "célérité dans l'air selon la température, dans l'eau, dans les solides",
-     "longueur d'onde, nombre d'onde, période, pulsation"
+     "longueur d'onde, nombre d'onde, période, pulsation",
+     "absorption dans l'air : viscosité, conduction thermique, relaxation de O₂ et N₂"
     ],
     "grandeurs": [
      "pression acoustique, valeur efficace, valeur crête",
@@ -87,6 +91,24 @@
      "sonomètre : classes, pondérations temporelles et fréquentielles, étalonnage",
      "intensimétrie : sonde p-p, erreur de phase, indice pression-intensité",
      "détermination de la puissance acoustique : pression (ISO 3744) et intensité (ISO 9614)"
+    ],
+    "fondements": [
+     "conservation de l'énergie acoustique : ∂e/∂t + div I = 0",
+     "fonction de Green en champ libre : e^{−jkr}/4πr, source ponctuelle",
+     "intégrale de Kirchhoff-Helmholtz, intégrale de Rayleigh pour une surface plane bafflée",
+     "réciprocité acoustique (Rayleigh) : échange de la source et du récepteur",
+     "effet Doppler : source mobile, récepteur mobile"
+    ],
+    "guides": [
+     "modes d'un conduit rectangulaire ou circulaire, fréquence de coupure",
+     "mode plan, modes évanescents sous la coupure",
+     "vitesse de phase et vitesse de groupe d'un mode guidé",
+     "matrices de transfert, perte en transmission d'une chambre d'expansion"
+    ],
+    "aeroacoustique": [
+     "analogie de Lighthill : équation des ondes avec un terme source, tenseur de Lighthill",
+     "lois de puissance : monopôle en U⁴, dipôle en U⁶, quadripôle en U⁸ (Lighthill, Curle)",
+     "surfaces mobiles (Ffowcs Williams-Hawkings) : bruit d'épaisseur, bruit de charge"
     ]
    }
   },
@@ -148,7 +170,8 @@
     "rayonnement": "Sources et rayonnement",
     "antennes": "Antennes",
     "sonar": "Équation du sonar",
-    "transducteurs": "Transducteurs"
+    "transducteurs": "Transducteurs",
+    "bulles": "Acoustique des bulles"
    },
    "notions": {
     "propagation": [
@@ -192,6 +215,11 @@
      "transducteur Tonpilz, résonance, bande passante",
      "schéma électrique équivalent (Van Dyke), coefficient de couplage",
      "sensibilité en émission et en réception, hydrophones"
+    ],
+    "bulles": [
+     "fréquence de Minnaert d'une bulle",
+     "célérité d'un mélange eau-bulles : équation de Wood",
+     "sillage et rideau de bulles : atténuation, masquage"
     ]
    }
   },
@@ -204,7 +232,10 @@
     "fourier": "Séries et transformée de Fourier",
     "edp": "Équation des ondes",
     "algebre-lineaire": "Algèbre linéaire",
-    "probabilites": "Probabilités et statistiques"
+    "probabilites": "Probabilités et statistiques",
+    "analyse-vectorielle": "Analyse vectorielle",
+    "systemes-lineaires": "Systèmes linéaires et transformées",
+    "fonctions-speciales": "Fonctions spéciales"
    },
    "notions": {
     "complexes": [
@@ -248,6 +279,23 @@
      "incertitudes de mesure, propagation des incertitudes",
      "moyennage et réduction du bruit en racine de N",
      "corrélation"
+    ],
+    "analyse-vectorielle": [
+     "gradient, divergence, rotationnel, laplacien en coordonnées cartésiennes, cylindriques, sphériques",
+     "théorème de Green-Ostrogradski (flux-divergence)",
+     "théorème de Stokes, champs irrotationnels et potentiel des vitesses",
+     "identités : rot grad = 0, div rot = 0, rot rot = grad div − Δ"
+    ],
+    "systemes-lineaires": [
+     "distribution de Dirac, réponse impulsionnelle",
+     "produit de convolution, théorème de convolution",
+     "transformée de Laplace : fonction de transfert, pôles, stabilité",
+     "autocorrélation, intercorrélation, théorème de Wiener-Khintchine"
+    ],
+    "fonctions-speciales": [
+     "fonctions de Bessel J₀, J₁ : zéros, modes d'une membrane circulaire",
+     "fonctions de Hankel : onde cylindrique sortante, comportement asymptotique en 1/√r",
+     "directivité du piston : 2J₁(x)/x"
     ]
    }
   },
@@ -268,7 +316,8 @@
      "moments quadratiques usuels, théorème de Huygens",
      "flèches usuelles de poutres (console, bi-appuyée)",
      "critères de résistance : von Mises, limite élastique, coefficient de sécurité",
-     "concentrations de contraintes et fatigue : courbe de Wöhler, limite d'endurance"
+     "concentrations de contraintes et fatigue : courbe de Wöhler, limite d'endurance",
+     "tenseur des contraintes, contraintes principales, cercle de Mohr"
     ],
     "elements-finis": [
      "formulation faible, principe des travaux virtuels",
@@ -369,7 +418,8 @@
     "isolation": "Isolation et contrôle des vibrations",
     "experimental": "Mesure et identification",
     "rotors": "Dynamique des machines tournantes",
-    "chocs": "Chocs et transitoires"
+    "chocs": "Chocs et transitoires",
+    "fondements": "Principes de la dynamique"
    },
    "notions": {
     "sdof": [
@@ -394,7 +444,8 @@
      "corde, barre, poutre d'Euler-Bernoulli et de Timoshenko",
      "relations de dispersion, vitesse de phase et de groupe des ondes de flexion",
      "conditions aux limites, fréquences propres de poutres et de plaques simples",
-     "densité modale"
+     "densité modale",
+     "ondes dans les solides : compression, cisaillement, ondes de Rayleigh et de Lamb"
     ],
     "aleatoire": [
      "densité spectrale de puissance, valeur efficace, bruit blanc à bande limitée",
@@ -424,6 +475,12 @@
      "réponse d'un oscillateur à une impulsion, réponse indicielle",
      "spectre de réponse au choc (SRS)",
      "durée d'impulsion et contenu fréquentiel"
+    ],
+    "fondements": [
+     "équations de Lagrange, principe de Hamilton",
+     "réciprocité de Maxwell-Betti : symétrie des fonctions de transfert, H_ij = H_ji",
+     "intégrale de Duhamel : réponse par convolution avec la réponse impulsionnelle",
+     "FRF comme somme modale : résidus, antirésonances"
     ]
    }
   },
@@ -435,14 +492,16 @@
     "sea": "Analyse statistique de l'énergie",
     "fluide-lourd": "Couplage avec un fluide lourd",
     "coques": "Coques cylindriques",
-    "numerique": "Méthodes numériques"
+    "numerique": "Méthodes numériques",
+    "couche-limite": "Excitation par écoulement turbulent"
    },
    "notions": {
     "rayonnement-plaques": [
      "nombre d'onde de flexion, fréquence critique (coïncidence)",
      "facteur de rayonnement : sous et au-dessus de la fréquence critique, effets de bord et de coin",
      "court-circuit acoustique, modes de bord et de coin",
-     "puissance rayonnée par une plaque excitée ponctuellement"
+     "puissance rayonnée par une plaque excitée ponctuellement",
+     "réciprocité vibroacoustique (Lyamshev) : mesure indirecte du rayonnement"
     ],
     "transmission": [
      "loi de masse, incidence normale et champ diffus",
@@ -477,11 +536,141 @@
      "vérification et validation : convergence en maillage, cas analytique, bilan d'énergie",
      "calcul harmonique : pas en fréquence et amortissement, résonances manquées",
      "calcul temporel : pas de temps, condition CFL, durée et résolution fréquentielle"
+    ],
+    "couche-limite": [
+     "pression pariétale sous couche limite turbulente : niveau, vitesse de convection",
+     "modèle de Corcos : longueurs de corrélation longitudinale et transversale",
+     "pic convectif et domaine sous-convectif, filtrage en nombre d'onde par la structure",
+     "bruit d'écoulement sur un hydrophone : effet de la taille du capteur, moyennage spatial"
     ]
    }
   }
  },
  "cards": [
+  {
+   "schema_version": 0,
+   "id": "aco-aero-001",
+   "type": "qcm",
+   "domaine": "acoustique",
+   "sous_domaine": "aeroacoustique",
+   "notions": [
+    1
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-aeroacoustique",
+   "tags": [
+    "analogie de Lighthill",
+    "tenseur de Lighthill"
+   ],
+   "choix": [
+    {
+     "texte": "Elle n'est valable qu'à faible nombre de Mach",
+     "pourquoi": "L'équation est exacte à tout Mach. C'est le modèle simple de la source, ρ₀uᵢuⱼ, qui suppose un faible Mach."
+    },
+    {
+     "texte": "Elle néglige la viscosité",
+     "pourquoi": "Le tenseur des contraintes visqueuses τᵢⱼ fait partie de Tᵢⱼ. On le néglige souvent ensuite, mais l'équation le contient."
+    },
+    {
+     "texte": "C'est une réécriture exacte des équations du fluide ; l'approximation porte sur le modèle de la source",
+     "correct": true
+    },
+    {
+     "texte": "Elle suppose que la turbulence ne rayonne pas en champ proche",
+     "pourquoi": "Aucune hypothèse de ce type. La difficulté est de connaître Tᵢⱼ, pas de séparer champ proche et champ lointain."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/acoustique/aco-aero-001.md",
+   "hash": "3625ddb238",
+   "chapitre": "Aéroacoustique",
+   "enonce": "L'équation de Lighthill est une équation des ondes dans un milieu au repos. Son second membre contient la dérivée seconde du tenseur $T_{ij}$.",
+   "question": "Quelle affirmation est juste ?",
+   "formule": "$$\\partial_t^2\\rho' - c_0^2\\Delta\\rho' = \\partial_i\\partial_j T_{ij}$$\n\n$$T_{ij} = \\rho u_i u_j - \\tau_{ij}$$\n\n$$\\quad + (p' - c_0^2\\rho')\\delta_{ij}$$",
+   "explication": "Lighthill combine les équations de continuité et de quantité de mouvement sans approximation. Tout ce qui n'est pas propagation linéaire au repos passe dans $T_{ij}$ : convection, réfraction par l'écoulement, viscosité, non-isentropie. L'équation est donc exacte, mais pas fermée : $T_{ij}$ dépend de la solution. L'approximation habituelle, $T_{ij} \\approx \\rho_0 u_i u_j$, suppose un faible Mach et un écoulement isentropique.",
+   "pratique": "C'est le principe des méthodes hybrides : un calcul CFD donne $T_{ij}$, puis une intégrale de Green donne le rayonnement. La qualité du résultat dépend surtout de la qualité de la source calculée.",
+   "reference": "Goldstein, *Aeroacoustics*."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-aero-002",
+   "type": "numerique",
+   "domaine": "acoustique",
+   "sous_domaine": "aeroacoustique",
+   "notions": [
+    2
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-aeroacoustique",
+   "tags": [
+    "loi en U puissance 6",
+    "dipôle",
+    "Curle",
+    "appendice"
+   ],
+   "reponse": 5.815,
+   "unite": "\\mathrm{dB}",
+   "tolerance": 0.01,
+   "xp": 10,
+   "fichier": "cards/acoustique/aco-aero-002.md",
+   "hash": "1455b6f72d",
+   "chapitre": "Aéroacoustique",
+   "enonce": "Le bruit d'écoulement d'un appendice rigide est dominé par les efforts instationnaires sur sa surface. La vitesse passe de $12$ à $15$ nœuds. La géométrie de l'écoulement ne change pas (même nombre de Strouhal).",
+   "question": "De combien le niveau de puissance rayonnée augmente-t-il ?",
+   "formule": "$$W \\propto \\rho_0 \\frac{U^6 L^2}{c_0^3}$$\n\n$$\\Delta L_W = 60\\log_{10}\\frac{U_2}{U_1}$$",
+   "explication": "Des efforts fluctuants sur une surface rigide forment une source dipolaire (Curle). La puissance varie en $U^6$. On obtient $\\Delta L_W = 60\\log_{10}(15/12) \\approx 5{,}8\\,\\mathrm{dB}$. Un quadripôle donnerait $7{,}8\\,\\mathrm{dB}$, un monopôle $3{,}9\\,\\mathrm{dB}$. Les fréquences augmentent aussi dans le rapport $15/12$, à Strouhal constant.",
+   "pratique": "On identifie le mécanisme dominant en traçant le niveau en fonction de $\\log U$ : la pente vaut 40, 60 ou 80 dB par décade. Une pente plus forte que prévu indique souvent un début de cavitation.",
+   "reference": "Blake, *Mechanics of Flow-Induced Sound and Vibration*."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-aero-003",
+   "type": "qcm",
+   "domaine": "acoustique",
+   "sous_domaine": "aeroacoustique",
+   "notions": [
+    3
+   ],
+   "niveau": 3,
+   "statut": "brouillon",
+   "cours": "cours-aeroacoustique",
+   "tags": [
+    "Ffowcs Williams-Hawkings",
+    "bruit de charge",
+    "bruit d'épaisseur",
+    "hélice marine"
+   ],
+   "choix": [
+    {
+     "texte": "Le bruit d'épaisseur (monopôle)",
+     "pourquoi": "Le volume des pales en rotation stationnaire rayonne avec une efficacité qui chute très vite quand le Mach de bout de pale diminue."
+    },
+    {
+     "texte": "La charge stationnaire (poussée et couple moyens)",
+     "pourquoi": "Une force constante en rotation rayonne avec un facteur J_{mZ}(mZ·M·sinθ), minuscule quand M ≈ 0,02."
+    },
+    {
+     "texte": "La charge instationnaire due au sillage non uniforme",
+     "correct": true
+    },
+    {
+     "texte": "Le terme quadripolaire",
+     "pourquoi": "Il varie en U⁸ et ne compte qu'à Mach élevé, pas à M ≈ 0,02."
+    }
+   ],
+   "xp": 20,
+   "fichier": "cards/acoustique/aco-aero-003.md",
+   "hash": "f92bbaa0cd",
+   "chapitre": "Aéroacoustique",
+   "enonce": "Une hélice marine non cavitante tourne dans le sillage d'une coque. Le Mach de bout de pale dans l'eau vaut environ $0{,}02$. On s'intéresse aux raies à la fréquence de passage de pale et à ses harmoniques.",
+   "question": "Quel terme de l'équation de Ffowcs Williams-Hawkings domine ces raies ?",
+   "formule": "$$p_{mZ} \\propto J_{mZ}(mZ\\,M\\sin\\theta)$$",
+   "explication": "Pour des sources stationnaires en rotation, l'harmonique $mZ$ rayonne avec un facteur de Bessel d'ordre élevé et d'argument très petit. À $M \\approx 0{,}02$, ce facteur est quasi nul : épaisseur et charge stationnaire rayonnent très mal. Le sillage non uniforme fait varier l'angle d'incidence à chaque tour. Les efforts instationnaires sur les pales forment des dipôles qui rayonnent sans ce facteur de réduction. Ils dominent donc les raies.",
+   "pratique": "Pour réduire les raies d'une hélice, on agit sur le sillage (harmoniques proches de $mZ$) et sur la réponse des pales (dévers). Réduire la poussée moyenne n'apporte presque rien.",
+   "reference": "Ross, *Mechanics of Underwater Noise*."
+  },
   {
    "schema_version": 0,
    "id": "aco-db-001",
@@ -667,6 +856,207 @@
    "pratique": "Un $L_\\mathrm{eq}$ est très sensible aux pics. Réduire l'événement le plus bruyant est souvent l'action la plus efficace.",
    "reference": "ISO 1996-1, *Description, mesurage et évaluation du bruit de l'environnement*.",
    "code": "import numpy as np\n# un niveau par quart d'heure\nL = np.array([60, 60, 60, 80])\nLeq = 10*np.log10(np.mean(L/10))\nprint(round(Leq, 1))"
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-fond-001",
+   "type": "qcm",
+   "domaine": "acoustique",
+   "sous_domaine": "fondements",
+   "notions": [
+    1
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-fondements",
+   "tags": [
+    "conservation de l'énergie",
+    "intensité active",
+    "flux",
+    "intensimétrie"
+   ],
+   "choix": [
+    {
+     "texte": "La puissance de la machine plus une part de celle du ventilateur",
+     "pourquoi": "Le ventilateur est hors de la surface : en régime stationnaire, son énergie entre et ressort, le flux net de sa contribution est nul."
+    },
+    {
+     "texte": "Un flux nul, car le champ est presque diffus",
+     "pourquoi": "Le champ diffus du ventilateur donne un flux net nul, mais la machine intérieure injecte une puissance non nulle."
+    },
+    {
+     "texte": "La puissance de la machine seule",
+     "correct": true
+    },
+    {
+     "texte": "Une valeur qui dépend de la forme de la surface choisie",
+     "pourquoi": "Avec div⟨I⟩ = 0 hors des sources, le flux est le même pour toute surface qui entoure les mêmes sources."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/acoustique/aco-fond-001.md",
+   "hash": "bc3aaf252d",
+   "chapitre": "Théorèmes fondamentaux",
+   "enonce": "On mesure l'intensité active sur une surface fermée qui entoure une machine. Un ventilateur bruyant fonctionne à l'extérieur de la surface. Le régime est stationnaire. L'air entre la machine et la surface n'absorbe rien.",
+   "question": "Que donne le flux net de l'intensité active sur la surface ?",
+   "formule": "$$\\nabla{\\cdot}\\langle\\mathbf{I}\\rangle = 0$$\n\n$$\\oint \\langle\\mathbf{I}\\rangle{\\cdot}\\mathbf{n}\\,dS = W_\\mathrm{int}$$",
+   "explication": "En régime stationnaire, la densité d'énergie moyenne ne change pas. Le bilan local donne alors $\\nabla{\\cdot}\\langle\\mathbf{I}\\rangle = 0$ partout sauf dans les sources. D'après le théorème de flux-divergence, le flux sur une surface fermée est égal à la puissance des sources intérieures. L'énergie du ventilateur entre dans le volume et en ressort : sa contribution au flux net est nulle.",
+   "pratique": "C'est le principe de l'ISO 9614 : mesurer une puissance sur site, avec d'autres sources présentes. La limite vient de l'indice pression-intensité : un bruit extérieur trop fort rend l'erreur de phase de la sonde dominante.",
+   "reference": "Fahy, *Sound Intensity*, 2e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-fond-002",
+   "type": "ordre-grandeur",
+   "domaine": "acoustique",
+   "sous_domaine": "fondements",
+   "notions": [
+    2
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-fondements",
+   "tags": [
+    "fonction de Green",
+    "monopôle",
+    "débit"
+   ],
+   "reponse": 0.03025,
+   "unite": "\\mathrm{Pa}",
+   "facteur": 2,
+   "xp": 10,
+   "fichier": "cards/acoustique/aco-fond-002.md",
+   "hash": "4342b8adff",
+   "chapitre": "Théorèmes fondamentaux",
+   "enonce": "Une petite source pulsante a un débit volumique d'amplitude $Q = 10^{-3}\\,\\mathrm{m^3/s}$, à $100\\,\\mathrm{Hz}$. Elle rayonne dans l'air en champ libre ($\\rho = 1{,}21\\,\\mathrm{kg/m^3}$). On se place à $2\\,\\mathrm{m}$.",
+   "question": "Ordre de grandeur de l'amplitude de la pression acoustique ?",
+   "formule": "$$p = j\\omega\\rho\\,Q\\,\\frac{e^{-jkr}}{4\\pi r}$$\n\n$$|p| = \\frac{\\omega\\rho Q}{4\\pi r}$$",
+   "explication": "La fonction de Green en champ libre donne la pression d'une source ponctuelle. Ici : $|p| = 2\\pi \\times 100 \\times 1{,}21 \\times 10^{-3}/(4\\pi \\times 2) \\approx 0{,}030\\,\\mathrm{Pa}$. Cela fait environ 61 dB re 20 µPa en valeur efficace. La pression croît avec $\\omega$ : à débit fixé, un monopôle rayonne mieux en haute fréquence.",
+   "pratique": "Le débit volumique est la bonne grandeur pour une petite source : surface vibrante × vitesse normale. Une plaque de $0{,}01\\,\\mathrm{m^2}$ à $0{,}1\\,\\mathrm{m/s}$ donne déjà ce débit, si elle n'a pas de court-circuit acoustique.",
+   "reference": "Pierce, *Acoustics: An Introduction to Its Physical Principles and Applications*."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-fond-003",
+   "type": "qcm",
+   "domaine": "acoustique",
+   "sous_domaine": "fondements",
+   "notions": [
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-fondements",
+   "tags": [
+    "intégrale de Rayleigh",
+    "baffle",
+    "source image",
+    "Kirchhoff-Helmholtz"
+   ],
+   "choix": [
+    {
+     "texte": "Le baffle rigide crée une source image confondue avec chaque élément, ce qui double la pression",
+     "correct": true
+    },
+    {
+     "texte": "La surface rayonne seulement dans un demi-espace, donc l'énergie se répartit sur 2π stéradians",
+     "pourquoi": "L'idée est proche, mais le facteur porte sur la pression, pas sur l'énergie. La source image double la pression, donc multiplie l'intensité par 4 dans le demi-espace."
+    },
+    {
+     "texte": "L'intégrale de Rayleigh ne garde que le champ lointain",
+     "pourquoi": "Elle est exacte à toute distance, pour un piston dans un baffle rigide infini."
+    },
+    {
+     "texte": "Le terme en dérivée normale de la pression est négligé",
+     "pourquoi": "C'est l'inverse : la fonction de Green choisie annule le terme en p. Le terme en ∂p/∂n, lié à la vitesse normale, reste."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/acoustique/aco-fond-003.md",
+   "hash": "f9616b5b78",
+   "chapitre": "Théorèmes fondamentaux",
+   "enonce": "L'intégrale de Rayleigh donne la pression rayonnée par une surface plane vibrante, placée dans un baffle rigide infini. Elle contient un facteur $1/2\\pi$. La fonction de Green en champ libre contient un facteur $1/4\\pi$.",
+   "question": "D'où vient cette différence ?",
+   "formule": "$$p = \\frac{j\\omega\\rho}{2\\pi}\\int v_n\\frac{e^{-jkR}}{R}\\,dS$$",
+   "explication": "On part de l'intégrale de Kirchhoff-Helmholtz. On choisit une fonction de Green dont la dérivée normale est nulle sur le plan : une source et son image symétrique. Le terme en $p$ disparaît. Il reste seulement le terme en vitesse normale. Sur le plan, la source et son image sont confondues : la fonction de Green vaut $2\\times e^{-jkR}/4\\pi R$.",
+   "pratique": "Un piston bafflé et un petit monopôle de même débit rayonnent : le piston donne une pression double, soit +6 dB en pression. Pour un piston non bafflé, l'intégrale de Rayleigh n'est plus exacte : il faut l'intégrale complète ou un calcul BEM.",
+   "reference": "Williams, *Fourier Acoustics*."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-fond-004",
+   "type": "qcm",
+   "domaine": "acoustique",
+   "sous_domaine": "fondements",
+   "notions": [
+    4
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-fondements",
+   "tags": [
+    "réciprocité",
+    "mesure indirecte",
+    "écoulement"
+   ],
+   "choix": [
+    {
+     "texte": "Des parois très absorbantes dans la salle",
+     "pourquoi": "La réciprocité reste vraie avec des pertes, tant que le milieu est linéaire et au repos."
+    },
+    {
+     "texte": "Un fort gradient de température dans l'air",
+     "pourquoi": "Un milieu hétérogène au repos reste réciproque."
+    },
+    {
+     "texte": "Un écoulement moyen de l'air entre A et B",
+     "correct": true
+    },
+    {
+     "texte": "De nombreuses réflexions entre A et B",
+     "pourquoi": "Chaque trajet réfléchi est réciproque, donc la somme l'est aussi."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/acoustique/aco-fond-004.md",
+   "hash": "0443dddb98",
+   "chapitre": "Théorèmes fondamentaux",
+   "enonce": "On veut connaître la pression en $B$ due à une source de débit $Q_A$ placée en $A$. La mesure directe est difficile. On place donc une source calibrée en $B$, et on mesure la pression en $A$. On utilise ensuite la réciprocité.",
+   "question": "Quelle condition rend cette méthode fausse ?",
+   "formule": "$$\\frac{p_B}{Q_A} = \\frac{p_A}{Q_B}$$",
+   "explication": "Le théorème de réciprocité de Rayleigh exige un milieu linéaire et au repos. Il reste vrai avec des pertes, des réflexions ou un milieu hétérogène. Un écoulement moyen casse la symétrie : le son se propage plus vite dans le sens de l'écoulement. La relation devient vraie seulement si on inverse aussi l'écoulement.",
+   "pratique": "La réciprocité permet de mesurer un transfert sans démonter la source réelle : on excite au point d'écoute, on mesure à l'emplacement de la source. Sur un navire en marche, l'écoulement rend la méthode approximative.",
+   "reference": "Pierce, *Acoustics: An Introduction to Its Physical Principles and Applications*."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-fond-005",
+   "type": "numerique",
+   "domaine": "acoustique",
+   "sous_domaine": "fondements",
+   "notions": [
+    5
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-fondements",
+   "tags": [
+    "effet Doppler",
+    "source mobile"
+   ],
+   "reponse": 58.51,
+   "unite": "\\mathrm{Hz}",
+   "tolerance": 0.01,
+   "xp": 10,
+   "fichier": "cards/acoustique/aco-fond-005.md",
+   "hash": "8db216fed1",
+   "chapitre": "Théorèmes fondamentaux",
+   "enonce": "Un véhicule passe à $20\\,\\mathrm{m/s}$ devant un observateur immobile. Il émet un son pur à $500\\,\\mathrm{Hz}$. La célérité du son vaut $343\\,\\mathrm{m/s}$. L'observateur est presque sur la trajectoire.",
+   "question": "De combien la fréquence perçue chute-t-elle entre l'approche et l'éloignement ?",
+   "formule": "$$f_\\pm = f_0\\,\\frac{c}{c \\mp v}$$",
+   "explication": "À l'approche : $f_+ = 500 \\times 343/323 \\approx 531{,}0\\,\\mathrm{Hz}$. À l'éloignement : $f_- = 500 \\times 343/363 \\approx 472{,}5\\,\\mathrm{Hz}$. L'écart vaut $58{,}5\\,\\mathrm{Hz}$, soit environ 12 % de $f_0$. Au premier ordre, l'écart vaut $2f_0 v/c$.",
+   "pratique": "L'écart donne la vitesse de la source sans connaître $f_0$ : $v \\approx c\\,(f_+ - f_-)/(f_+ + f_-)$. Un sonar passif fait la même chose avec les raies d'un navire, avec $c \\approx 1500\\,\\mathrm{m/s}$.",
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
   },
   {
    "schema_version": 0,
@@ -898,6 +1288,147 @@
    "pratique": "Dans un champ réactif, l'écart entre intensité apparente et intensité active peut dépasser 10 dB.",
    "reference": "Fahy, *Sound Intensity*, 2e éd.",
    "code": "import numpy as np\nt = np.linspace(0, 1, 1000,\n                endpoint=False)\nw = 2 * np.pi * 10\np = 2 * np.cos(w * t)\nu = 3 * np.cos(w * t - np.pi / 3)\nP = 2 + 0j\nU = 3 * np.exp(-1j * np.pi / 3)\na = np.mean(p * u)\nb = 0.5 * abs(P * U)\nprint(round(a, 2), round(b, 2))"
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-guide-001",
+   "type": "numerique",
+   "domaine": "acoustique",
+   "sous_domaine": "guides",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-guides",
+   "tags": [
+    "fréquence de coupure",
+    "conduit circulaire",
+    "Bessel"
+   ],
+   "reponse": 670.1,
+   "unite": "\\mathrm{Hz}",
+   "tolerance": 0.01,
+   "xp": 10,
+   "fichier": "cards/acoustique/aco-guide-001.md",
+   "hash": "973825eb56",
+   "chapitre": "Guides d'ondes et conduits",
+   "enonce": "Une gaine de ventilation circulaire a un diamètre de $0{,}30\\,\\mathrm{m}$. Ses parois sont rigides. L'air est à $20\\,{}^\\circ\\mathrm{C}$ ($c = 343\\,\\mathrm{m/s}$). Le premier zéro de $J_1'$ vaut $j'_{11} = 1{,}841$.",
+   "question": "Au-dessus de quelle fréquence le premier mode non plan se propage-t-il ?",
+   "formule": "$$f_c = \\frac{j'_{11}\\,c}{2\\pi a}$$",
+   "explication": "Le rayon vaut $a = 0{,}15\\,\\mathrm{m}$. On obtient $f_c = 1{,}841 \\times 343/(2\\pi \\times 0{,}15) \\approx 670\\,\\mathrm{Hz}$. C'est le mode $(1,1)$ : une variation en $\\cos\\theta$ sur la circonférence. Sous cette fréquence, seule l'onde plane se propage. Le mode axisymétrique $(0,1)$ coupe plus haut, avec $j'_{01} = 3{,}832$.",
+   "pratique": "Une mesure en onde plane (tube d'impédance, deux microphones) doit rester sous $f_c$. Au-dessus, un microphone placé sur un nœud du mode $(1,1)$ donne un niveau faux.",
+   "reference": "Munjal, *Acoustics of Ducts and Mufflers*, 2e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-guide-002",
+   "type": "qcm",
+   "domaine": "acoustique",
+   "sous_domaine": "guides",
+   "notions": [
+    2
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-guides",
+   "tags": [
+    "mode évanescent",
+    "onde plane",
+    "conduit"
+   ],
+   "choix": [
+    {
+     "texte": "Il se propage, mais plus lentement que l'onde plane",
+     "pourquoi": "Sous la coupure, le nombre d'onde axial est imaginaire : il n'y a pas de propagation."
+    },
+    {
+     "texte": "Il se convertit en onde plane le long du conduit",
+     "pourquoi": "Dans un conduit droit et rigide, les modes sont orthogonaux : il n'y a pas d'échange d'énergie entre eux."
+    },
+    {
+     "texte": "Il est réfléchi vers la source",
+     "pourquoi": "Un mode évanescent ne transporte pas d'énergie. Il décroît sur place, sans réflexion."
+    },
+    {
+     "texte": "Il décroît de façon exponentielle et devient négligeable en moins d'un diamètre",
+     "detail": "environ 28 dB par diamètre",
+     "correct": true
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/acoustique/aco-guide-002.md",
+   "hash": "212e4490cf",
+   "chapitre": "Guides d'ondes et conduits",
+   "enonce": "Un ventilateur excite le mode $(1,1)$ dans un conduit circulaire rigide de $0{,}30\\,\\mathrm{m}$ de diamètre. La fréquence vaut la moitié de la fréquence de coupure de ce mode.",
+   "question": "Que devient ce mode le long du conduit ?",
+   "formule": "$$k_z = -j\\sqrt{k_{11}^2 - k^2}$$\n\n$$p \\propto e^{-|k_z|\\,z}$$",
+   "explication": "Pour $f = f_c/2$ : $|k_z| = k_{11}\\sqrt{1 - 1/4} \\approx 0{,}87\\,k_{11}$. Avec $k_{11} = 1{,}841/0{,}15 \\approx 12{,}3\\,\\mathrm{m^{-1}}$, on obtient $|k_z| \\approx 10{,}6\\,\\mathrm{m^{-1}}$. Cela fait environ 92 dB par mètre, soit 28 dB par diamètre. Le mode reste local, près de la source.",
+   "pratique": "Les microphones d'une mesure en onde plane se placent à au moins un ou deux diamètres de toute discontinuité. Près de la coupure, la décroissance devient lente : il faut plus de distance.",
+   "reference": "Munjal, *Acoustics of Ducts and Mufflers*, 2e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-guide-003",
+   "type": "numerique",
+   "domaine": "acoustique",
+   "sous_domaine": "guides",
+   "notions": [
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-guides",
+   "tags": [
+    "vitesse de groupe",
+    "vitesse de phase",
+    "mode guidé"
+   ],
+   "reponse": 205.8,
+   "unite": "\\mathrm{m/s}",
+   "tolerance": 0.01,
+   "xp": 15,
+   "fichier": "cards/acoustique/aco-guide-003.md",
+   "hash": "be1ed87e66",
+   "chapitre": "Guides d'ondes et conduits",
+   "enonce": "Dans un conduit rigide rempli d'air ($c = 343\\,\\mathrm{m/s}$), un mode non plan se propage à une fréquence égale à $1{,}25$ fois sa fréquence de coupure.",
+   "question": "À quelle vitesse l'énergie de ce mode se propage-t-elle le long du conduit ?",
+   "formule": "$$c_g = c\\sqrt{1 - (f_c/f)^2}$$",
+   "explication": "L'énergie se propage à la vitesse de groupe. Ici $f_c/f = 0{,}8$, donc $c_g = 343 \\times \\sqrt{0{,}36} = 343 \\times 0{,}6 \\approx 206\\,\\mathrm{m/s}$. La vitesse de phase vaut $c/0{,}6 \\approx 572\\,\\mathrm{m/s}$, plus grande que $c$. On vérifie $c_\\varphi\\,c_g = c^2$. Image utile : une onde plane oblique qui rebondit sur les parois, avec un angle qui se ferme près de la coupure.",
+   "pratique": "Une impulsion dans un long conduit arrive d'abord par l'onde plane, puis par les modes supérieurs, plus lents. La dispersion étale les signaux transitoires.",
+   "reference": "Morse, Ingard, *Theoretical Acoustics*."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-guide-004",
+   "type": "numerique",
+   "domaine": "acoustique",
+   "sous_domaine": "guides",
+   "notions": [
+    4
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-guides",
+   "tags": [
+    "chambre d'expansion",
+    "perte en transmission",
+    "matrice de transfert",
+    "silencieux"
+   ],
+   "reponse": 13.17,
+   "unite": "\\mathrm{dB}",
+   "tolerance": 0.01,
+   "xp": 15,
+   "fichier": "cards/acoustique/aco-guide-004.md",
+   "hash": "1242f72501",
+   "chapitre": "Guides d'ondes et conduits",
+   "enonce": "Un silencieux simple est une chambre d'expansion de $0{,}5\\,\\mathrm{m}$ de long. Son diamètre est 3 fois celui du tuyau d'entrée et de sortie. On reste en onde plane. On néglige l'écoulement et les pertes.",
+   "question": "Quelle est la perte en transmission maximale de ce silencieux ?",
+   "formule": "$$TL = 10\\log_{10}(1 + X)$$\n\n$$X = \\tfrac14\\big(m - \\tfrac1m\\big)^2\\sin^2 kL$$",
+   "explication": "Le rapport des sections vaut $m = 3^2 = 9$. Le maximum a lieu quand $\\sin^2 kL = 1$. On obtient $TL = 10\\log_{10}(1 + 0{,}25 \\times 8{,}89^2) = 10\\log_{10}(20{,}75) \\approx 13{,}2\\,\\mathrm{dB}$. Le premier maximum est à $f = c/4L \\approx 172\\,\\mathrm{Hz}$. La perte est nulle quand $kL = n\\pi$, par exemple à $343\\,\\mathrm{Hz}$.",
+   "pratique": "Pour gagner plus, on augmente $m$ ou on met plusieurs chambres. Les creux à $kL = n\\pi$ se comblent avec des tubes prolongés dans la chambre. Au-dessus de la coupure de la chambre, la formule n'est plus valide.",
+   "reference": "Munjal, *Acoustics of Ducts and Mufflers*, 2e éd."
   },
   {
    "schema_version": 0,
@@ -2489,6 +3020,34 @@
   },
   {
    "schema_version": 0,
+   "id": "cours-aeroacoustique",
+   "type": "cours",
+   "titre": "Aéroacoustique",
+   "domaine": "acoustique",
+   "sous_domaine": "aeroacoustique",
+   "niveau": 2,
+   "statut": "brouillon",
+   "xp": 15,
+   "fichier": "cards/acoustique/cours-aeroacoustique.md",
+   "hash": "0fcdeb4f3f",
+   "chapitre": "Aéroacoustique",
+   "sections": [
+    {
+     "titre": "Analogie de Lighthill",
+     "texte": "1. On réécrit les équations de Navier-Stokes sous la forme d'une équation des ondes avec un second membre :\n\n$$\\frac{\\partial^2\\rho'}{\\partial t^2} - c_0^2\\Delta\\rho' = \\frac{\\partial^2 T_{ij}}{\\partial x_i\\partial x_j}$$\n\n2. Tenseur de Lighthill : $T_{ij} = \\rho u_i u_j + (p' - c_0^2\\rho')\\delta_{ij} - \\tau_{ij}$.\n3. L'équation est exacte. L'approximation vient du modèle de $T_{ij}$ : souvent $T_{ij} \\approx \\rho_0 u_i u_j$ (écoulement à faible Mach, isentropique).\n4. Le milieu de propagation est au repos. Les effets de l'écoulement sur la propagation sont dans le terme source."
+    },
+    {
+     "titre": "Lois de puissance",
+     "texte": "1. Turbulence libre (quadripôle, Lighthill) : $W \\propto \\rho_0 U^8 L^2/c_0^5$.\n2. Écoulement sur une surface rigide (dipôle, Curle) : $W \\propto \\rho_0 U^6 L^2/c_0^3$.\n3. Débit ou volume variable (monopôle) : $W \\propto \\rho_0 U^4 L^2/c_0$.\n4. Rapport dipôle/quadripôle $\\sim 1/M^2$ : à faible Mach, les surfaces dominent.\n5. Augmentation de niveau quand la vitesse passe de $U_1$ à $U_2$ : $10\\,n\\log_{10}(U_2/U_1)$ avec $n = 4$, 6 ou 8."
+    },
+    {
+     "titre": "Surfaces mobiles",
+     "texte": "1. L'équation de Ffowcs Williams-Hawkings étend Curle aux surfaces en mouvement (pales, rotors).\n2. Bruit d'épaisseur (monopôle) : déplacement du fluide par le volume de la pale.\n3. Bruit de charge (dipôle) : efforts de la pale sur le fluide, stationnaires et instationnaires.\n4. Terme quadripolaire : turbulence et non-linéarités autour de la pale, important à Mach élevé.\n5. À faible Mach de bout de pale, les sources stationnaires en rotation rayonnent très mal. Les efforts instationnaires dominent."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
    "id": "cours-decibels",
    "type": "cours",
    "titre": "Niveaux en décibels",
@@ -2525,6 +3084,42 @@
   },
   {
    "schema_version": 0,
+   "id": "cours-fondements",
+   "type": "cours",
+   "titre": "Théorèmes fondamentaux de l'acoustique",
+   "domaine": "acoustique",
+   "sous_domaine": "fondements",
+   "niveau": 2,
+   "statut": "brouillon",
+   "xp": 15,
+   "fichier": "cards/acoustique/cours-fondements.md",
+   "hash": "640a03a21d",
+   "chapitre": "Théorèmes fondamentaux",
+   "sections": [
+    {
+     "titre": "Conservation de l'énergie",
+     "texte": "1. Densité d'énergie : $e = \\frac{p^2}{2\\rho c^2} + \\frac{\\rho u^2}{2}$.\n2. Intensité instantanée : $\\mathbf{I} = p\\,\\mathbf{u}$.\n3. Bilan local, sans source ni perte :\n\n$$\\frac{\\partial e}{\\partial t} + \\nabla{\\cdot}\\mathbf{I} = 0$$\n\n4. En régime stationnaire, $\\nabla{\\cdot}\\langle\\mathbf{I}\\rangle = 0$ hors des sources. Le flux de l'intensité active sur une surface fermée donne la puissance des sources intérieures. C'est la base de l'intensimétrie (ISO 9614)."
+    },
+    {
+     "titre": "Fonction de Green",
+     "texte": "1. Source ponctuelle en champ libre, convention $e^{j\\omega t}$ :\n\n$$G(r) = \\frac{e^{-jkr}}{4\\pi r}$$\n\n2. Monopôle de débit $Q$ : $p = j\\omega\\rho\\,Q\\,G(r)$.\n3. Toute source se décompose en sources ponctuelles. Le champ est la somme de leurs contributions."
+    },
+    {
+     "titre": "Kirchhoff-Helmholtz et Rayleigh",
+     "texte": "1. Le champ dans un volume sans source dépend seulement de $p$ et de $\\partial p/\\partial n$ sur sa frontière :\n\n$$p(\\mathbf{x}) = \\oint \\Big(G\\frac{\\partial p}{\\partial n} - p\\frac{\\partial G}{\\partial n}\\Big)dS$$\n\n2. Surface plane dans un baffle rigide infini : le terme en $p$ disparaît avec une fonction de Green adaptée. On obtient l'intégrale de Rayleigh :\n\n$$p = \\frac{j\\omega\\rho}{2\\pi}\\int v_n\\frac{e^{-jkR}}{R}\\,dS$$\n\n3. Le $2\\pi$ (au lieu de $4\\pi$) vient de la source image dans le baffle.\n4. Les éléments de frontière (BEM) discrétisent l'intégrale de Kirchhoff-Helmholtz."
+    },
+    {
+     "titre": "Réciprocité",
+     "texte": "1. Milieu linéaire et au repos : échanger la source et le récepteur ne change pas la fonction de transfert.\n\n$$\\frac{p_B}{Q_A} = \\frac{p_A}{Q_B}$$\n\n2. La relation reste vraie avec des parois, des matériaux absorbants et un milieu hétérogène.\n3. Un écoulement moyen la casse : il faut alors inverser aussi le sens de l'écoulement."
+    },
+    {
+     "titre": "Effet Doppler",
+     "texte": "1. Source mobile vers le récepteur à la vitesse $v_s$ : $f = f_0\\,c/(c - v_s)$.\n2. Récepteur mobile vers la source à la vitesse $v_r$ : $f = f_0\\,(c + v_r)/c$.\n3. Les deux cas ne sont pas symétriques : le milieu sert de référence."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
    "id": "cours-grandeurs",
    "type": "cours",
    "titre": "Grandeurs acoustiques",
@@ -2552,6 +3147,42 @@
     {
      "titre": "Notation complexe",
      "texte": "1. Convention $p(t) = \\mathrm{Re}(\\hat p\\, e^{j\\omega t})$, $\\hat p$ amplitude crête complexe.\n2. Moyenne d'un produit : $\\langle p u \\rangle = \\tfrac12 \\mathrm{Re}(\\hat p\\, \\hat u^*)$.\n3. Avec des amplitudes efficaces, le facteur $\\tfrac12$ disparaît.\n4. $\\tfrac12 |\\hat p\\,\\hat u|$ est l'intensité **apparente**. Elle ignore le déphasage."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
+   "id": "cours-guides",
+   "type": "cours",
+   "titre": "Guides d'ondes et conduits",
+   "domaine": "acoustique",
+   "sous_domaine": "guides",
+   "niveau": 2,
+   "statut": "brouillon",
+   "xp": 15,
+   "fichier": "cards/acoustique/cours-guides.md",
+   "hash": "743e6f56be",
+   "chapitre": "Guides d'ondes et conduits",
+   "sections": [
+    {
+     "titre": "Modes d'un conduit",
+     "texte": "1. Parois rigides. Le champ est une somme de modes : profil transverse × onde axiale.\n2. Nombre d'onde axial du mode $(m,n)$ :\n\n$$k_z^2 = k^2 - k_{mn}^2$$\n\n3. Conduit rectangulaire de côtés $a$, $b$ : $k_{mn} = \\pi\\sqrt{(m/a)^2 + (n/b)^2}$.\n4. Conduit circulaire de rayon $a$ : $k_{mn} = j'_{mn}/a$, avec $j'_{mn}$ zéros de $J'_m$. Premier mode non plan : $j'_{11} = 1{,}841$."
+    },
+    {
+     "titre": "Fréquence de coupure",
+     "texte": "1. Le mode se propage si $k > k_{mn}$, soit $f > f_{mn} = c\\,k_{mn}/2\\pi$.\n2. Rectangulaire : $f_c = c/2a$ (plus grand côté $a$).\n3. Circulaire : $f_c = 1{,}841\\,c/2\\pi a$, soit environ $0{,}586\\,c/D$.\n4. Le mode plan $(0,0)$ n'a pas de coupure."
+    },
+    {
+     "titre": "Modes évanescents",
+     "texte": "1. Sous la coupure, $k_z$ est imaginaire. Le mode décroît en $e^{-|k_z| z}$ sans transporter d'énergie.\n2. Loin de la coupure, il perd plusieurs dizaines de dB par diamètre.\n3. Sous la première coupure, seule l'onde plane reste à quelques diamètres d'une source."
+    },
+    {
+     "titre": "Vitesses",
+     "texte": "1. Vitesse de phase : $c_\\varphi = c/\\sqrt{1 - (f_c/f)^2}$, supérieure à $c$.\n2. Vitesse de groupe : $c_g = c\\sqrt{1 - (f_c/f)^2}$, inférieure à $c$.\n3. $c_\\varphi\\,c_g = c^2$."
+    },
+    {
+     "titre": "Matrices de transfert",
+     "texte": "1. En onde plane, chaque élément relie $(p, U)$ entrée et sortie par une matrice 2×2.\n2. On enchaîne les éléments par produit de matrices.\n3. Chambre d'expansion de rapport de sections $m$ et de longueur $L$ :\n\n$$TL = 10\\log_{10}(1 + X)$$\n\n$$X = \\tfrac14\\big(m - \\tfrac1m\\big)^2\\sin^2 kL$$\n\n4. Perte en transmission nulle quand $kL = n\\pi$, maximale quand $kL = \\pi/2 + n\\pi$.\n5. Ne pas confondre avec la perte d'insertion, qui dépend de la source et de la terminaison."
     }
    ]
   },

@@ -51,3 +51,9 @@ poids: 8
 - transducteur Tonpilz, résonance, bande passante
 - schéma électrique équivalent (Van Dyke), coefficient de couplage
 - sensibilité en émission et en réception, hydrophones
+
+## bulles — Acoustique des bulles
+
+- fréquence de Minnaert d'une bulle
+- célérité d'un mélange eau-bulles : équation de Wood
+- sillage et rideau de bulles : atténuation, masquage
