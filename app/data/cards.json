@@ -4244,6 +4244,38 @@
   },
   {
    "schema_version": 0,
+   "id": "cours-energie",
+   "type": "cours",
+   "titre": "Méthodes énergétiques et hyperstatisme",
+   "domaine": "mecanique",
+   "sous_domaine": "energie",
+   "niveau": 2,
+   "statut": "brouillon",
+   "xp": 15,
+   "fichier": "cards/mecanique/cours-energie.md",
+   "hash": "c07c46339c",
+   "chapitre": "Méthodes énergétiques et hyperstatisme",
+   "sections": [
+    {
+     "titre": "Énergie de déformation",
+     "texte": "1. Traction : $U = \\int N^2/(2EA)\\,dx$.\n2. Flexion : $U = \\int M^2/(2EI)\\,dx$.\n3. Torsion : $U = \\int T^2/(2GJ)\\,dx$.\n4. Effort tranchant : $U = \\int \\alpha V^2/(2GA)\\,dx$. Rectangle : $\\alpha = 1{,}2$."
+    },
+    {
+     "titre": "Théorème de Castigliano",
+     "texte": "$$\\delta_i = \\frac{\\partial U}{\\partial F_i}$$\n\n1. Le déplacement au point d'application d'une force, dans sa direction, est la dérivée de $U$ par rapport à cette force.\n2. Pour un déplacement sans force : ajouter une force fictive, dériver, puis l'annuler."
+    },
+    {
+     "titre": "Hyperstatisme",
+     "texte": "1. Degré d'hyperstatisme (problème plan) : nombre d'inconnues de liaison moins 3.\n2. On remplace les liaisons en trop par des inconnues. On écrit une équation de compatibilité par inconnue : déplacement nul à l'appui.\n3. Avec Castigliano : $\\partial U/\\partial R = 0$ pour chaque réaction hyperstatique $R$."
+    },
+    {
+     "titre": "Méthode de Rayleigh",
+     "texte": "$$\\omega^2 \\approx \\frac{\\int EI\\,(w'')^2\\,dx}{\\int m\\,w^2\\,dx}$$\n\n1. On choisit une forme $w(x)$ qui respecte les conditions aux limites géométriques. La déformée statique est un bon choix.\n2. Le quotient donne toujours une valeur **supérieure ou égale** à la première pulsation propre exacte.\n3. Une forme raisonnable donne une erreur de quelques pour cent."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
    "id": "cours-rdm",
    "type": "cours",
    "titre": "Résistance des matériaux",
@@ -4275,6 +4307,66 @@
     {
      "titre": "Résistance",
      "texte": "1. Von Mises : $\\sigma_\\mathrm{VM} = \\sqrt{\\sigma^2 + 3\\tau^2}$ en traction plus cisaillement.\n2. Coefficient de sécurité : $R_e/\\sigma_\\mathrm{VM}$.\n3. Concentration de contrainte : $\\sigma_\\mathrm{max} = K_t\\,\\sigma_\\mathrm{nom}$. Trou dans une plaque : $K_t \\approx 3$.\n4. Fatigue : courbe de Wöhler. L'acier a une limite d'endurance vers $10^6$ à $10^7$ cycles."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
+   "id": "cours-stabilite",
+   "type": "cours",
+   "titre": "Flambement et stabilité",
+   "domaine": "mecanique",
+   "sous_domaine": "stabilite",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/mecanique/cours-stabilite.md",
+   "hash": "ca073b12b6",
+   "chapitre": "Flambement et stabilité",
+   "sections": [
+    {
+     "titre": "Charge critique d'Euler",
+     "texte": "$$P_\\mathrm{cr} = \\frac{\\pi^2 E I}{L_f^2}$$\n\n1. $I$ : plus petit moment quadratique de la section. La poutre flambe dans le plan le plus souple.\n2. $L_f$ : longueur de flambement. Elle dépend des appuis."
+    },
+    {
+     "titre": "Longueur de flambement",
+     "texte": "1. Bi-articulée : $L_f = L$.\n2. Encastrée-libre : $L_f = 2L$. Charge critique divisée par 4.\n3. Encastrée-articulée : $L_f \\approx 0{,}7\\,L$.\n4. Bi-encastrée : $L_f = 0{,}5\\,L$. Charge critique multipliée par 4."
+    },
+    {
+     "titre": "Élancement",
+     "texte": "$$\\lambda = \\frac{L_f}{i}, \\quad i = \\sqrt{I/A}$$\n\n1. Élancement limite : $\\lambda_\\mathrm{lim} = \\pi\\sqrt{E/R_e}$. Acier S235 : environ 94.\n2. Au-dessus de $\\lambda_\\mathrm{lim}$ : flambement élastique, Euler s'applique.\n3. En dessous : la plasticité intervient avant. Euler surestime la charge. On utilise des courbes de flambement (Eurocode 3, Johnson)."
+    },
+    {
+     "titre": "Voilement des plaques",
+     "texte": "$$\\sigma_\\mathrm{cr} = k\\,\\frac{\\pi^2 E}{12(1-\\nu^2)}\\left(\\frac{t}{b}\\right)^2$$\n\n1. $k$ dépend des bords et du rapport des côtés. Plaque longue, bords appuyés, compression : $k \\approx 4$.\n2. La contrainte critique varie comme $(t/b)^2$. Les raidisseurs réduisent $b$.\n3. Les coques minces sont très sensibles aux défauts : la charge réelle est souvent bien inférieure à la valeur théorique."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
+   "id": "cours-torsion",
+   "type": "cours",
+   "titre": "Torsion et cisaillement",
+   "domaine": "mecanique",
+   "sous_domaine": "torsion-cisaillement",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/mecanique/cours-torsion.md",
+   "hash": "972a010fcf",
+   "chapitre": "Torsion et cisaillement",
+   "sections": [
+    {
+     "titre": "Arbre circulaire",
+     "texte": "$$\\tau_\\mathrm{max} = \\frac{T\\,R}{J}, \\quad \\theta = \\frac{T L}{G J}$$\n\n1. Moment quadratique polaire, arbre plein : $J = \\pi d^4/32$.\n2. D'où $\\tau_\\mathrm{max} = 16\\,T/(\\pi d^3)$.\n3. Module de cisaillement : $G = E/(2(1+\\nu))$. Acier : $G \\approx 80\\,\\mathrm{GPa}$.\n4. Doubler $d$ divise $\\tau$ par 8 et $\\theta$ par 16."
+    },
+    {
+     "titre": "Sections ouvertes et fermées",
+     "texte": "1. Tube mince fermé : $J \\approx 2\\pi R^3 t$.\n2. Même tube fendu (section ouverte) : $J \\approx \\tfrac13 (2\\pi R)\\,t^3$.\n3. Rapport : $3(R/t)^2$. Une section ouverte est des centaines à des milliers de fois plus souple en torsion.\n4. Profilés en I, U, cornières : sections ouvertes, mauvaises en torsion."
+    },
+    {
+     "titre": "Cisaillement en flexion",
+     "texte": "$$\\tau = \\frac{V\\,S(y)}{I\\,b}$$\n\n1. $V$ : effort tranchant. $S(y)$ : moment statique de la partie au-dessus de $y$.\n2. La contrainte est nulle aux fibres extrêmes et maximale sur l'axe neutre.\n3. Rectangle : $\\tau_\\mathrm{max} = 1{,}5\\,V/A$. Cercle plein : $4/3$. Tube mince : $2$."
     }
    ]
   },
@@ -4527,6 +4619,146 @@
   },
   {
    "schema_version": 0,
+   "id": "mec-ener-001",
+   "type": "numerique",
+   "domaine": "mecanique",
+   "sous_domaine": "energie",
+   "notions": [
+    1
+   ],
+   "niveau": 3,
+   "statut": "brouillon",
+   "cours": "cours-energie",
+   "tags": [
+    "Castigliano",
+    "effort tranchant",
+    "poutre courte"
+   ],
+   "reponse": 8.667,
+   "unite": "\\%",
+   "tolerance": 0.02,
+   "xp": 20,
+   "fichier": "cards/mecanique/mec-ener-001.md",
+   "hash": "574550504b",
+   "chapitre": "Méthodes énergétiques et hyperstatisme",
+   "enonce": "Une console de section rectangulaire, de longueur $L$ et de hauteur $h = L/3$, porte une force $F$ en bout. Matériau : $\\nu = 0{,}3$. Coefficient de cisaillement du rectangle : $\\alpha = 1{,}2$. On applique Castigliano en gardant l'énergie de flexion et celle d'effort tranchant.",
+   "question": "Que vaut la flèche due à l'effort tranchant, en pourcentage de la flèche due à la flexion ?",
+   "formule": "$$\\delta_b = \\frac{F L^3}{3EI}$$\n\n$$\\delta_s = \\frac{\\alpha F L}{G A}$$",
+   "explication": "$U = \\int M^2/(2EI)\\,dx + \\int \\alpha V^2/(2GA)\\,dx$, avec $M = Fx$ et $V = F$. On dérive par rapport à $F$.\n\nRapport : $\\delta_s/\\delta_b = 3\\alpha\\,(E/G)\\,I/(A L^2) = 0{,}3\\,(E/G)\\,(h/L)^2$.\n\n$E/G = 2(1+\\nu) = 2{,}6$. Donc $0{,}3 \\times 2{,}6/9 = 8{,}7\\,\\%$.",
+   "pratique": "Pour une poutre élancée ($L/h > 10$), l'effort tranchant compte pour moins de 1 %. Pour une poutre courte ou une âme mince, il faut le garder : c'est l'objet de la théorie de Timoshenko.",
+   "reference": "Timoshenko, Gere, *Mechanics of Materials*."
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-ener-002",
+   "type": "numerique",
+   "domaine": "mecanique",
+   "sous_domaine": "energie",
+   "notions": [
+    2
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-energie",
+   "tags": [
+    "hyperstatique",
+    "compatibilité",
+    "poutre encastrée-appuyée"
+   ],
+   "reponse": 3,
+   "unite": "\\mathrm{kN}",
+   "tolerance": 0.02,
+   "xp": 15,
+   "fichier": "cards/mecanique/mec-ener-002.md",
+   "hash": "7dae8b1134",
+   "chapitre": "Méthodes énergétiques et hyperstatisme",
+   "enonce": "Une poutre de longueur $L = 4\\,\\mathrm{m}$ est encastrée à gauche et posée sur un appui simple à droite. Elle porte une charge uniforme $q = 2\\,\\mathrm{kN/m}$. $EI$ est constant.",
+   "question": "Quelle est la réaction de l'appui simple ?",
+   "formule": "$$\\frac{q L^4}{8EI} = \\frac{R L^3}{3EI}$$",
+   "explication": "Le système est hyperstatique de degré 1. On retire l'appui et on prend sa réaction $R$ comme inconnue.\n\nCompatibilité : la flèche en bout est nulle. La flèche de la charge répartie, $qL^4/(8EI)$, égale la remontée due à $R$, $RL^3/(3EI)$.\n\n$R = 3qL/8 = 3 \\times 2 \\times 4/8 = 3\\,\\mathrm{kN}$. L'encastrement reprend les $5\\,\\mathrm{kN}$ restants.",
+   "pratique": "Une poutre isostatique sur deux appuis aurait $4\\,\\mathrm{kN}$ à chaque appui. L'encastrement déplace la charge vers lui et crée un moment d'encastrement $qL^2/8$.",
+   "reference": "Timoshenko, Gere, *Mechanics of Materials*."
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-ener-003",
+   "type": "code",
+   "mode": "sortie",
+   "langage": "python",
+   "domaine": "mecanique",
+   "sous_domaine": "energie",
+   "notions": [
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-energie",
+   "tags": [
+    "Rayleigh",
+    "console",
+    "fréquence propre"
+   ],
+   "sortie": "3.57 3.52",
+   "xp": 15,
+   "fichier": "cards/mecanique/mec-ener-003.md",
+   "hash": "fd3a70d7bb",
+   "chapitre": "Méthodes énergétiques et hyperstatisme",
+   "enonce": "On estime la première pulsation propre d'une console uniforme par la méthode de Rayleigh. Forme choisie : la déformée statique sous force en bout, $w = x^2(3-x)$, avec $L = 1$. On compare au coefficient exact $1{,}875^2$. Pulsation en unités de $\\sqrt{EI/(mL^4)}$.",
+   "question": "Qu'affiche ce code ?",
+   "formule": "$$\\omega^2 \\approx \\frac{\\int EI\\,(w'')^2\\,dx}{\\int m\\,w^2\\,dx}$$",
+   "explication": "$w'' = 6 - 6x$. Sur une grille régulière, la moyenne approche l'intégrale sur $[0, 1]$.\n\n$\\int (w'')^2 = 12$ et $\\int w^2 = 33/35$. Donc $\\omega = \\sqrt{140/11} = 3{,}567$.\n\nValeur exacte : $1{,}875^2 = 3{,}516$. Rayleigh surestime de 1,5 %, comme prévu : le quotient est toujours un majorant.",
+   "pratique": "Une forme simple et admissible suffit pour quelques pour cent. C'est une vérification rapide d'un calcul éléments finis.",
+   "reference": "Géradin, Rixen, *Mechanical Vibrations: Theory and Application to Structural Dynamics*.",
+   "code": "import numpy as np\nx = np.linspace(0, 1, 100001)\nw = x**2 * (3 - x)\nd2 = 6 - 6*x\nU = (d2**2).mean()\nT = (w**2).mean()\nprint(round(np.sqrt(U / T), 2),\n      round(1.875**2, 2))"
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-ener-004",
+   "type": "qcm",
+   "domaine": "mecanique",
+   "sous_domaine": "energie",
+   "notions": [
+    2
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-energie",
+   "tags": [
+    "degré d'hyperstatisme",
+    "poutre continue",
+    "appuis"
+   ],
+   "choix": [
+    {
+     "texte": "1",
+     "pourquoi": "Ce serait le cas de trois appuis : 4 inconnues moins 3 équations."
+    },
+    {
+     "texte": "2",
+     "correct": true
+    },
+    {
+     "texte": "3",
+     "pourquoi": "On a compté 6 inconnues. Un appui simple n'apporte qu'une réaction verticale."
+    },
+    {
+     "texte": "0",
+     "pourquoi": "Une poutre sur deux appuis est isostatique. Chaque appui en plus ajoute une inconnue."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/mecanique/mec-ener-004.md",
+   "hash": "44e998655a",
+   "chapitre": "Méthodes énergétiques et hyperstatisme",
+   "enonce": "Une poutre continue, dans un plan, repose sur quatre appuis : une articulation à gauche et trois appuis simples à rouleau.",
+   "question": "Quel est son degré d'hyperstatisme ?",
+   "formule": "$$h = n_\\mathrm{inconnues} - 3$$",
+   "explication": "L'articulation donne 2 réactions. Chaque rouleau en donne 1. Total : 5 inconnues.\n\nLa statique plane fournit 3 équations. Degré d'hyperstatisme : $5 - 3 = 2$.\n\nIl faut donc 2 équations de compatibilité : flèche nulle à deux appuis intermédiaires.",
+   "pratique": "Une ligne d'arbres sur plusieurs paliers est hyperstatique. Les réactions dépendent alors de l'alignement des paliers, pas seulement des charges.",
+   "reference": "Timoshenko, Gere, *Mechanics of Materials*."
+  },
+  {
+   "schema_version": 0,
    "id": "mec-rdm-001",
    "type": "numerique",
    "domaine": "mecanique",
@@ -4740,6 +4972,314 @@
    "explication": "Les lignes d'effort contournent le trou et se resserrent sur ses bords. Pour un trou circulaire dans une plaque infinie, $K_t = 3$. Donc $\\sigma_\\mathrm{max} \\approx 150\\,\\mathrm{MPa}$.\n\n$K_t$ ne dépend pas de la taille du trou, seulement de sa forme.",
    "pratique": "En statique, un matériau ductile plastifie localement et tolère le pic. En fatigue, ce pic amorce les fissures : c'est là que les pièces cassent.",
    "reference": "Pilkey, Pilkey, *Peterson's Stress Concentration Factors*, 3e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-stab-001",
+   "type": "numerique",
+   "domaine": "mecanique",
+   "sous_domaine": "stabilite",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-stabilite",
+   "tags": [
+    "flambement",
+    "Euler",
+    "charge critique"
+   ],
+   "reponse": 16.28,
+   "unite": "\\mathrm{kN}",
+   "tolerance": 0.02,
+   "xp": 10,
+   "fichier": "cards/mecanique/mec-stab-001.md",
+   "hash": "3ea183b344",
+   "chapitre": "Flambement et stabilité",
+   "enonce": "Une barre ronde pleine en acier ($E = 210\\,\\mathrm{GPa}$) a un diamètre $d = 20\\,\\mathrm{mm}$ et une longueur $L = 1\\,\\mathrm{m}$. Elle est articulée à ses deux extrémités et comprimée selon son axe.",
+   "question": "Quelle est la charge critique de flambement d'Euler ?",
+   "formule": "$$P_\\mathrm{cr} = \\frac{\\pi^2 E I}{L^2}$$\n\n$$I = \\frac{\\pi d^4}{64}$$",
+   "explication": "$I = \\pi \\times 0{,}02^4/64 = 7{,}85\\cdot10^{-9}\\,\\mathrm{m^4}$.\n\n$P_\\mathrm{cr} = \\pi^2 \\times 210\\cdot10^9 \\times 7{,}85\\cdot10^{-9}/1^2 = 16{,}3\\,\\mathrm{kN}$.\n\nLa contrainte correspondante vaut $P_\\mathrm{cr}/A = 52\\,\\mathrm{MPa}$, bien en dessous de la limite élastique. La barre flambe avant de plastifier.",
+   "pratique": "Pour une barre élancée, la rigidité $EI$ fixe la tenue, pas la résistance du matériau. Un acier plus résistant n'aide pas : $E$ est le même.",
+   "reference": "Timoshenko, Gere, *Theory of Elastic Stability*."
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-stab-002",
+   "type": "qcm",
+   "domaine": "mecanique",
+   "sous_domaine": "stabilite",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-stabilite",
+   "tags": [
+    "longueur de flambement",
+    "conditions d'appui",
+    "console"
+   ],
+   "choix": [
+    {
+     "texte": "Divisée par 2",
+     "pourquoi": "La longueur de flambement double, et elle intervient au carré."
+    },
+    {
+     "texte": "Multipliée par 4",
+     "pourquoi": "C'est le cas bi-encastré, avec L_f = L/2. Ici l'appui est moins bon, pas meilleur."
+    },
+    {
+     "texte": "Divisée par 4",
+     "correct": true
+    },
+    {
+     "texte": "Divisée par 8",
+     "pourquoi": "La longueur intervient au carré dans la formule d'Euler, pas au cube."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/mecanique/mec-stab-002.md",
+   "hash": "2466819779",
+   "chapitre": "Flambement et stabilité",
+   "enonce": "Un poteau est d'abord articulé à ses deux extrémités. On le remplace par le même poteau, de même longueur, encastré en pied et libre en tête. La charge reste centrée.",
+   "question": "Comment varie la charge critique d'Euler ?",
+   "formule": "$$P_\\mathrm{cr} = \\frac{\\pi^2 E I}{L_f^2}$$",
+   "explication": "Bi-articulé : $L_f = L$. Encastré-libre : la déformée est un quart d'onde de sinus. Elle équivaut à la moitié d'un poteau bi-articulé de longueur $2L$.\n\nDonc $L_f = 2L$, et la charge critique est divisée par $2^2 = 4$.",
+   "pratique": "Mâts, poteaux en console, tiges de vérin sortie : c'est le cas le plus défavorable. Vérifier toujours la longueur de flambement réelle, pas la longueur géométrique.",
+   "reference": "Timoshenko, Gere, *Theory of Elastic Stability*."
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-stab-003",
+   "type": "numerique",
+   "domaine": "mecanique",
+   "sous_domaine": "stabilite",
+   "notions": [
+    2
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-stabilite",
+   "tags": [
+    "élancement",
+    "élancement limite",
+    "flambement plastique"
+   ],
+   "reponse": 93.91,
+   "unite": "",
+   "tolerance": 0.02,
+   "xp": 15,
+   "fichier": "cards/mecanique/mec-stab-003.md",
+   "hash": "b41d7f7775",
+   "chapitre": "Flambement et stabilité",
+   "enonce": "Un acier S235 a une limite élastique $R_e = 235\\,\\mathrm{MPa}$ et un module $E = 210\\,\\mathrm{GPa}$. On cherche l'élancement au-dessous duquel la formule d'Euler cesse d'être valable.",
+   "question": "Quel est l'élancement limite $\\lambda_\\mathrm{lim}$ ?",
+   "formule": "$$\\sigma_\\mathrm{cr} = \\frac{\\pi^2 E}{\\lambda^2}$$\n\n$$\\lambda_\\mathrm{lim} = \\pi\\sqrt{E/R_e}$$",
+   "explication": "On écrit que la contrainte critique d'Euler égale la limite élastique : $\\pi^2 E/\\lambda^2 = R_e$.\n\n$\\lambda_\\mathrm{lim} = \\pi\\sqrt{210\\cdot10^9/235\\cdot10^6} = \\pi \\times 29{,}9 = 93{,}9$.\n\nExemple : une barre ronde de $20\\,\\mathrm{mm}$ et $1\\,\\mathrm{m}$, bi-articulée, a $i = d/4 = 5\\,\\mathrm{mm}$ et $\\lambda = 200$. Elle est dans le domaine d'Euler.\n\nAu-dessous de 94, la plasticité et les défauts réduisent la charge. Euler n'est plus prudent.",
+   "pratique": "Les poteaux courants ont $\\lambda$ entre 50 et 120 : zone de transition. On y utilise les courbes de flambement de l'Eurocode 3, pas Euler seul.",
+   "reference": "Timoshenko, Gere, *Theory of Elastic Stability* ; NF EN 1993-1-1 (Eurocode 3)."
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-stab-004",
+   "type": "qcm",
+   "domaine": "mecanique",
+   "sous_domaine": "stabilite",
+   "notions": [
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-stabilite",
+   "tags": [
+    "voilement",
+    "plaque mince",
+    "épaisseur"
+   ],
+   "choix": [
+    {
+     "texte": "Multipliée par 8",
+     "pourquoi": "C'est l'effort critique par unité de largeur, σ t, qui varie en t³. La contrainte varie en t²."
+    },
+    {
+     "texte": "Multipliée par 4",
+     "correct": true
+    },
+    {
+     "texte": "Multipliée par 2",
+     "pourquoi": "La rigidité de flexion D varie en t³ ; la contrainte critique varie donc en t², pas en t."
+    },
+    {
+     "texte": "Inchangée",
+     "pourquoi": "Le voilement dépend fortement de l'épaisseur, par la rigidité de flexion de la plaque."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/mecanique/mec-stab-004.md",
+   "hash": "a931be535f",
+   "chapitre": "Flambement et stabilité",
+   "enonce": "Un panneau de bordé, appuyé sur ses quatre bords, est comprimé dans son plan. On double son épaisseur $t$. La largeur $b$ entre raidisseurs ne change pas.",
+   "question": "Comment varie la contrainte critique de voilement ?",
+   "formule": "$$\\sigma_\\mathrm{cr} = k\\,\\frac{\\pi^2 E}{12(1-\\nu^2)}\\left(\\frac{t}{b}\\right)^2$$",
+   "explication": "La contrainte critique varie comme $(t/b)^2$. Doubler $t$ la multiplie par 4.\n\nPiège : l'effort critique par unité de largeur vaut $\\sigma_\\mathrm{cr}\\,t$. Il varie en $t^3$, donc il est multiplié par 8.",
+   "pratique": "Ajouter un raidisseur au milieu divise $b$ par 2 : même gain de 4 sur la contrainte, pour beaucoup moins de matière qu'un bordé deux fois plus épais.",
+   "reference": "Timoshenko, Gere, *Theory of Elastic Stability*."
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-tor-001",
+   "type": "numerique",
+   "domaine": "mecanique",
+   "sous_domaine": "torsion-cisaillement",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-torsion",
+   "tags": [
+    "torsion",
+    "arbre plein",
+    "contrainte de cisaillement"
+   ],
+   "reponse": 39.79,
+   "unite": "\\mathrm{MPa}",
+   "tolerance": 0.02,
+   "xp": 10,
+   "fichier": "cards/mecanique/mec-tor-001.md",
+   "hash": "c3450dc454",
+   "chapitre": "Torsion et cisaillement",
+   "enonce": "Un arbre plein en acier, de diamètre $d = 40\\,\\mathrm{mm}$, transmet un couple $T = 500\\,\\mathrm{N{\\cdot}m}$.",
+   "question": "Quelle est la contrainte de cisaillement maximale ?",
+   "formule": "$$\\tau_\\mathrm{max} = \\frac{T\\,R}{J} = \\frac{16\\,T}{\\pi d^3}$$",
+   "explication": "$J = \\pi d^4/32 = 2{,}51\\cdot10^{-7}\\,\\mathrm{m^4}$ et $R = 20\\,\\mathrm{mm}$.\n\n$\\tau_\\mathrm{max} = 16 \\times 500/(\\pi \\times 0{,}04^3) = 39{,}8\\,\\mathrm{MPa}$.\n\nElle règne à la surface. La contrainte croît linéairement depuis zéro sur l'axe.",
+   "pratique": "Le cœur d'un arbre plein travaille peu. Un arbre creux de même masse transmet un couple plus grand : on le préfère pour les lignes d'arbres longues.",
+   "reference": "Timoshenko, Gere, *Mechanics of Materials*."
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-tor-002",
+   "type": "qcm",
+   "domaine": "mecanique",
+   "sous_domaine": "torsion-cisaillement",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-torsion",
+   "tags": [
+    "angle de torsion",
+    "diamètre",
+    "moment polaire"
+   ],
+   "choix": [
+    {
+     "texte": "Angle divisé par 16, contrainte divisée par 8",
+     "correct": true
+    },
+    {
+     "texte": "Angle divisé par 8, contrainte divisée par 8",
+     "pourquoi": "L'angle dépend de J, qui varie en d⁴. Seule la contrainte varie en d³."
+    },
+    {
+     "texte": "Angle divisé par 4, contrainte divisée par 2",
+     "pourquoi": "Ce serait vrai si J variait comme l'aire. Il varie comme d⁴."
+    },
+    {
+     "texte": "Angle divisé par 16, contrainte divisée par 16",
+     "pourquoi": "La contrainte vaut T R / J : le rayon au numérateur retire une puissance de d."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/mecanique/mec-tor-002.md",
+   "hash": "b7db669ea4",
+   "chapitre": "Torsion et cisaillement",
+   "enonce": "Un arbre plein transmet un couple constant. On double son diamètre. Longueur et matériau ne changent pas.",
+   "question": "Comment varient l'angle de torsion et la contrainte maximale ?",
+   "formule": "$$\\theta = \\frac{T L}{G J}, \\quad J = \\frac{\\pi d^4}{32}$$\n\n$$\\tau_\\mathrm{max} = \\frac{16\\,T}{\\pi d^3}$$",
+   "explication": "$J$ varie comme $d^4$ : il est multiplié par 16. L'angle est divisé par 16.\n\nLa contrainte varie comme $1/d^3$ : elle est divisée par 8.\n\nLa masse, elle, n'est multipliée que par 4.",
+   "pratique": "Un arbre trop souple en torsion abaisse les fréquences propres de torsion de la ligne d'arbres. Augmenter un peu le diamètre est très efficace.",
+   "reference": "Timoshenko, Gere, *Mechanics of Materials*."
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-tor-003",
+   "type": "ordre-grandeur",
+   "domaine": "mecanique",
+   "sous_domaine": "torsion-cisaillement",
+   "notions": [
+    2
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-torsion",
+   "tags": [
+    "section ouverte",
+    "section fermée",
+    "rigidité en torsion"
+   ],
+   "reponse": 1875,
+   "unite": "",
+   "facteur": 2,
+   "xp": 15,
+   "fichier": "cards/mecanique/mec-tor-003.md",
+   "hash": "7cc34a695b",
+   "chapitre": "Torsion et cisaillement",
+   "enonce": "Un tube mince a un rayon moyen $R = 50\\,\\mathrm{mm}$ et une épaisseur $t = 2\\,\\mathrm{mm}$. On le fend sur toute sa longueur : la section devient ouverte. Même matériau, même longueur.",
+   "question": "Par quel facteur la rigidité en torsion du tube fermé dépasse-t-elle celle du tube fendu ?",
+   "formule": "$$J_\\mathrm{f} \\approx 2\\pi R^3 t$$\n\n$$J_\\mathrm{o} \\approx \\tfrac13\\,(2\\pi R)\\,t^3$$",
+   "explication": "Le rapport vaut $J_\\mathrm{f}/J_\\mathrm{o} = 3\\,(R/t)^2 = 3 \\times 25^2 = 1875$.\n\nSection fermée : le flux de cisaillement fait le tour du tube, avec un grand bras de levier $R$. Section ouverte : le cisaillement ne circule que dans l'épaisseur, avec un bras de levier de l'ordre de $t$.",
+   "pratique": "Fermer un caisson, même par une tôle mince, multiplie la rigidité en torsion par des centaines. C'est le principe des coques de navire et des caissons de poutres.",
+   "reference": "Timoshenko, Gere, *Mechanics of Materials*."
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-tor-004",
+   "type": "qcm",
+   "domaine": "mecanique",
+   "sous_domaine": "torsion-cisaillement",
+   "notions": [
+    3
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-torsion",
+   "tags": [
+    "effort tranchant",
+    "cisaillement en flexion",
+    "section rectangulaire"
+   ],
+   "choix": [
+    {
+     "texte": "V/A, uniforme sur la section",
+     "pourquoi": "C'est la contrainte moyenne. Le cisaillement est nul sur les faces libres, il ne peut pas être uniforme."
+    },
+    {
+     "texte": "1,5 V/A, aux fibres extrêmes",
+     "pourquoi": "Les fibres extrêmes portent la contrainte normale maximale. Le cisaillement y est nul."
+    },
+    {
+     "texte": "2 V/A, sur l'axe neutre",
+     "pourquoi": "Le facteur 2 vaut pour un tube mince, pas pour un rectangle plein."
+    },
+    {
+     "texte": "1,5 V/A, sur l'axe neutre",
+     "correct": true
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/mecanique/mec-tor-004.md",
+   "hash": "08062e4cd9",
+   "chapitre": "Torsion et cisaillement",
+   "enonce": "Une poutre de section rectangulaire pleine, d'aire $A$, subit un effort tranchant $V$.",
+   "question": "Quelle est la contrainte de cisaillement maximale, et où se trouve-t-elle ?",
+   "formule": "$$\\tau(y) = \\frac{V\\,S(y)}{I\\,b}$$",
+   "explication": "Le moment statique $S(y)$ est nul aux faces et maximal sur l'axe neutre. La répartition est parabolique.\n\nPour un rectangle, $\\tau_\\mathrm{max} = \\frac32\\,V/A$, sur l'axe neutre.",
+   "pratique": "Dans un profilé en I, l'âme porte presque tout l'effort tranchant, et les semelles presque tout le moment. On vérifie l'âme au cisaillement.",
+   "reference": "Timoshenko, Gere, *Mechanics of Materials*."
   },
   {
    "schema_version": 0,

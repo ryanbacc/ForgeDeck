@@ -408,23 +408,35 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `mec-ef-005` qcm n2 [5] : [verrouillage en cisaillement, éléments linéaires, flexion] Que donne le modèle pour la flèche ?
   - `mec-ef-006` qcm n1 [6, 5] : [convergence, raffinement local, singularité] Que conclure ?
 
-### mecanique / stabilite — Flambement et stabilité
+### mecanique / stabilite — Flambement et stabilité  (fiche : cours-stabilite)
 
-- 1. ○ flambement d'Euler : charge critique, longueur de flambement selon les appuis
-- 2. ○ élancement, domaine de validité d'Euler, flambement plastique
-- 3. ○ voilement des plaques et coques minces (principe)
+- 1. · flambement d'Euler : charge critique, longueur de flambement selon les appuis — mec-stab-001, mec-stab-002
+- 2. · élancement, domaine de validité d'Euler, flambement plastique — mec-stab-003
+- 3. · voilement des plaques et coques minces (principe) — mec-stab-004
+  - `mec-stab-001` numerique n1 [1] : [flambement, Euler, charge critique] Quelle est la charge critique de flambement d'Euler ?
+  - `mec-stab-002` qcm n1 [1] : [longueur de flambement, conditions d'appui, console] Comment varie la charge critique d'Euler ?
+  - `mec-stab-003` numerique n2 [2] : [élancement, élancement limite, flambement plastique] Quel est l'élancement limite $\lambda_\mathrm{lim}$ ?
+  - `mec-stab-004` qcm n2 [3] : [voilement, plaque mince, épaisseur] Comment varie la contrainte critique de voilement ?
 
-### mecanique / torsion-cisaillement — Torsion et cisaillement
+### mecanique / torsion-cisaillement — Torsion et cisaillement  (fiche : cours-torsion)
 
-- 1. ○ torsion d'un arbre circulaire : contrainte, angle, moment quadratique polaire
-- 2. ○ sections ouvertes et fermées : rigidité en torsion très différente
-- 3. ○ cisaillement en flexion, effort tranchant, contrainte moyenne et maximale
+- 1. · torsion d'un arbre circulaire : contrainte, angle, moment quadratique polaire — mec-tor-001, mec-tor-002
+- 2. · sections ouvertes et fermées : rigidité en torsion très différente — mec-tor-003
+- 3. · cisaillement en flexion, effort tranchant, contrainte moyenne et maximale — mec-tor-004
+  - `mec-tor-001` numerique n1 [1] : [torsion, arbre plein, contrainte de cisaillement] Quelle est la contrainte de cisaillement maximale ?
+  - `mec-tor-002` qcm n1 [1] : [angle de torsion, diamètre, moment polaire] Comment varient l'angle de torsion et la contrainte maximale ?
+  - `mec-tor-003` ordre-grandeur n2 [2] : [section ouverte, section fermée, rigidité en torsion] Par quel facteur la rigidité en torsion du tube fermé dépasse-t-elle …
+  - `mec-tor-004` qcm n1 [3] : [effort tranchant, cisaillement en flexion, section rectangulaire] Quelle est la contrainte de cisaillement maximale, et où se trouve-t-…
 
-### mecanique / energie — Méthodes énergétiques et hyperstatisme
+### mecanique / energie — Méthodes énergétiques et hyperstatisme  (fiche : cours-energie)
 
-- 1. ○ énergie de déformation, théorème de Castigliano
-- 2. ○ systèmes hyperstatiques : degré d'hyperstatisme, équations de compatibilité
-- 3. ○ méthode de Rayleigh : estimation d'une fréquence propre par l'énergie
+- 1. · énergie de déformation, théorème de Castigliano — mec-ener-001
+- 2. · systèmes hyperstatiques : degré d'hyperstatisme, équations de compatibilité — mec-ener-002, mec-ener-004
+- 3. · méthode de Rayleigh : estimation d'une fréquence propre par l'énergie — mec-ener-003
+  - `mec-ener-001` numerique n3 [1] : [Castigliano, effort tranchant, poutre courte] Que vaut la flèche due à l'effort tranchant, en pourcentage de la flè…
+  - `mec-ener-002` numerique n2 [2] : [hyperstatique, compatibilité, poutre encastrée-appuyée] Quelle est la réaction de l'appui simple ?
+  - `mec-ener-003` code n2 [3] : [Rayleigh, console, fréquence propre] Qu'affiche ce code ?
+  - `mec-ener-004` qcm n1 [2] : [degré d'hyperstatisme, poutre continue, appuis] Quel est son degré d'hyperstatisme ?
 
 ### mecanique / materiaux — Matériaux et thermique
 
