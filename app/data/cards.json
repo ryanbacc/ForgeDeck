@@ -610,19 +610,51 @@
     "Curle",
     "appendice"
    ],
-   "reponse": 5.815,
+   "reponse": 5.8146,
    "unite": "\\mathrm{dB}",
    "tolerance": 0.01,
    "xp": 10,
    "fichier": "cards/acoustique/aco-aero-002.md",
-   "hash": "1455b6f72d",
+   "hash": "f8feaedf44",
    "chapitre": "Aéroacoustique",
    "enonce": "Le bruit d'écoulement d'un appendice rigide est dominé par les efforts instationnaires sur sa surface. La vitesse passe de $12$ à $15$ nœuds. La géométrie de l'écoulement ne change pas (même nombre de Strouhal).",
    "question": "De combien le niveau de puissance rayonnée augmente-t-il ?",
    "formule": "$$W \\propto \\rho_0 \\frac{U^6 L^2}{c_0^3}$$\n\n$$\\Delta L_W = 60\\log_{10}\\frac{U_2}{U_1}$$",
    "explication": "Des efforts fluctuants sur une surface rigide forment une source dipolaire (Curle). La puissance varie en $U^6$. On obtient $\\Delta L_W = 60\\log_{10}(15/12) \\approx 5{,}8\\,\\mathrm{dB}$. Un quadripôle donnerait $7{,}8\\,\\mathrm{dB}$, un monopôle $3{,}9\\,\\mathrm{dB}$. Les fréquences augmentent aussi dans le rapport $15/12$, à Strouhal constant.",
    "pratique": "On identifie le mécanisme dominant en traçant le niveau en fonction de $\\log U$ : la pente vaut 40, 60 ou 80 dB par décade. Une pente plus forte que prévu indique souvent un début de cavitation.",
-   "reference": "Blake, *Mechanics of Flow-Induced Sound and Vibration*."
+   "reference": "Blake, *Mechanics of Flow-Induced Sound and Vibration*.",
+   "variantes": [
+    {
+     "reponse": 5.8146,
+     "enonce": "Le bruit d'écoulement d'un appendice rigide est dominé par les efforts instationnaires sur sa surface. La vitesse passe de $12$ à $15$ nœuds. La géométrie de l'écoulement ne change pas (même nombre de Strouhal).",
+     "explication": "Des efforts fluctuants sur une surface rigide forment une source dipolaire (Curle). La puissance varie en $U^6$. On obtient $\\Delta L_W = 60\\log_{10}(15/12) \\approx 5{,}8\\,\\mathrm{dB}$. Un quadripôle donnerait $7{,}8\\,\\mathrm{dB}$, un monopôle $3{,}9\\,\\mathrm{dB}$. Les fréquences augmentent aussi dans le rapport $15/12$, à Strouhal constant."
+    },
+    {
+     "reponse": 8.7677,
+     "enonce": "Le bruit d'écoulement d'un appendice rigide est dominé par les efforts instationnaires sur sa surface. La vitesse passe de $10$ à $14$ nœuds. La géométrie de l'écoulement ne change pas (même nombre de Strouhal).",
+     "explication": "Des efforts fluctuants sur une surface rigide forment une source dipolaire (Curle). La puissance varie en $U^6$. On obtient $\\Delta L_W = 60\\log_{10}(14/10) \\approx 8{,}8\\,\\mathrm{dB}$. Un quadripôle donnerait $11{,}7\\,\\mathrm{dB}$, un monopôle $5{,}8\\,\\mathrm{dB}$. Les fréquences augmentent aussi dans le rapport $14/10$, à Strouhal constant."
+    },
+    {
+     "reponse": 10.565,
+     "enonce": "Le bruit d'écoulement d'un appendice rigide est dominé par les efforts instationnaires sur sa surface. La vitesse passe de $8$ à $12$ nœuds. La géométrie de l'écoulement ne change pas (même nombre de Strouhal).",
+     "explication": "Des efforts fluctuants sur une surface rigide forment une source dipolaire (Curle). La puissance varie en $U^6$. On obtient $\\Delta L_W = 60\\log_{10}(12/8) \\approx 10{,}6\\,\\mathrm{dB}$. Un quadripôle donnerait $14{,}1\\,\\mathrm{dB}$, un monopôle $7\\,\\mathrm{dB}$. Les fréquences augmentent aussi dans le rapport $12/8$, à Strouhal constant."
+    },
+    {
+     "reponse": 7.4963,
+     "enonce": "Le bruit d'écoulement d'un appendice rigide est dominé par les efforts instationnaires sur sa surface. La vitesse passe de $15$ à $20$ nœuds. La géométrie de l'écoulement ne change pas (même nombre de Strouhal).",
+     "explication": "Des efforts fluctuants sur une surface rigide forment une source dipolaire (Curle). La puissance varie en $U^6$. On obtient $\\Delta L_W = 60\\log_{10}(20/15) \\approx 7{,}5\\,\\mathrm{dB}$. Un quadripôle donnerait $10\\,\\mathrm{dB}$, un monopôle $5\\,\\mathrm{dB}$. Les fréquences augmentent aussi dans le rapport $20/15$, à Strouhal constant."
+    },
+    {
+     "reponse": 6.8366,
+     "enonce": "Le bruit d'écoulement d'un appendice rigide est dominé par les efforts instationnaires sur sa surface. La vitesse passe de $20$ à $26$ nœuds. La géométrie de l'écoulement ne change pas (même nombre de Strouhal).",
+     "explication": "Des efforts fluctuants sur une surface rigide forment une source dipolaire (Curle). La puissance varie en $U^6$. On obtient $\\Delta L_W = 60\\log_{10}(26/20) \\approx 6{,}8\\,\\mathrm{dB}$. Un quadripôle donnerait $9{,}1\\,\\mathrm{dB}$, un monopôle $4{,}6\\,\\mathrm{dB}$. Les fréquences augmentent aussi dans le rapport $26/20$, à Strouhal constant."
+    },
+    {
+     "reponse": 13.311,
+     "enonce": "Le bruit d'écoulement d'un appendice rigide est dominé par les efforts instationnaires sur sa surface. La vitesse passe de $6$ à $10$ nœuds. La géométrie de l'écoulement ne change pas (même nombre de Strouhal).",
+     "explication": "Des efforts fluctuants sur une surface rigide forment une source dipolaire (Curle). La puissance varie en $U^6$. On obtient $\\Delta L_W = 60\\log_{10}(10/6) \\approx 13{,}3\\,\\mathrm{dB}$. Un quadripôle donnerait $17{,}7\\,\\mathrm{dB}$, un monopôle $8{,}9\\,\\mathrm{dB}$. Les fréquences augmentent aussi dans le rapport $10/6$, à Strouhal constant."
+    }
+   ]
   },
   {
    "schema_version": 0,
@@ -687,19 +719,57 @@
     "addition de niveaux",
     "sources incohérentes"
    ],
-   "reponse": 92.9,
+   "reponse": 92.894,
    "unite": "\\mathrm{dB}",
    "tolerance": 0.01,
    "xp": 10,
    "fichier": "cards/acoustique/aco-db-001.md",
-   "hash": "77f8b1d3ab",
+   "hash": "e0a7c821ba",
    "chapitre": "Niveaux en décibels",
    "enonce": "Dans un atelier, trois machines indépendantes produisent chacune, seules, $85$, $88$ et $90\\,\\mathrm{dB}$ au poste de travail.",
    "question": "Quel est le niveau total quand elles tournent ensemble ?",
    "formule": "$$L = 10\\log_{10}\\left(\\sum_i 10^{L_i/10}\\right)$$",
-   "explication": "Les sources sont incohérentes : les énergies s'additionnent. $10^{8{,}5} + 10^{8{,}8} + 10^{9} = 1{,}95\\cdot10^{9}$. Donc $L = 92{,}9\\,\\mathrm{dB}$.\n\nMéthode rapide : $88 \\oplus 90 = 92{,}1$, puis $92{,}1 \\oplus 85 = 92{,}9$.",
+   "explication": "Les sources sont incohérentes : les énergies s'additionnent. $10^{8{,}5} + 10^{8{,}8} + 10^{9} = 1{,}95{\\cdot}10^{9}$. Donc $L = 92{,}9\\,\\mathrm{dB}$.\n\nMéthode rapide : $88 \\oplus 90 = 92{,}1$, puis $92{,}1 \\oplus 85 = 92{,}9$.",
    "pratique": "Arrêter la machine à 85 dB ne gagne que 0,8 dB. Il faut traiter d'abord la source la plus forte.",
-   "reference": "Bies, Hansen, *Engineering Noise Control*, 5e éd., chap. 1."
+   "reference": "Bies, Hansen, *Engineering Noise Control*, 5e éd., chap. 1.",
+   "variantes": [
+    {
+     "reponse": 92.894,
+     "enonce": "Dans un atelier, trois machines indépendantes produisent chacune, seules, $85$, $88$ et $90\\,\\mathrm{dB}$ au poste de travail.",
+     "explication": "Les sources sont incohérentes : les énergies s'additionnent. $10^{8{,}5} + 10^{8{,}8} + 10^{9} = 1{,}95{\\cdot}10^{9}$. Donc $L = 92{,}9\\,\\mathrm{dB}$.\n\nMéthode rapide : $88 \\oplus 90 = 92{,}1$, puis $92{,}1 \\oplus 85 = 92{,}9$.",
+     "pratique": "Arrêter la machine à 85 dB ne gagne que 0,8 dB. Il faut traiter d'abord la source la plus forte."
+    },
+    {
+     "reponse": 89.997,
+     "enonce": "Dans un atelier, trois machines indépendantes produisent chacune, seules, $80$, $86$ et $87\\,\\mathrm{dB}$ au poste de travail.",
+     "explication": "Les sources sont incohérentes : les énergies s'additionnent. $10^{8} + 10^{8{,}6} + 10^{8{,}7} = 9{,}99{\\cdot}10^{8}$. Donc $L = 90\\,\\mathrm{dB}$.\n\nMéthode rapide : $86 \\oplus 87 = 89{,}5$, puis $89{,}5 \\oplus 80 = 90$.",
+     "pratique": "Arrêter la machine à 80 dB ne gagne que 0,5 dB. Il faut traiter d'abord la source la plus forte."
+    },
+    {
+     "reponse": 96.015,
+     "enonce": "Dans un atelier, trois machines indépendantes produisent chacune, seules, $90$, $90$ et $93\\,\\mathrm{dB}$ au poste de travail.",
+     "explication": "Les sources sont incohérentes : les énergies s'additionnent. $10^{9} + 10^{9} + 10^{9{,}3} = 4{\\cdot}10^{9}$. Donc $L = 96\\,\\mathrm{dB}$.\n\nMéthode rapide : $90 \\oplus 93 = 94{,}8$, puis $94{,}8 \\oplus 90 = 96$.",
+     "pratique": "Arrêter la machine à 90 dB ne gagne que 1,3 dB. Il faut traiter d'abord la source la plus forte."
+    },
+    {
+     "reponse": 90.448,
+     "enonce": "Dans un atelier, trois machines indépendantes produisent chacune, seules, $78$, $84$ et $89\\,\\mathrm{dB}$ au poste de travail.",
+     "explication": "Les sources sont incohérentes : les énergies s'additionnent. $10^{7{,}8} + 10^{8{,}4} + 10^{8{,}9} = 1{,}11{\\cdot}10^{9}$. Donc $L = 90{,}4\\,\\mathrm{dB}$.\n\nMéthode rapide : $84 \\oplus 89 = 90{,}2$, puis $90{,}2 \\oplus 78 = 90{,}4$.",
+     "pratique": "Arrêter la machine à 78 dB ne gagne que 0,3 dB. Il faut traiter d'abord la source la plus forte."
+    },
+    {
+     "reponse": 88.981,
+     "enonce": "Dans un atelier, trois machines indépendantes produisent chacune, seules, $82$, $85$ et $85\\,\\mathrm{dB}$ au poste de travail.",
+     "explication": "Les sources sont incohérentes : les énergies s'additionnent. $10^{8{,}2} + 10^{8{,}5} + 10^{8{,}5} = 7{,}91{\\cdot}10^{8}$. Donc $L = 89\\,\\mathrm{dB}$.\n\nMéthode rapide : $85 \\oplus 85 = 88$, puis $88 \\oplus 82 = 89$.",
+     "pratique": "Arrêter la machine à 82 dB ne gagne que 1 dB. Il faut traiter d'abord la source la plus forte."
+    },
+    {
+     "reponse": 95.409,
+     "enonce": "Dans un atelier, trois machines indépendantes produisent chacune, seules, $88$, $91$ et $92\\,\\mathrm{dB}$ au poste de travail.",
+     "explication": "Les sources sont incohérentes : les énergies s'additionnent. $10^{8{,}8} + 10^{9{,}1} + 10^{9{,}2} = 3{,}47{\\cdot}10^{9}$. Donc $L = 95{,}4\\,\\mathrm{dB}$.\n\nMéthode rapide : $91 \\oplus 92 = 94{,}5$, puis $94{,}5 \\oplus 88 = 95{,}4$.",
+     "pratique": "Arrêter la machine à 88 dB ne gagne que 0,9 dB. Il faut traiter d'abord la source la plus forte."
+    }
+   ]
   },
   {
    "schema_version": 0,
@@ -912,19 +982,51 @@
     "bruit blanc",
     "largeur de bande"
    ],
-   "reponse": 63.65,
+   "reponse": 63.647,
    "unite": "\\mathrm{dB}",
    "tolerance": 0.005,
    "xp": 10,
    "fichier": "cards/acoustique/aco-db-007.md",
-   "hash": "5de6e75af3",
+   "hash": "d620f93698",
    "chapitre": "Niveaux en décibels",
-   "enonce": "Un bruit blanc a un niveau spectral de $40\\,\\mathrm{dB}$ re $(20\\,\\mu\\mathrm{Pa})^2/\\mathrm{Hz}$. On le filtre dans la bande de tiers d'octave centrée sur $1\\,\\mathrm{kHz}$. Bornes de la bande : $f_c\\,2^{\\pm 1/6}$.",
+   "enonce": "Un bruit blanc a un niveau spectral de $40\\,\\mathrm{dB}$ re $(20\\,\\mu\\mathrm{Pa})^2/\\mathrm{Hz}$. On le filtre dans la bande de tiers d'octave centrée sur $1000\\,\\mathrm{Hz}$. Bornes de la bande : $f_c\\,2^{\\pm 1/6}$.",
    "question": "Quel est le niveau dans cette bande, en dB re $20\\,\\mu\\mathrm{Pa}$ ?",
    "formule": "$$L_\\mathrm{bande} = L_s + 10\\log_{10}\\Delta f$$\n\n$$\\Delta f = f_c\\,(2^{1/6} - 2^{-1/6})$$",
    "explication": "La largeur de bande vaut $1000 \\times 0{,}2316 = 231{,}6\\,\\mathrm{Hz}$. Un bruit blanc a la même densité à toutes les fréquences : l'énergie de bande est proportionnelle à $\\Delta f$. On ajoute $10\\log_{10} 231{,}6 = 23{,}6\\,\\mathrm{dB}$. Le niveau de bande vaut $63{,}6\\,\\mathrm{dB}$. Un tiers d'octave a une largeur d'environ 23 % de sa fréquence centrale.",
    "pratique": "Pour comparer un spectre en bandes à un critère en dB/Hz, on retire $10\\log_{10}\\Delta f$ bande par bande. En hydroacoustique, les niveaux de bruit propre se donnent souvent ramenés à $1\\,\\mathrm{Hz}$.",
-   "reference": "IEC 61260-1, *Filtres de bande d'octave et de fractions d'octave*."
+   "reference": "IEC 61260-1, *Filtres de bande d'octave et de fractions d'octave*.",
+   "variantes": [
+    {
+     "reponse": 63.647,
+     "enonce": "Un bruit blanc a un niveau spectral de $40\\,\\mathrm{dB}$ re $(20\\,\\mu\\mathrm{Pa})^2/\\mathrm{Hz}$. On le filtre dans la bande de tiers d'octave centrée sur $1000\\,\\mathrm{Hz}$. Bornes de la bande : $f_c\\,2^{\\pm 1/6}$.",
+     "explication": "La largeur de bande vaut $1000 \\times 0{,}2316 = 231{,}6\\,\\mathrm{Hz}$. Un bruit blanc a la même densité à toutes les fréquences : l'énergie de bande est proportionnelle à $\\Delta f$. On ajoute $10\\log_{10} 231{,}6 = 23{,}6\\,\\mathrm{dB}$. Le niveau de bande vaut $63{,}6\\,\\mathrm{dB}$. Un tiers d'octave a une largeur d'environ 23 % de sa fréquence centrale."
+    },
+    {
+     "reponse": 55.636,
+     "enonce": "Un bruit blanc a un niveau spectral de $35\\,\\mathrm{dB}$ re $(20\\,\\mu\\mathrm{Pa})^2/\\mathrm{Hz}$. On le filtre dans la bande de tiers d'octave centrée sur $500\\,\\mathrm{Hz}$. Bornes de la bande : $f_c\\,2^{\\pm 1/6}$.",
+     "explication": "La largeur de bande vaut $500 \\times 0{,}2316 = 115{,}8\\,\\mathrm{Hz}$. Un bruit blanc a la même densité à toutes les fréquences : l'énergie de bande est proportionnelle à $\\Delta f$. On ajoute $10\\log_{10} 115{,}8 = 20{,}6\\,\\mathrm{dB}$. Le niveau de bande vaut $55{,}6\\,\\mathrm{dB}$. Un tiers d'octave a une largeur d'environ 23 % de sa fréquence centrale."
+    },
+    {
+     "reponse": 76.657,
+     "enonce": "Un bruit blanc a un niveau spectral de $50\\,\\mathrm{dB}$ re $(20\\,\\mu\\mathrm{Pa})^2/\\mathrm{Hz}$. On le filtre dans la bande de tiers d'octave centrée sur $2000\\,\\mathrm{Hz}$. Bornes de la bande : $f_c\\,2^{\\pm 1/6}$.",
+     "explication": "La largeur de bande vaut $2000 \\times 0{,}2316 = 463{,}1\\,\\mathrm{Hz}$. Un bruit blanc a la même densité à toutes les fréquences : l'énergie de bande est proportionnelle à $\\Delta f$. On ajoute $10\\log_{10} 463{,}1 = 26{,}7\\,\\mathrm{dB}$. Le niveau de bande vaut $76{,}7\\,\\mathrm{dB}$. Un tiers d'octave a une largeur d'environ 23 % de sa fréquence centrale."
+    },
+    {
+     "reponse": 59.667,
+     "enonce": "Un bruit blanc a un niveau spectral de $30\\,\\mathrm{dB}$ re $(20\\,\\mu\\mathrm{Pa})^2/\\mathrm{Hz}$. On le filtre dans la bande de tiers d'octave centrée sur $4000\\,\\mathrm{Hz}$. Bornes de la bande : $f_c\\,2^{\\pm 1/6}$.",
+     "explication": "La largeur de bande vaut $4000 \\times 0{,}2316 = 926{,}3\\,\\mathrm{Hz}$. Un bruit blanc a la même densité à toutes les fréquences : l'énergie de bande est proportionnelle à $\\Delta f$. On ajoute $10\\log_{10} 926{,}3 = 29{,}7\\,\\mathrm{dB}$. Le niveau de bande vaut $59{,}7\\,\\mathrm{dB}$. Un tiers d'octave a une largeur d'environ 23 % de sa fréquence centrale."
+    },
+    {
+     "reponse": 62.626,
+     "enonce": "Un bruit blanc a un niveau spectral de $45\\,\\mathrm{dB}$ re $(20\\,\\mu\\mathrm{Pa})^2/\\mathrm{Hz}$. On le filtre dans la bande de tiers d'octave centrée sur $250\\,\\mathrm{Hz}$. Bornes de la bande : $f_c\\,2^{\\pm 1/6}$.",
+     "explication": "La largeur de bande vaut $250 \\times 0{,}2316 = 57{,}9\\,\\mathrm{Hz}$. Un bruit blanc a la même densité à toutes les fréquences : l'énergie de bande est proportionnelle à $\\Delta f$. On ajoute $10\\log_{10} 57{,}9 = 17{,}6\\,\\mathrm{dB}$. Le niveau de bande vaut $62{,}6\\,\\mathrm{dB}$. Un tiers d'octave a une largeur d'environ 23 % de sa fréquence centrale."
+    },
+    {
+     "reponse": 57.678,
+     "enonce": "Un bruit blanc a un niveau spectral de $25\\,\\mathrm{dB}$ re $(20\\,\\mu\\mathrm{Pa})^2/\\mathrm{Hz}$. On le filtre dans la bande de tiers d'octave centrée sur $8000\\,\\mathrm{Hz}$. Bornes de la bande : $f_c\\,2^{\\pm 1/6}$.",
+     "explication": "La largeur de bande vaut $8000 \\times 0{,}2316 = 1852\\,\\mathrm{Hz}$. Un bruit blanc a la même densité à toutes les fréquences : l'énergie de bande est proportionnelle à $\\Delta f$. On ajoute $10\\log_{10} 1852 = 32{,}7\\,\\mathrm{dB}$. Le niveau de bande vaut $57{,}7\\,\\mathrm{dB}$. Un tiers d'octave a une largeur d'environ 23 % de sa fréquence centrale."
+    }
+   ]
   },
   {
    "schema_version": 0,
@@ -943,19 +1045,51 @@
     "soustraction de niveaux",
     "correction"
    ],
-   "reponse": 83.35,
+   "reponse": 83.349,
    "unite": "\\mathrm{dB}",
    "tolerance": 0.003,
    "xp": 10,
    "fichier": "cards/acoustique/aco-db-008.md",
-   "hash": "89eb548423",
+   "hash": "b54048cfd2",
    "chapitre": "Niveaux en décibels",
    "enonce": "Une machine en marche donne $85\\,\\mathrm{dB}$ au point de mesure. Machine arrêtée, le bruit de fond donne $80\\,\\mathrm{dB}$. Les deux bruits sont incohérents.",
    "question": "Quel est le niveau dû à la machine seule ?",
    "formule": "$$E_i = 10^{L_i/10}$$\n\n$$L_m = 10\\log_{10}(E_t - E_f)$$",
-   "explication": "Des sources incohérentes ajoutent leurs carrés de pression efficace. On retire donc l'énergie du fond : $10^{8{,}5} - 10^{8{,}0} = 2{,}162\\times10^{8}$. La machine seule donne $83{,}35\\,\\mathrm{dB}$. La correction vaut $1{,}65\\,\\mathrm{dB}$ pour un écart de $5\\,\\mathrm{dB}$. Plus l'écart est faible, plus la correction est grande et incertaine.",
+   "explication": "Des sources incohérentes ajoutent leurs carrés de pression efficace. On retire donc l'énergie du fond : $10^{8{,}5} - 10^{8} = 2{,}162{\\cdot}10^{8}$. La machine seule donne $83{,}35\\,\\mathrm{dB}$. La correction vaut $1{,}65\\,\\mathrm{dB}$ pour un écart de $5\\,\\mathrm{dB}$. Plus l'écart est faible, plus la correction est grande et incertaine.",
    "pratique": "Les normes de mesure de puissance (ISO 3744) appliquent cette correction et exigent un écart minimal avec le fond, de l'ordre de $6\\,\\mathrm{dB}$. En dessous, le résultat n'est qu'une borne supérieure.",
-   "reference": "ISO 3744, *Détermination des niveaux de puissance acoustique — Méthode d'expertise*."
+   "reference": "ISO 3744, *Détermination des niveaux de puissance acoustique — Méthode d'expertise*.",
+   "variantes": [
+    {
+     "reponse": 83.349,
+     "enonce": "Une machine en marche donne $85\\,\\mathrm{dB}$ au point de mesure. Machine arrêtée, le bruit de fond donne $80\\,\\mathrm{dB}$. Les deux bruits sont incohérents.",
+     "explication": "Des sources incohérentes ajoutent leurs carrés de pression efficace. On retire donc l'énergie du fond : $10^{8{,}5} - 10^{8} = 2{,}162{\\cdot}10^{8}$. La machine seule donne $83{,}35\\,\\mathrm{dB}$. La correction vaut $1{,}65\\,\\mathrm{dB}$ pour un écart de $5\\,\\mathrm{dB}$. Plus l'écart est faible, plus la correction est grande et incertaine."
+    },
+    {
+     "reponse": 87.795,
+     "enonce": "Une machine en marche donne $90\\,\\mathrm{dB}$ au point de mesure. Machine arrêtée, le bruit de fond donne $86\\,\\mathrm{dB}$. Les deux bruits sont incohérents.",
+     "explication": "Des sources incohérentes ajoutent leurs carrés de pression efficace. On retire donc l'énergie du fond : $10^{9} - 10^{8{,}6} = 6{,}019{\\cdot}10^{8}$. La machine seule donne $87{,}8\\,\\mathrm{dB}$. La correction vaut $2{,}2\\,\\mathrm{dB}$ pour un écart de $4\\,\\mathrm{dB}$. Plus l'écart est faible, plus la correction est grande et incertaine."
+    },
+    {
+     "reponse": 77.251,
+     "enonce": "Une machine en marche donne $78\\,\\mathrm{dB}$ au point de mesure. Machine arrêtée, le bruit de fond donne $70\\,\\mathrm{dB}$. Les deux bruits sont incohérents.",
+     "explication": "Des sources incohérentes ajoutent leurs carrés de pression efficace. On retire donc l'énergie du fond : $10^{7{,}8} - 10^{7} = 5{,}31{\\cdot}10^{7}$. La machine seule donne $77{,}25\\,\\mathrm{dB}$. La correction vaut $0{,}75\\,\\mathrm{dB}$ pour un écart de $8\\,\\mathrm{dB}$. Plus l'écart est faible, plus la correction est grande et incertaine."
+    },
+    {
+     "reponse": 69.795,
+     "enonce": "Une machine en marche donne $72\\,\\mathrm{dB}$ au point de mesure. Machine arrêtée, le bruit de fond donne $68\\,\\mathrm{dB}$. Les deux bruits sont incohérents.",
+     "explication": "Des sources incohérentes ajoutent leurs carrés de pression efficace. On retire donc l'énergie du fond : $10^{7{,}2} - 10^{6{,}8} = 9{,}539{\\cdot}10^{6}$. La machine seule donne $69{,}8\\,\\mathrm{dB}$. La correction vaut $2{,}2\\,\\mathrm{dB}$ pour un écart de $4\\,\\mathrm{dB}$. Plus l'écart est faible, plus la correction est grande et incertaine."
+    },
+    {
+     "reponse": 93.744,
+     "enonce": "Une machine en marche donne $95\\,\\mathrm{dB}$ au point de mesure. Machine arrêtée, le bruit de fond donne $89\\,\\mathrm{dB}$. Les deux bruits sont incohérents.",
+     "explication": "Des sources incohérentes ajoutent leurs carrés de pression efficace. On retire donc l'énergie du fond : $10^{9{,}5} - 10^{8{,}9} = 2{,}368{\\cdot}10^{9}$. La machine seule donne $93{,}74\\,\\mathrm{dB}$. La correction vaut $1{,}26\\,\\mathrm{dB}$ pour un écart de $6\\,\\mathrm{dB}$. Plus l'écart est faible, plus la correction est grande et incertaine."
+    },
+    {
+     "reponse": 80.795,
+     "enonce": "Une machine en marche donne $83\\,\\mathrm{dB}$ au point de mesure. Machine arrêtée, le bruit de fond donne $79\\,\\mathrm{dB}$. Les deux bruits sont incohérents.",
+     "explication": "Des sources incohérentes ajoutent leurs carrés de pression efficace. On retire donc l'énergie du fond : $10^{8{,}3} - 10^{7{,}9} = 1{,}201{\\cdot}10^{8}$. La machine seule donne $80{,}8\\,\\mathrm{dB}$. La correction vaut $2{,}2\\,\\mathrm{dB}$ pour un écart de $4\\,\\mathrm{dB}$. Plus l'écart est faible, plus la correction est grande et incertaine."
+    }
+   ]
   },
   {
    "schema_version": 0,
@@ -1026,14 +1160,46 @@
    "facteur": 2,
    "xp": 10,
    "fichier": "cards/acoustique/aco-fond-002.md",
-   "hash": "4342b8adff",
+   "hash": "ba47dbfe37",
    "chapitre": "Théorèmes fondamentaux",
-   "enonce": "Une petite source pulsante a un débit volumique d'amplitude $Q = 10^{-3}\\,\\mathrm{m^3/s}$, à $100\\,\\mathrm{Hz}$. Elle rayonne dans l'air en champ libre ($\\rho = 1{,}21\\,\\mathrm{kg/m^3}$). On se place à $2\\,\\mathrm{m}$.",
+   "enonce": "Une petite source pulsante a un débit volumique d'amplitude $Q = 1\\,\\mathrm{L/s}$, à $100\\,\\mathrm{Hz}$. Elle rayonne dans l'air en champ libre ($\\rho = 1{,}21\\,\\mathrm{kg/m^3}$). On se place à $2\\,\\mathrm{m}$.",
    "question": "Ordre de grandeur de l'amplitude de la pression acoustique ?",
    "formule": "$$p = j\\omega\\rho\\,Q\\,\\frac{e^{-jkr}}{4\\pi r}$$\n\n$$|p| = \\frac{\\omega\\rho Q}{4\\pi r}$$",
-   "explication": "La fonction de Green en champ libre donne la pression d'une source ponctuelle. Ici : $|p| = 2\\pi \\times 100 \\times 1{,}21 \\times 10^{-3}/(4\\pi \\times 2) \\approx 0{,}030\\,\\mathrm{Pa}$. Cela fait environ 61 dB re 20 µPa en valeur efficace. La pression croît avec $\\omega$ : à débit fixé, un monopôle rayonne mieux en haute fréquence.",
-   "pratique": "Le débit volumique est la bonne grandeur pour une petite source : surface vibrante × vitesse normale. Une plaque de $0{,}01\\,\\mathrm{m^2}$ à $0{,}1\\,\\mathrm{m/s}$ donne déjà ce débit, si elle n'a pas de court-circuit acoustique.",
-   "reference": "Pierce, *Acoustics: An Introduction to Its Physical Principles and Applications*."
+   "explication": "La fonction de Green en champ libre donne la pression d'une source ponctuelle. Ici : $|p| = 2\\pi \\times 100 \\times 1{,}21 \\times 0{,}001/(4\\pi \\times 2) \\approx 0{,}0302\\,\\mathrm{Pa}$. Cela fait environ 61 dB re 20 µPa en valeur efficace. La pression croît avec $\\omega$ : à débit fixé, un monopôle rayonne mieux en haute fréquence.",
+   "pratique": "Le débit volumique est la bonne grandeur pour une petite source : surface vibrante × vitesse normale. Une plaque de $0{,}01\\,\\mathrm{m^2}$ à $0{,}1\\,\\mathrm{m/s}$ donne déjà $1\\,\\mathrm{L/s}$, si elle n'a pas de court-circuit acoustique.",
+   "reference": "Pierce, *Acoustics: An Introduction to Its Physical Principles and Applications*.",
+   "variantes": [
+    {
+     "reponse": 0.03025,
+     "enonce": "Une petite source pulsante a un débit volumique d'amplitude $Q = 1\\,\\mathrm{L/s}$, à $100\\,\\mathrm{Hz}$. Elle rayonne dans l'air en champ libre ($\\rho = 1{,}21\\,\\mathrm{kg/m^3}$). On se place à $2\\,\\mathrm{m}$.",
+     "explication": "La fonction de Green en champ libre donne la pression d'une source ponctuelle. Ici : $|p| = 2\\pi \\times 100 \\times 1{,}21 \\times 0{,}001/(4\\pi \\times 2) \\approx 0{,}0302\\,\\mathrm{Pa}$. Cela fait environ 61 dB re 20 µPa en valeur efficace. La pression croît avec $\\omega$ : à débit fixé, un monopôle rayonne mieux en haute fréquence."
+    },
+    {
+     "reponse": 0.020167,
+     "enonce": "Une petite source pulsante a un débit volumique d'amplitude $Q = 2\\,\\mathrm{L/s}$, à $50\\,\\mathrm{Hz}$. Elle rayonne dans l'air en champ libre ($\\rho = 1{,}21\\,\\mathrm{kg/m^3}$). On se place à $3\\,\\mathrm{m}$.",
+     "explication": "La fonction de Green en champ libre donne la pression d'une source ponctuelle. Ici : $|p| = 2\\pi \\times 50 \\times 1{,}21 \\times 0{,}002/(4\\pi \\times 3) \\approx 0{,}0202\\,\\mathrm{Pa}$. Cela fait environ 57 dB re 20 µPa en valeur efficace. La pression croît avec $\\omega$ : à débit fixé, un monopôle rayonne mieux en haute fréquence."
+    },
+    {
+     "reponse": 0.015125,
+     "enonce": "Une petite source pulsante a un débit volumique d'amplitude $Q = 0{,}5\\,\\mathrm{L/s}$, à $200\\,\\mathrm{Hz}$. Elle rayonne dans l'air en champ libre ($\\rho = 1{,}21\\,\\mathrm{kg/m^3}$). On se place à $4\\,\\mathrm{m}$.",
+     "explication": "La fonction de Green en champ libre donne la pression d'une source ponctuelle. Ici : $|p| = 2\\pi \\times 200 \\times 1{,}21 \\times 0{,}0005/(4\\pi \\times 4) \\approx 0{,}0151\\,\\mathrm{Pa}$. Cela fait environ 55 dB re 20 µPa en valeur efficace. La pression croît avec $\\omega$ : à débit fixé, un monopôle rayonne mieux en haute fréquence."
+    },
+    {
+     "reponse": 0.037812,
+     "enonce": "Une petite source pulsante a un débit volumique d'amplitude $Q = 1\\,\\mathrm{L/s}$, à $500\\,\\mathrm{Hz}$. Elle rayonne dans l'air en champ libre ($\\rho = 1{,}21\\,\\mathrm{kg/m^3}$). On se place à $8\\,\\mathrm{m}$.",
+     "explication": "La fonction de Green en champ libre donne la pression d'une source ponctuelle. Ici : $|p| = 2\\pi \\times 500 \\times 1{,}21 \\times 0{,}001/(4\\pi \\times 8) \\approx 0{,}0378\\,\\mathrm{Pa}$. Cela fait environ 63 dB re 20 µPa en valeur efficace. La pression croît avec $\\omega$ : à débit fixé, un monopôle rayonne mieux en haute fréquence."
+    },
+    {
+     "reponse": 0.0484,
+     "enonce": "Une petite source pulsante a un débit volumique d'amplitude $Q = 3\\,\\mathrm{L/s}$, à $80\\,\\mathrm{Hz}$. Elle rayonne dans l'air en champ libre ($\\rho = 1{,}21\\,\\mathrm{kg/m^3}$). On se place à $3\\,\\mathrm{m}$.",
+     "explication": "La fonction de Green en champ libre donne la pression d'une source ponctuelle. Ici : $|p| = 2\\pi \\times 80 \\times 1{,}21 \\times 0{,}003/(4\\pi \\times 3) \\approx 0{,}0484\\,\\mathrm{Pa}$. Cela fait environ 65 dB re 20 µPa en valeur efficace. La pression croît avec $\\omega$ : à débit fixé, un monopôle rayonne mieux en haute fréquence."
+    },
+    {
+     "reponse": 0.0605,
+     "enonce": "Une petite source pulsante a un débit volumique d'amplitude $Q = 0{,}1\\,\\mathrm{L/s}$, à $1000\\,\\mathrm{Hz}$. Elle rayonne dans l'air en champ libre ($\\rho = 1{,}21\\,\\mathrm{kg/m^3}$). On se place à $1\\,\\mathrm{m}$.",
+     "explication": "La fonction de Green en champ libre donne la pression d'une source ponctuelle. Ici : $|p| = 2\\pi \\times 1000 \\times 1{,}21 \\times 0{,}0001/(4\\pi \\times 1) \\approx 0{,}0605\\,\\mathrm{Pa}$. Cela fait environ 67 dB re 20 µPa en valeur efficace. La pression croît avec $\\omega$ : à débit fixé, un monopôle rayonne mieux en haute fréquence."
+    }
+   ]
   },
   {
    "schema_version": 0,
@@ -1144,7 +1310,7 @@
     "effet Doppler",
     "source mobile"
    ],
-   "reponse": 58.51,
+   "reponse": 58.508,
    "unite": "\\mathrm{Hz}",
    "tolerance": 0.01,
    "widget_verso": "doppler",
@@ -1153,14 +1319,46 @@
    },
    "xp": 10,
    "fichier": "cards/acoustique/aco-fond-005.md",
-   "hash": "eaa3af660f",
+   "hash": "bbeb01ee4d",
    "chapitre": "Théorèmes fondamentaux",
    "enonce": "Un véhicule passe à $20\\,\\mathrm{m/s}$ devant un observateur immobile. Il émet un son pur à $500\\,\\mathrm{Hz}$. La célérité du son vaut $343\\,\\mathrm{m/s}$. L'observateur est presque sur la trajectoire.",
    "question": "De combien la fréquence perçue chute-t-elle entre l'approche et l'éloignement ?",
    "formule": "$$f_\\pm = f_0\\,\\frac{c}{c \\mp v}$$",
-   "explication": "À l'approche : $f_+ = 500 \\times 343/323 \\approx 531{,}0\\,\\mathrm{Hz}$. À l'éloignement : $f_- = 500 \\times 343/363 \\approx 472{,}5\\,\\mathrm{Hz}$. L'écart vaut $58{,}5\\,\\mathrm{Hz}$, soit environ 12 % de $f_0$. Au premier ordre, l'écart vaut $2f_0 v/c$.",
+   "explication": "À l'approche : $f_+ = 500 \\times 343/323 \\approx 531\\,\\mathrm{Hz}$. À l'éloignement : $f_- = 500 \\times 343/363 \\approx 472{,}5\\,\\mathrm{Hz}$. L'écart vaut $58{,}5\\,\\mathrm{Hz}$, soit environ 12 % de $f_0$. Au premier ordre, l'écart vaut $2f_0 v/c$.",
    "pratique": "L'écart donne la vitesse de la source sans connaître $f_0$ : $v \\approx c\\,(f_+ - f_-)/(f_+ + f_-)$. Un sonar passif fait la même chose avec les raies d'un navire, avec $c \\approx 1500\\,\\mathrm{m/s}$.",
-   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd.",
+   "variantes": [
+    {
+     "reponse": 58.508,
+     "enonce": "Un véhicule passe à $20\\,\\mathrm{m/s}$ devant un observateur immobile. Il émet un son pur à $500\\,\\mathrm{Hz}$. La célérité du son vaut $343\\,\\mathrm{m/s}$. L'observateur est presque sur la trajectoire.",
+     "explication": "À l'approche : $f_+ = 500 \\times 343/323 \\approx 531\\,\\mathrm{Hz}$. À l'éloignement : $f_- = 500 \\times 343/363 \\approx 472{,}5\\,\\mathrm{Hz}$. L'écart vaut $58{,}5\\,\\mathrm{Hz}$, soit environ 12 % de $f_0$. Au premier ordre, l'écart vaut $2f_0 v/c$."
+    },
+    {
+     "reponse": 141.02,
+     "enonce": "Un véhicule passe à $30\\,\\mathrm{m/s}$ devant un observateur immobile. Il émet un son pur à $800\\,\\mathrm{Hz}$. La célérité du son vaut $343\\,\\mathrm{m/s}$. L'observateur est presque sur la trajectoire.",
+     "explication": "À l'approche : $f_+ = 800 \\times 343/313 \\approx 876{,}7\\,\\mathrm{Hz}$. À l'éloignement : $f_- = 800 \\times 343/373 \\approx 735{,}7\\,\\mathrm{Hz}$. L'écart vaut $141\\,\\mathrm{Hz}$, soit environ 18 % de $f_0$. Au premier ordre, l'écart vaut $2f_0 v/c$."
+    },
+    {
+     "reponse": 87.631,
+     "enonce": "Un véhicule passe à $15\\,\\mathrm{m/s}$ devant un observateur immobile. Il émet un son pur à $1000\\,\\mathrm{Hz}$. La célérité du son vaut $343\\,\\mathrm{m/s}$. L'observateur est presque sur la trajectoire.",
+     "explication": "À l'approche : $f_+ = 1000 \\times 343/328 \\approx 1046\\,\\mathrm{Hz}$. À l'éloignement : $f_- = 1000 \\times 343/358 \\approx 958{,}1\\,\\mathrm{Hz}$. L'écart vaut $87{,}6\\,\\mathrm{Hz}$, soit environ 9 % de $f_0$. Au premier ordre, l'écart vaut $2f_0 v/c$."
+    },
+    {
+     "reponse": 58.62,
+     "enonce": "Un véhicule passe à $25\\,\\mathrm{m/s}$ devant un observateur immobile. Il émet un son pur à $400\\,\\mathrm{Hz}$. La célérité du son vaut $343\\,\\mathrm{m/s}$. L'observateur est presque sur la trajectoire.",
+     "explication": "À l'approche : $f_+ = 400 \\times 343/318 \\approx 431{,}4\\,\\mathrm{Hz}$. À l'éloignement : $f_- = 400 \\times 343/368 \\approx 372{,}8\\,\\mathrm{Hz}$. L'écart vaut $58{,}6\\,\\mathrm{Hz}$, soit environ 15 % de $f_0$. Au premier ordre, l'écart vaut $2f_0 v/c$."
+    },
+    {
+     "reponse": 70.936,
+     "enonce": "Un véhicule passe à $40\\,\\mathrm{m/s}$ devant un observateur immobile. Il émet un son pur à $300\\,\\mathrm{Hz}$. La célérité du son vaut $343\\,\\mathrm{m/s}$. L'observateur est presque sur la trajectoire.",
+     "explication": "À l'approche : $f_+ = 300 \\times 343/303 \\approx 339{,}6\\,\\mathrm{Hz}$. À l'éloignement : $f_- = 300 \\times 343/383 \\approx 268{,}7\\,\\mathrm{Hz}$. L'écart vaut $70{,}9\\,\\mathrm{Hz}$, soit environ 24 % de $f_0$. Au premier ordre, l'écart vaut $2f_0 v/c$."
+    },
+    {
+     "reponse": 116.72,
+     "enonce": "Un véhicule passe à $10\\,\\mathrm{m/s}$ devant un observateur immobile. Il émet un son pur à $2000\\,\\mathrm{Hz}$. La célérité du son vaut $343\\,\\mathrm{m/s}$. L'observateur est presque sur la trajectoire.",
+     "explication": "À l'approche : $f_+ = 2000 \\times 343/333 \\approx 2060\\,\\mathrm{Hz}$. À l'éloignement : $f_- = 2000 \\times 343/353 \\approx 1943\\,\\mathrm{Hz}$. L'écart vaut $116{,}7\\,\\mathrm{Hz}$, soit environ 6 % de $f_0$. Au premier ordre, l'écart vaut $2f_0 v/c$."
+    }
+   ]
   },
   {
    "schema_version": 0,
@@ -1225,19 +1423,51 @@
     "vitesse particulaire",
     "onde plane"
    ],
-   "reponse": 0.386,
+   "reponse": 0.38628,
    "unite": "\\mathrm{\\mu m}",
    "tolerance": 0.02,
    "xp": 10,
    "fichier": "cards/acoustique/aco-gr-002.md",
-   "hash": "bd19384776",
+   "hash": "3126b11a3a",
    "chapitre": "Grandeurs acoustiques",
-   "enonce": "Une onde plane progressive à $1\\,\\mathrm{kHz}$ se propage dans l'air. Niveau : $94\\,\\mathrm{dB}$ re $20\\,\\mathrm{\\mu Pa}$. On prend $\\rho c = 413\\,\\mathrm{Pa{\\cdot}s/m}$.",
+   "enonce": "Une onde plane progressive à $1000\\,\\mathrm{Hz}$ se propage dans l'air. Niveau : $94\\,\\mathrm{dB}$ re $20\\,\\mathrm{\\mu Pa}$. On prend $\\rho c = 413\\,\\mathrm{Pa{\\cdot}s/m}$.",
    "question": "Quel est le déplacement particulaire efficace, en micromètres ?",
    "formule": "$$u = \\frac{p}{\\rho c}$$\n\n$$\\xi = \\frac{u}{\\omega}$$",
-   "explication": "$p_\\mathrm{eff} = 1{,}00\\,\\mathrm{Pa}$. Vitesse : $u = 1{,}00/413 = 2{,}43\\,\\mathrm{mm/s}$. Déplacement : $\\xi = u/(2\\pi \\times 1000) = 0{,}386\\,\\mathrm{\\mu m}$.\n\nÀ niveau constant, $\\xi$ varie en $1/f$. À $100\\,\\mathrm{Hz}$, il vaut environ $3{,}9\\,\\mathrm{\\mu m}$.",
-   "pratique": "Même un son fort déplace l'air de moins d'un micromètre. C'est pourquoi un microphone mesure une pression et non un déplacement.",
-   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
+   "explication": "$p_\\mathrm{eff} = 1\\,\\mathrm{Pa}$. Vitesse : $u = 1/413 = 2{,}43\\,\\mathrm{mm/s}$. Déplacement : $\\xi = u/(2\\pi \\times 1000) = 0{,}386\\,\\mathrm{\\mu m}$.\n\nÀ niveau constant, $\\xi$ varie en $1/f$. Une fréquence dix fois plus basse donne un déplacement dix fois plus grand.",
+   "pratique": "Même un son fort déplace l'air de quelques micromètres au plus. C'est pourquoi un microphone mesure une pression et non un déplacement.",
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd.",
+   "variantes": [
+    {
+     "reponse": 0.38628,
+     "enonce": "Une onde plane progressive à $1000\\,\\mathrm{Hz}$ se propage dans l'air. Niveau : $94\\,\\mathrm{dB}$ re $20\\,\\mathrm{\\mu Pa}$. On prend $\\rho c = 413\\,\\mathrm{Pa{\\cdot}s/m}$.",
+     "explication": "$p_\\mathrm{eff} = 1\\,\\mathrm{Pa}$. Vitesse : $u = 1/413 = 2{,}43\\,\\mathrm{mm/s}$. Déplacement : $\\xi = u/(2\\pi \\times 1000) = 0{,}386\\,\\mathrm{\\mu m}$.\n\nÀ niveau constant, $\\xi$ varie en $1/f$. Une fréquence dix fois plus basse donne un déplacement dix fois plus grand."
+    },
+    {
+     "reponse": 1.5415,
+     "enonce": "Une onde plane progressive à $500\\,\\mathrm{Hz}$ se propage dans l'air. Niveau : $100\\,\\mathrm{dB}$ re $20\\,\\mathrm{\\mu Pa}$. On prend $\\rho c = 413\\,\\mathrm{Pa{\\cdot}s/m}$.",
+     "explication": "$p_\\mathrm{eff} = 2\\,\\mathrm{Pa}$. Vitesse : $u = 2/413 = 4{,}84\\,\\mathrm{mm/s}$. Déplacement : $\\xi = u/(2\\pi \\times 500) = 1{,}54\\,\\mathrm{\\mu m}$.\n\nÀ niveau constant, $\\xi$ varie en $1/f$. Une fréquence dix fois plus basse donne un déplacement dix fois plus grand."
+    },
+    {
+     "reponse": 0.61076,
+     "enonce": "Une onde plane progressive à $200\\,\\mathrm{Hz}$ se propage dans l'air. Niveau : $84\\,\\mathrm{dB}$ re $20\\,\\mathrm{\\mu Pa}$. On prend $\\rho c = 413\\,\\mathrm{Pa{\\cdot}s/m}$.",
+     "explication": "$p_\\mathrm{eff} = 0{,}317\\,\\mathrm{Pa}$. Vitesse : $u = 0{,}317/413 = 0{,}768\\,\\mathrm{mm/s}$. Déplacement : $\\xi = u/(2\\pi \\times 200) = 0{,}611\\,\\mathrm{\\mu m}$.\n\nÀ niveau constant, $\\xi$ varie en $1/f$. Une fréquence dix fois plus basse donne un déplacement dix fois plus grand."
+    },
+    {
+     "reponse": 1.2186,
+     "enonce": "Une onde plane progressive à $2000\\,\\mathrm{Hz}$ se propage dans l'air. Niveau : $110\\,\\mathrm{dB}$ re $20\\,\\mathrm{\\mu Pa}$. On prend $\\rho c = 413\\,\\mathrm{Pa{\\cdot}s/m}$.",
+     "explication": "$p_\\mathrm{eff} = 6{,}32\\,\\mathrm{Pa}$. Vitesse : $u = 6{,}32/413 = 15{,}3\\,\\mathrm{mm/s}$. Déplacement : $\\xi = u/(2\\pi \\times 2000) = 1{,}22\\,\\mathrm{\\mu m}$.\n\nÀ niveau constant, $\\xi$ varie en $1/f$. Une fréquence dix fois plus basse donne un déplacement dix fois plus grand."
+    },
+    {
+     "reponse": 2.4372,
+     "enonce": "Une onde plane progressive à $100\\,\\mathrm{Hz}$ se propage dans l'air. Niveau : $90\\,\\mathrm{dB}$ re $20\\,\\mathrm{\\mu Pa}$. On prend $\\rho c = 413\\,\\mathrm{Pa{\\cdot}s/m}$.",
+     "explication": "$p_\\mathrm{eff} = 0{,}632\\,\\mathrm{Pa}$. Vitesse : $u = 0{,}632/413 = 1{,}53\\,\\mathrm{mm/s}$. Déplacement : $\\xi = u/(2\\pi \\times 100) = 2{,}44\\,\\mathrm{\\mu m}$.\n\nÀ niveau constant, $\\xi$ varie en $1/f$. Une fréquence dix fois plus basse donne un déplacement dix fois plus grand."
+    },
+    {
+     "reponse": 0.77439,
+     "enonce": "Une onde plane progressive à $250\\,\\mathrm{Hz}$ se propage dans l'air. Niveau : $88\\,\\mathrm{dB}$ re $20\\,\\mathrm{\\mu Pa}$. On prend $\\rho c = 413\\,\\mathrm{Pa{\\cdot}s/m}$.",
+     "explication": "$p_\\mathrm{eff} = 0{,}502\\,\\mathrm{Pa}$. Vitesse : $u = 0{,}502/413 = 1{,}22\\,\\mathrm{mm/s}$. Déplacement : $\\xi = u/(2\\pi \\times 250) = 0{,}774\\,\\mathrm{\\mu m}$.\n\nÀ niveau constant, $\\xi$ varie en $1/f$. Une fréquence dix fois plus basse donne un déplacement dix fois plus grand."
+    }
+   ]
   },
   {
    "schema_version": 0,
@@ -1459,19 +1689,51 @@
     "conduit circulaire",
     "Bessel"
    ],
-   "reponse": 670.1,
+   "reponse": 670.07,
    "unite": "\\mathrm{Hz}",
    "tolerance": 0.01,
    "xp": 10,
    "fichier": "cards/acoustique/aco-guide-001.md",
-   "hash": "973825eb56",
+   "hash": "b51f85a7b5",
    "chapitre": "Guides d'ondes et conduits",
-   "enonce": "Une gaine de ventilation circulaire a un diamètre de $0{,}30\\,\\mathrm{m}$. Ses parois sont rigides. L'air est à $20\\,{}^\\circ\\mathrm{C}$ ($c = 343\\,\\mathrm{m/s}$). Le premier zéro de $J_1'$ vaut $j'_{11} = 1{,}841$.",
+   "enonce": "Une gaine de ventilation circulaire a un diamètre de $0{,}3\\,\\mathrm{m}$. Ses parois sont rigides. L'air est à $20\\,{}^\\circ\\mathrm{C}$ ($c = 343\\,\\mathrm{m/s}$). Le premier zéro de $J_1'$ vaut $j'_{11} = 1{,}841$.",
    "question": "Au-dessus de quelle fréquence le premier mode non plan se propage-t-il ?",
    "formule": "$$f_c = \\frac{j'_{11}\\,c}{2\\pi a}$$",
    "explication": "Le rayon vaut $a = 0{,}15\\,\\mathrm{m}$. On obtient $f_c = 1{,}841 \\times 343/(2\\pi \\times 0{,}15) \\approx 670\\,\\mathrm{Hz}$. C'est le mode $(1,1)$ : une variation en $\\cos\\theta$ sur la circonférence. Sous cette fréquence, seule l'onde plane se propage. Le mode axisymétrique $(0,1)$ coupe plus haut, avec $j'_{01} = 3{,}832$.",
    "pratique": "Une mesure en onde plane (tube d'impédance, deux microphones) doit rester sous $f_c$. Au-dessus, un microphone placé sur un nœud du mode $(1,1)$ donne un niveau faux.",
-   "reference": "Munjal, *Acoustics of Ducts and Mufflers*, 2e éd."
+   "reference": "Munjal, *Acoustics of Ducts and Mufflers*, 2e éd.",
+   "variantes": [
+    {
+     "reponse": 670.07,
+     "enonce": "Une gaine de ventilation circulaire a un diamètre de $0{,}3\\,\\mathrm{m}$. Ses parois sont rigides. L'air est à $20\\,{}^\\circ\\mathrm{C}$ ($c = 343\\,\\mathrm{m/s}$). Le premier zéro de $J_1'$ vaut $j'_{11} = 1{,}841$.",
+     "explication": "Le rayon vaut $a = 0{,}15\\,\\mathrm{m}$. On obtient $f_c = 1{,}841 \\times 343/(2\\pi \\times 0{,}15) \\approx 670\\,\\mathrm{Hz}$. C'est le mode $(1,1)$ : une variation en $\\cos\\theta$ sur la circonférence. Sous cette fréquence, seule l'onde plane se propage. Le mode axisymétrique $(0,1)$ coupe plus haut, avec $j'_{01} = 3{,}832$."
+    },
+    {
+     "reponse": 1005.1,
+     "enonce": "Une gaine de ventilation circulaire a un diamètre de $0{,}2\\,\\mathrm{m}$. Ses parois sont rigides. L'air est à $20\\,{}^\\circ\\mathrm{C}$ ($c = 343\\,\\mathrm{m/s}$). Le premier zéro de $J_1'$ vaut $j'_{11} = 1{,}841$.",
+     "explication": "Le rayon vaut $a = 0{,}1\\,\\mathrm{m}$. On obtient $f_c = 1{,}841 \\times 343/(2\\pi \\times 0{,}1) \\approx 1005\\,\\mathrm{Hz}$. C'est le mode $(1,1)$ : une variation en $\\cos\\theta$ sur la circonférence. Sous cette fréquence, seule l'onde plane se propage. Le mode axisymétrique $(0,1)$ coupe plus haut, avec $j'_{01} = 3{,}832$."
+    },
+    {
+     "reponse": 402.04,
+     "enonce": "Une gaine de ventilation circulaire a un diamètre de $0{,}5\\,\\mathrm{m}$. Ses parois sont rigides. L'air est à $20\\,{}^\\circ\\mathrm{C}$ ($c = 343\\,\\mathrm{m/s}$). Le premier zéro de $J_1'$ vaut $j'_{11} = 1{,}841$.",
+     "explication": "Le rayon vaut $a = 0{,}25\\,\\mathrm{m}$. On obtient $f_c = 1{,}841 \\times 343/(2\\pi \\times 0{,}25) \\approx 402\\,\\mathrm{Hz}$. C'est le mode $(1,1)$ : une variation en $\\cos\\theta$ sur la circonférence. Sous cette fréquence, seule l'onde plane se propage. Le mode axisymétrique $(0,1)$ coupe plus haut, avec $j'_{01} = 3{,}832$."
+    },
+    {
+     "reponse": 2010.2,
+     "enonce": "Une gaine de ventilation circulaire a un diamètre de $0{,}1\\,\\mathrm{m}$. Ses parois sont rigides. L'air est à $20\\,{}^\\circ\\mathrm{C}$ ($c = 343\\,\\mathrm{m/s}$). Le premier zéro de $J_1'$ vaut $j'_{11} = 1{,}841$.",
+     "explication": "Le rayon vaut $a = 0{,}05\\,\\mathrm{m}$. On obtient $f_c = 1{,}841 \\times 343/(2\\pi \\times 0{,}05) \\approx 2010\\,\\mathrm{Hz}$. C'est le mode $(1,1)$ : une variation en $\\cos\\theta$ sur la circonférence. Sous cette fréquence, seule l'onde plane se propage. Le mode axisymétrique $(0,1)$ coupe plus haut, avec $j'_{01} = 3{,}832$."
+    },
+    {
+     "reponse": 502.55,
+     "enonce": "Une gaine de ventilation circulaire a un diamètre de $0{,}4\\,\\mathrm{m}$. Ses parois sont rigides. L'air est à $20\\,{}^\\circ\\mathrm{C}$ ($c = 343\\,\\mathrm{m/s}$). Le premier zéro de $J_1'$ vaut $j'_{11} = 1{,}841$.",
+     "explication": "Le rayon vaut $a = 0{,}2\\,\\mathrm{m}$. On obtient $f_c = 1{,}841 \\times 343/(2\\pi \\times 0{,}2) \\approx 503\\,\\mathrm{Hz}$. C'est le mode $(1,1)$ : une variation en $\\cos\\theta$ sur la circonférence. Sous cette fréquence, seule l'onde plane se propage. Le mode axisymétrique $(0,1)$ coupe plus haut, avec $j'_{01} = 3{,}832$."
+    },
+    {
+     "reponse": 1340.1,
+     "enonce": "Une gaine de ventilation circulaire a un diamètre de $0{,}15\\,\\mathrm{m}$. Ses parois sont rigides. L'air est à $20\\,{}^\\circ\\mathrm{C}$ ($c = 343\\,\\mathrm{m/s}$). Le premier zéro de $J_1'$ vaut $j'_{11} = 1{,}841$.",
+     "explication": "Le rayon vaut $a = 0{,}075\\,\\mathrm{m}$. On obtient $f_c = 1{,}841 \\times 343/(2\\pi \\times 0{,}075) \\approx 1340\\,\\mathrm{Hz}$. C'est le mode $(1,1)$ : une variation en $\\cos\\theta$ sur la circonférence. Sous cette fréquence, seule l'onde plane se propage. Le mode axisymétrique $(0,1)$ coupe plus haut, avec $j'_{01} = 3{,}832$."
+    }
+   ]
   },
   {
    "schema_version": 0,
@@ -1546,14 +1808,46 @@
    "tolerance": 0.01,
    "xp": 15,
    "fichier": "cards/acoustique/aco-guide-003.md",
-   "hash": "be1ed87e66",
+   "hash": "97132f51bf",
    "chapitre": "Guides d'ondes et conduits",
    "enonce": "Dans un conduit rigide rempli d'air ($c = 343\\,\\mathrm{m/s}$), un mode non plan se propage à une fréquence égale à $1{,}25$ fois sa fréquence de coupure.",
    "question": "À quelle vitesse l'énergie de ce mode se propage-t-elle le long du conduit ?",
    "formule": "$$c_g = c\\sqrt{1 - (f_c/f)^2}$$",
    "explication": "L'énergie se propage à la vitesse de groupe. Ici $f_c/f = 0{,}8$, donc $c_g = 343 \\times \\sqrt{0{,}36} = 343 \\times 0{,}6 \\approx 206\\,\\mathrm{m/s}$. La vitesse de phase vaut $c/0{,}6 \\approx 572\\,\\mathrm{m/s}$, plus grande que $c$. On vérifie $c_\\varphi\\,c_g = c^2$. Image utile : une onde plane oblique qui rebondit sur les parois, avec un angle qui se ferme près de la coupure.",
    "pratique": "Une impulsion dans un long conduit arrive d'abord par l'onde plane, puis par les modes supérieurs, plus lents. La dispersion étale les signaux transitoires.",
-   "reference": "Morse, Ingard, *Theoretical Acoustics*."
+   "reference": "Morse, Ingard, *Theoretical Acoustics*.",
+   "variantes": [
+    {
+     "reponse": 205.8,
+     "enonce": "Dans un conduit rigide rempli d'air ($c = 343\\,\\mathrm{m/s}$), un mode non plan se propage à une fréquence égale à $1{,}25$ fois sa fréquence de coupure.",
+     "explication": "L'énergie se propage à la vitesse de groupe. Ici $f_c/f = 0{,}8$, donc $c_g = 343 \\times \\sqrt{0{,}36} = 343 \\times 0{,}6 \\approx 206\\,\\mathrm{m/s}$. La vitesse de phase vaut $c/0{,}6 \\approx 572\\,\\mathrm{m/s}$, plus grande que $c$. On vérifie $c_\\varphi\\,c_g = c^2$. Image utile : une onde plane oblique qui rebondit sur les parois, avec un angle qui se ferme près de la coupure."
+    },
+    {
+     "reponse": 255.66,
+     "enonce": "Dans un conduit rigide rempli d'air ($c = 343\\,\\mathrm{m/s}$), un mode non plan se propage à une fréquence égale à $1{,}5$ fois sa fréquence de coupure.",
+     "explication": "L'énergie se propage à la vitesse de groupe. Ici $f_c/f = 0{,}667$, donc $c_g = 343 \\times \\sqrt{0{,}556} = 343 \\times 0{,}745 \\approx 256\\,\\mathrm{m/s}$. La vitesse de phase vaut $c/0{,}745 \\approx 460\\,\\mathrm{m/s}$, plus grande que $c$. On vérifie $c_\\varphi\\,c_g = c^2$. Image utile : une onde plane oblique qui rebondit sur les parois, avec un angle qui se ferme près de la coupure."
+    },
+    {
+     "reponse": 142.89,
+     "enonce": "Dans un conduit rigide rempli d'air ($c = 343\\,\\mathrm{m/s}$), un mode non plan se propage à une fréquence égale à $1{,}1$ fois sa fréquence de coupure.",
+     "explication": "L'énergie se propage à la vitesse de groupe. Ici $f_c/f = 0{,}909$, donc $c_g = 343 \\times \\sqrt{0{,}174} = 343 \\times 0{,}417 \\approx 143\\,\\mathrm{m/s}$. La vitesse de phase vaut $c/0{,}417 \\approx 823\\,\\mathrm{m/s}$, plus grande que $c$. On vérifie $c_\\varphi\\,c_g = c^2$. Image utile : une onde plane oblique qui rebondit sur les parois, avec un angle qui se ferme près de la coupure."
+    },
+    {
+     "reponse": 297.05,
+     "enonce": "Dans un conduit rigide rempli d'air ($c = 343\\,\\mathrm{m/s}$), un mode non plan se propage à une fréquence égale à $2$ fois sa fréquence de coupure.",
+     "explication": "L'énergie se propage à la vitesse de groupe. Ici $f_c/f = 0{,}5$, donc $c_g = 343 \\times \\sqrt{0{,}75} = 343 \\times 0{,}866 \\approx 297\\,\\mathrm{m/s}$. La vitesse de phase vaut $c/0{,}866 \\approx 396\\,\\mathrm{m/s}$, plus grande que $c$. On vérifie $c_\\varphi\\,c_g = c^2$. Image utile : une onde plane oblique qui rebondit sur les parois, avec un angle qui se ferme près de la coupure."
+    },
+    {
+     "reponse": 104.58,
+     "enonce": "Dans un conduit rigide rempli d'air ($c = 343\\,\\mathrm{m/s}$), un mode non plan se propage à une fréquence égale à $1{,}05$ fois sa fréquence de coupure.",
+     "explication": "L'énergie se propage à la vitesse de groupe. Ici $f_c/f = 0{,}952$, donc $c_g = 343 \\times \\sqrt{0{,}093} = 343 \\times 0{,}305 \\approx 105\\,\\mathrm{m/s}$. La vitesse de phase vaut $c/0{,}305 \\approx 1125\\,\\mathrm{m/s}$, plus grande que $c$. On vérifie $c_\\varphi\\,c_g = c^2$. Image utile : une onde plane oblique qui rebondit sur les parois, avec un angle qui se ferme près de la coupure."
+    },
+    {
+     "reponse": 323.38,
+     "enonce": "Dans un conduit rigide rempli d'air ($c = 343\\,\\mathrm{m/s}$), un mode non plan se propage à une fréquence égale à $3$ fois sa fréquence de coupure.",
+     "explication": "L'énergie se propage à la vitesse de groupe. Ici $f_c/f = 0{,}333$, donc $c_g = 343 \\times \\sqrt{0{,}889} = 343 \\times 0{,}943 \\approx 323\\,\\mathrm{m/s}$. La vitesse de phase vaut $c/0{,}943 \\approx 364\\,\\mathrm{m/s}$, plus grande que $c$. On vérifie $c_\\varphi\\,c_g = c^2$. Image utile : une onde plane oblique qui rebondit sur les parois, avec un angle qui se ferme près de la coupure."
+    }
+   ]
   },
   {
    "schema_version": 0,
@@ -1573,19 +1867,51 @@
     "matrice de transfert",
     "silencieux"
    ],
-   "reponse": 13.17,
+   "reponse": 13.171,
    "unite": "\\mathrm{dB}",
    "tolerance": 0.01,
    "xp": 15,
    "fichier": "cards/acoustique/aco-guide-004.md",
-   "hash": "1242f72501",
+   "hash": "6319733728",
    "chapitre": "Guides d'ondes et conduits",
    "enonce": "Un silencieux simple est une chambre d'expansion de $0{,}5\\,\\mathrm{m}$ de long. Son diamètre est 3 fois celui du tuyau d'entrée et de sortie. On reste en onde plane. On néglige l'écoulement et les pertes.",
    "question": "Quelle est la perte en transmission maximale de ce silencieux ?",
    "formule": "$$TL = 10\\log_{10}(1 + X)$$\n\n$$X = \\tfrac14\\big(m - \\tfrac1m\\big)^2\\sin^2 kL$$",
    "explication": "Le rapport des sections vaut $m = 3^2 = 9$. Le maximum a lieu quand $\\sin^2 kL = 1$. On obtient $TL = 10\\log_{10}(1 + 0{,}25 \\times 8{,}89^2) = 10\\log_{10}(20{,}75) \\approx 13{,}2\\,\\mathrm{dB}$. Le premier maximum est à $f = c/4L \\approx 172\\,\\mathrm{Hz}$. La perte est nulle quand $kL = n\\pi$, par exemple à $343\\,\\mathrm{Hz}$.",
    "pratique": "Pour gagner plus, on augmente $m$ ou on met plusieurs chambres. Les creux à $kL = n\\pi$ se comblent avec des tubes prolongés dans la chambre. Au-dessus de la coupure de la chambre, la formule n'est plus valide.",
-   "reference": "Munjal, *Acoustics of Ducts and Mufflers*, 2e éd."
+   "reference": "Munjal, *Acoustics of Ducts and Mufflers*, 2e éd.",
+   "variantes": [
+    {
+     "reponse": 13.171,
+     "enonce": "Un silencieux simple est une chambre d'expansion de $0{,}5\\,\\mathrm{m}$ de long. Son diamètre est 3 fois celui du tuyau d'entrée et de sortie. On reste en onde plane. On néglige l'écoulement et les pertes.",
+     "explication": "Le rapport des sections vaut $m = 3^2 = 9$. Le maximum a lieu quand $\\sin^2 kL = 1$. On obtient $TL = 10\\log_{10}(1 + 0{,}25 \\times 8{,}89^2) = 10\\log_{10}(20{,}75) \\approx 13{,}2\\,\\mathrm{dB}$. Le premier maximum est à $f = c/4L \\approx 172\\,\\mathrm{Hz}$. La perte est nulle quand $kL = n\\pi$, par exemple à $343\\,\\mathrm{Hz}$."
+    },
+    {
+     "reponse": 6.5472,
+     "enonce": "Un silencieux simple est une chambre d'expansion de $0{,}3\\,\\mathrm{m}$ de long. Son diamètre est 2 fois celui du tuyau d'entrée et de sortie. On reste en onde plane. On néglige l'écoulement et les pertes.",
+     "explication": "Le rapport des sections vaut $m = 2^2 = 4$. Le maximum a lieu quand $\\sin^2 kL = 1$. On obtient $TL = 10\\log_{10}(1 + 0{,}25 \\times 3{,}75^2) = 10\\log_{10}(4{,}516) \\approx 6{,}5\\,\\mathrm{dB}$. Le premier maximum est à $f = c/4L \\approx 286\\,\\mathrm{Hz}$. La perte est nulle quand $kL = n\\pi$, par exemple à $572\\,\\mathrm{Hz}$."
+    },
+    {
+     "reponse": 18.096,
+     "enonce": "Un silencieux simple est une chambre d'expansion de $0{,}8\\,\\mathrm{m}$ de long. Son diamètre est 4 fois celui du tuyau d'entrée et de sortie. On reste en onde plane. On néglige l'écoulement et les pertes.",
+     "explication": "Le rapport des sections vaut $m = 4^2 = 16$. Le maximum a lieu quand $\\sin^2 kL = 1$. On obtient $TL = 10\\log_{10}(1 + 0{,}25 \\times 15{,}9^2) = 10\\log_{10}(64{,}5) \\approx 18{,}1\\,\\mathrm{dB}$. Le premier maximum est à $f = c/4L \\approx 107\\,\\mathrm{Hz}$. La perte est nulle quand $kL = n\\pi$, par exemple à $214\\,\\mathrm{Hz}$."
+    },
+    {
+     "reponse": 10.117,
+     "enonce": "Un silencieux simple est une chambre d'expansion de $0{,}4\\,\\mathrm{m}$ de long. Son diamètre est 2,5 fois celui du tuyau d'entrée et de sortie. On reste en onde plane. On néglige l'écoulement et les pertes.",
+     "explication": "Le rapport des sections vaut $m = 2{,}5^2 = 6{,}25$. Le maximum a lieu quand $\\sin^2 kL = 1$. On obtient $TL = 10\\log_{10}(1 + 0{,}25 \\times 6{,}09^2) = 10\\log_{10}(10{,}27) \\approx 10{,}1\\,\\mathrm{dB}$. Le premier maximum est à $f = c/4L \\approx 214\\,\\mathrm{Hz}$. La perte est nulle quand $kL = n\\pi$, par exemple à $429\\,\\mathrm{Hz}$."
+    },
+    {
+     "reponse": 15.8,
+     "enonce": "Un silencieux simple est une chambre d'expansion de $0{,}6\\,\\mathrm{m}$ de long. Son diamètre est 3,5 fois celui du tuyau d'entrée et de sortie. On reste en onde plane. On néglige l'écoulement et les pertes.",
+     "explication": "Le rapport des sections vaut $m = 3{,}5^2 = 12{,}25$. Le maximum a lieu quand $\\sin^2 kL = 1$. On obtient $TL = 10\\log_{10}(1 + 0{,}25 \\times 12{,}2^2) = 10\\log_{10}(38{,}02) \\approx 15{,}8\\,\\mathrm{dB}$. Le premier maximum est à $f = c/4L \\approx 143\\,\\mathrm{Hz}$. La perte est nulle quand $kL = n\\pi$, par exemple à $286\\,\\mathrm{Hz}$."
+    },
+    {
+     "reponse": 21.952,
+     "enonce": "Un silencieux simple est une chambre d'expansion de $1\\,\\mathrm{m}$ de long. Son diamètre est 5 fois celui du tuyau d'entrée et de sortie. On reste en onde plane. On néglige l'écoulement et les pertes.",
+     "explication": "Le rapport des sections vaut $m = 5^2 = 25$. Le maximum a lieu quand $\\sin^2 kL = 1$. On obtient $TL = 10\\log_{10}(1 + 0{,}25 \\times 25^2) = 10\\log_{10}(156{,}8) \\approx 22\\,\\mathrm{dB}$. Le premier maximum est à $f = c/4L \\approx 86\\,\\mathrm{Hz}$. La perte est nulle quand $kL = n\\pi$, par exemple à $172\\,\\mathrm{Hz}$."
+    }
+   ]
   },
   {
    "schema_version": 0,
@@ -1603,19 +1929,51 @@
     "vitesse particulaire",
     "impédance caractéristique"
    ],
-   "reponse": 2.42,
+   "reponse": 2.4201,
    "unite": "\\mathrm{mm/s}",
    "tolerance": 0.02,
    "xp": 10,
    "fichier": "cards/acoustique/aco-imp-001.md",
-   "hash": "19e7336fa5",
+   "hash": "a2302748c5",
    "chapitre": "Ondes planes et impédance",
    "enonce": "Une onde plane progressive a une pression efficace de $1\\,\\mathrm{Pa}$ (94 dB) dans l'air à 20 °C : $\\rho = 1{,}204\\,\\mathrm{kg/m^3}$, $c = 343{,}2\\,\\mathrm{m/s}$.",
    "question": "Calculer la vitesse particulaire efficace.",
    "formule": "$$u = \\frac{p}{\\rho c}$$",
-   "explication": "$\\rho c = 413\\,\\mathrm{Pa{\\cdot}s/m}$. $u = 1/413 = 2{,}42\\cdot10^{-3}\\,\\mathrm{m/s}$.\n\nÀ 1 kHz, le déplacement vaut $u/\\omega = 0{,}39\\,\\mathrm{\\mu m}$. Même un son fort déplace très peu l'air.",
+   "explication": "$\\rho c = 413\\,\\mathrm{Pa{\\cdot}s/m}$. $u = 1/413 = 2{,}42\\,\\mathrm{mm/s}$.\n\nÀ 1 kHz, le déplacement vaut $u/\\omega = 0{,}385\\,\\mathrm{\\mu m}$. Même un son fort déplace très peu l'air.",
    "pratique": "Pour la même pression dans l'eau, la vitesse est 3600 fois plus faible : les hydrophones mesurent la pression, pas la vitesse.",
-   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd., chap. 5."
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd., chap. 5.",
+   "variantes": [
+    {
+     "reponse": 2.4201,
+     "enonce": "Une onde plane progressive a une pression efficace de $1\\,\\mathrm{Pa}$ (94 dB) dans l'air à 20 °C : $\\rho = 1{,}204\\,\\mathrm{kg/m^3}$, $c = 343{,}2\\,\\mathrm{m/s}$.",
+     "explication": "$\\rho c = 413\\,\\mathrm{Pa{\\cdot}s/m}$. $u = 1/413 = 2{,}42\\,\\mathrm{mm/s}$.\n\nÀ 1 kHz, le déplacement vaut $u/\\omega = 0{,}385\\,\\mathrm{\\mu m}$. Même un son fort déplace très peu l'air."
+    },
+    {
+     "reponse": 4.8401,
+     "enonce": "Une onde plane progressive a une pression efficace de $2\\,\\mathrm{Pa}$ (100 dB) dans l'air à 20 °C : $\\rho = 1{,}204\\,\\mathrm{kg/m^3}$, $c = 343{,}2\\,\\mathrm{m/s}$.",
+     "explication": "$\\rho c = 413\\,\\mathrm{Pa{\\cdot}s/m}$. $u = 2/413 = 4{,}84\\,\\mathrm{mm/s}$.\n\nÀ 1 kHz, le déplacement vaut $u/\\omega = 0{,}77\\,\\mathrm{\\mu m}$. Même un son fort déplace très peu l'air."
+    },
+    {
+     "reponse": 1.21,
+     "enonce": "Une onde plane progressive a une pression efficace de $0{,}5\\,\\mathrm{Pa}$ (88 dB) dans l'air à 20 °C : $\\rho = 1{,}204\\,\\mathrm{kg/m^3}$, $c = 343{,}2\\,\\mathrm{m/s}$.",
+     "explication": "$\\rho c = 413\\,\\mathrm{Pa{\\cdot}s/m}$. $u = 0{,}5/413 = 1{,}21\\,\\mathrm{mm/s}$.\n\nÀ 1 kHz, le déplacement vaut $u/\\omega = 0{,}193\\,\\mathrm{\\mu m}$. Même un son fort déplace très peu l'air."
+    },
+    {
+     "reponse": 0.48401,
+     "enonce": "Une onde plane progressive a une pression efficace de $0{,}2\\,\\mathrm{Pa}$ (80 dB) dans l'air à 20 °C : $\\rho = 1{,}204\\,\\mathrm{kg/m^3}$, $c = 343{,}2\\,\\mathrm{m/s}$.",
+     "explication": "$\\rho c = 413\\,\\mathrm{Pa{\\cdot}s/m}$. $u = 0{,}2/413 = 0{,}484\\,\\mathrm{mm/s}$.\n\nÀ 1 kHz, le déplacement vaut $u/\\omega = 0{,}077\\,\\mathrm{\\mu m}$. Même un son fort déplace très peu l'air."
+    },
+    {
+     "reponse": 12.1,
+     "enonce": "Une onde plane progressive a une pression efficace de $5\\,\\mathrm{Pa}$ (108 dB) dans l'air à 20 °C : $\\rho = 1{,}204\\,\\mathrm{kg/m^3}$, $c = 343{,}2\\,\\mathrm{m/s}$.",
+     "explication": "$\\rho c = 413\\,\\mathrm{Pa{\\cdot}s/m}$. $u = 5/413 = 12{,}1\\,\\mathrm{mm/s}$.\n\nÀ 1 kHz, le déplacement vaut $u/\\omega = 1{,}93\\,\\mathrm{\\mu m}$. Même un son fort déplace très peu l'air."
+    },
+    {
+     "reponse": 0.121,
+     "enonce": "Une onde plane progressive a une pression efficace de $0{,}05\\,\\mathrm{Pa}$ (68 dB) dans l'air à 20 °C : $\\rho = 1{,}204\\,\\mathrm{kg/m^3}$, $c = 343{,}2\\,\\mathrm{m/s}$.",
+     "explication": "$\\rho c = 413\\,\\mathrm{Pa{\\cdot}s/m}$. $u = 0{,}05/413 = 0{,}121\\,\\mathrm{mm/s}$.\n\nÀ 1 kHz, le déplacement vaut $u/\\omega = 0{,}0193\\,\\mathrm{\\mu m}$. Même un son fort déplace très peu l'air."
+    }
+   ]
   },
   {
    "schema_version": 0,
@@ -1633,19 +1991,51 @@
     "intensité",
     "onde plane"
    ],
-   "reponse": 9.68,
+   "reponse": 9.6852,
    "unite": "\\mathrm{mW/m^2}",
    "tolerance": 0.02,
    "xp": 10,
    "fichier": "cards/acoustique/aco-imp-002.md",
-   "hash": "ca7ac753cc",
+   "hash": "3eb8df1e23",
    "chapitre": "Ondes planes et impédance",
    "enonce": "Une onde plane progressive a un niveau de pression de $100\\,\\mathrm{dB}$ re 20 µPa, dans l'air ($\\rho c = 413\\,\\mathrm{Pa{\\cdot}s/m}$).",
    "question": "Calculer son intensité.",
    "formule": "$$p_\\mathrm{eff} = p_\\mathrm{ref}\\,10^{L_p/20}, \\qquad I = \\frac{p_\\mathrm{eff}^2}{\\rho c}$$",
-   "explication": "$p_\\mathrm{eff} = 20\\cdot10^{-6} \\times 10^{5} = 2\\,\\mathrm{Pa}$. $I = 4/413 = 9{,}68\\cdot10^{-3}\\,\\mathrm{W/m^2}$.\n\nSon niveau d'intensité vaut $L_I = 99{,}9\\,\\mathrm{dB}$ : dans l'air, $L_I \\approx L_p$ car $\\rho c \\approx 400$.",
+   "explication": "$p_\\mathrm{eff} = 20\\cdot10^{-6} \\times 10^{L_p/20} = 2\\,\\mathrm{Pa}$. $I = p_\\mathrm{eff}^2/413 = 9{,}69\\,\\mathrm{mW/m^2}$.\n\nSon niveau d'intensité vaut $L_I = 99{,}9\\,\\mathrm{dB}$ : dans l'air, $L_I \\approx L_p$ car $\\rho c \\approx 400$.",
    "pratique": "Cette égalité ne vaut que pour une onde plane progressive. En champ proche ou dans une onde stationnaire, $L_I$ et $L_p$ diffèrent. C'est la base de la mesure d'intensimétrie.",
-   "reference": "Fahy, *Sound Intensity*, 2e éd., chap. 2."
+   "reference": "Fahy, *Sound Intensity*, 2e éd., chap. 2.",
+   "variantes": [
+    {
+     "reponse": 9.6852,
+     "enonce": "Une onde plane progressive a un niveau de pression de $100\\,\\mathrm{dB}$ re 20 µPa, dans l'air ($\\rho c = 413\\,\\mathrm{Pa{\\cdot}s/m}$).",
+     "explication": "$p_\\mathrm{eff} = 20\\cdot10^{-6} \\times 10^{L_p/20} = 2\\,\\mathrm{Pa}$. $I = p_\\mathrm{eff}^2/413 = 9{,}69\\,\\mathrm{mW/m^2}$.\n\nSon niveau d'intensité vaut $L_I = 99{,}9\\,\\mathrm{dB}$ : dans l'air, $L_I \\approx L_p$ car $\\rho c \\approx 400$."
+    },
+    {
+     "reponse": 2.4328,
+     "enonce": "Une onde plane progressive a un niveau de pression de $94\\,\\mathrm{dB}$ re 20 µPa, dans l'air ($\\rho c = 413\\,\\mathrm{Pa{\\cdot}s/m}$).",
+     "explication": "$p_\\mathrm{eff} = 20\\cdot10^{-6} \\times 10^{L_p/20} = 1\\,\\mathrm{Pa}$. $I = p_\\mathrm{eff}^2/413 = 2{,}43\\,\\mathrm{mW/m^2}$.\n\nSon niveau d'intensité vaut $L_I = 93{,}9\\,\\mathrm{dB}$ : dans l'air, $L_I \\approx L_p$ car $\\rho c \\approx 400$."
+    },
+    {
+     "reponse": 96.852,
+     "enonce": "Une onde plane progressive a un niveau de pression de $110\\,\\mathrm{dB}$ re 20 µPa, dans l'air ($\\rho c = 413\\,\\mathrm{Pa{\\cdot}s/m}$).",
+     "explication": "$p_\\mathrm{eff} = 20\\cdot10^{-6} \\times 10^{L_p/20} = 6{,}32\\,\\mathrm{Pa}$. $I = p_\\mathrm{eff}^2/413 = 96{,}9\\,\\mathrm{mW/m^2}$.\n\nSon niveau d'intensité vaut $L_I = 109{,}9\\,\\mathrm{dB}$ : dans l'air, $L_I \\approx L_p$ car $\\rho c \\approx 400$."
+    },
+    {
+     "reponse": 0.096852,
+     "enonce": "Une onde plane progressive a un niveau de pression de $80\\,\\mathrm{dB}$ re 20 µPa, dans l'air ($\\rho c = 413\\,\\mathrm{Pa{\\cdot}s/m}$).",
+     "explication": "$p_\\mathrm{eff} = 20\\cdot10^{-6} \\times 10^{L_p/20} = 0{,}2\\,\\mathrm{Pa}$. $I = p_\\mathrm{eff}^2/413 = 0{,}0969\\,\\mathrm{mW/m^2}$.\n\nSon niveau d'intensité vaut $L_I = 79{,}9\\,\\mathrm{dB}$ : dans l'air, $L_I \\approx L_p$ car $\\rho c \\approx 400$."
+    },
+    {
+     "reponse": 968.52,
+     "enonce": "Une onde plane progressive a un niveau de pression de $120\\,\\mathrm{dB}$ re 20 µPa, dans l'air ($\\rho c = 413\\,\\mathrm{Pa{\\cdot}s/m}$).",
+     "explication": "$p_\\mathrm{eff} = 20\\cdot10^{-6} \\times 10^{L_p/20} = 20\\,\\mathrm{Pa}$. $I = p_\\mathrm{eff}^2/413 = 969\\,\\mathrm{mW/m^2}$.\n\nSon niveau d'intensité vaut $L_I = 119{,}9\\,\\mathrm{dB}$ : dans l'air, $L_I \\approx L_p$ car $\\rho c \\approx 400$."
+    },
+    {
+     "reponse": 0.024328,
+     "enonce": "Une onde plane progressive a un niveau de pression de $74\\,\\mathrm{dB}$ re 20 µPa, dans l'air ($\\rho c = 413\\,\\mathrm{Pa{\\cdot}s/m}$).",
+     "explication": "$p_\\mathrm{eff} = 20\\cdot10^{-6} \\times 10^{L_p/20} = 0{,}1\\,\\mathrm{Pa}$. $I = p_\\mathrm{eff}^2/413 = 0{,}0243\\,\\mathrm{mW/m^2}$.\n\nSon niveau d'intensité vaut $L_I = 73{,}9\\,\\mathrm{dB}$ : dans l'air, $L_I \\approx L_p$ car $\\rho c \\approx 400$."
+    }
+   ]
   },
   {
    "schema_version": 0,
@@ -1788,19 +2178,51 @@
     "matériau poreux",
     "épaisseur"
    ],
-   "reponse": 1715,
+   "reponse": 1715.0,
    "unite": "\\mathrm{Hz}",
    "tolerance": 0.02,
    "xp": 10,
    "fichier": "cards/acoustique/aco-mat-001.md",
-   "hash": "6eb388a3ae",
+   "hash": "8d9140b468",
    "chapitre": "Matériaux et traitements acoustiques",
    "enonce": "Un panneau de laine minérale de $5\\,\\mathrm{cm}$ est collé contre un mur rigide. Air : $c = 343\\,\\mathrm{m/s}$.",
    "question": "Au-dessus de quelle fréquence la règle du quart d'onde prévoit-elle une bonne absorption ?",
    "formule": "$$f = \\frac{c}{4e}$$",
    "explication": "Contre un mur rigide, la vitesse particulaire est nulle. Elle est maximale à $\\lambda/4$ du mur.\n\nLe poreux dissipe par frottement : il n'agit que là où l'air bouge. Il faut $e \\ge \\lambda/4$.\n\n$f = 343/(4 \\times 0{,}05) = 1715\\,\\mathrm{Hz}$.",
-   "pratique": "Décoller le même panneau de $5\\,\\mathrm{cm}$ du mur place la laine là où la vitesse est plus forte. On gagne en basse fréquence sans ajouter de matière.",
-   "reference": "Cox, D'Antonio, *Acoustic Absorbers and Diffusers*, 3e éd."
+   "pratique": "Décoller le même panneau de quelques centimètres du mur place la laine là où la vitesse est plus forte. On gagne en basse fréquence sans ajouter de matière.",
+   "reference": "Cox, D'Antonio, *Acoustic Absorbers and Diffusers*, 3e éd.",
+   "variantes": [
+    {
+     "reponse": 1715.0,
+     "enonce": "Un panneau de laine minérale de $5\\,\\mathrm{cm}$ est collé contre un mur rigide. Air : $c = 343\\,\\mathrm{m/s}$.",
+     "explication": "Contre un mur rigide, la vitesse particulaire est nulle. Elle est maximale à $\\lambda/4$ du mur.\n\nLe poreux dissipe par frottement : il n'agit que là où l'air bouge. Il faut $e \\ge \\lambda/4$.\n\n$f = 343/(4 \\times 0{,}05) = 1715\\,\\mathrm{Hz}$."
+    },
+    {
+     "reponse": 857.5,
+     "enonce": "Un panneau de laine minérale de $10\\,\\mathrm{cm}$ est collé contre un mur rigide. Air : $c = 343\\,\\mathrm{m/s}$.",
+     "explication": "Contre un mur rigide, la vitesse particulaire est nulle. Elle est maximale à $\\lambda/4$ du mur.\n\nLe poreux dissipe par frottement : il n'agit que là où l'air bouge. Il faut $e \\ge \\lambda/4$.\n\n$f = 343/(4 \\times 0{,}1) = 858\\,\\mathrm{Hz}$."
+    },
+    {
+     "reponse": 2858.3,
+     "enonce": "Un panneau de laine minérale de $3\\,\\mathrm{cm}$ est collé contre un mur rigide. Air : $c = 343\\,\\mathrm{m/s}$.",
+     "explication": "Contre un mur rigide, la vitesse particulaire est nulle. Elle est maximale à $\\lambda/4$ du mur.\n\nLe poreux dissipe par frottement : il n'agit que là où l'air bouge. Il faut $e \\ge \\lambda/4$.\n\n$f = 343/(4 \\times 0{,}03) = 2858\\,\\mathrm{Hz}$."
+    },
+    {
+     "reponse": 1071.9,
+     "enonce": "Un panneau de laine minérale de $8\\,\\mathrm{cm}$ est collé contre un mur rigide. Air : $c = 343\\,\\mathrm{m/s}$.",
+     "explication": "Contre un mur rigide, la vitesse particulaire est nulle. Elle est maximale à $\\lambda/4$ du mur.\n\nLe poreux dissipe par frottement : il n'agit que là où l'air bouge. Il faut $e \\ge \\lambda/4$.\n\n$f = 343/(4 \\times 0{,}08) = 1072\\,\\mathrm{Hz}$."
+    },
+    {
+     "reponse": 571.67,
+     "enonce": "Un panneau de laine minérale de $15\\,\\mathrm{cm}$ est collé contre un mur rigide. Air : $c = 343\\,\\mathrm{m/s}$.",
+     "explication": "Contre un mur rigide, la vitesse particulaire est nulle. Elle est maximale à $\\lambda/4$ du mur.\n\nLe poreux dissipe par frottement : il n'agit que là où l'air bouge. Il faut $e \\ge \\lambda/4$.\n\n$f = 343/(4 \\times 0{,}15) = 572\\,\\mathrm{Hz}$."
+    },
+    {
+     "reponse": 4287.5,
+     "enonce": "Un panneau de laine minérale de $2\\,\\mathrm{cm}$ est collé contre un mur rigide. Air : $c = 343\\,\\mathrm{m/s}$.",
+     "explication": "Contre un mur rigide, la vitesse particulaire est nulle. Elle est maximale à $\\lambda/4$ du mur.\n\nLe poreux dissipe par frottement : il n'agit que là où l'air bouge. Il faut $e \\ge \\lambda/4$.\n\n$f = 343/(4 \\times 0{,}02) = 4288\\,\\mathrm{Hz}$."
+    }
+   ]
   },
   {
    "schema_version": 0,
@@ -1865,19 +2287,51 @@
     "résonance",
     "lame d'air"
    ],
-   "reponse": 84.71,
+   "reponse": 84.712,
    "unite": "\\mathrm{Hz}",
    "tolerance": 0.02,
    "xp": 15,
    "fichier": "cards/acoustique/aco-mat-003.md",
-   "hash": "614395d4a5",
+   "hash": "6d89b8c29b",
    "chapitre": "Matériaux et traitements acoustiques",
    "enonce": "Un panneau souple de masse surfacique $m = 5\\,\\mathrm{kg/m^2}$ est monté devant une lame d'air de $d = 10\\,\\mathrm{cm}$. On néglige la raideur propre du panneau. Air : $\\rho = 1{,}204\\,\\mathrm{kg/m^3}$, $c = 343\\,\\mathrm{m/s}$.",
    "question": "À quelle fréquence ce panneau absorbe-t-il le mieux ?",
    "formule": "$$f_0 = \\frac{1}{2\\pi}\\sqrt{\\frac{\\rho c^2}{m\\,d}}$$",
-   "explication": "La lame d'air agit comme un ressort de raideur surfacique $\\rho c^2/d$. Le panneau est la masse.\n\n$\\rho c^2/(m d) = 141\\,650/0{,}5 = 283\\,300\\,\\mathrm{s^{-2}}$. Racine : $532\\,\\mathrm{rad/s}$. Donc $f_0 = 84{,}7\\,\\mathrm{Hz}$.\n\nLa formule pratique $60/\\sqrt{m d}$ donne $84{,}9\\,\\mathrm{Hz}$.",
+   "explication": "La lame d'air agit comme un ressort de raideur surfacique $\\rho c^2/d$. Le panneau est la masse.\n\n$\\rho c^2/(m d) = 141\\,650/0{,}5 = 283300\\,\\mathrm{s^{-2}}$. Racine : $532\\,\\mathrm{rad/s}$. Donc $f_0 = 84{,}7\\,\\mathrm{Hz}$.\n\nLa formule pratique $60/\\sqrt{m d}$ donne $84{,}9\\,\\mathrm{Hz}$.",
    "pratique": "Ces panneaux traitent les modes graves d'une petite salle, là où les poreux minces sont inefficaces.",
-   "reference": "Cox, D'Antonio, *Acoustic Absorbers and Diffusers*, 3e éd."
+   "reference": "Cox, D'Antonio, *Acoustic Absorbers and Diffusers*, 3e éd.",
+   "variantes": [
+    {
+     "reponse": 84.712,
+     "enonce": "Un panneau souple de masse surfacique $m = 5\\,\\mathrm{kg/m^2}$ est monté devant une lame d'air de $d = 10\\,\\mathrm{cm}$. On néglige la raideur propre du panneau. Air : $\\rho = 1{,}204\\,\\mathrm{kg/m^3}$, $c = 343\\,\\mathrm{m/s}$.",
+     "explication": "La lame d'air agit comme un ressort de raideur surfacique $\\rho c^2/d$. Le panneau est la masse.\n\n$\\rho c^2/(m d) = 141\\,650/0{,}5 = 283300\\,\\mathrm{s^{-2}}$. Racine : $532\\,\\mathrm{rad/s}$. Donc $f_0 = 84{,}7\\,\\mathrm{Hz}$.\n\nLa formule pratique $60/\\sqrt{m d}$ donne $84{,}9\\,\\mathrm{Hz}$."
+    },
+    {
+     "reponse": 94.71,
+     "enonce": "Un panneau souple de masse surfacique $m = 10\\,\\mathrm{kg/m^2}$ est monté devant une lame d'air de $d = 4\\,\\mathrm{cm}$. On néglige la raideur propre du panneau. Air : $\\rho = 1{,}204\\,\\mathrm{kg/m^3}$, $c = 343\\,\\mathrm{m/s}$.",
+     "explication": "La lame d'air agit comme un ressort de raideur surfacique $\\rho c^2/d$. Le panneau est la masse.\n\n$\\rho c^2/(m d) = 141\\,650/0{,}4 = 354100\\,\\mathrm{s^{-2}}$. Racine : $595\\,\\mathrm{rad/s}$. Donc $f_0 = 94{,}7\\,\\mathrm{Hz}$.\n\nLa formule pratique $60/\\sqrt{m d}$ donne $94{,}9\\,\\mathrm{Hz}$."
+    },
+    {
+     "reponse": 77.331,
+     "enonce": "Un panneau souple de masse surfacique $m = 3\\,\\mathrm{kg/m^2}$ est monté devant une lame d'air de $d = 20\\,\\mathrm{cm}$. On néglige la raideur propre du panneau. Air : $\\rho = 1{,}204\\,\\mathrm{kg/m^3}$, $c = 343\\,\\mathrm{m/s}$.",
+     "explication": "La lame d'air agit comme un ressort de raideur surfacique $\\rho c^2/d$. Le panneau est la masse.\n\n$\\rho c^2/(m d) = 141\\,650/0{,}6 = 236100\\,\\mathrm{s^{-2}}$. Racine : $486\\,\\mathrm{rad/s}$. Donc $f_0 = 77{,}3\\,\\mathrm{Hz}$.\n\nLa formule pratique $60/\\sqrt{m d}$ donne $77{,}5\\,\\mathrm{Hz}$."
+    },
+    {
+     "reponse": 54.681,
+     "enonce": "Un panneau souple de masse surfacique $m = 8\\,\\mathrm{kg/m^2}$ est monté devant une lame d'air de $d = 15\\,\\mathrm{cm}$. On néglige la raideur propre du panneau. Air : $\\rho = 1{,}204\\,\\mathrm{kg/m^3}$, $c = 343\\,\\mathrm{m/s}$.",
+     "explication": "La lame d'air agit comme un ressort de raideur surfacique $\\rho c^2/d$. Le panneau est la masse.\n\n$\\rho c^2/(m d) = 141\\,650/1{,}2 = 118000\\,\\mathrm{s^{-2}}$. Racine : $344\\,\\mathrm{rad/s}$. Donc $f_0 = 54{,}7\\,\\mathrm{Hz}$.\n\nLa formule pratique $60/\\sqrt{m d}$ donne $54{,}8\\,\\mathrm{Hz}$."
+    },
+    {
+     "reponse": 89.294,
+     "enonce": "Un panneau souple de masse surfacique $m = 15\\,\\mathrm{kg/m^2}$ est monté devant une lame d'air de $d = 3\\,\\mathrm{cm}$. On néglige la raideur propre du panneau. Air : $\\rho = 1{,}204\\,\\mathrm{kg/m^3}$, $c = 343\\,\\mathrm{m/s}$.",
+     "explication": "La lame d'air agit comme un ressort de raideur surfacique $\\rho c^2/d$. Le panneau est la masse.\n\n$\\rho c^2/(m d) = 141\\,650/0{,}45 = 314800\\,\\mathrm{s^{-2}}$. Racine : $561\\,\\mathrm{rad/s}$. Donc $f_0 = 89{,}3\\,\\mathrm{Hz}$.\n\nLa formule pratique $60/\\sqrt{m d}$ donne $89{,}4\\,\\mathrm{Hz}$."
+    },
+    {
+     "reponse": 133.94,
+     "enonce": "Un panneau souple de masse surfacique $m = 2\\,\\mathrm{kg/m^2}$ est monté devant une lame d'air de $d = 10\\,\\mathrm{cm}$. On néglige la raideur propre du panneau. Air : $\\rho = 1{,}204\\,\\mathrm{kg/m^3}$, $c = 343\\,\\mathrm{m/s}$.",
+     "explication": "La lame d'air agit comme un ressort de raideur surfacique $\\rho c^2/d$. Le panneau est la masse.\n\n$\\rho c^2/(m d) = 141\\,650/0{,}2 = 708200\\,\\mathrm{s^{-2}}$. Racine : $842\\,\\mathrm{rad/s}$. Donc $f_0 = 133{,}9\\,\\mathrm{Hz}$.\n\nLa formule pratique $60/\\sqrt{m d}$ donne $134{,}2\\,\\mathrm{Hz}$."
+    }
+   ]
   },
   {
    "schema_version": 0,
@@ -2038,14 +2492,52 @@
    "tolerance": 0.02,
    "xp": 10,
    "fichier": "cards/acoustique/aco-mes-002.md",
-   "hash": "b77fd5c002",
+   "hash": "c11eed38d4",
    "chapitre": "Mesures acoustiques",
    "enonce": "Un microphone a une sensibilité de $50\\,\\mathrm{mV/Pa}$. Son préamplificateur a un gain unitaire. On lit une tension efficace de $0{,}2\\,\\mathrm{V}$.",
    "question": "Quel est le niveau de pression acoustique, en dB re 20 µPa ?",
    "formule": "$$L_p = 20\\log_{10}\\frac{V/S}{p_0}$$",
-   "explication": "$p = 0{,}2/0{,}05 = 4\\,\\mathrm{Pa}$.\n\n$L_p = 20\\log_{10}(4/20\\cdot10^{-6}) = 106{,}0\\,\\mathrm{dB}$.\n\nRepère : $1\\,\\mathrm{Pa}$ donne $94\\,\\mathrm{dB}$. $4\\,\\mathrm{Pa}$ ajoute $20\\log_{10}4 = 12\\,\\mathrm{dB}$.",
+   "explication": "$p = 0{,}2/0{,}05 = 4\\,\\mathrm{Pa}$.\n\n$L_p = 20\\log_{10}(4/20\\cdot10^{-6}) = 106\\,\\mathrm{dB}$.\n\nRepère : $1\\,\\mathrm{Pa}$ donne $94\\,\\mathrm{dB}$. $4\\,\\mathrm{Pa}$ ajoute $20\\log_{10}4 = 12\\,\\mathrm{dB}$.",
    "pratique": "Le calibreur à 94 dB permet de vérifier directement la sensibilité : il doit donner 50 mV sur ce micro.",
-   "reference": "Brüel & Kjær, *Microphone Handbook*."
+   "reference": "Brüel & Kjær, *Microphone Handbook*.",
+   "variantes": [
+    {
+     "reponse": 106.02,
+     "enonce": "Un microphone a une sensibilité de $50\\,\\mathrm{mV/Pa}$. Son préamplificateur a un gain unitaire. On lit une tension efficace de $0{,}2\\,\\mathrm{V}$.",
+     "explication": "$p = 0{,}2/0{,}05 = 4\\,\\mathrm{Pa}$.\n\n$L_p = 20\\log_{10}(4/20\\cdot10^{-6}) = 106\\,\\mathrm{dB}$.\n\nRepère : $1\\,\\mathrm{Pa}$ donne $94\\,\\mathrm{dB}$. $4\\,\\mathrm{Pa}$ ajoute $20\\log_{10}4 = 12\\,\\mathrm{dB}$.",
+     "pratique": "Le calibreur à 94 dB permet de vérifier directement la sensibilité : il doit donner 50 mV sur ce micro."
+    },
+    {
+     "reponse": 112.04,
+     "enonce": "Un microphone a une sensibilité de $12{,}5\\,\\mathrm{mV/Pa}$. Son préamplificateur a un gain unitaire. On lit une tension efficace de $0{,}1\\,\\mathrm{V}$.",
+     "explication": "$p = 0{,}1/0{,}0125 = 8\\,\\mathrm{Pa}$.\n\n$L_p = 20\\log_{10}(8/20\\cdot10^{-6}) = 112\\,\\mathrm{dB}$.\n\nRepère : $1\\,\\mathrm{Pa}$ donne $94\\,\\mathrm{dB}$. $8\\,\\mathrm{Pa}$ ajoute $20\\log_{10}8 = 18{,}1\\,\\mathrm{dB}$.",
+     "pratique": "Le calibreur à 94 dB permet de vérifier directement la sensibilité : il doit donner 12,5 mV sur ce micro."
+    },
+    {
+     "reponse": 135.92,
+     "enonce": "Un microphone a une sensibilité de $4\\,\\mathrm{mV/Pa}$. Son préamplificateur a un gain unitaire. On lit une tension efficace de $0{,}5\\,\\mathrm{V}$.",
+     "explication": "$p = 0{,}5/0{,}004 = 125\\,\\mathrm{Pa}$.\n\n$L_p = 20\\log_{10}(125/20\\cdot10^{-6}) = 135{,}9\\,\\mathrm{dB}$.\n\nRepère : $1\\,\\mathrm{Pa}$ donne $94\\,\\mathrm{dB}$. $125\\,\\mathrm{Pa}$ ajoute $20\\log_{10}125 = 41{,}9\\,\\mathrm{dB}$.",
+     "pratique": "Le calibreur à 94 dB permet de vérifier directement la sensibilité : il doit donner 4 mV sur ce micro."
+    },
+    {
+     "reponse": 86.021,
+     "enonce": "Un microphone a une sensibilité de $50\\,\\mathrm{mV/Pa}$. Son préamplificateur a un gain unitaire. On lit une tension efficace de $0{,}02\\,\\mathrm{V}$.",
+     "explication": "$p = 0{,}02/0{,}05 = 0{,}4\\,\\mathrm{Pa}$.\n\n$L_p = 20\\log_{10}(0{,}4/20\\cdot10^{-6}) = 86\\,\\mathrm{dB}$.\n\nRepère : $1\\,\\mathrm{Pa}$ donne $94\\,\\mathrm{dB}$. $0{,}4\\,\\mathrm{Pa}$ ajoute $20\\log_{10}0{,}4 = -8\\,\\mathrm{dB}$.",
+     "pratique": "Le calibreur à 94 dB permet de vérifier directement la sensibilité : il doit donner 50 mV sur ce micro."
+    },
+    {
+     "reponse": 126.02,
+     "enonce": "Un microphone a une sensibilité de $25\\,\\mathrm{mV/Pa}$. Son préamplificateur a un gain unitaire. On lit une tension efficace de $1\\,\\mathrm{V}$.",
+     "explication": "$p = 1/0{,}025 = 40\\,\\mathrm{Pa}$.\n\n$L_p = 20\\log_{10}(40/20\\cdot10^{-6}) = 126\\,\\mathrm{dB}$.\n\nRepère : $1\\,\\mathrm{Pa}$ donne $94\\,\\mathrm{dB}$. $40\\,\\mathrm{Pa}$ ajoute $20\\log_{10}40 = 32\\,\\mathrm{dB}$.",
+     "pratique": "Le calibreur à 94 dB permet de vérifier directement la sensibilité : il doit donner 25 mV sur ce micro."
+    },
+    {
+     "reponse": 123.52,
+     "enonce": "Un microphone a une sensibilité de $10\\,\\mathrm{mV/Pa}$. Son préamplificateur a un gain unitaire. On lit une tension efficace de $0{,}3\\,\\mathrm{V}$.",
+     "explication": "$p = 0{,}3/0{,}01 = 30\\,\\mathrm{Pa}$.\n\n$L_p = 20\\log_{10}(30/20\\cdot10^{-6}) = 123{,}5\\,\\mathrm{dB}$.\n\nRepère : $1\\,\\mathrm{Pa}$ donne $94\\,\\mathrm{dB}$. $30\\,\\mathrm{Pa}$ ajoute $20\\log_{10}30 = 29{,}5\\,\\mathrm{dB}$.",
+     "pratique": "Le calibreur à 94 dB permet de vérifier directement la sensibilité : il doit donner 10 mV sur ce micro."
+    }
+   ]
   },
   {
    "schema_version": 0,
@@ -2109,19 +2601,51 @@
     "erreur de phase",
     "indice pression-intensité"
    ],
-   "reponse": 14.01,
+   "reponse": 14.012,
    "unite": "\\mathrm{dB}",
    "tolerance": 0.02,
    "xp": 20,
    "fichier": "cards/acoustique/aco-mes-004.md",
-   "hash": "4813afad1c",
+   "hash": "4ba6147f42",
    "chapitre": "Mesures acoustiques",
    "enonce": "Une sonde d'intensité p-p a un espaceur $\\Delta r = 12\\,\\mathrm{mm}$. L'erreur de phase entre ses deux voies vaut $0{,}05{}^\\circ$. On mesure à $100\\,\\mathrm{Hz}$. Air : $c = 343\\,\\mathrm{m/s}$.",
    "question": "Quel est l'indice pression-intensité résiduel $\\delta_{pI0}$ de la sonde ?",
    "formule": "$$\\delta_{pI0} = 10\\log_{10}\\frac{k\\,\\Delta r}{\\varphi_e}$$",
-   "explication": "La sonde estime le gradient de pression par la différence de phase entre les micros. Cette différence vaut $k\\Delta r$ pour une onde plane axiale.\n\n$k\\Delta r = 1{,}83 \\times 0{,}012 = 0{,}0220\\,\\mathrm{rad}$. $\\varphi_e = 8{,}73\\cdot10^{-4}\\,\\mathrm{rad}$.\n\nRapport : 25,2, soit $\\delta_{pI0} = 14{,}0\\,\\mathrm{dB}$.\n\nAvec $K = 7\\,\\mathrm{dB}$, le champ mesuré doit avoir $\\delta_{pI} < 7\\,\\mathrm{dB}$. Sinon l'erreur dépasse ±1 dB.",
+   "explication": "La sonde estime le gradient de pression par la différence de phase entre les micros. Cette différence vaut $k\\Delta r$ pour une onde plane axiale.\n\n$k\\Delta r = 1{,}83 \\times 0{,}012 = 0{,}022\\,\\mathrm{rad}$. $\\varphi_e = 8{,}73{\\cdot}10^{-4}\\,\\mathrm{rad}$.\n\nRapport : 25,2, soit $\\delta_{pI0} = 14\\,\\mathrm{dB}$.\n\nAvec $K = 7\\,\\mathrm{dB}$, le champ mesuré doit avoir $\\delta_{pI} < 7\\,\\mathrm{dB}$. Sinon l'erreur dépasse ±1 dB.",
    "pratique": "En basse fréquence, on prend un espaceur plus long (50 mm). En haute fréquence, un plus court, pour que $k\\Delta r$ reste petit.",
-   "reference": "Fahy, *Sound Intensity*, 2e éd. ; ISO 9614-1."
+   "reference": "Fahy, *Sound Intensity*, 2e éd. ; ISO 9614-1.",
+   "variantes": [
+    {
+     "reponse": 14.012,
+     "enonce": "Une sonde d'intensité p-p a un espaceur $\\Delta r = 12\\,\\mathrm{mm}$. L'erreur de phase entre ses deux voies vaut $0{,}05{}^\\circ$. On mesure à $100\\,\\mathrm{Hz}$. Air : $c = 343\\,\\mathrm{m/s}$.",
+     "explication": "La sonde estime le gradient de pression par la différence de phase entre les micros. Cette différence vaut $k\\Delta r$ pour une onde plane axiale.\n\n$k\\Delta r = 1{,}83 \\times 0{,}012 = 0{,}022\\,\\mathrm{rad}$. $\\varphi_e = 8{,}73{\\cdot}10^{-4}\\,\\mathrm{rad}$.\n\nRapport : 25,2, soit $\\delta_{pI0} = 14\\,\\mathrm{dB}$.\n\nAvec $K = 7\\,\\mathrm{dB}$, le champ mesuré doit avoir $\\delta_{pI} < 7\\,\\mathrm{dB}$. Sinon l'erreur dépasse ±1 dB."
+    },
+    {
+     "reponse": 18.203,
+     "enonce": "Une sonde d'intensité p-p a un espaceur $\\Delta r = 50\\,\\mathrm{mm}$. L'erreur de phase entre ses deux voies vaut $0{,}05{}^\\circ$. On mesure à $63\\,\\mathrm{Hz}$. Air : $c = 343\\,\\mathrm{m/s}$.",
+     "explication": "La sonde estime le gradient de pression par la différence de phase entre les micros. Cette différence vaut $k\\Delta r$ pour une onde plane axiale.\n\n$k\\Delta r = 1{,}15 \\times 0{,}05 = 0{,}0577\\,\\mathrm{rad}$. $\\varphi_e = 8{,}73{\\cdot}10^{-4}\\,\\mathrm{rad}$.\n\nRapport : 66,1, soit $\\delta_{pI0} = 18{,}2\\,\\mathrm{dB}$.\n\nAvec $K = 7\\,\\mathrm{dB}$, le champ mesuré doit avoir $\\delta_{pI} < 11{,}2\\,\\mathrm{dB}$. Sinon l'erreur dépasse ±1 dB."
+    },
+    {
+     "reponse": 23.22,
+     "enonce": "Une sonde d'intensité p-p a un espaceur $\\Delta r = 6\\,\\mathrm{mm}$. L'erreur de phase entre ses deux voies vaut $0{,}03{}^\\circ$. On mesure à $1000\\,\\mathrm{Hz}$. Air : $c = 343\\,\\mathrm{m/s}$.",
+     "explication": "La sonde estime le gradient de pression par la différence de phase entre les micros. Cette différence vaut $k\\Delta r$ pour une onde plane axiale.\n\n$k\\Delta r = 18{,}3 \\times 0{,}006 = 0{,}11\\,\\mathrm{rad}$. $\\varphi_e = 5{,}24{\\cdot}10^{-4}\\,\\mathrm{rad}$.\n\nRapport : 210, soit $\\delta_{pI0} = 23{,}2\\,\\mathrm{dB}$.\n\nAvec $K = 7\\,\\mathrm{dB}$, le champ mesuré doit avoir $\\delta_{pI} < 16{,}2\\,\\mathrm{dB}$. Sinon l'erreur dépasse ±1 dB."
+    },
+    {
+     "reponse": 14.981,
+     "enonce": "Une sonde d'intensité p-p a un espaceur $\\Delta r = 12\\,\\mathrm{mm}$. L'erreur de phase entre ses deux voies vaut $0{,}1{}^\\circ$. On mesure à $250\\,\\mathrm{Hz}$. Air : $c = 343\\,\\mathrm{m/s}$.",
+     "explication": "La sonde estime le gradient de pression par la différence de phase entre les micros. Cette différence vaut $k\\Delta r$ pour une onde plane axiale.\n\n$k\\Delta r = 4{,}58 \\times 0{,}012 = 0{,}055\\,\\mathrm{rad}$. $\\varphi_e = 1{,}75{\\cdot}10^{-3}\\,\\mathrm{rad}$.\n\nRapport : 31,5, soit $\\delta_{pI0} = 15\\,\\mathrm{dB}$.\n\nAvec $K = 7\\,\\mathrm{dB}$, le champ mesuré doit avoir $\\delta_{pI} < 8\\,\\mathrm{dB}$. Sinon l'erreur dépasse ±1 dB."
+    },
+    {
+     "reponse": 22.148,
+     "enonce": "Une sonde d'intensité p-p a un espaceur $\\Delta r = 25\\,\\mathrm{mm}$. L'erreur de phase entre ses deux voies vaut $0{,}02{}^\\circ$. On mesure à $125\\,\\mathrm{Hz}$. Air : $c = 343\\,\\mathrm{m/s}$.",
+     "explication": "La sonde estime le gradient de pression par la différence de phase entre les micros. Cette différence vaut $k\\Delta r$ pour une onde plane axiale.\n\n$k\\Delta r = 2{,}29 \\times 0{,}025 = 0{,}0572\\,\\mathrm{rad}$. $\\varphi_e = 3{,}49{\\cdot}10^{-4}\\,\\mathrm{rad}$.\n\nRapport : 164, soit $\\delta_{pI0} = 22{,}1\\,\\mathrm{dB}$.\n\nAvec $K = 7\\,\\mathrm{dB}$, le champ mesuré doit avoir $\\delta_{pI} < 15{,}1\\,\\mathrm{dB}$. Sinon l'erreur dépasse ±1 dB."
+    },
+    {
+     "reponse": 19.504,
+     "enonce": "Une sonde d'intensité p-p a un espaceur $\\Delta r = 8{,}5\\,\\mathrm{mm}$. L'erreur de phase entre ses deux voies vaut $0{,}05{}^\\circ$. On mesure à $500\\,\\mathrm{Hz}$. Air : $c = 343\\,\\mathrm{m/s}$.",
+     "explication": "La sonde estime le gradient de pression par la différence de phase entre les micros. Cette différence vaut $k\\Delta r$ pour une onde plane axiale.\n\n$k\\Delta r = 9{,}16 \\times 0{,}0085 = 0{,}0779\\,\\mathrm{rad}$. $\\varphi_e = 8{,}73{\\cdot}10^{-4}\\,\\mathrm{rad}$.\n\nRapport : 89,2, soit $\\delta_{pI0} = 19{,}5\\,\\mathrm{dB}$.\n\nAvec $K = 7\\,\\mathrm{dB}$, le champ mesuré doit avoir $\\delta_{pI} < 12{,}5\\,\\mathrm{dB}$. Sinon l'erreur dépasse ±1 dB."
+    }
+   ]
   },
   {
    "schema_version": 0,
@@ -2140,19 +2664,51 @@
     "ISO 3744",
     "surface de mesure"
    ],
-   "reponse": 89.0,
+   "reponse": 89.002,
    "unite": "\\mathrm{dB}",
    "tolerance": 0.02,
    "xp": 10,
    "fichier": "cards/acoustique/aco-mes-005.md",
-   "hash": "f801f76165",
+   "hash": "7c5f7f476b",
    "chapitre": "Mesures acoustiques",
    "enonce": "Une machine est posée sur un sol réfléchissant. On mesure la pression sur un hémisphère de rayon $r = 2\\,\\mathrm{m}$ qui l'entoure. Niveau moyen énergétique, corrigé du bruit de fond : $\\bar L_p = 75\\,\\mathrm{dB}$. Correction d'environnement nulle.",
    "question": "Quel est son niveau de puissance acoustique ?",
    "formule": "$$L_W = \\bar L_p + 10\\log_{10}\\frac{S}{S_0}$$",
-   "explication": "$S = 2\\pi r^2 = 25{,}1\\,\\mathrm{m^2}$, et $S_0 = 1\\,\\mathrm{m^2}$.\n\n$L_W = 75 + 10\\log_{10}25{,}1 = 75 + 14{,}0 = 89{,}0\\,\\mathrm{dB}$.\n\nLa moyenne de $L_p$ est énergétique : on moyenne les $10^{L_i/10}$, pas les niveaux.",
+   "explication": "$S = 2\\pi r^2 = 25{,}1\\,\\mathrm{m^2}$, et $S_0 = 1\\,\\mathrm{m^2}$.\n\n$L_W = 75 + 10\\log_{10}25{,}1 = 75 + 14 = 89\\,\\mathrm{dB}$.\n\nLa moyenne de $L_p$ est énergétique : on moyenne les $10^{L_i/10}$, pas les niveaux.",
    "pratique": "Si le bruit de fond est fort ou non stationnaire, l'ISO 9614 (intensité) est plus robuste : une source extérieure stationnaire apporte un flux net nul à travers la surface.",
-   "reference": "ISO 3744, *Détermination des niveaux de puissance acoustique — Méthode d'expertise*."
+   "reference": "ISO 3744, *Détermination des niveaux de puissance acoustique — Méthode d'expertise*.",
+   "variantes": [
+    {
+     "reponse": 89.002,
+     "enonce": "Une machine est posée sur un sol réfléchissant. On mesure la pression sur un hémisphère de rayon $r = 2\\,\\mathrm{m}$ qui l'entoure. Niveau moyen énergétique, corrigé du bruit de fond : $\\bar L_p = 75\\,\\mathrm{dB}$. Correction d'environnement nulle.",
+     "explication": "$S = 2\\pi r^2 = 25{,}1\\,\\mathrm{m^2}$, et $S_0 = 1\\,\\mathrm{m^2}$.\n\n$L_W = 75 + 10\\log_{10}25{,}1 = 75 + 14 = 89\\,\\mathrm{dB}$.\n\nLa moyenne de $L_p$ est énergétique : on moyenne les $10^{L_i/10}$, pas les niveaux."
+    },
+    {
+     "reponse": 89.982,
+     "enonce": "Une machine est posée sur un sol réfléchissant. On mesure la pression sur un hémisphère de rayon $r = 1\\,\\mathrm{m}$ qui l'entoure. Niveau moyen énergétique, corrigé du bruit de fond : $\\bar L_p = 82\\,\\mathrm{dB}$. Correction d'environnement nulle.",
+     "explication": "$S = 2\\pi r^2 = 6{,}28\\,\\mathrm{m^2}$, et $S_0 = 1\\,\\mathrm{m^2}$.\n\n$L_W = 82 + 10\\log_{10}6{,}28 = 82 + 8 = 90\\,\\mathrm{dB}$.\n\nLa moyenne de $L_p$ est énergétique : on moyenne les $10^{L_i/10}$, pas les niveaux."
+    },
+    {
+     "reponse": 85.524,
+     "enonce": "Une machine est posée sur un sol réfléchissant. On mesure la pression sur un hémisphère de rayon $r = 3\\,\\mathrm{m}$ qui l'entoure. Niveau moyen énergétique, corrigé du bruit de fond : $\\bar L_p = 68\\,\\mathrm{dB}$. Correction d'environnement nulle.",
+     "explication": "$S = 2\\pi r^2 = 56{,}5\\,\\mathrm{m^2}$, et $S_0 = 1\\,\\mathrm{m^2}$.\n\n$L_W = 68 + 10\\log_{10}56{,}5 = 68 + 17{,}5 = 85{,}5\\,\\mathrm{dB}$.\n\nLa moyenne de $L_p$ est énergétique : on moyenne les $10^{L_i/10}$, pas les niveaux."
+    },
+    {
+     "reponse": 101.5,
+     "enonce": "Une machine est posée sur un sol réfléchissant. On mesure la pression sur un hémisphère de rayon $r = 1{,}5\\,\\mathrm{m}$ qui l'entoure. Niveau moyen énergétique, corrigé du bruit de fond : $\\bar L_p = 90\\,\\mathrm{dB}$. Correction d'environnement nulle.",
+     "explication": "$S = 2\\pi r^2 = 14{,}1\\,\\mathrm{m^2}$, et $S_0 = 1\\,\\mathrm{m^2}$.\n\n$L_W = 90 + 10\\log_{10}14{,}1 = 90 + 11{,}5 = 101{,}5\\,\\mathrm{dB}$.\n\nLa moyenne de $L_p$ est énergétique : on moyenne les $10^{L_i/10}$, pas les niveaux."
+    },
+    {
+     "reponse": 80.023,
+     "enonce": "Une machine est posée sur un sol réfléchissant. On mesure la pression sur un hémisphère de rayon $r = 4\\,\\mathrm{m}$ qui l'entoure. Niveau moyen énergétique, corrigé du bruit de fond : $\\bar L_p = 60\\,\\mathrm{dB}$. Correction d'environnement nulle.",
+     "explication": "$S = 2\\pi r^2 = 101\\,\\mathrm{m^2}$, et $S_0 = 1\\,\\mathrm{m^2}$.\n\n$L_W = 60 + 10\\log_{10}101 = 60 + 20 = 80\\,\\mathrm{dB}$.\n\nLa moyenne de $L_p$ est énergétique : on moyenne les $10^{L_i/10}$, pas les niveaux."
+    },
+    {
+     "reponse": 86.941,
+     "enonce": "Une machine est posée sur un sol réfléchissant. On mesure la pression sur un hémisphère de rayon $r = 2{,}5\\,\\mathrm{m}$ qui l'entoure. Niveau moyen énergétique, corrigé du bruit de fond : $\\bar L_p = 71\\,\\mathrm{dB}$. Correction d'environnement nulle.",
+     "explication": "$S = 2\\pi r^2 = 39{,}3\\,\\mathrm{m^2}$, et $S_0 = 1\\,\\mathrm{m^2}$.\n\n$L_W = 71 + 10\\log_{10}39{,}3 = 71 + 15{,}9 = 86{,}9\\,\\mathrm{dB}$.\n\nLa moyenne de $L_p$ est énergétique : on moyenne les $10^{L_i/10}$, pas les niveaux."
+    }
+   ]
   },
   {
    "schema_version": 0,
@@ -2170,19 +2726,51 @@
     "tuyau quart d'onde",
     "correction de bout"
    ],
-   "reponse": 167.4,
+   "reponse": 167.42,
    "unite": "\\mathrm{Hz}",
    "tolerance": 0.02,
    "xp": 15,
    "fichier": "cards/acoustique/aco-mod-001.md",
-   "hash": "b3574f1485",
+   "hash": "ec0a08c552",
    "chapitre": "Tuyaux, cavités et résonateurs",
-   "enonce": "Un tube de longueur $L = 0{,}50\\,\\mathrm{m}$ et de rayon $a = 2\\,\\mathrm{cm}$ est fermé à un bout. L'autre bout est ouvert, sans baffle. Air : $c = 343\\,\\mathrm{m/s}$.",
+   "enonce": "Un tube de longueur $L = 0{,}5\\,\\mathrm{m}$ et de rayon $a = 2\\,\\mathrm{cm}$ est fermé à un bout. L'autre bout est ouvert, sans baffle. Air : $c = 343\\,\\mathrm{m/s}$.",
    "question": "Quelle est la fréquence du premier mode, avec la correction de bout ?",
    "formule": "$$L' = L + 0{,}61\\,a$$\n\n$$f_1 = \\frac{c}{4L'}$$",
-   "explication": "$L' = 0{,}50 + 0{,}61 \\times 0{,}02 = 0{,}512\\,\\mathrm{m}$. Donc $f_1 = 343/(4 \\times 0{,}512) = 167{,}4\\,\\mathrm{Hz}$.\n\nSans correction, on trouverait $171{,}5\\,\\mathrm{Hz}$ : une erreur de 2,4 %. Le bout fermé ne demande pas de correction.",
+   "explication": "$L' = 0{,}5 + 0{,}61 \\times 0{,}02 = 0{,}5122\\,\\mathrm{m}$. Donc $f_1 = 343/(4 \\times 0{,}5122) = 167{,}4\\,\\mathrm{Hz}$.\n\nSans correction, on trouverait $171{,}5\\,\\mathrm{Hz}$ : une erreur de 2,4 %. Le bout fermé ne demande pas de correction.",
    "pratique": "La correction compte surtout pour les tubes courts et larges. Un baffle à l'ouverture la porte à environ $0{,}85\\,a$.",
-   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd.",
+   "variantes": [
+    {
+     "reponse": 167.42,
+     "enonce": "Un tube de longueur $L = 0{,}5\\,\\mathrm{m}$ et de rayon $a = 2\\,\\mathrm{cm}$ est fermé à un bout. L'autre bout est ouvert, sans baffle. Air : $c = 343\\,\\mathrm{m/s}$.",
+     "explication": "$L' = 0{,}5 + 0{,}61 \\times 0{,}02 = 0{,}5122\\,\\mathrm{m}$. Donc $f_1 = 343/(4 \\times 0{,}5122) = 167{,}4\\,\\mathrm{Hz}$.\n\nSans correction, on trouverait $171{,}5\\,\\mathrm{Hz}$ : une erreur de 2,4 %. Le bout fermé ne demande pas de correction."
+    },
+    {
+     "reponse": 277.37,
+     "enonce": "Un tube de longueur $L = 0{,}3\\,\\mathrm{m}$ et de rayon $a = 1{,}5\\,\\mathrm{cm}$ est fermé à un bout. L'autre bout est ouvert, sans baffle. Air : $c = 343\\,\\mathrm{m/s}$.",
+     "explication": "$L' = 0{,}3 + 0{,}61 \\times 0{,}015 = 0{,}3091\\,\\mathrm{m}$. Donc $f_1 = 343/(4 \\times 0{,}3091) = 277{,}4\\,\\mathrm{Hz}$.\n\nSans correction, on trouverait $285{,}8\\,\\mathrm{Hz}$ : une erreur de 3 %. Le bout fermé ne demande pas de correction."
+    },
+    {
+     "reponse": 84.209,
+     "enonce": "Un tube de longueur $L = 1\\,\\mathrm{m}$ et de rayon $a = 3\\,\\mathrm{cm}$ est fermé à un bout. L'autre bout est ouvert, sans baffle. Air : $c = 343\\,\\mathrm{m/s}$.",
+     "explication": "$L' = 1 + 0{,}61 \\times 0{,}03 = 1{,}018\\,\\mathrm{m}$. Donc $f_1 = 343/(4 \\times 1{,}018) = 84{,}2\\,\\mathrm{Hz}$.\n\nSans correction, on trouverait $85{,}8\\,\\mathrm{Hz}$ : une erreur de 1,8 %. Le bout fermé ne demande pas de correction."
+    },
+    {
+     "reponse": 398.37,
+     "enonce": "Un tube de longueur $L = 0{,}2\\,\\mathrm{m}$ et de rayon $a = 2{,}5\\,\\mathrm{cm}$ est fermé à un bout. L'autre bout est ouvert, sans baffle. Air : $c = 343\\,\\mathrm{m/s}$.",
+     "explication": "$L' = 0{,}2 + 0{,}61 \\times 0{,}025 = 0{,}2152\\,\\mathrm{m}$. Donc $f_1 = 343/(4 \\times 0{,}2152) = 398{,}4\\,\\mathrm{Hz}$.\n\nSans correction, on trouverait $428{,}8\\,\\mathrm{Hz}$ : une erreur de 7,6 %. Le bout fermé ne demande pas de correction."
+    },
+    {
+     "reponse": 110.73,
+     "enonce": "Un tube de longueur $L = 0{,}75\\,\\mathrm{m}$ et de rayon $a = 4\\,\\mathrm{cm}$ est fermé à un bout. L'autre bout est ouvert, sans baffle. Air : $c = 343\\,\\mathrm{m/s}$.",
+     "explication": "$L' = 0{,}75 + 0{,}61 \\times 0{,}04 = 0{,}7744\\,\\mathrm{m}$. Donc $f_1 = 343/(4 \\times 0{,}7744) = 110{,}7\\,\\mathrm{Hz}$.\n\nSans correction, on trouverait $114{,}3\\,\\mathrm{Hz}$ : une erreur de 3,3 %. Le bout fermé ne demande pas de correction."
+    },
+    {
+     "reponse": 211.15,
+     "enonce": "Un tube de longueur $L = 0{,}4\\,\\mathrm{m}$ et de rayon $a = 1\\,\\mathrm{cm}$ est fermé à un bout. L'autre bout est ouvert, sans baffle. Air : $c = 343\\,\\mathrm{m/s}$.",
+     "explication": "$L' = 0{,}4 + 0{,}61 \\times 0{,}01 = 0{,}4061\\,\\mathrm{m}$. Donc $f_1 = 343/(4 \\times 0{,}4061) = 211{,}2\\,\\mathrm{Hz}$.\n\nSans correction, on trouverait $214{,}4\\,\\mathrm{Hz}$ : une erreur de 1,5 %. Le bout fermé ne demande pas de correction."
+    }
+   ]
   },
   {
    "schema_version": 0,

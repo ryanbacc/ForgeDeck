@@ -12,11 +12,14 @@ tags: [loi en U puissance 6, dipôle, Curle, appendice]
 reponse: 5.815
 unite: '\mathrm{dB}'
 tolerance: 1%
+parametres:
+  U1: [12, 10, 8, 15, 20, 6]
+  U2: [15, 14, 12, 20, 26, 10]
 ---
 
 ## Enonce
 
-Le bruit d'écoulement d'un appendice rigide est dominé par les efforts instationnaires sur sa surface. La vitesse passe de $12$ à $15$ nœuds. La géométrie de l'écoulement ne change pas (même nombre de Strouhal).
+Le bruit d'écoulement d'un appendice rigide est dominé par les efforts instationnaires sur sa surface. La vitesse passe de $[[U1]]$ à $[[U2]]$ nœuds. La géométrie de l'écoulement ne change pas (même nombre de Strouhal).
 
 ## Question
 
@@ -30,7 +33,7 @@ $$\Delta L_W = 60\log_{10}\frac{U_2}{U_1}$$
 
 ## Explication
 
-Des efforts fluctuants sur une surface rigide forment une source dipolaire (Curle). La puissance varie en $U^6$. On obtient $\Delta L_W = 60\log_{10}(15/12) \approx 5{,}8\,\mathrm{dB}$. Un quadripôle donnerait $7{,}8\,\mathrm{dB}$, un monopôle $3{,}9\,\mathrm{dB}$. Les fréquences augmentent aussi dans le rapport $15/12$, à Strouhal constant.
+Des efforts fluctuants sur une surface rigide forment une source dipolaire (Curle). La puissance varie en $U^6$. On obtient $\Delta L_W = 60\log_{10}([[U2]]/[[U1]]) \approx [[dL]]\,\mathrm{dB}$. Un quadripôle donnerait $[[dq]]\,\mathrm{dB}$, un monopôle $[[dm]]\,\mathrm{dB}$. Les fréquences augmentent aussi dans le rapport $[[U2]]/[[U1]]$, à Strouhal constant.
 
 ## En pratique
 
@@ -44,5 +47,7 @@ Blake, *Mechanics of Flow-Induced Sound and Vibration*.
 
 ```python
 import numpy as np
-reponse = 60*np.log10(15/12)
+r = U2/U1
+reponse = 60*np.log10(r)
+affiche = {"dL": round(reponse, 1), "dq": round(80*np.log10(r), 1), "dm": round(40*np.log10(r), 1)}
 ```

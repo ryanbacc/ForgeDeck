@@ -12,11 +12,14 @@ tags: [bruit de fond, soustraction de niveaux, correction]
 reponse: 83.35
 unite: '\mathrm{dB}'
 tolerance: 0.3%
+parametres:
+  Lt: [85, 90, 78, 72, 95, 83]
+  Lf: [80, 86, 70, 68, 89, 79]
 ---
 
 ## Enonce
 
-Une machine en marche donne $85\,\mathrm{dB}$ au point de mesure. Machine arrêtée, le bruit de fond donne $80\,\mathrm{dB}$. Les deux bruits sont incohérents.
+Une machine en marche donne $[[Lt]]\,\mathrm{dB}$ au point de mesure. Machine arrêtée, le bruit de fond donne $[[Lf]]\,\mathrm{dB}$. Les deux bruits sont incohérents.
 
 ## Question
 
@@ -30,7 +33,7 @@ $$L_m = 10\log_{10}(E_t - E_f)$$
 
 ## Explication
 
-Des sources incohérentes ajoutent leurs carrés de pression efficace. On retire donc l'énergie du fond : $10^{8{,}5} - 10^{8{,}0} = 2{,}162\times10^{8}$. La machine seule donne $83{,}35\,\mathrm{dB}$. La correction vaut $1{,}65\,\mathrm{dB}$ pour un écart de $5\,\mathrm{dB}$. Plus l'écart est faible, plus la correction est grande et incertaine.
+Des sources incohérentes ajoutent leurs carrés de pression efficace. On retire donc l'énergie du fond : $10^{[[et]]} - 10^{[[ef]]} = [[D]]$. La machine seule donne $[[Lm]]\,\mathrm{dB}$. La correction vaut $[[c]]\,\mathrm{dB}$ pour un écart de $[[e]]\,\mathrm{dB}$. Plus l'écart est faible, plus la correction est grande et incertaine.
 
 ## En pratique
 
@@ -44,5 +47,8 @@ ISO 3744, *Détermination des niveaux de puissance acoustique — Méthode d'exp
 
 ```python
 import math
-reponse = 10 * math.log10(10**8.5 - 10**8.0)
+D = 10**(Lt/10) - 10**(Lf/10)
+reponse = 10 * math.log10(D)
+affiche = {"et": Lt/10, "ef": Lf/10, "D": float(f"{D:.4g}"), "Lm": round(reponse, 2),
+           "c": round(Lt - reponse, 2), "e": Lt - Lf}
 ```

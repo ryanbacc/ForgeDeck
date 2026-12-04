@@ -12,11 +12,13 @@ tags: [quart d'onde, matériau poreux, épaisseur]
 reponse: 1715
 unite: '\mathrm{Hz}'
 tolerance: 2%
+parametres:
+  ecm: [5, 10, 3, 8, 15, 2]
 ---
 
 ## Enonce
 
-Un panneau de laine minérale de $5\,\mathrm{cm}$ est collé contre un mur rigide. Air : $c = 343\,\mathrm{m/s}$.
+Un panneau de laine minérale de $[[ecm]]\,\mathrm{cm}$ est collé contre un mur rigide. Air : $c = 343\,\mathrm{m/s}$.
 
 ## Question
 
@@ -32,11 +34,11 @@ Contre un mur rigide, la vitesse particulaire est nulle. Elle est maximale à $\
 
 Le poreux dissipe par frottement : il n'agit que là où l'air bouge. Il faut $e \ge \lambda/4$.
 
-$f = 343/(4 \times 0{,}05) = 1715\,\mathrm{Hz}$.
+$f = 343/(4 \times [[e]]) = [[f]]\,\mathrm{Hz}$.
 
 ## En pratique
 
-Décoller le même panneau de $5\,\mathrm{cm}$ du mur place la laine là où la vitesse est plus forte. On gagne en basse fréquence sans ajouter de matière.
+Décoller le même panneau de quelques centimètres du mur place la laine là où la vitesse est plus forte. On gagne en basse fréquence sans ajouter de matière.
 
 ## Reference
 
@@ -45,5 +47,7 @@ Cox, D'Antonio, *Acoustic Absorbers and Diffusers*, 3e éd.
 ## Verification
 
 ```python
-reponse = 343/(4*0.05)
+e = ecm/100
+reponse = 343/(4*e)
+affiche = {"e": e, "f": round(reponse)}
 ```

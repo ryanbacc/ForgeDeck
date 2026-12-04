@@ -12,11 +12,14 @@ tags: [puissance acoustique, ISO 3744, surface de mesure]
 reponse: 89.0
 unite: '\mathrm{dB}'
 tolerance: 2%
+parametres:
+  r: [2, 1, 3, 1.5, 4, 2.5]
+  Lp: [75, 82, 68, 90, 60, 71]
 ---
 
 ## Enonce
 
-Une machine est posée sur un sol réfléchissant. On mesure la pression sur un hémisphère de rayon $r = 2\,\mathrm{m}$ qui l'entoure. Niveau moyen énergétique, corrigé du bruit de fond : $\bar L_p = 75\,\mathrm{dB}$. Correction d'environnement nulle.
+Une machine est posée sur un sol réfléchissant. On mesure la pression sur un hémisphère de rayon $r = [[r]]\,\mathrm{m}$ qui l'entoure. Niveau moyen énergétique, corrigé du bruit de fond : $\bar L_p = [[Lp]]\,\mathrm{dB}$. Correction d'environnement nulle.
 
 ## Question
 
@@ -28,9 +31,9 @@ $$L_W = \bar L_p + 10\log_{10}\frac{S}{S_0}$$
 
 ## Explication
 
-$S = 2\pi r^2 = 25{,}1\,\mathrm{m^2}$, et $S_0 = 1\,\mathrm{m^2}$.
+$S = 2\pi r^2 = [[S]]\,\mathrm{m^2}$, et $S_0 = 1\,\mathrm{m^2}$.
 
-$L_W = 75 + 10\log_{10}25{,}1 = 75 + 14{,}0 = 89{,}0\,\mathrm{dB}$.
+$L_W = [[Lp]] + 10\log_{10}[[S]] = [[Lp]] + [[g]] = [[LW]]\,\mathrm{dB}$.
 
 La moyenne de $L_p$ est énergétique : on moyenne les $10^{L_i/10}$, pas les niveaux.
 
@@ -46,5 +49,8 @@ ISO 3744, *Détermination des niveaux de puissance acoustique — Méthode d'exp
 
 ```python
 import math
-reponse = 75 + 10*math.log10(2*math.pi*2**2)
+g3 = lambda x: float(f"{x:.3g}")
+S = 2*math.pi*r**2
+reponse = Lp + 10*math.log10(S)
+affiche = {"S": g3(S), "g": round(10*math.log10(S), 1), "LW": round(reponse, 1)}
 ```

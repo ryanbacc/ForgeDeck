@@ -12,11 +12,14 @@ tags: [tuyau quart d'onde, correction de bout]
 reponse: 167.4
 unite: '\mathrm{Hz}'
 tolerance: 2%
+parametres:
+  L: [0.5, 0.3, 1.0, 0.2, 0.75, 0.4]
+  a: [2, 1.5, 3, 2.5, 4, 1]
 ---
 
 ## Enonce
 
-Un tube de longueur $L = 0{,}50\,\mathrm{m}$ et de rayon $a = 2\,\mathrm{cm}$ est fermé à un bout. L'autre bout est ouvert, sans baffle. Air : $c = 343\,\mathrm{m/s}$.
+Un tube de longueur $L = [[L]]\,\mathrm{m}$ et de rayon $a = [[a]]\,\mathrm{cm}$ est fermé à un bout. L'autre bout est ouvert, sans baffle. Air : $c = 343\,\mathrm{m/s}$.
 
 ## Question
 
@@ -30,9 +33,9 @@ $$f_1 = \frac{c}{4L'}$$
 
 ## Explication
 
-$L' = 0{,}50 + 0{,}61 \times 0{,}02 = 0{,}512\,\mathrm{m}$. Donc $f_1 = 343/(4 \times 0{,}512) = 167{,}4\,\mathrm{Hz}$.
+$L' = [[L]] + 0{,}61 \times [[am]] = [[Lc]]\,\mathrm{m}$. Donc $f_1 = 343/(4 \times [[Lc]]) = [[f1]]\,\mathrm{Hz}$.
 
-Sans correction, on trouverait $171{,}5\,\mathrm{Hz}$ : une erreur de 2,4 %. Le bout fermé ne demande pas de correction.
+Sans correction, on trouverait $[[f0]]\,\mathrm{Hz}$ : une erreur de [[err]] %. Le bout fermé ne demande pas de correction.
 
 ## En pratique
 
@@ -45,5 +48,10 @@ Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd.
 ## Verification
 
 ```python
-reponse = 343 / (4*(0.50 + 0.61*0.02))
+am = a/100
+Lc = L + 0.61*am
+reponse = 343/(4*Lc)
+f0 = 343/(4*L)
+affiche = {"am": am, "Lc": float(f"{Lc:.4g}"), "f1": round(reponse, 1), "f0": round(f0, 1),
+           "err": round(100*(f0 - reponse)/reponse, 1)}
 ```
