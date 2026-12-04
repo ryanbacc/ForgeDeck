@@ -147,19 +147,31 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `vib-cont-004` qcm n2 [3] : [poutre console, conditions aux limites, rapport de fréquences] Que vaut le rapport $f_2/f_1$ de ses deux premières fréquences de fle…
   - `vib-cont-005` qcm n2 [4] : [densité modale, plaque, flexion] Comment varie la densité modale avec la fréquence ?
 
-### vibrations / aleatoire — Vibrations aléatoires
+### vibrations / aleatoire — Vibrations aléatoires  (fiche : cours-aleatoire)
 
-- 1. ○ densité spectrale de puissance, valeur efficace, bruit blanc à bande limitée
-- 2. ○ réponse d'un système linéaire : |H|² · DSP
-- 3. ○ formule de Miles, facteurs de crête
-- 4. ○ stationnarité, ergodicité, fenêtrage et moyennage
+- 1. · densité spectrale de puissance, valeur efficace, bruit blanc à bande limitée — vib-ale-001, vib-ale-002
+- 2. · réponse d'un système linéaire : |H|² · DSP — vib-ale-003
+- 3. · formule de Miles, facteurs de crête — vib-ale-004, vib-ale-005
+- 4. · stationnarité, ergodicité, fenêtrage et moyennage — vib-ale-006
+  - `vib-ale-001` numerique n1 [1] : [DSP, valeur efficace, spécification d'essai] Quelle est la valeur efficace de l'accélération ?
+  - `vib-ale-002` code n1 [1] : [DSP, intégration, pas en fréquence] Quelle ligne contient l'erreur ?
+  - `vib-ale-003` qcm n1 [2] : [fonction de transfert, DSP de sortie] Quelle est la DSP de la réponse ?
+  - `vib-ale-004` numerique n2 [3] : [formule de Miles, facteur de qualité, bruit blanc] Quelle est la valeur efficace de l'accélération de la masse ?
+  - `vib-ale-005` numerique n1 [3] : [loi normale, 3 sigma, facteur de crête] Quelle fraction du temps sa valeur instantanée dépasse-t-elle $3\sigm…
+  - `vib-ale-006` qcm n2 [4] : [stationnarité, DSP moyenne, essai routier] Que vaut cette DSP comme spécification ?
 
-### vibrations / isolation — Isolation et contrôle des vibrations
+### vibrations / isolation — Isolation et contrôle des vibrations  (fiche : cours-isolation)
 
-- 1. ○ suspension simple et double étage, plots élastomères
-- 2. ○ absorbeur dynamique accordé (Den Hartog), réglage optimal
-- 3. ○ traitements amortissants : couche libre, couche contrainte
-- 4. ○ effet des masses de fondation non infinies
+- 1. · suspension simple et double étage, plots élastomères — vib-iso-001, vib-iso-002
+- 2. · absorbeur dynamique accordé (Den Hartog), réglage optimal — vib-iso-003, vib-iso-004
+- 3. · traitements amortissants : couche libre, couche contrainte — vib-iso-005
+- 4. · effet des masses de fondation non infinies — vib-iso-006
+  - `vib-iso-001` qcm n1 [1] : [double étage, transmissibilité, pente] De combien la transmissibilité décroît-elle par octave ?
+  - `vib-iso-002` numerique n2 [1] : [plot élastomère, raideur dynamique, flèche statique] Quelle est la fréquence propre verticale réelle de la suspension ?
+  - `vib-iso-003` numerique n2 [2] : [absorbeur dynamique, Den Hartog, amortissement optimal] Quel amortissement réduit faut-il donner à l'absorbeur, en pourcentag…
+  - `vib-iso-004` qcm n1 [2] : [absorbeur dynamique, antirésonance, deux pics] Que devient la réponse de la structure autour de $f_0$ ?
+  - `vib-iso-005` qcm n2 [3] : [couche contrainte, cisaillement, traitement amortissant] Pourquoi la couche contrainte est-elle efficace malgré sa faible épai…
+  - `vib-iso-006` qcm n3 [4] : [fondation souple, mobilité, efficacité d'isolation] Que dire du calcul ?
 
 ### vibrations / experimental — Mesure et identification
 

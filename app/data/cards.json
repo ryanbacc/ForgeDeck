@@ -3812,6 +3812,34 @@
   },
   {
    "schema_version": 0,
+   "id": "cours-aleatoire",
+   "type": "cours",
+   "titre": "Vibrations aléatoires",
+   "domaine": "vibrations",
+   "sous_domaine": "aleatoire",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/vibrations/cours-aleatoire.md",
+   "hash": "18f22c6175",
+   "chapitre": "Vibrations aléatoires",
+   "sections": [
+    {
+     "titre": "Densité spectrale de puissance",
+     "texte": "1. DSP $S(f)$ : en $\\mathrm{g^2/Hz}$ ou $\\mathrm{(m/s^2)^2/Hz}$.\n2. Valeur efficace : $x_\\mathrm{eff}^2 = \\int S(f)\\,\\mathrm{d}f$.\n3. Bruit blanc à bande limitée : $x_\\mathrm{eff} = \\sqrt{S\\,\\Delta f}$."
+    },
+    {
+     "titre": "Réponse d'un système linéaire",
+     "texte": "$$S_y(f) = |H(f)|^2\\, S_x(f)$$\n\n1. La phase de $H$ n'intervient pas dans la DSP de sortie.\n2. Formule de Miles (1 DDL, entrée blanche) :\n\n$$y_\\mathrm{eff} = \\sqrt{\\frac{\\pi}{2} f_n\\, Q\\, S}$$"
+    },
+    {
+     "titre": "Statistiques",
+     "texte": "1. Signal gaussien : 68 % dans $\\pm1\\sigma$, 99,7 % dans $\\pm3\\sigma$.\n2. Facteur de crête : $3$ à $4{,}5$ selon la durée et la tolérance.\n3. Stationnarité : statistiques invariantes dans le temps. Ergodicité : moyenne temporelle = moyenne d'ensemble.\n4. Erreur aléatoire d'une DSP : $1/\\sqrt{n_d}$, avec $n_d$ le nombre de moyennes."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
    "id": "cours-continus",
    "type": "cours",
    "titre": "Milieux continus",
@@ -3867,6 +3895,38 @@
     {
      "titre": "À retenir",
      "texte": "1. La mobilité est l'inverse de l'impédance : $Y = v/F = 1/Z$.\n2. La puissance injectée vaut $P = \\tfrac12 |F|^2\\,\\mathrm{Re}(Y)$.\n3. Analogie électrique force-tension : $m \\leftrightarrow L$, $k \\leftrightarrow 1/C$, $c \\leftrightarrow R$."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
+   "id": "cours-isolation",
+   "type": "cours",
+   "titre": "Isolation et contrôle des vibrations",
+   "domaine": "vibrations",
+   "sous_domaine": "isolation",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/vibrations/cours-isolation.md",
+   "hash": "0b82722e6e",
+   "chapitre": "Isolation et contrôle des vibrations",
+   "sections": [
+    {
+     "titre": "Suspensions",
+     "texte": "1. Simple étage : au-delà de $\\sqrt2 f_0$, la transmissibilité décroît de 12 dB par octave.\n2. Double étage (masse intermédiaire) : au-delà des deux résonances, 24 dB par octave.\n3. Plots élastomères : raideur dynamique 1,2 à 2 fois la raideur statique. La fréquence réelle est donc plus haute que celle calculée par la flèche."
+    },
+    {
+     "titre": "Absorbeur dynamique (Den Hartog)",
+     "texte": "1. Petite masse $m_a = \\mu M$, accordée près de la résonance à traiter.\n2. Accord optimal : $f_a/f_0 = 1/(1 + \\mu)$.\n3. Amortissement optimal :\n\n$$\\zeta_\\mathrm{opt} = \\sqrt{\\frac{3\\mu}{8(1 + \\mu)^3}}$$\n\n4. Sans amortissement, la résonance se divise en deux pics."
+    },
+    {
+     "titre": "Traitements amortissants",
+     "texte": "1. Couche libre : la couche travaille en traction-compression. Il faut une couche épaisse.\n2. Couche contrainte : une tôle raide recouvre la couche. Elle travaille en cisaillement : efficace en couche mince."
+    },
+    {
+     "titre": "Fondation",
+     "texte": "1. La transmissibilité classique suppose une fondation infiniment raide.\n2. Si la mobilité de la fondation approche celle du plot, l'isolation se dégrade."
     }
    ]
   },
@@ -3941,6 +4001,222 @@
      "texte": "Modèle $k(1+j\\eta)$ : énergie dissipée par cycle $\\pi\\eta kX^2$, indépendante de la fréquence. Il n'est valable qu'en régime harmonique : en temporel, il n'est pas causal."
     }
    ]
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-ale-001",
+   "type": "numerique",
+   "domaine": "vibrations",
+   "sous_domaine": "aleatoire",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-aleatoire",
+   "tags": [
+    "DSP",
+    "valeur efficace",
+    "spécification d'essai"
+   ],
+   "reponse": 2.79,
+   "unite": "\\mathrm{g}",
+   "tolerance": 0.02,
+   "xp": 10,
+   "fichier": "cards/vibrations/vib-ale-001.md",
+   "hash": "fae4631f42",
+   "chapitre": "Vibrations aléatoires",
+   "enonce": "Une spécification d'essai aléatoire donne une DSP d'accélération en deux paliers : $0{,}01\\,\\mathrm{g^2/Hz}$ de 20 à 500 Hz, puis $0{,}002\\,\\mathrm{g^2/Hz}$ de 500 à 2000 Hz.",
+   "question": "Quelle est la valeur efficace de l'accélération ?",
+   "formule": "$$a_\\mathrm{eff} = \\sqrt{\\sum S_i\\, \\Delta f_i}$$",
+   "explication": "Premier palier : $0{,}01 \\times 480 = 4{,}8\\,\\mathrm{g^2}$. Second : $0{,}002 \\times 1500 = 3{,}0\\,\\mathrm{g^2}$.\n\n$a_\\mathrm{eff} = \\sqrt{7{,}8} = 2{,}79\\,\\mathrm{g}$.\n\nOn additionne les carrés (les énergies), jamais les valeurs efficaces des paliers.",
+   "pratique": "Le palier haut fréquence, bien plus bas, pèse presque autant que l'autre : il est trois fois plus large.",
+   "reference": "Lalanne, *Mechanical Vibration and Shock Analysis*, vol. 3."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-ale-002",
+   "type": "code",
+   "mode": "bug",
+   "langage": "python",
+   "domaine": "vibrations",
+   "sous_domaine": "aleatoire",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-aleatoire",
+   "tags": [
+    "DSP",
+    "intégration",
+    "pas en fréquence"
+   ],
+   "ligne_bug": 4,
+   "xp": 10,
+   "fichier": "cards/vibrations/vib-ale-002.md",
+   "hash": "cd665a65fd",
+   "chapitre": "Vibrations aléatoires",
+   "enonce": "On calcule la valeur efficace d'un bruit blanc de $0{,}01\\,\\mathrm{g^2/Hz}$ entre 20 et 2000 Hz. Le code affiche 1,99 g au lieu de 4,45 g.",
+   "question": "Quelle ligne contient l'erreur ?",
+   "formule": "$$a_\\mathrm{eff}^2 = \\int S(f)\\,\\mathrm{d}f \\approx \\sum S_k\\, \\Delta f$$",
+   "explication": "La ligne 4 somme les valeurs de DSP sans le pas $\\Delta f = 5\\,\\mathrm{Hz}$. Il manque un facteur 5 sous la racine : $1{,}99 \\times \\sqrt5 = 4{,}45$.\n\nCorrection : `np.sqrt(np.trapezoid(S, f))`.",
+   "pratique": "Une DSP est une densité : elle s'intègre. Le résultat d'une somme sans $\\Delta f$ change avec la résolution, ce qui trahit l'erreur.",
+   "reference": "Bendat, Piersol, *Random Data*, 4e éd.",
+   "code": "import numpy as np\nf = np.arange(20, 2001, 5.0)\nS = np.full_like(f, 0.01)  # g²/Hz\nrms = np.sqrt(np.sum(S))\nprint(round(rms, 2))"
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-ale-003",
+   "type": "qcm",
+   "domaine": "vibrations",
+   "sous_domaine": "aleatoire",
+   "notions": [
+    2
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-aleatoire",
+   "tags": [
+    "fonction de transfert",
+    "DSP de sortie"
+   ],
+   "choix": [
+    {
+     "texte": "$S_y = |H|^2\\, S_x$",
+     "correct": true
+    },
+    {
+     "texte": "$S_y = |H|\\, S_x$",
+     "pourquoi": "La DSP est une grandeur quadratique : le gain intervient au carré."
+    },
+    {
+     "texte": "$S_y = H\\, S_x$",
+     "pourquoi": "Une DSP est réelle et positive. La phase de H disparaît."
+    },
+    {
+     "texte": "$S_y = |H|^2 + S_x$",
+     "pourquoi": "En linéaire, la sortie est proportionnelle à l'entrée, pas additive."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/vibrations/vib-ale-003.md",
+   "hash": "d738ae49dc",
+   "chapitre": "Vibrations aléatoires",
+   "enonce": "Un système linéaire de fonction de transfert $H(f)$ reçoit une excitation aléatoire stationnaire de DSP $S_x(f)$.",
+   "question": "Quelle est la DSP de la réponse ?",
+   "formule": "$$S_y(f) = |H(f)|^2\\, S_x(f)$$",
+   "explication": "Le spectre de la sortie vaut $H X$. La DSP est la moyenne de $|Y|^2$, donc de $|H|^2 |X|^2$.\n\nLe gain apparaît au carré et la phase disparaît. C'est pourquoi une DSP ne suffit pas à reconstruire un signal temporel unique.",
+   "pratique": "Une résonance de facteur $Q = 10$ multiplie la DSP par 100 à $f_n$, soit +20 dB.",
+   "reference": "Bendat, Piersol, *Random Data*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-ale-004",
+   "type": "numerique",
+   "domaine": "vibrations",
+   "sous_domaine": "aleatoire",
+   "notions": [
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-aleatoire",
+   "tags": [
+    "formule de Miles",
+    "facteur de qualité",
+    "bruit blanc"
+   ],
+   "reponse": 3.96,
+   "unite": "\\mathrm{g}",
+   "tolerance": 0.02,
+   "xp": 15,
+   "fichier": "cards/vibrations/vib-ale-004.md",
+   "hash": "891e149edd",
+   "chapitre": "Vibrations aléatoires",
+   "enonce": "Un équipement se comporte comme un oscillateur à 1 DDL : $f_n = 100\\,\\mathrm{Hz}$, $Q = 10$. Sa base reçoit un bruit blanc de $0{,}01\\,\\mathrm{g^2/Hz}$, large devant la bande de résonance.",
+   "question": "Quelle est la valeur efficace de l'accélération de la masse ?",
+   "formule": "$$a_\\mathrm{eff} = \\sqrt{\\frac{\\pi}{2} f_n\\, Q\\, S}$$",
+   "explication": "$a_\\mathrm{eff} = \\sqrt{1{,}571 \\times 100 \\times 10 \\times 0{,}01} = \\sqrt{15{,}7} = 3{,}96\\,\\mathrm{g}$.\n\nLa bande équivalente du résonateur vaut $\\pi f_n/(2Q) = 15{,}7\\,\\mathrm{Hz}$. Elle est amplifiée par $Q^2$.",
+   "pratique": "Miles suppose une entrée plate autour de $f_n$. Si la DSP a un palier ou une pente près de $f_n$, prends sa valeur à $f_n$.",
+   "reference": "Lalanne, *Mechanical Vibration and Shock Analysis*, vol. 3."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-ale-005",
+   "type": "numerique",
+   "domaine": "vibrations",
+   "sous_domaine": "aleatoire",
+   "notions": [
+    3
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-aleatoire",
+   "tags": [
+    "loi normale",
+    "3 sigma",
+    "facteur de crête"
+   ],
+   "reponse": 0.27,
+   "unite": "\\%",
+   "tolerance": 0.03,
+   "xp": 10,
+   "fichier": "cards/vibrations/vib-ale-005.md",
+   "hash": "3ea3f7ce08",
+   "chapitre": "Vibrations aléatoires",
+   "enonce": "Une réponse vibratoire aléatoire suit une loi gaussienne de moyenne nulle et d'écart-type $\\sigma$.",
+   "question": "Quelle fraction du temps sa valeur instantanée dépasse-t-elle $3\\sigma$ en valeur absolue ?",
+   "formule": "$$P(|x| > 3\\sigma) = 2\\,(1 - \\Phi(3))$$",
+   "explication": "$\\Phi(3) = 0{,}99865$. Donc $P = 2 \\times 0{,}00135 = 0{,}27\\,\\%$.\n\nSur une réponse à 100 Hz pendant une heure, cela fait environ 1000 dépassements. Le pic maximal sur la durée dépasse donc $3\\sigma$ : souvent $4$ à $4{,}5\\sigma$.",
+   "pratique": "Dimensionner à $3\\sigma$ convient pour une contrainte statique équivalente. Pour la fatigue, il faut tout l'histogramme des cycles.",
+   "reference": "Lalanne, *Mechanical Vibration and Shock Analysis*, vol. 3."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-ale-006",
+   "type": "qcm",
+   "domaine": "vibrations",
+   "sous_domaine": "aleatoire",
+   "notions": [
+    4
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-aleatoire",
+   "tags": [
+    "stationnarité",
+    "DSP moyenne",
+    "essai routier"
+   ],
+   "choix": [
+    {
+     "texte": "Elle dilue les phases sévères et sous-estime leur effet",
+     "correct": true
+    },
+    {
+     "texte": "Elle est exacte, car la DSP moyenne conserve l'énergie",
+     "pourquoi": "L'énergie totale est conservée, mais pas sa répartition dans le temps."
+    },
+    {
+     "texte": "Elle surestime le niveau, par prudence",
+     "pourquoi": "C'est l'inverse : les passages calmes abaissent la moyenne."
+    },
+    {
+     "texte": "Elle n'a pas de sens, car un signal non stationnaire n'a pas de spectre",
+     "pourquoi": "On peut toujours calculer un spectre. Il ne décrit juste qu'une moyenne."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/vibrations/vib-ale-006.md",
+   "hash": "38cd1cf735",
+   "chapitre": "Vibrations aléatoires",
+   "enonce": "Un enregistrement d'accélération sur véhicule dure une heure. Il comprend 5 minutes de piste pavée très sévère et 55 minutes de route lisse. On calcule une seule DSP moyenne sur toute l'heure pour spécifier un essai.",
+   "question": "Que vaut cette DSP comme spécification ?",
+   "formule": "$$\\bar S = \\frac{1}{T}\\sum_i T_i\\, S_i$$",
+   "explication": "Le signal n'est pas stationnaire. La DSP moyenne pondère la piste pavée par $5/60$. Son niveau baisse d'environ 11 dB par rapport au pavé seul.\n\nUn essai à ce niveau moyen n'excite pas les mêmes contraintes maximales. Les dommages par fatigue ne s'additionnent pas linéairement avec le niveau.",
+   "pratique": "Découpe l'enregistrement en tronçons stationnaires. Spécifie chaque tronçon à part, ou utilise une méthode d'équivalence de dommage.",
+   "reference": "Bendat, Piersol, *Random Data*, 4e éd."
   },
   {
    "schema_version": 0,
@@ -4237,6 +4513,252 @@
    "formule": "$$Y = \\frac{1}{8\\sqrt{D\\rho h}}$$\n\n$$P = \\tfrac12 |F|^2\\, \\mathrm{Re}(Y)$$",
    "explication": "$D = Eh^3/(12(1-\\nu^2)) = 1{,}92\\cdot10^4\\,\\mathrm{N{\\cdot}m}$. $\\rho h = 78{,}5\\,\\mathrm{kg/m^2}$.\n\n$Y = 1/(8 \\times 1229) = 1{,}02\\cdot10^{-4}\\,\\mathrm{m/(N{\\cdot}s)}$, réelle et indépendante de $f$.\n\n$P = 0{,}5 \\times 100 \\times 1{,}02\\cdot10^{-4} = 5{,}1\\,\\mathrm{mW}$.",
    "pratique": "Une plaque finie a une mobilité qui oscille autour de cette valeur. La plaque infinie en donne la moyenne en fréquence.",
+   "reference": "Cremer, Heckl, Petersson, *Structure-Borne Sound*, 3e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-iso-001",
+   "type": "qcm",
+   "domaine": "vibrations",
+   "sous_domaine": "isolation",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-isolation",
+   "tags": [
+    "double étage",
+    "transmissibilité",
+    "pente"
+   ],
+   "choix": [
+    {
+     "texte": "24 dB par octave",
+     "correct": true
+    },
+    {
+     "texte": "12 dB par octave",
+     "pourquoi": "C'est la pente d'une suspension simple."
+    },
+    {
+     "texte": "6 dB par octave",
+     "pourquoi": "C'est la pente d'une suspension simple très amortie, en régime d'amortissement."
+    },
+    {
+     "texte": "18 dB par octave",
+     "pourquoi": "Chaque étage non amorti apporte 12 dB par octave : 2 × 12 = 24."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/vibrations/vib-iso-001.md",
+   "hash": "1fff54df05",
+   "chapitre": "Isolation et contrôle des vibrations",
+   "enonce": "Une machine repose sur des plots, eux-mêmes posés sur un massif intermédiaire, lui-même suspendu. On néglige l'amortissement. On regarde la force transmise bien au-dessus des deux fréquences propres.",
+   "question": "De combien la transmissibilité décroît-elle par octave ?",
+   "formule": "$$T \\propto \\left(\\frac{f_1 f_2}{f^2}\\right)^2$$",
+   "explication": "Chaque étage agit comme un filtre du second ordre : $T \\propto 1/f^2$, soit $-12\\,\\mathrm{dB}$ par octave. Deux étages en série donnent $1/f^4$ : $-24\\,\\mathrm{dB}$ par octave.",
+   "pratique": "Les machines des sous-marins reposent souvent sur des berceaux suspendus. La masse du berceau doit être grande : ses modes propres ne doivent pas dégrader l'isolation.",
+   "reference": "Harris, Piersol, *Harris' Shock and Vibration Handbook*, 5e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-iso-002",
+   "type": "numerique",
+   "domaine": "vibrations",
+   "sous_domaine": "isolation",
+   "notions": [
+    1
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-isolation",
+   "tags": [
+    "plot élastomère",
+    "raideur dynamique",
+    "flèche statique"
+   ],
+   "reponse": 8.34,
+   "unite": "\\mathrm{Hz}",
+   "tolerance": 0.02,
+   "xp": 15,
+   "fichier": "cards/vibrations/vib-iso-002.md",
+   "hash": "f80f9c7442",
+   "chapitre": "Isolation et contrôle des vibrations",
+   "enonce": "Une machine écrase ses plots élastomères de $5\\,\\mathrm{mm}$ sous son poids. Le fabricant indique un rapport raideur dynamique / raideur statique de 1,4.",
+   "question": "Quelle est la fréquence propre verticale réelle de la suspension ?",
+   "formule": "$$f_0 = \\frac{1}{2\\pi}\\sqrt{\\frac{k_d}{k_s}\\,\\frac{g}{\\delta}}$$",
+   "explication": "Par la flèche seule : $f = \\sqrt{9{,}81/0{,}005}/(2\\pi) = 7{,}05\\,\\mathrm{Hz}$.\n\nAvec la raideur dynamique : $f_0 = 7{,}05 \\times \\sqrt{1{,}4} = 8{,}34\\,\\mathrm{Hz}$.\n\nL'isolation réelle commence donc plus haut que prévu, vers $\\sqrt2 \\times 8{,}34 \\approx 11{,}8\\,\\mathrm{Hz}$.",
+   "pratique": "Le rapport dynamique/statique croît avec la dureté du caoutchouc et la fréquence. Il baisse quand la température monte.",
+   "reference": "Harris, Piersol, *Harris' Shock and Vibration Handbook*, 5e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-iso-003",
+   "type": "numerique",
+   "domaine": "vibrations",
+   "sous_domaine": "isolation",
+   "notions": [
+    2
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-isolation",
+   "tags": [
+    "absorbeur dynamique",
+    "Den Hartog",
+    "amortissement optimal"
+   ],
+   "reponse": 12.73,
+   "unite": "\\%",
+   "tolerance": 0.02,
+   "xp": 15,
+   "fichier": "cards/vibrations/vib-iso-003.md",
+   "hash": "749786f350",
+   "chapitre": "Isolation et contrôle des vibrations",
+   "enonce": "On ajoute un absorbeur dynamique à une structure. Sa masse vaut 5 % de la masse modale traitée ($\\mu = 0{,}05$). On le règle selon Den Hartog.",
+   "question": "Quel amortissement réduit faut-il donner à l'absorbeur, en pourcentage ?",
+   "formule": "$$\\zeta_\\mathrm{opt} = \\sqrt{\\frac{3\\mu}{8(1 + \\mu)^3}}$$",
+   "explication": "$\\zeta_\\mathrm{opt} = \\sqrt{0{,}15/(8 \\times 1{,}158)} = \\sqrt{0{,}0162} = 0{,}127$, soit $12{,}7\\,\\%$.\n\nL'accord optimal vaut $f_a = f_0/(1 + \\mu) = 0{,}952\\,f_0$.\n\nCe réglage rend égaux les deux pics de la réponse. Il minimise le maximum de l'amplification.",
+   "pratique": "Un absorbeur léger demande un réglage fin. Avec $\\mu = 0{,}05$, une erreur de 5 % sur l'accord dégrade nettement le résultat.",
+   "reference": "Den Hartog, *Mechanical Vibrations*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-iso-004",
+   "type": "qcm",
+   "domaine": "vibrations",
+   "sous_domaine": "isolation",
+   "notions": [
+    2
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-isolation",
+   "tags": [
+    "absorbeur dynamique",
+    "antirésonance",
+    "deux pics"
+   ],
+   "choix": [
+    {
+     "texte": "Deux pics apparaissent, de part et d'autre de l'ancienne résonance",
+     "correct": true
+    },
+    {
+     "texte": "La résonance disparaît sur toute la bande",
+     "pourquoi": "On crée une antirésonance à f₀, mais le système a maintenant deux modes."
+    },
+    {
+     "texte": "La résonance est amortie en un seul pic plus bas",
+     "pourquoi": "Sans amortissement dans l'absorbeur, aucun pic n'est amorti."
+    },
+    {
+     "texte": "Rien ne change hors de la fréquence d'accord",
+     "pourquoi": "L'ajout d'un DDL déplace et dédouble la résonance."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/vibrations/vib-iso-004.md",
+   "hash": "e3662a1548",
+   "chapitre": "Isolation et contrôle des vibrations",
+   "enonce": "Une structure a une résonance gênante à $f_0$. On fixe dessus un absorbeur **sans amortissement**, accordé exactement sur $f_0$.",
+   "question": "Que devient la réponse de la structure autour de $f_0$ ?",
+   "formule": "$$\\omega_a = \\sqrt{k_a/m_a} = \\omega_0$$",
+   "explication": "À $f_0$ exactement, l'absorbeur oscille en opposition et annule le mouvement de la structure : antirésonance.\n\nMais l'ensemble a deux DDL. Deux nouvelles résonances apparaissent, de part et d'autre de $f_0$. Plus $\\mu$ est petit, plus elles sont proches de $f_0$.",
+   "pratique": "Un absorbeur non amorti ne convient qu'à une excitation à fréquence fixe, par exemple une raie de machine à vitesse constante.",
+   "reference": "Den Hartog, *Mechanical Vibrations*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-iso-005",
+   "type": "qcm",
+   "domaine": "vibrations",
+   "sous_domaine": "isolation",
+   "notions": [
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-isolation",
+   "tags": [
+    "couche contrainte",
+    "cisaillement",
+    "traitement amortissant"
+   ],
+   "choix": [
+    {
+     "texte": "Le viscoélastique travaille en cisaillement",
+     "correct": true
+    },
+    {
+     "texte": "La tôle de contrainte ajoute de la masse",
+     "pourquoi": "Elle est légère. Son rôle est de forcer le cisaillement de la couche."
+    },
+    {
+     "texte": "Le viscoélastique travaille en traction-compression",
+     "pourquoi": "C'est le mode de la couche libre, qui demande une couche épaisse."
+    },
+    {
+     "texte": "La couche découple la plaque de l'air",
+     "pourquoi": "Le traitement agit sur la dissipation dans la structure, pas sur le rayonnement direct."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/vibrations/vib-iso-005.md",
+   "hash": "296a543998",
+   "chapitre": "Isolation et contrôle des vibrations",
+   "enonce": "On compare deux traitements de même masse sur une tôle : une couche viscoélastique libre, et une couche plus mince recouverte d'une fine tôle (couche contrainte).",
+   "question": "Pourquoi la couche contrainte est-elle efficace malgré sa faible épaisseur ?",
+   "formule": "$$\\gamma \\approx \\frac{\\text{déplacement relatif des tôles}}{\\text{épaisseur de la couche}}$$",
+   "explication": "Quand la tôle fléchit, la tôle de contrainte glisse par rapport à elle. La couche entre les deux est cisaillée.\n\nLe cisaillement est d'autant plus fort que la couche est mince. Les matériaux viscoélastiques dissipent beaucoup en cisaillement.",
+   "pratique": "L'efficacité dépend de la longueur d'onde de flexion. On choisit le matériau selon la température et la bande de fréquence visées.",
+   "reference": "Nashif, Jones, Henderson, *Vibration Damping*."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-iso-006",
+   "type": "qcm",
+   "domaine": "vibrations",
+   "sous_domaine": "isolation",
+   "notions": [
+    4
+   ],
+   "niveau": 3,
+   "statut": "brouillon",
+   "cours": "cours-isolation",
+   "tags": [
+    "fondation souple",
+    "mobilité",
+    "efficacité d'isolation"
+   ],
+   "choix": [
+    {
+     "texte": "Elle surestime l'isolation obtenue",
+     "correct": true
+    },
+    {
+     "texte": "Elle la sous-estime, car la fondation souple isole aussi",
+     "pourquoi": "Aux résonances de la fondation, sa mobilité devient grande : la force transmise y est mal réduite."
+    },
+    {
+     "texte": "Elle est exacte, car seul le plot compte",
+     "pourquoi": "L'isolation dépend du rapport entre la mobilité du plot et celles de la machine et de la fondation."
+    },
+    {
+     "texte": "Elle n'a d'erreur qu'en basse fréquence",
+     "pourquoi": "L'écart est surtout fort aux résonances de la fondation, souvent en moyenne fréquence."
+    }
+   ],
+   "xp": 20,
+   "fichier": "cards/vibrations/vib-iso-006.md",
+   "hash": "f0f5f68cfd",
+   "chapitre": "Isolation et contrôle des vibrations",
+   "enonce": "Une pompe repose sur des plots. On calcule l'isolation par la transmissibilité classique, qui suppose une fondation infiniment raide. En réalité, la fondation est un pont léger en tôle, avec de nombreux modes.",
+   "question": "Que dire du calcul ?",
+   "formule": "$$E = \\frac{Y_m + Y_i + Y_f}{Y_m + Y_f}$$",
+   "explication": "L'efficacité compare la vitesse de la fondation sans et avec plot. $Y_m$, $Y_i$, $Y_f$ sont les mobilités de la machine, du plot et de la fondation.\n\nLe plot n'isole que si sa mobilité $Y_i$ domine $Y_m + Y_f$. Aux résonances de la fondation, $Y_f$ devient grand : l'efficacité chute.",
+   "pratique": "Mesure la mobilité aux points d'attache de la fondation. Choisis des plots au moins 10 fois plus mobiles, dans toute la bande.",
    "reference": "Cremer, Heckl, Petersson, *Structure-Borne Sound*, 3e éd."
   },
   {
