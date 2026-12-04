@@ -530,6 +530,38 @@
   },
   {
    "schema_version": 0,
+   "id": "aco-db-005",
+   "type": "code",
+   "mode": "bug",
+   "langage": "python",
+   "domaine": "acoustique",
+   "sous_domaine": "decibels",
+   "notions": [
+    4
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-decibels",
+   "tags": [
+    "niveau équivalent",
+    "Leq",
+    "moyenne énergétique"
+   ],
+   "ligne_bug": 4,
+   "xp": 10,
+   "fichier": "cards/acoustique/aco-db-005.md",
+   "hash": "0a07d189b3",
+   "chapitre": "Niveaux en décibels",
+   "enonce": "On mesure le niveau de bruit sur quatre quarts d'heure. On veut le niveau équivalent $L_\\mathrm{eq}$ sur l'heure. Le code affiche environ 8,1 dB au lieu d'environ 74 dB.",
+   "question": "Quelle ligne contient l'erreur ?",
+   "formule": "$$L_\\mathrm{eq} = 10\\log_{10}\\left(\\frac1N\\sum 10^{L_i/10}\\right)$$",
+   "explication": "La ligne 4 moyenne `L/10` au lieu de `10**(L/10)`. Il faut moyenner les énergies, pas les niveaux.\n\nCorrigé : `np.mean(10**(L/10))`, ce qui donne $74{,}1\\,\\mathrm{dB}$. Le quart d'heure à 80 dB domine l'heure entière.",
+   "pratique": "Un $L_\\mathrm{eq}$ est très sensible aux pics. Réduire l'événement le plus bruyant est souvent l'action la plus efficace.",
+   "reference": "ISO 1996-1, *Description, mesurage et évaluation du bruit de l'environnement*.",
+   "code": "import numpy as np\n# un niveau par quart d'heure\nL = np.array([60, 60, 60, 80])\nLeq = 10*np.log10(np.mean(L/10))\nprint(round(Leq, 1))"
+  },
+  {
+   "schema_version": 0,
    "id": "aco-gr-001",
    "type": "qcm",
    "domaine": "acoustique",
@@ -818,6 +850,84 @@
    "explication": "$p_\\mathrm{eff} = 20\\cdot10^{-6} \\times 10^{5} = 2\\,\\mathrm{Pa}$. $I = 4/413 = 9{,}68\\cdot10^{-3}\\,\\mathrm{W/m^2}$.\n\nSon niveau d'intensité vaut $L_I = 99{,}9\\,\\mathrm{dB}$ : dans l'air, $L_I \\approx L_p$ car $\\rho c \\approx 400$.",
    "pratique": "Cette égalité ne vaut que pour une onde plane progressive. En champ proche ou dans une onde stationnaire, $L_I$ et $L_p$ diffèrent. C'est la base de la mesure d'intensimétrie.",
    "reference": "Fahy, *Sound Intensity*, 2e éd., chap. 2."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-imp-003",
+   "type": "qcm",
+   "domaine": "acoustique",
+   "sous_domaine": "impedance",
+   "notions": [
+    2
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-ondes-planes",
+   "tags": [
+    "impédance acoustique",
+    "impédance spécifique",
+    "unités"
+   ],
+   "choix": [
+    {
+     "texte": "L'impédance acoustique p/(uS)",
+     "detail": "rapport pression / débit",
+     "correct": true
+    },
+    {
+     "texte": "L'impédance spécifique p/u",
+     "pourquoi": "Son unité est le Pa·s/m (rayl)."
+    },
+    {
+     "texte": "L'impédance caractéristique ρc",
+     "pourquoi": "C'est une impédance spécifique propre au milieu : Pa·s/m."
+    },
+    {
+     "texte": "L'impédance mécanique F/u",
+     "pourquoi": "Son unité est le N·s/m, soit le Pa·s·m."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/acoustique/aco-imp-003.md",
+   "hash": "d8085622f2",
+   "chapitre": "Ondes planes et impédance",
+   "enonce": "On rencontre trois définitions d'impédance en acoustique, plus l'impédance mécanique. Toutes comparent un effort à une vitesse, mais avec des grandeurs différentes.",
+   "question": "Laquelle s'exprime en $\\mathrm{Pa{\\cdot}s/m^3}$ ?",
+   "formule": "$$Z_a = \\frac{p}{U} = \\frac{p}{u S}$$",
+   "explication": "L'impédance acoustique divise la pression par le **débit** $U = uS$, en $\\mathrm{m^3/s}$. D'où les $\\mathrm{Pa{\\cdot}s/m^3}$.\n\nLes trois se déduisent l'une de l'autre par la section : $Z_m = Z_s S$ et $Z_a = Z_s/S$.",
+   "pratique": "L'impédance acoustique sert pour les tuyaux et les résonateurs : le débit se conserve à un changement de section.",
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-imp-004",
+   "type": "ordre-grandeur",
+   "domaine": "acoustique",
+   "sous_domaine": "impedance",
+   "notions": [
+    4
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-ondes-planes",
+   "tags": [
+    "impédance caractéristique",
+    "air",
+    "eau"
+   ],
+   "reponse": 3600,
+   "unite": "",
+   "facteur": 2,
+   "xp": 10,
+   "fichier": "cards/acoustique/aco-imp-004.md",
+   "hash": "64de3a7ae4",
+   "chapitre": "Ondes planes et impédance",
+   "enonce": "On compare l'impédance caractéristique $\\rho c$ de l'eau de mer et celle de l'air, à température ambiante.",
+   "question": "Quel est l'ordre de grandeur du rapport $(\\rho c)_\\mathrm{eau}/(\\rho c)_\\mathrm{air}$ ?",
+   "formule": "$$\\frac{(\\rho c)_\\mathrm{eau}}{(\\rho c)_\\mathrm{air}} = \\frac{1{,}5\\cdot10^6}{413}$$",
+   "explication": "Air : $1{,}2 \\times 343 \\approx 413\\,\\mathrm{Pa{\\cdot}s/m}$. Eau : $1000 \\times 1480 \\approx 1{,}5\\cdot10^6\\,\\mathrm{Pa{\\cdot}s/m}$.\n\nLe rapport vaut environ 3600. La densité donne un facteur 800, la célérité un facteur 4,3.",
+   "pratique": "À intensité égale, la pression dans l'eau est 60 fois plus forte ($10\\log_{10}3600 \\approx 35{,}5\\,\\mathrm{dB}$). Avec le changement de référence (+26 dB), l'écart de niveau atteint environ 61,5 dB.",
+   "reference": "Urick, *Principles of Underwater Sound*, 3e éd."
   },
   {
    "schema_version": 0,
@@ -1215,6 +1325,177 @@
   },
   {
    "schema_version": 0,
+   "id": "aco-refl-003",
+   "type": "numerique",
+   "domaine": "acoustique",
+   "sous_domaine": "reflexion",
+   "notions": [
+    4
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-ondes-planes",
+   "tags": [
+    "Snell-Descartes",
+    "angle critique",
+    "interface air-eau"
+   ],
+   "reponse": 13.4,
+   "unite": "{}^\\circ",
+   "tolerance": 0.02,
+   "xp": 10,
+   "fichier": "cards/acoustique/aco-refl-003.md",
+   "hash": "a20abc27a4",
+   "chapitre": "Réflexion et transmission",
+   "enonce": "Une onde plane passe de l'air ($c_1 = 343\\,\\mathrm{m/s}$) à l'eau ($c_2 = 1480\\,\\mathrm{m/s}$). L'angle d'incidence est mesuré par rapport à la normale.",
+   "question": "Au-delà de quel angle d'incidence aucune onde ne se propage dans l'eau ?",
+   "formule": "$$\\frac{\\sin\\theta_1}{c_1} = \\frac{\\sin\\theta_2}{c_2}$$\n\n$$\\sin\\theta_c = \\frac{c_1}{c_2}$$",
+   "explication": "$\\sin\\theta_c = 343/1480 = 0{,}232$, donc $\\theta_c = 13{,}4{}^\\circ$.\n\nAu-delà, $\\sin\\theta_2$ dépasserait 1. L'onde transmise devient évanescente : la réflexion est totale.",
+   "pratique": "Vu de l'eau, seul un cône étroit de rayons venus de l'air entre dans l'eau. Dans l'autre sens (eau vers air), il n'existe pas d'angle critique.",
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-refl-004",
+   "type": "numerique",
+   "domaine": "acoustique",
+   "sous_domaine": "reflexion",
+   "notions": [
+    5
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-ondes-planes",
+   "tags": [
+    "taux d'onde stationnaire",
+    "tube de Kundt",
+    "absorption"
+   ],
+   "reponse": 0.75,
+   "unite": "",
+   "tolerance": 0.02,
+   "xp": 15,
+   "fichier": "cards/acoustique/aco-refl-004.md",
+   "hash": "837683333d",
+   "chapitre": "Réflexion et transmission",
+   "enonce": "Dans un tube à ondes stationnaires (tube de Kundt), un échantillon ferme le bout du tube. Une sonde mobile mesure la pression. Le rapport entre pression maximale et pression minimale vaut 3.",
+   "question": "Quel est le coefficient d'absorption de l'échantillon, en incidence normale ?",
+   "formule": "$$\\mathrm{TOS} = \\frac{1 + |R|}{1 - |R|}$$\n\n$$\\alpha = 1 - |R|^2$$",
+   "explication": "$|R| = (\\mathrm{TOS} - 1)/(\\mathrm{TOS} + 1) = 2/4 = 0{,}5$. Donc $\\alpha = 1 - 0{,}25 = 0{,}75$.\n\nLe TOS ne donne que le module de $R$. La position du premier minimum donne sa phase, donc l'impédance de l'échantillon.",
+   "pratique": "Cette méthode (ISO 10534-1) est lente : un point par fréquence. La méthode à deux microphones (ISO 10534-2) la remplace souvent.",
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-sal-001",
+   "type": "numerique",
+   "domaine": "acoustique",
+   "sous_domaine": "salles",
+   "notions": [
+    1,
+    2
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-salles",
+   "tags": [
+    "Sabine",
+    "temps de réverbération",
+    "aire d'absorption"
+   ],
+   "reponse": 0.961,
+   "unite": "\\mathrm{s}",
+   "tolerance": 0.02,
+   "xp": 10,
+   "fichier": "cards/acoustique/aco-sal-001.md",
+   "hash": "f9e0d6754b",
+   "chapitre": "Acoustique des salles",
+   "enonce": "Une salle mesure $10 \\times 8 \\times 3\\,\\mathrm{m}$. Le coefficient d'absorption moyen des parois vaut $\\bar\\alpha = 0{,}15$.",
+   "question": "Quel est le temps de réverbération selon Sabine ?",
+   "formule": "$$A = \\bar\\alpha\\, S$$\n\n$$T = \\frac{0{,}161\\, V}{A}$$",
+   "explication": "$V = 240\\,\\mathrm{m^3}$. $S = 2(80 + 30 + 24) = 268\\,\\mathrm{m^2}$. $A = 0{,}15 \\times 268 = 40{,}2\\,\\mathrm{m^2}$.\n\n$T = 0{,}161 \\times 240/40{,}2 = 0{,}96\\,\\mathrm{s}$.\n\n$\\bar\\alpha = 0{,}15$ est faible : Sabine reste valable.",
+   "pratique": "Pour une salle de réunion, on vise environ 0,6 s. Il faudrait ici presque doubler l'aire d'absorption.",
+   "reference": "Kuttruff, *Room Acoustics*, 6e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-sal-002",
+   "type": "qcm",
+   "domaine": "acoustique",
+   "sous_domaine": "salles",
+   "notions": [
+    2
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-salles",
+   "tags": [
+    "Sabine",
+    "similitude",
+    "temps de réverbération"
+   ],
+   "choix": [
+    {
+     "texte": "Il double",
+     "correct": true
+    },
+    {
+     "texte": "Il ne change pas",
+     "pourquoi": "Les matériaux sont les mêmes, mais le rapport V/S change."
+    },
+    {
+     "texte": "Il est multiplié par 4",
+     "pourquoi": "C'est le rapport des surfaces. T dépend du rapport V/A."
+    },
+    {
+     "texte": "Il est multiplié par 8",
+     "pourquoi": "C'est le rapport des volumes. L'absorption croît aussi."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/acoustique/aco-sal-002.md",
+   "hash": "6a966f763d",
+   "chapitre": "Acoustique des salles",
+   "enonce": "On construit une salle homothétique d'une salle existante : toutes les dimensions sont doublées. Les matériaux des parois sont les mêmes. On applique la formule de Sabine.",
+   "question": "Comment varie le temps de réverbération ?",
+   "formule": "$$T = \\frac{0{,}161\\, V}{\\bar\\alpha\\, S}$$",
+   "explication": "Le volume est multiplié par 8. La surface est multipliée par 4, donc $A$ aussi. $T \\propto V/S$ est multiplié par 2.\n\nPlus généralement, $T$ croît comme la dimension linéaire de la salle, à matériaux égaux.",
+   "pratique": "C'est pourquoi les grandes salles sont plus réverbérantes. Une maquette au 1/10 doit utiliser des matériaux adaptés aux fréquences ×10.",
+   "reference": "Kuttruff, *Room Acoustics*, 6e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-sal-003",
+   "type": "numerique",
+   "domaine": "acoustique",
+   "sous_domaine": "salles",
+   "notions": [
+    3
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-salles",
+   "tags": [
+    "distance critique",
+    "champ diffus",
+    "champ direct"
+   ],
+   "reponse": 0.892,
+   "unite": "\\mathrm{m}",
+   "tolerance": 0.02,
+   "xp": 10,
+   "fichier": "cards/acoustique/aco-sal-003.md",
+   "hash": "6557dab88f",
+   "chapitre": "Acoustique des salles",
+   "enonce": "Une salle a une aire d'absorption équivalente $A = 40\\,\\mathrm{m^2}$. Une source omnidirectionnelle ($Q = 1$) y fonctionne.",
+   "question": "À quelle distance le champ direct et le champ diffus ont-ils la même énergie ?",
+   "formule": "$$r_c = \\sqrt{\\frac{Q A}{16\\pi}}$$",
+   "explication": "$r_c = \\sqrt{40/(16\\pi)} = \\sqrt{0{,}796} = 0{,}89\\,\\mathrm{m}$.\n\nAu-delà d'un mètre environ, le champ diffus domine. Le niveau devient presque uniforme dans la salle.",
+   "pratique": "Dans un atelier, un écran près d'une machine n'aide que dans la zone de champ direct. Plus loin, il faut absorber.",
+   "reference": "Kuttruff, *Room Acoustics*, 6e éd."
+  },
+  {
+   "schema_version": 0,
    "id": "aco-sph-001",
    "type": "qcm",
    "domaine": "acoustique",
@@ -1288,6 +1569,96 @@
    "explication": "$W = 10^{-2}\\,\\mathrm{W}$. $I = 10^{-2}/(4\\pi \\cdot 100) = 7{,}96\\cdot10^{-6}\\,\\mathrm{W/m^2}$. $p^2 = 3{,}29\\cdot10^{-3}\\,\\mathrm{Pa^2}$, d'où $L_p = 69{,}1\\,\\mathrm{dB}$.\n\nLa formule rapide donne $100 - 20 - 11 = 69\\,\\mathrm{dB}$. Le terme $-11$ vient de $10\\log_{10}(4\\pi)$.",
    "pratique": "Source posée sur un sol réfléchissant : elle rayonne dans un demi-espace, $+3\\,\\mathrm{dB}$. Dans un coin de pièce : jusqu'à $+9\\,\\mathrm{dB}$.",
    "reference": "Bies, Hansen, *Engineering Noise Control*, 5e éd., chap. 5."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-sph-003",
+   "type": "qcm",
+   "domaine": "acoustique",
+   "sous_domaine": "ondes-spheriques",
+   "notions": [
+    2
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "tags": [
+    "champ proche",
+    "impédance de rayonnement",
+    "onde sphérique"
+   ],
+   "choix": [
+    {
+     "texte": "Environ 0,1 ρc, presque en quadrature",
+     "correct": true
+    },
+    {
+     "texte": "Environ ρc, en phase",
+     "pourquoi": "C'est le champ lointain, kr ≫ 1."
+    },
+    {
+     "texte": "Environ 10 ρc, presque en quadrature",
+     "pourquoi": "Le module vaut ρc·kr, pas ρc/kr : l'impédance est faible en champ proche."
+    },
+    {
+     "texte": "Environ 0,1 ρc, en phase",
+     "pourquoi": "En champ proche, l'impédance est surtout réactive (effet de masse)."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/acoustique/aco-sph-003.md",
+   "hash": "f4f03c23bd",
+   "chapitre": "Ondes sphériques et divergence",
+   "enonce": "Une petite source pulsante rayonne une onde sphérique harmonique. On se place à une distance $r$ telle que $kr = 0{,}1$.",
+   "question": "Que vaut l'impédance spécifique $p/u$ ?",
+   "formule": "$$\\frac{p}{u} = \\rho c\\, \\frac{jkr}{1 + jkr}$$",
+   "explication": "Pour $kr = 0{,}1$ : module $\\rho c \\times 0{,}1/\\sqrt{1{,}01} \\approx 0{,}0995\\,\\rho c$. Phase : $90{}^\\circ - \\arctan 0{,}1 \\approx 84{}^\\circ$.\n\nLa pression est presque en quadrature avec la vitesse. Le fluide proche se comporte comme une masse entraînée : il stocke de l'énergie sans la rayonner.",
+   "pratique": "Près d'une petite source, une forte vitesse donne peu de pression rayonnée. Une sonde intensimétrique y mesure un fort champ réactif.",
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-sph-004",
+   "type": "qcm",
+   "domaine": "acoustique",
+   "sous_domaine": "ondes-spheriques",
+   "notions": [
+    4
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "tags": [
+    "divergence cylindrique",
+    "source linéique",
+    "bruit routier"
+   ],
+   "choix": [
+    {
+     "texte": "61 dB",
+     "correct": true
+    },
+    {
+     "texte": "52 dB",
+     "pourquoi": "C'est −6 dB par doublement : le cas d'une source ponctuelle."
+    },
+    {
+     "texte": "67 dB",
+     "pourquoi": "Il y a trois doublements de distance, pas un seul."
+    },
+    {
+     "texte": "70 dB",
+     "pourquoi": "Le niveau baisse aussi pour une source linéique, mais moins vite."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/acoustique/aco-sph-004.md",
+   "hash": "5b311edfb1",
+   "chapitre": "Ondes sphériques et divergence",
+   "enonce": "Une route droite et très longue porte un trafic dense et continu. À $10\\,\\mathrm{m}$ de la route, on mesure $70\\,\\mathrm{dB}$. On néglige le sol et l'absorption de l'air.",
+   "question": "Quel niveau attend-on à $80\\,\\mathrm{m}$ ?",
+   "formule": "$$L_2 = L_1 - 10\\log_{10}\\frac{r_2}{r_1}$$",
+   "explication": "Une source linéique incohérente rayonne une onde cylindrique. L'intensité décroît en $1/r$ : $-3\\,\\mathrm{dB}$ par doublement.\n\nDe 10 à 80 m, il y a trois doublements : $70 - 3 \\times 3 = 61\\,\\mathrm{dB}$.",
+   "pratique": "Loin de la route, quand la distance dépasse sa longueur vue, la décroissance repasse à 6 dB par doublement.",
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
   },
   {
    "schema_version": 0,
@@ -1418,6 +1789,34 @@
     {
      "titre": "Réflexion en incidence normale",
      "texte": "$$R = \\frac{Z_2 - Z_1}{Z_2 + Z_1}, \\qquad \\tau = \\frac{4 Z_1 Z_2}{(Z_1 + Z_2)^2}$$\n\n1. $R$ : rapport des pressions. $\\tau$ : rapport des intensités transmise et incidente.\n2. Paroi rigide ($Z_2 \\to \\infty$) : $R = +1$, pression doublée, vitesse nulle.\n3. Surface libre ($Z_2 \\to 0$) : $R = -1$, pression nulle.\n4. Air-eau : $\\tau \\approx 1{,}1\\cdot10^{-3}$, soit environ −30 dB dans les deux sens."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
+   "id": "cours-salles",
+   "type": "cours",
+   "titre": "Acoustique des salles",
+   "domaine": "acoustique",
+   "sous_domaine": "salles",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/acoustique/cours-salles.md",
+   "hash": "b17938013e",
+   "chapitre": "Acoustique des salles",
+   "sections": [
+    {
+     "titre": "Absorption",
+     "texte": "1. Coefficient d'absorption $\\alpha$ : part de l'énergie incidente qui n'est pas réfléchie.\n2. Aire d'absorption équivalente : $A = \\sum S_i \\alpha_i$, en m².\n3. Coefficient moyen : $\\bar\\alpha = A/S$, avec $S$ la surface totale des parois."
+    },
+    {
+     "titre": "Formule de Sabine",
+     "texte": "$$T = \\frac{0{,}161\\, V}{A}$$\n\n1. $T$ : durée pour que le niveau baisse de 60 dB.\n2. Valable en champ diffus et pour $\\bar\\alpha$ faible (moins de 0,3 environ).\n3. Pour une salle très absorbante, utiliser Eyring."
+    },
+    {
+     "titre": "Champ direct et champ diffus",
+     "texte": "1. Champ direct : décroît de 6 dB par doublement de distance.\n2. Champ diffus : niveau à peu près uniforme dans la salle.\n3. Distance critique : les deux champs ont la même énergie.\n\n$$r_c = \\sqrt{\\frac{Q A}{16\\pi}}$$\n\n4. Au-delà de $r_c$, ajouter de l'absorption baisse le niveau de $10\\log_{10}(A_2/A_1)$."
     }
    ]
   },

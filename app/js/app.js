@@ -257,7 +257,7 @@ function answerZone(c) {
       : `Juste à un facteur ${fmt(c.facteur)} près. Notation 1.2e3 acceptée.`;
     return `<div class="numeric">
       <input id="num" inputmode="decimal" autocomplete="off" placeholder="${c.type === "numerique" ? "ta valeur" : "ton estimation"}" aria-label="Ta réponse">
-      <span class="unit">$${esc(c.unite)}$</span>
+      ${c.unite ? `<span class="unit">$${esc(c.unite)}$</span>` : ""}
     </div><p class="hint">${hint}</p>`;
   }
 

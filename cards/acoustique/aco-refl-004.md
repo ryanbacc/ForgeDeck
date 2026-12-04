@@ -1,0 +1,50 @@
+---
+schema_version: 0
+id: aco-refl-004
+type: numerique
+domaine: acoustique
+sous_domaine: reflexion
+notions: [5]
+niveau: 2
+statut: brouillon
+cours: cours-ondes-planes
+tags: [taux d'onde stationnaire, tube de Kundt, absorption]
+reponse: 0.75
+unite: ''
+tolerance: 2%
+---
+
+## Enonce
+
+Dans un tube à ondes stationnaires (tube de Kundt), un échantillon ferme le bout du tube. Une sonde mobile mesure la pression. Le rapport entre pression maximale et pression minimale vaut 3.
+
+## Question
+
+Quel est le coefficient d'absorption de l'échantillon, en incidence normale ?
+
+## Formule
+
+$$\mathrm{TOS} = \frac{1 + |R|}{1 - |R|}$$
+
+$$\alpha = 1 - |R|^2$$
+
+## Explication
+
+$|R| = (\mathrm{TOS} - 1)/(\mathrm{TOS} + 1) = 2/4 = 0{,}5$. Donc $\alpha = 1 - 0{,}25 = 0{,}75$.
+
+Le TOS ne donne que le module de $R$. La position du premier minimum donne sa phase, donc l'impédance de l'échantillon.
+
+## En pratique
+
+Cette méthode (ISO 10534-1) est lente : un point par fréquence. La méthode à deux microphones (ISO 10534-2) la remplace souvent.
+
+## Reference
+
+Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd.
+
+## Verification
+
+```python
+R = (3 - 1)/(3 + 1)
+reponse = 1 - R**2
+```

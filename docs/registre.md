@@ -33,39 +33,46 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 - 1. · niveaux de pression, d'intensité, de puissance ; références dans l'air et dans l'eau — aco-db-003
 - 2. · addition de sources incohérentes et cohérentes — aco-db-001, aco-db-002
 - 3. · bandes d'octave et de tiers d'octave, niveau spectral — aco-db-004
-- 4. ○ pondération A, niveau équivalent
+- 4. · pondération A, niveau équivalent — aco-db-005
   - `aco-db-001` numerique n1 [2] : [addition de niveaux, sources incohérentes] Quel est le niveau total quand elles tournent ensemble ?
   - `aco-db-002` qcm n1 [2] : [cohérence, interférences, addition de niveaux] Quel niveau mesure-t-on avec les deux haut-parleurs ?
   - `aco-db-003` numerique n2 [1] : [air, eau, référence, intensité] De combien le niveau de pression dans l'eau (dB re 1 µPa) dépasse-t-i…
   - `aco-db-004` qcm n2 [3] : [bande d'octave, tiers d'octave, bruit blanc] Quel niveau donne-t-il dans la bande d'octave centrée sur $1\,\mathrm…
+  - `aco-db-005` code n1 [4] : [niveau équivalent, Leq, moyenne énergétique] Quelle ligne contient l'erreur ?
 
 ### acoustique / impedance — Ondes planes et impédance  (fiche : cours-ondes-planes)
 
 - 1. · onde plane progressive : p = ρc u — aco-imp-001
-- 2. ○ impédance caractéristique, impédance spécifique, impédance acoustique
+- 2. · impédance caractéristique, impédance spécifique, impédance acoustique — aco-imp-003
 - 3. · intensité d'une onde plane — aco-imp-002
-- 4. ○ valeurs de ρc dans l'air et dans l'eau
+- 4. · valeurs de ρc dans l'air et dans l'eau — aco-imp-004
   - `aco-imp-001` numerique n1 [1] : [vitesse particulaire, impédance caractéristique] Calculer la vitesse particulaire efficace.
   - `aco-imp-002` numerique n1 [3] : [intensité, onde plane] Calculer son intensité.
+  - `aco-imp-003` qcm n2 [2] : [impédance acoustique, impédance spécifique, unités] Laquelle s'exprime en $\mathrm{Pa{\cdot}s/m^3}$ ?
+  - `aco-imp-004` ordre-grandeur n1 [4] : [impédance caractéristique, air, eau] Quel est l'ordre de grandeur du rapport $(\rho c)_\mathrm{eau}/(\rho …
 
 ### acoustique / ondes-spheriques — Ondes sphériques et divergence
 
 - 1. · onde sphérique : décroissance en 1/r, −6 dB par doublement de distance — aco-sph-001
-- 2. ○ champ proche (kr ≪ 1) et champ lointain
+- 2. · champ proche (kr ≪ 1) et champ lointain — aco-sph-003
 - 3. · lien entre puissance et pression en champ libre, facteur de directivité — aco-sph-002
-- 4. ○ divergence cylindrique, −3 dB par doublement de distance
+- 4. · divergence cylindrique, −3 dB par doublement de distance — aco-sph-004
   - `aco-sph-001` qcm n1 [1] : [divergence sphérique, champ libre] Comment varie le niveau de pression ?
   - `aco-sph-002` numerique n2 [3] : [puissance acoustique, champ libre, Lw] Quel niveau de pression mesure-t-on à $10\,\mathrm{m}$ ?
+  - `aco-sph-003` qcm n2 [2] : [champ proche, impédance de rayonnement, onde sphérique] Que vaut l'impédance spécifique $p/u$ ?
+  - `aco-sph-004` qcm n1 [4] : [divergence cylindrique, source linéique, bruit routier] Quel niveau attend-on à $80\,\mathrm{m}$ ?
 
 ### acoustique / reflexion — Réflexion et transmission
 
 - 1. · coefficients de réflexion et de transmission en incidence normale — aco-refl-001
 - 2. · paroi rigide, surface libre (paroi molle) — aco-refl-002
 - 3. · interface air-eau — aco-refl-001
-- 4. ○ incidence oblique : loi de Snell-Descartes, angle critique
-- 5. ○ ondes stationnaires, taux d'onde stationnaire
+- 4. · incidence oblique : loi de Snell-Descartes, angle critique — aco-refl-003
+- 5. · ondes stationnaires, taux d'onde stationnaire — aco-refl-004
   - `aco-refl-001` numerique n2 [1, 3] : [transmission, interface air-eau, impédance] De combien de décibels l'intensité transmise est-elle inférieure à l'…
   - `aco-refl-002` qcm n1 [2] : [paroi rigide, réflexion, onde stationnaire] Que vaut l'amplitude de la pression **sur la paroi** ?
+  - `aco-refl-003` numerique n1 [4] : [Snell-Descartes, angle critique, interface air-eau] Au-delà de quel angle d'incidence aucune onde ne se propage dans l'ea…
+  - `aco-refl-004` numerique n2 [5] : [taux d'onde stationnaire, tube de Kundt, absorption] Quel est le coefficient d'absorption de l'échantillon, en incidence n…
 
 ### acoustique / modes — Tuyaux, cavités et résonateurs  (fiche : cours-modes)
 
@@ -80,11 +87,14 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `aco-mod-005` ordre-grandeur n2 [4] : [fréquence de Schroeder, champ diffus] Quel est l'ordre de grandeur de sa fréquence de Schroeder ?
   - `aco-mod-006` qcm n3 [4] : [densité modale, tiers d'octave] Combien de modes la bande à 1 kHz contient-elle, par rapport à celle …
 
-### acoustique / salles — Acoustique des salles
+### acoustique / salles — Acoustique des salles  (fiche : cours-salles)
 
-- 1. ○ absorption, coefficient d'absorption, aire d'absorption équivalente
-- 2. ○ formule de Sabine, temps de réverbération
-- 3. ○ champ direct et champ diffus, distance critique
+- 1. · absorption, coefficient d'absorption, aire d'absorption équivalente — aco-sal-001
+- 2. · formule de Sabine, temps de réverbération — aco-sal-001, aco-sal-002
+- 3. · champ direct et champ diffus, distance critique — aco-sal-003
+  - `aco-sal-001` numerique n1 [1, 2] : [Sabine, temps de réverbération, aire d'absorption] Quel est le temps de réverbération selon Sabine ?
+  - `aco-sal-002` qcm n2 [2] : [Sabine, similitude, temps de réverbération] Comment varie le temps de réverbération ?
+  - `aco-sal-003` numerique n1 [3] : [distance critique, champ diffus, champ direct] À quelle distance le champ direct et le champ diffus ont-ils la même …
 
 ## vibrations
 
