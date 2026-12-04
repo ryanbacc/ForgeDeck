@@ -11,6 +11,8 @@ tags: [moyennage synchrone, rapport signal sur bruit, racine de N]
 reponse: 100
 unite: ''
 tolerance: 1%
+widget_verso: moyennage
+widget_params: {N: 100}
 ---
 
 ## Enonce

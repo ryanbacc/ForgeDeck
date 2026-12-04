@@ -12,6 +12,7 @@ statut: brouillon
 cours: cours-dynamique
 tags: [Duhamel, convolution discrète, pas de temps]
 ligne_bug: 7
+widget_verso: convolution
 ---
 
 ## Enonce

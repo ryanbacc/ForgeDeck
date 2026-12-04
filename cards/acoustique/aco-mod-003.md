@@ -12,6 +12,8 @@ tags: [cavité rectangulaire, mode tangentiel]
 reponse: 54.9
 unite: '\mathrm{Hz}'
 tolerance: 2%
+widget_verso: cavite-modes
+widget_params: {l: 1, m: 1, Lx: 5, Ly: 4}
 ---
 
 ## Enonce

@@ -12,6 +12,7 @@ tags: [dipôle, court-circuit acoustique, basse fréquence]
 reponse: -19.52
 unite: '\mathrm{dB}'
 tolerance: 2%
+widget_verso: dipole
 ---
 
 ## Enonce

@@ -18,6 +18,7 @@ choix:
     pourquoi: "C'est le cas des ondes de surface en eau profonde, où ω ∝ √k."
   - texte: Égale à la célérité longitudinale
     pourquoi: "Les ondes de flexion sont bien plus lentes que les ondes longitudinales en basse fréquence."
+widget_verso: onde-flexion
 ---
 
 ## Enonce

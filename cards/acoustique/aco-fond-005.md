@@ -12,6 +12,8 @@ tags: [effet Doppler, source mobile]
 reponse: 58.51
 unite: '\mathrm{Hz}'
 tolerance: 1%
+widget_verso: doppler
+widget_params: {M: 0.3}
 ---
 
 ## Enonce

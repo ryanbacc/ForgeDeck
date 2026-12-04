@@ -12,6 +12,8 @@ tags: [repliement, Shannon, échantillonnage]
 reponse: 300
 unite: '\mathrm{Hz}'
 tolerance: 1%
+widget_verso: repliement
+widget_params: {r: 1.3}
 ---
 
 ## Enonce

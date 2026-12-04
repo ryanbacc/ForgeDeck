@@ -26,7 +26,7 @@ Statut : testé sur 7 cartes (dossier `cards/`). Ce document décrit exactement 
 | `notions` | oui pour les nouvelles cartes | numéros des puces du chapitre couvertes par la carte, dans `docs/programme/<domaine>.md` : `[2]` ou `[1, 3]` |
 | `cours` | non | `id` d'une fiche de cours. Un bouton « Voir la fiche » apparaît au verso |
 | `cle` | non | `true` : carte dorée (notion clé). Bordure or et badge « ★ clé » |
-| `widget` | non | figure du recto : `piston`, `masse-ressort`, `rayonnement`, `impedance`, `transmissibilite`, `onde-plane`, `tuyau-modes`, `hydrophone`, `poutre-modes` |
+| `widget` | non | figure du recto : `piston`, `masse-ressort`, `rayonnement`, `impedance`, `transmissibilite`, `onde-plane`, `tuyau-modes`, `hydrophone`, `poutre-modes`, `onde-spherique`, `onde-stationnaire`, `deux-sources`, `doppler`, `helmholtz`, `dipole`, `guide-coupure`, `cavite-modes`, `regimes`, `bode-sdof`, `deux-ddl`, `battements`, `absorbeur`, `onde-flexion`, `nyquist`, `jeffcott`, `phaseur`, `fourier-gibbs`, `repliement`, `fuite-spectrale`, `convolution`, `moyennage`. Avec curseur : `onde-stationnaire` (R), `guide-coupure` (r = f/fc), `regimes` et `bode-sdof` (z = ζ), `fourier-gibbs` (n), `repliement` (r = f/fs), `fuite-spectrale` (d), `moyennage` (N) ; le paramètre donne la position de départ |
 | `widget_verso` | non | figure du verso (mêmes noms) |
 | `widget_params` | non | paramètres des widgets : `{m: 2.0, k: 8.0e5, c: 40, f: 150}` ; `tuyau-modes` : `{bouts: ferme-ouvert, n: 2}` ; `poutre-modes` : `{bouts: appuye-appuye, n: 3}` (bouts : `appuye-appuye`, `encastre-libre`, `encastre-encastre`, `libre-libre` ; n de 1 à 4) |
 

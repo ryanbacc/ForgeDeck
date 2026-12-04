@@ -18,6 +18,8 @@ choix:
     pourquoi: "Sans amortissement dans l'absorbeur, aucun pic n'est amorti."
   - texte: Rien ne change hors de la fréquence d'accord
     pourquoi: "L'ajout d'un DDL déplace et dédouble la résonance."
+widget_verso: absorbeur
+widget_params: {mu: 0.05, za: 0, z: 0.01}
 ---
 
 ## Enonce

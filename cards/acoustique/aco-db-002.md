@@ -18,6 +18,8 @@ choix:
     correct: true
   - texte: 160 dB
     pourquoi: On n'additionne jamais des décibels directement.
+widget_verso: deux-sources
+widget_params: {d: 2}
 ---
 
 ## Enonce

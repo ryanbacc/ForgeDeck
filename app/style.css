@@ -36,6 +36,9 @@ button { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparen
 .type { font-family: var(--font-game); font-size: 11px; letter-spacing: 1.5px; color: var(--muted); text-transform: uppercase; }
 .figure { background: var(--surface-3); border-radius: var(--radius); padding: 6px; }
 .figure svg { display: block; width: 100%; height: auto; }
+.fig-ctl { display: flex; align-items: center; gap: 10px; padding: 8px 6px 2px; color: var(--muted); font: 600 13px Inter, sans-serif; }
+.fig-ctl input { flex: 1; min-width: 0; accent-color: var(--gold); height: 28px; }
+.fig-ctl output { min-width: 3.2em; text-align: right; color: var(--gold); font-variant-numeric: tabular-nums; }
 .statement { margin: 0; font-size: 15px; line-height: 1.5; color: var(--text-2); }
 .question { margin: 0; font-family: var(--font-game); font-weight: 700; font-size: 18px; line-height: 1.3; }
 

@@ -12,6 +12,7 @@ tags: [résonateur de Helmholtz, correction de bout]
 reponse: 118.2
 unite: '\mathrm{Hz}'
 tolerance: 2%
+widget_verso: helmholtz
 ---
 
 ## Enonce

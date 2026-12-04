@@ -12,6 +12,7 @@ tags: [vitesse critique, rotor de Jeffcott, autocentrage]
 reponse: 3020
 unite: '\mathrm{tr/min}'
 tolerance: 2%
+widget_verso: jeffcott
 ---
 
 ## Enonce

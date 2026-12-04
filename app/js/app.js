@@ -96,7 +96,7 @@ function math(el = app) {
   });
 }
 
-const widget = (name, params) => name && window.WIDGETS[name] ? `<div class="figure">${window.WIDGETS[name](params || {})}</div>` : "";
+const widget = (name, params) => name && window.WIDGETS[name] ? window.widgetHTML(name, params || {}) : "";
 
 function toast(msg) {
   document.querySelectorAll(".toast").forEach(t => t.remove());

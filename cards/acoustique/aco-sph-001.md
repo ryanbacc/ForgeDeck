@@ -18,6 +18,7 @@ choix:
     pourquoi: Ce serait une décroissance en 1/r⁴ de l'intensité.
   - texte: −3 dB
     pourquoi: C'est la divergence cylindrique (source linéaire), et pour un seul doublement.
+widget_verso: onde-spherique
 ---
 
 ## Enonce

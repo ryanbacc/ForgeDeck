@@ -191,7 +191,7 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 ### vibrations / sdof — Oscillateur à un degré de liberté  (fiche : cours-sdof)
 
 - 1. · réponse libre : pulsation propre, amortissement réduit, décrément logarithmique — vib-sdof-002, vib-sdof-003, vib-sdof-005, vib-sdof-008
-- 2. · réponse forcée harmonique : amplification, phase, bande passante, facteur de qualité — vib-sdof-001, vib-sdof-003, vib-sdof-009
+- 2. · réponse forcée harmonique : amplification, phase, bande passante, facteur de qualité — vib-sdof-001, vib-sdof-003, vib-sdof-009, vib-sdof-010
 - 3. · amortissement visqueux et structural (hystérétique), facteur de perte — vib-sdof-004
 - 4. · transmissibilité en force et en déplacement, isolation au-dessus de √2·f₀ — vib-sdof-006, vib-sdof-007
   - `vib-sdof-001` qcm n2 [2] : [résonance, pic de réponse, amortissement] À quelle pulsation l'amplitude du **déplacement** est-elle maximale ?
@@ -203,6 +203,7 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `vib-sdof-007` qcm n2 [4] : [transmissibilité, amortissement, isolation] Comment évolue la force transmise au sol à la vitesse de service ?
   - `vib-sdof-008` numerique n2 [1] : [identification, masse ajoutée, fréquence propre] Quelle est la masse modale du sous-ensemble ?
   - `vib-sdof-009` code n2 [2] : [phase, FRF, arctan2] Touche la ligne qui contient le bug.
+  - `vib-sdof-010` qcm n1 [2] : [phase, résonance, quadrature, identification] Quel est le déphasage du déplacement par rapport à la force ?
 
 ### vibrations / impedance — Impédance et mobilité  (fiche : cours-impedance-mecanique)
 
@@ -282,7 +283,7 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 
 - 1. · fonctions de réponse en fréquence, estimateurs H1 et H2, cohérence — vib-exp-001, vib-exp-002
 - 2. · excitation au marteau et au pot, fenêtres, résolution — vib-exp-003, vib-exp-004
-- 3. · analyse modale expérimentale : identification, MAC — vib-exp-005
+- 3. · analyse modale expérimentale : identification, MAC — vib-exp-005, vib-exp-007
 - 4. · capteurs : accéléromètres, chaîne de mesure, effets de masse ajoutée — vib-exp-006
   - `vib-exp-001` qcm n2 [1] : [estimateur H1, estimateur H2, bruit d'entrée] Quel estimateur de FRF faut-il préférer à la résonance ?
   - `vib-exp-002` numerique n2 [1] : [cohérence, rapport signal sur bruit] Quel est le rapport signal sur bruit de la sortie à cette fréquence, …
@@ -290,6 +291,7 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `vib-exp-004` qcm n2 [2] : [fenêtre exponentielle, amortissement apparent, marteau] Que dire de l'amortissement identifié ?
   - `vib-exp-005` numerique n2 [3] : [MAC, corrélation calcul-essai, déformée] Quelle est la valeur du MAC entre ces deux vecteurs ?
   - `vib-exp-006` numerique n1 [4] : [accéléromètre, masse ajoutée, effet de charge] Quelle fréquence mesure-t-on ?
+  - `vib-exp-007` qcm n2 [3] : [diagramme de Nyquist, mobilité, cercle modal, identification] Quelle forme a la courbe, et où se trouve $f_0$ ?
 
 ### vibrations / rotors — Dynamique des machines tournantes  (fiche : cours-rotors)
 
@@ -329,13 +331,14 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 ### maths / complexes — Nombres complexes et notation harmonique  (fiche : cours-complexes)
 
 - 1. · forme algébrique et exponentielle, module, argument — mat-cplx-001
-- 2. · notation complexe d'un signal harmonique, convention e^{jωt} — mat-cplx-002
+- 2. · notation complexe d'un signal harmonique, convention e^{jωt} — mat-cplx-002, mat-cplx-005
 - 3. · dérivation et intégration en notation complexe — mat-cplx-003
 - 4. · moyenne d'un produit de grandeurs harmoniques : ½ Re(a b*) — mat-cplx-004
   - `mat-cplx-001` numerique n1 [1] : [argument, quadrant, atan2] Quel est son argument, en degrés, entre $-180{}^\circ$ et $180{}^\cir…
   - `mat-cplx-002` qcm n1 [2] : [notation complexe, convention, phase] Quel est le signal temporel $x(t)$ ?
   - `mat-cplx-003` qcm n2 [3] : [dérivation, convention des physiciens] Par quoi faut-il multiplier $P$ pour obtenir l'amplitude complexe de …
   - `mat-cplx-004` numerique n1 [4] : [valeur efficace, notation complexe, somme de sinusoïdes] Quelle est sa valeur efficace ?
+  - `mat-cplx-005` numerique n1 [2] : [battements, somme de sinusoïdes, enveloppe] Quelle est la période des battements que l'on entend, en secondes ?
 
 ### maths / edo — Équations différentielles linéaires  (fiche : cours-edo-analyse)
 
@@ -368,12 +371,13 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 - 1. · série de Fourier d'un signal périodique, spectre de raies — mat-four-001
 - 2. · transformée de Fourier, propriétés, Parseval — mat-four-002
 - 3. · échantillonnage, critère de Shannon, repliement — mat-four-003
-- 4. · résolution fréquentielle et durée d'observation — mat-four-004, mat-four-005
+- 4. · résolution fréquentielle et durée d'observation — mat-four-004, mat-four-005, mat-four-006
   - `mat-four-001` qcm n1 [1] : [série de Fourier, signal carré, harmoniques] Quel est le rapport entre l'amplitude de la raie à $300\,\mathrm{Hz}$…
   - `mat-four-002` qcm n2 [2] : [transformée de Fourier, retard, phase linéaire] Comment le spectre de $y$ se déduit-il de celui de $x$ ?
   - `mat-four-003` numerique n1 [3] : [repliement, Shannon, échantillonnage] À quelle fréquence apparaît-il dans le spectre (entre 0 et $f_s/2$) ?
   - `mat-four-004` numerique n1 [4] : [résolution fréquentielle, durée d'observation] Combien de points faut-il par bloc ?
   - `mat-four-005` code n1 [4] : [axe des fréquences, rfftfreq, numpy] Quelle ligne contient l'erreur ?
+  - `mat-four-006` qcm n2 [4] : [fuite spectrale, fenêtre rectangulaire, Hann, erreur de crête] Que montre le module du spectre ?
 
 ### maths / edp — Équation des ondes  (fiche : cours-algebre-edp)
 

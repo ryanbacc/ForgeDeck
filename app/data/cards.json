@@ -736,9 +736,13 @@
      "pourquoi": "On n'additionne jamais des décibels directement."
     }
    ],
+   "widget_verso": "deux-sources",
+   "widget_params": {
+    "d": 2
+   },
    "xp": 10,
    "fichier": "cards/acoustique/aco-db-002.md",
-   "hash": "c7fb04424f",
+   "hash": "5cafbe54a3",
    "chapitre": "Niveaux en décibels",
    "enonce": "Deux haut-parleurs reçoivent le même signal sinusoïdal. Au point d'écoute, chacun seul donne $80\\,\\mathrm{dB}$, et leurs ondes y arrivent **en phase**.",
    "question": "Quel niveau mesure-t-on avec les deux haut-parleurs ?",
@@ -1143,9 +1147,13 @@
    "reponse": 58.51,
    "unite": "\\mathrm{Hz}",
    "tolerance": 0.01,
+   "widget_verso": "doppler",
+   "widget_params": {
+    "M": 0.3
+   },
    "xp": 10,
    "fichier": "cards/acoustique/aco-fond-005.md",
-   "hash": "8db216fed1",
+   "hash": "eaa3af660f",
    "chapitre": "Théorèmes fondamentaux",
    "enonce": "Un véhicule passe à $20\\,\\mathrm{m/s}$ devant un observateur immobile. Il émet un son pur à $500\\,\\mathrm{Hz}$. La célérité du son vaut $343\\,\\mathrm{m/s}$. L'observateur est presque sur la trajectoire.",
    "question": "De combien la fréquence perçue chute-t-elle entre l'approche et l'éloignement ?",
@@ -1501,9 +1509,13 @@
      "correct": true
     }
    ],
+   "widget_verso": "guide-coupure",
+   "widget_params": {
+    "r": 0.5
+   },
    "xp": 15,
    "fichier": "cards/acoustique/aco-guide-002.md",
-   "hash": "212e4490cf",
+   "hash": "4556553715",
    "chapitre": "Guides d'ondes et conduits",
    "enonce": "Un ventilateur excite le mode $(1,1)$ dans un conduit circulaire rigide de $0{,}30\\,\\mathrm{m}$ de diamètre. La fréquence vaut la moitié de la fréquence de coupure de ce mode.",
    "question": "Que devient ce mode le long du conduit ?",
@@ -2236,9 +2248,16 @@
    "reponse": 54.9,
    "unite": "\\mathrm{Hz}",
    "tolerance": 0.02,
+   "widget_verso": "cavite-modes",
+   "widget_params": {
+    "l": 1,
+    "m": 1,
+    "Lx": 5,
+    "Ly": 4
+   },
    "xp": 10,
    "fichier": "cards/acoustique/aco-mod-003.md",
-   "hash": "9863a13014",
+   "hash": "55dc1de92e",
    "chapitre": "Tuyaux, cavités et résonateurs",
    "enonce": "Une salle rectangulaire mesure $5 \\times 4 \\times 3\\,\\mathrm{m}$. Les parois sont rigides. Air : $c = 343\\,\\mathrm{m/s}$.",
    "question": "Quelle est la fréquence du mode tangentiel $(1,1,0)$ ?",
@@ -2266,9 +2285,10 @@
    "reponse": 118.2,
    "unite": "\\mathrm{Hz}",
    "tolerance": 0.02,
+   "widget_verso": "helmholtz",
    "xp": 15,
    "fichier": "cards/acoustique/aco-mod-004.md",
-   "hash": "677534dc35",
+   "hash": "8fce1ae495",
    "chapitre": "Tuyaux, cavités et résonateurs",
    "enonce": "Un résonateur de Helmholtz a un volume $V = 1\\,\\mathrm{L}$. Son col mesure $5\\,\\mathrm{cm}$ de long et $1\\,\\mathrm{cm}$ de rayon. On prend une correction de bout totale de $1{,}7\\,a$. Air : $c = 343\\,\\mathrm{m/s}$.",
    "question": "Quelle est la fréquence de résonance ?",
@@ -2980,9 +3000,13 @@
    "reponse": 0.75,
    "unite": "",
    "tolerance": 0.02,
+   "widget_verso": "onde-stationnaire",
+   "widget_params": {
+    "R": 0.5
+   },
    "xp": 15,
    "fichier": "cards/acoustique/aco-refl-004.md",
-   "hash": "837683333d",
+   "hash": "ed8d48c275",
    "chapitre": "Réflexion et transmission",
    "enonce": "Dans un tube à ondes stationnaires (tube de Kundt), un échantillon ferme le bout du tube. Une sonde mobile mesure la pression. Le rapport entre pression maximale et pression minimale vaut 3.",
    "question": "Quel est le coefficient d'absorption de l'échantillon, en incidence normale ?",
@@ -3182,9 +3206,10 @@
      "pourquoi": "C'est la divergence cylindrique (source linéaire), et pour un seul doublement."
     }
    ],
+   "widget_verso": "onde-spherique",
    "xp": 10,
    "fichier": "cards/acoustique/aco-sph-001.md",
-   "hash": "249519067e",
+   "hash": "6001970864",
    "chapitre": "Ondes sphériques et divergence",
    "enonce": "Une petite source rayonne en champ libre. On s'éloigne de $2\\,\\mathrm{m}$ à $8\\,\\mathrm{m}$, toujours en champ lointain.",
    "question": "Comment varie le niveau de pression ?",
@@ -3369,9 +3394,10 @@
    "reponse": -19.52,
    "unite": "\\mathrm{dB}",
    "tolerance": 0.02,
+   "widget_verso": "dipole",
    "xp": 15,
    "fichier": "cards/acoustique/aco-src-001.md",
-   "hash": "90d0e713c5",
+   "hash": "8fa4b60cba",
    "chapitre": "Sources sonores et directivité",
    "enonce": "Deux petites sources identiques, distantes de $d = 10\\,\\mathrm{cm}$, vibrent en opposition de phase à $100\\,\\mathrm{Hz}$. Air : $c = 343\\,\\mathrm{m/s}$. On compare la puissance totale à celle d'une seule source, seule en champ libre.",
    "question": "Quel est l'écart de niveau de puissance, en dB ?",
@@ -7275,9 +7301,14 @@
      "pourquoi": "C'est le résultat pour une phase de π."
     }
    ],
+   "widget_verso": "phaseur",
+   "widget_params": {
+    "A": 2,
+    "phi": -90
+   },
    "xp": 10,
    "fichier": "cards/maths/mat-cplx-002.md",
-   "hash": "89ed957e2c",
+   "hash": "e84a8b5cec",
    "chapitre": "Nombres complexes et notation harmonique",
    "enonce": "On utilise la convention $x(t) = \\mathrm{Re}(X e^{j\\omega t})$. L'amplitude complexe vaut $X = 2\\,e^{-j\\pi/2} = -2j$.",
    "question": "Quel est le signal temporel $x(t)$ ?",
@@ -7364,6 +7395,38 @@
   },
   {
    "schema_version": 0,
+   "id": "mat-cplx-005",
+   "type": "numerique",
+   "domaine": "maths",
+   "sous_domaine": "complexes",
+   "notions": [
+    2
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-complexes",
+   "tags": [
+    "battements",
+    "somme de sinusoïdes",
+    "enveloppe"
+   ],
+   "widget_verso": "battements",
+   "reponse": 0.25,
+   "unite": "\\mathrm{s}",
+   "tolerance": 0.01,
+   "xp": 10,
+   "fichier": "cards/maths/mat-cplx-005.md",
+   "hash": "39285be2fd",
+   "chapitre": "Nombres complexes et notation harmonique",
+   "enonce": "Deux diapasons sonnent ensemble avec la même amplitude. Le signal vaut $x(t) = \\cos(2\\pi \\cdot 440\\,t) + \\cos(2\\pi \\cdot 444\\,t)$.",
+   "question": "Quelle est la période des battements que l'on entend, en secondes ?",
+   "formule": "$$x = 2\\cos(\\pi\\Delta f\\,t)\\cos(2\\pi \\bar f\\,t)$$\n\n$$T_b = \\frac{1}{|f_2 - f_1|}$$",
+   "explication": "En notation complexe, $x = \\mathrm{Re}\\left[e^{j\\omega_1 t}(1 + e^{j\\Delta\\omega t})\\right]$. Le second phaseur tourne lentement par rapport au premier. La somme passe par $2$ (en phase) puis par $0$ (en opposition).\n\nOn entend un son à $\\bar f = 442\\,\\mathrm{Hz}$ dont l'enveloppe $|2\\cos(\\pi \\Delta f\\, t)|$ a pour période $1/\\Delta f$. Ici $\\Delta f = 4\\,\\mathrm{Hz}$, donc $T_b = 0{,}25\\,\\mathrm{s}$.\n\nPiège : la fonction $\\cos(\\pi\\Delta f\\,t)$ a une période $2/\\Delta f$. Mais l'enveloppe est sa valeur absolue : sa période vaut $1/\\Delta f$.",
+   "pratique": "Deux lignes d'arbres qui tournent à des vitesses voisines produisent ces battements. Leur période donne directement l'écart de fréquence de rotation.",
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
+  },
+  {
+   "schema_version": 0,
    "id": "mat-edo-001",
    "type": "qcm",
    "domaine": "maths",
@@ -7395,9 +7458,13 @@
      "pourquoi": "La racine double vaut −2 : la solution tend vers 0."
     }
    ],
+   "widget_verso": "regimes",
+   "widget_params": {
+    "z": 1
+   },
    "xp": 10,
    "fichier": "cards/maths/mat-edo-001.md",
-   "hash": "caa32da2f1",
+   "hash": "73d23ab1a6",
    "chapitre": "Équations différentielles linéaires",
    "enonce": "On étudie l'équation $\\ddot x + 4\\dot x + 4x = 0$.",
    "question": "Quel est le régime de la solution ?",
@@ -7876,9 +7943,13 @@
      "pourquoi": "Ce sont les harmoniques paires qui sont nulles pour un carré symétrique."
     }
    ],
+   "widget_verso": "fourier-gibbs",
+   "widget_params": {
+    "n": 5
+   },
    "xp": 10,
    "fichier": "cards/maths/mat-four-001.md",
-   "hash": "b402c42d93",
+   "hash": "9eca4b5f30",
    "chapitre": "Séries et transformée de Fourier",
    "enonce": "Un signal carré symétrique (valeur moyenne nulle, rapport cyclique 50 %) a une fréquence de $100\\,\\mathrm{Hz}$.",
    "question": "Quel est le rapport entre l'amplitude de la raie à $300\\,\\mathrm{Hz}$ et celle de la raie à $100\\,\\mathrm{Hz}$ ?",
@@ -7953,9 +8024,13 @@
    "reponse": 300,
    "unite": "\\mathrm{Hz}",
    "tolerance": 0.01,
+   "widget_verso": "repliement",
+   "widget_params": {
+    "r": 1.3
+   },
    "xp": 10,
    "fichier": "cards/maths/mat-four-003.md",
-   "hash": "a6b029fa84",
+   "hash": "60dd2db3c4",
    "chapitre": "Séries et transformée de Fourier",
    "enonce": "Un sinus de $1300\\,\\mathrm{Hz}$ est échantillonné à $f_s = 1000\\,\\mathrm{Hz}$, sans filtre anti-repliement.",
    "question": "À quelle fréquence apparaît-il dans le spectre (entre 0 et $f_s/2$) ?",
@@ -8025,6 +8100,58 @@
    "pratique": "Écris l'argument nommé : `rfftfreq(N, d=1/fs)`. L'erreur saute alors aux yeux.",
    "reference": "Documentation NumPy, module `numpy.fft`.",
    "code": "import numpy as np\nfs, N = 1000, 1000\nt = np.arange(N) / fs\nx = np.sin(2 * np.pi * 50 * t)\nX = np.abs(np.fft.rfft(x))\nf = np.fft.rfftfreq(N, fs)\nprint(f[np.argmax(X)])"
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-four-006",
+   "type": "qcm",
+   "domaine": "maths",
+   "sous_domaine": "fourier",
+   "notions": [
+    4
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-fourier",
+   "tags": [
+    "fuite spectrale",
+    "fenêtre rectangulaire",
+    "Hann",
+    "erreur de crête"
+   ],
+   "widget_verso": "fuite-spectrale",
+   "widget_params": {
+    "d": 0.5,
+    "k": 10
+   },
+   "choix": [
+    {
+     "texte": "Une seule raie, à la case 10 ou 11",
+     "pourquoi": "Il faudrait un nombre entier de périodes dans le bloc. Ici il y en a 10,5."
+    },
+    {
+     "texte": "Deux cases presque égales, environ 4 dB sous l'amplitude vraie, et une fuite qui décroît lentement",
+     "correct": true
+    },
+    {
+     "texte": "Une raie exacte à la case 10,5, par interpolation automatique",
+     "pourquoi": "La TFD ne calcule le spectre qu'aux cases entières $k$. Rien n'est interpolé."
+    },
+    {
+     "texte": "Une raie à la case 21",
+     "pourquoi": "Il n'y a ni repliement ni harmonique ici. Le sinus reste vers la case 10,5."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/maths/mat-four-006.md",
+   "hash": "cb441cad90",
+   "chapitre": "Séries et transformée de Fourier",
+   "enonce": "On calcule la TFD de $N = 64$ échantillons d'un sinus pur, sans fenêtre (fenêtre rectangulaire). Le bloc contient exactement 10,5 périodes du sinus.",
+   "question": "Que montre le module du spectre ?",
+   "formule": "$$|W(\\delta)| = \\left|\\frac{\\sin \\pi\\delta}{N\\sin(\\pi\\delta/N)}\\right|$$",
+   "explication": "Le sinus tombe entre deux cases, avec un écart $\\delta = 0{,}5$. Les cases 10 et 11 reçoivent presque la même part : $|W(0{,}5)| \\approx 2/\\pi = 0{,}637$, soit −3,9 dB. C'est l'erreur de crête maximale de la fenêtre rectangulaire. La fuite de la fréquence négative ajoute un petit écart : on lit −4,0 et −3,8 dB.\n\nLe spectre de la fenêtre rectangulaire décroît en $1/k$. L'énergie fuit donc sur de nombreuses cases. Une fenêtre de Hann réduit l'erreur de crête à 1,4 dB et fait retomber la fuite bien plus vite. En contrepartie, son lobe principal est deux fois plus large.",
+   "pratique": "Pour mesurer l'amplitude d'une raie, prends une fenêtre à sommet plat (flat-top). Pour séparer deux raies proches de niveaux différents, prends Hann.",
+   "reference": "Harris, *On the Use of Windows for Harmonic Analysis with the DFT*, Proc. IEEE, 1978."
   },
   {
    "schema_version": 0,
@@ -8315,9 +8442,13 @@
    "reponse": 100,
    "unite": "",
    "tolerance": 0.01,
+   "widget_verso": "moyennage",
+   "widget_params": {
+    "N": 100
+   },
    "xp": 15,
    "fichier": "cards/maths/mat-proba-001.md",
-   "hash": "5da26197f6",
+   "hash": "2727af720a",
    "chapitre": "Probabilités et statistiques",
    "enonce": "On mesure une réponse répétable noyée dans un bruit aléatoire indépendant d'un essai à l'autre. On fait un moyennage temporel synchrone de $N$ essais.",
    "question": "Combien d'essais faut-il pour gagner $20\\,\\mathrm{dB}$ de rapport signal sur bruit ?",
@@ -12289,9 +12420,10 @@
      "pourquoi": "Les ondes de flexion sont bien plus lentes que les ondes longitudinales en basse fréquence."
     }
    ],
+   "widget_verso": "onde-flexion",
    "xp": 15,
    "fichier": "cards/vibrations/vib-cont-002.md",
-   "hash": "ba325fd4f9",
+   "hash": "350a252d28",
    "chapitre": "Milieux continus",
    "enonce": "Une onde de flexion se propage dans une poutre d'Euler-Bernoulli. On compare la vitesse de groupe (transport de l'énergie) et la vitesse de phase.",
    "question": "Que vaut la vitesse de groupe ?",
@@ -12957,6 +13089,54 @@
   },
   {
    "schema_version": 0,
+   "id": "vib-exp-007",
+   "type": "qcm",
+   "domaine": "vibrations",
+   "sous_domaine": "experimental",
+   "notions": [
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-experimental",
+   "tags": [
+    "diagramme de Nyquist",
+    "mobilité",
+    "cercle modal",
+    "identification"
+   ],
+   "widget_verso": "nyquist",
+   "choix": [
+    {
+     "texte": "Une ellipse centrée sur l'origine",
+     "pourquoi": "La courbe passe par l'origine, à basse et à haute fréquence. Elle n'est pas centrée dessus."
+    },
+    {
+     "texte": "Un cercle qui passe par l'origine ; f₀ au point le plus à droite, sur l'axe réel",
+     "correct": true
+    },
+    {
+     "texte": "Une droite verticale, f₀ là où elle coupe l'axe réel",
+     "pourquoi": "C'est l'allure de $1/Y$ (l'impédance) : $Z = c + j(m\\omega - k/\\omega)$."
+    },
+    {
+     "texte": "Un cercle ; f₀ au point le plus haut",
+     "pourquoi": "Pour la mobilité, $Y(f_0) = 1/c$ est réel. Le point le plus haut correspond à une fréquence sous $f_0$."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/vibrations/vib-exp-007.md",
+   "hash": "c903852d0c",
+   "chapitre": "Mesure et identification",
+   "enonce": "On mesure la mobilité $Y = V/F$ d'une structure autour d'un mode isolé. L'amortissement est visqueux. On trace $\\mathrm{Im}\\,Y$ en fonction de $\\mathrm{Re}\\,Y$ quand la fréquence varie (diagramme de Nyquist).",
+   "question": "Quelle forme a la courbe, et où se trouve $f_0$ ?",
+   "formule": "$$Y = \\frac{1}{c + j\\left(m\\omega - k/\\omega\\right)}$$",
+   "explication": "L'impédance $Z = 1/Y$ décrit une droite verticale d'abscisse $c$. L'inversion transforme une droite qui ne passe pas par 0 en un cercle qui passe par 0.\n\nCe cercle a pour diamètre $1/c$, sur l'axe réel. À $f_0$, $Z = c$ est réel : $Y = 1/c$ est le point le plus à droite.\n\nPrès de $f_0$, le point parcourt très vite le cercle. La plus grande partie du cercle tient dans la bande passante du mode.",
+   "pratique": "L'ajustement de cercle (circle fit) identifie $f_0$ par la vitesse de parcours maximale et $\\zeta$ par les points à ±90° du diamètre. Il demande une bonne résolution fréquentielle près du pic.",
+   "reference": "Ewins, *Modal Testing: Theory, Practice and Application*, 2e éd."
+  },
+  {
+   "schema_version": 0,
    "id": "vib-fond-001",
    "type": "numerique",
    "domaine": "vibrations",
@@ -13131,9 +13311,10 @@
     "pas de temps"
    ],
    "ligne_bug": 7,
+   "widget_verso": "convolution",
    "xp": 10,
    "fichier": "cards/vibrations/vib-fond-005.md",
-   "hash": "e140b26ebb",
+   "hash": "773f4525d7",
    "chapitre": "Principes de la dynamique",
    "enonce": "On calcule la réponse d'un système à un échelon unité par convolution discrète. La réponse impulsionnelle vaut $h(t) = e^{-5t}$. La valeur attendue à $t = 1\\,\\mathrm{s}$ est environ $0{,}199$. Le code affiche $199{,}149$.",
    "question": "Quelle ligne contient l'erreur ?",
@@ -13460,9 +13641,15 @@
      "pourquoi": "L'ajout d'un DDL déplace et dédouble la résonance."
     }
    ],
+   "widget_verso": "absorbeur",
+   "widget_params": {
+    "mu": 0.05,
+    "za": 0,
+    "z": 0.01
+   },
    "xp": 10,
    "fichier": "cards/vibrations/vib-iso-004.md",
-   "hash": "e3662a1548",
+   "hash": "80c3a84a6d",
    "chapitre": "Isolation et contrôle des vibrations",
    "enonce": "Une structure a une résonance gênante à $f_0$. On fixe dessus un absorbeur **sans amortissement**, accordé exactement sur $f_0$.",
    "question": "Que devient la réponse de la structure autour de $f_0$ ?",
@@ -13583,9 +13770,10 @@
    "reponse": 3.11,
    "unite": "\\mathrm{Hz}",
    "tolerance": 0.02,
+   "widget_verso": "deux-ddl",
    "xp": 15,
    "fichier": "cards/vibrations/vib-mdof-001.md",
-   "hash": "1cceb0057c",
+   "hash": "b107ac49ef",
    "chapitre": "Systèmes à plusieurs degrés de liberté",
    "enonce": "Deux masses $m = 1\\,\\mathrm{kg}$ forment une chaîne verticale. Un ressort $k = 1000\\,\\mathrm{N/m}$ relie le bâti à la masse 1. Un ressort identique relie la masse 1 à la masse 2. La masse 2 est libre.",
    "question": "Quelle est la première fréquence propre ?",
@@ -13967,9 +14155,10 @@
    "reponse": 3020,
    "unite": "\\mathrm{tr/min}",
    "tolerance": 0.02,
+   "widget_verso": "jeffcott",
    "xp": 10,
    "fichier": "cards/vibrations/vib-rot-003.md",
-   "hash": "d5519a1906",
+   "hash": "259f13fc1f",
    "chapitre": "Dynamique des machines tournantes",
    "enonce": "Un disque de $20\\,\\mathrm{kg}$ est monté au milieu d'un arbre souple sur paliers rigides. La raideur en flexion de l'arbre au droit du disque vaut $k = 2\\cdot10^6\\,\\mathrm{N/m}$. On néglige la masse de l'arbre et les effets gyroscopiques.",
    "question": "Quelle est la vitesse critique ?",
@@ -14392,6 +14581,57 @@
    "pratique": "Même piège pour la phase d'une FRF mesurée : utiliser `np.angle(H)` ou `arctan2`, puis `np.unwrap` pour un tracé continu.",
    "reference": "Documentation NumPy, `numpy.arctan2`.",
    "code": "import numpy as np\n\ndef phase_deg(f, f0, zeta):\n    r = f / f0\n    num = 2 * zeta * r\n    den = 1 - r**2\n    phi = np.arctan(num / den)\n    return -np.degrees(phi)"
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-sdof-010",
+   "type": "qcm",
+   "domaine": "vibrations",
+   "sous_domaine": "sdof",
+   "notions": [
+    2
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-sdof",
+   "tags": [
+    "phase",
+    "résonance",
+    "quadrature",
+    "identification"
+   ],
+   "widget_verso": "bode-sdof",
+   "widget_params": {
+    "z": 0.1
+   },
+   "choix": [
+    {
+     "texte": "0°, en phase avec la force",
+     "pourquoi": "C'est le cas très en dessous de la résonance : la raideur domine."
+    },
+    {
+     "texte": "−180°, en opposition",
+     "pourquoi": "C'est le cas très au-dessus de la résonance : la masse domine."
+    },
+    {
+     "texte": "−90°, quel que soit l'amortissement",
+     "correct": true
+    },
+    {
+     "texte": "Entre 0° et −90°, selon l'amortissement",
+     "pourquoi": "À $\\omega = \\omega_0$, la partie réelle $k - m\\omega^2$ s'annule exactement. La phase ne dépend plus de $c$."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/vibrations/vib-sdof-010.md",
+   "hash": "28e40a2735",
+   "chapitre": "Oscillateur à un degré de liberté",
+   "enonce": "Un oscillateur masse-ressort-amortisseur visqueux est forcé par $F\\cos(\\omega t)$. La pulsation vaut exactement la pulsation propre non amortie, $\\omega = \\omega_0 = \\sqrt{k/m}$.",
+   "question": "Quel est le déphasage du déplacement par rapport à la force ?",
+   "formule": "$$H(\\omega) = \\frac{1}{k - m\\omega^2 + jc\\omega}$$",
+   "explication": "À $\\omega_0$, la raideur et l'inertie se compensent : $k - m\\omega_0^2 = 0$. Il reste $H = 1/(jc\\omega_0)$, imaginaire pur. Le déplacement est donc en retard de $90{}^\\circ$ sur la force.\n\nCe résultat ne dépend pas de $\\zeta$. L'amortissement change seulement la raideur de la transition de phase autour de $\\omega_0$. Le maximum d'amplitude, lui, se trouve un peu sous $\\omega_0$.",
+   "pratique": "En essai, la quadrature est un repère plus précis que le pic d'amplitude pour trouver $f_0$. La vitesse est alors en phase avec la force : la puissance injectée est maximale.",
+   "reference": "Rao, *Mechanical Vibrations*."
   },
   {
    "schema_version": 0,

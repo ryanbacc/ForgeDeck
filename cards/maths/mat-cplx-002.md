@@ -18,6 +18,8 @@ choix:
     pourquoi: La phase de −π/2 n'a pas été prise en compte.
   - texte: '$-2\cos\omega t$'
     pourquoi: "C'est le résultat pour une phase de π."
+widget_verso: phaseur
+widget_params: {A: 2, phi: -90}
 ---
 
 ## Enonce

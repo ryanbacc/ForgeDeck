@@ -19,6 +19,8 @@ choix:
   - texte: Il décroît de façon exponentielle et devient négligeable en moins d'un diamètre
     detail: environ 28 dB par diamètre
     correct: true
+widget_verso: guide-coupure
+widget_params: {r: 0.5}
 ---
 
 ## Enonce

@@ -12,6 +12,8 @@ tags: [taux d'onde stationnaire, tube de Kundt, absorption]
 reponse: 0.75
 unite: ''
 tolerance: 2%
+widget_verso: onde-stationnaire
+widget_params: {R: 0.5}
 ---
 
 ## Enonce

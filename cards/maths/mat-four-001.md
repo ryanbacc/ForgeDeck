@@ -18,6 +18,8 @@ choix:
     pourquoi: Les amplitudes du carré décroissent en 1/n, et n = 3 ici.
   - texte: '0'
     pourquoi: "Ce sont les harmoniques paires qui sont nulles pour un carré symétrique."
+widget_verso: fourier-gibbs
+widget_params: {n: 5}
 ---
 
 ## Enonce

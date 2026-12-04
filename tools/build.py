@@ -34,7 +34,11 @@ SCHEMA_VERSION = 0
 TYPES = {"qcm", "numerique", "ordre-grandeur", "code", "cours"}
 STATUTS = {"brouillon", "relu"}
 WIDGETS = {"piston", "masse-ressort", "rayonnement", "impedance", "transmissibilite",
-           "onde-plane", "tuyau-modes", "hydrophone", "poutre-modes"}
+           "onde-plane", "tuyau-modes", "hydrophone", "poutre-modes",
+           "onde-spherique", "onde-stationnaire", "deux-sources", "doppler", "helmholtz", "dipole",
+           "guide-coupure", "regimes", "bode-sdof", "deux-ddl", "battements", "absorbeur",
+           "onde-flexion", "nyquist", "phaseur", "fourier-gibbs", "repliement", "fuite-spectrale",
+           "convolution", "moyennage", "cavite-modes", "jeffcott"}
 XP_PAR_NIVEAU = {1: 10, 2: 15, 3: 20}
 
 COMMUNS = {"schema_version", "id", "type", "domaine", "sous_domaine", "niveau", "statut"}

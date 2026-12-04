@@ -17,6 +17,8 @@ choix:
     pourquoi: "Il faudrait deux racines réelles distinctes. Ici la racine est double."
   - texte: Divergent
     pourquoi: "La racine double vaut −2 : la solution tend vers 0."
+widget_verso: regimes
+widget_params: {z: 1}
 ---
 
 ## Enonce

@@ -12,6 +12,7 @@ tags: [valeurs propres, 2 DDL, système en chaîne]
 reponse: 3.11
 unite: '\mathrm{Hz}'
 tolerance: 2%
+widget_verso: deux-ddl
 ---
 
 ## Enonce
