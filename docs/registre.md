@@ -597,27 +597,38 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `hyd-tl-002` ordre-grandeur n2 [2] : [absorption, Thorp, sulfate de magnésium] Ordre de grandeur de la perte due à la seule absorption, sur ce traje…
   - `hyd-tl-003` qcm n1 [3] : [surface libre, coefficient de réflexion, paroi molle] Que vaut le coefficient de réflexion en pression ?
 
-### hydroacoustique / bruit — Bruit ambiant et bruit propre
+### hydroacoustique / bruit — Bruit ambiant et bruit propre  (fiche : cours-bruit-ambiant)
 
-- 1. ○ courbes de Wenz : trafic, vent, agitation thermique
-- 2. ○ niveau spectral, bande de 1 Hz, conversions de bandes
-- 3. ○ bruit rayonné et bruit propre d'un porteur
-- 4. ○ signature : raies et large bande
+- 1. · courbes de Wenz : trafic, vent, agitation thermique — hyd-bruit-001
+- 2. · niveau spectral, bande de 1 Hz, conversions de bandes — hyd-bruit-002
+- 3. · bruit rayonné et bruit propre d'un porteur — hyd-bruit-003
+- 4. · signature : raies et large bande — hyd-bruit-004
+  - `hyd-bruit-001` qcm n1 [1] : [courbes de Wenz, trafic maritime, bruit ambiant] Quelle source domine le bruit ambiant à cette fréquence ?
+  - `hyd-bruit-002` numerique n1 [2] : [niveau spectral, tiers d'octave, conversion de bande] Quel est le niveau dans le tiers d'octave centré sur $1\,\mathrm{kHz}…
+  - `hyd-bruit-003` qcm n2 [3] : [bruit propre, bruit d'écoulement, dôme sonar] Quelle est la cause la plus probable de la hausse sur l'antenne ?
+  - `hyd-bruit-004` numerique n2 [4] : [signature, raies, moteur diesel, fréquence d'allumage] Quelle est la fréquence d'allumage du moteur ?
 
-### hydroacoustique / rayonnement — Sources et rayonnement
+### hydroacoustique / rayonnement — Sources et rayonnement  (fiche : cours-rayonnement-sous-marin)
 
-- 1. ○ monopôle, dipôle, quadripôle : directivité et puissance
+- 1. · monopôle, dipôle, quadripôle : directivité et puissance — hyd-ray-001
 - 2. · piston bafflé : directivité, impédance de rayonnement, masse ajoutée — hyd-piston-001
-- 3. ○ champ proche, distance de Rayleigh
-- 4. ○ sources image, effet de la surface libre (dipôle de Lloyd)
+- 3. · champ proche, distance de Rayleigh — hyd-ray-002
+- 4. · sources image, effet de la surface libre (dipôle de Lloyd) — hyd-ray-003
   - `hyd-piston-001` qcm n3 [2] : [piston bafflé, impédance de rayonnement, basses fréquences] Comment varie la puissance rayonnée ?
+  - `hyd-ray-001` numerique n2 [1] : [dipôle, monopôle, efficacité de rayonnement] De combien de dB la puissance du dipôle est-elle inférieure ?
+  - `hyd-ray-002` numerique n1 [3] : [champ proche, distance de Rayleigh, piston] Quelle est la distance de Rayleigh ?
+  - `hyd-ray-003` qcm n2 [4] : [miroir de Lloyd, surface libre, source image] Quel effet a la surface libre sur le niveau reçu ?
 
-### hydroacoustique / antennes — Antennes
+### hydroacoustique / antennes — Antennes  (fiche : cours-antennes)
 
-- 1. ○ antenne linéaire continue et discrète, lobe principal, lobes secondaires
-- 2. ○ indice de directivité, gain d'antenne
-- 3. ○ formation de voies, pondérations, dépointage
-- 4. ○ lobes de réseau, critère d'échantillonnage spatial (λ/2)
+- 1. · antenne linéaire continue et discrète, lobe principal, lobes secondaires — hyd-ant-001
+- 2. · indice de directivité, gain d'antenne — hyd-ant-002
+- 3. · formation de voies, pondérations, dépointage — hyd-ant-003
+- 4. · lobes de réseau, critère d'échantillonnage spatial (λ/2) — hyd-ant-004
+  - `hyd-ant-001` numerique n1 [1] : [antenne linéaire, lobe principal, ouverture] Quelle est l'ouverture du lobe principal à −3 dB, en degrés ?
+  - `hyd-ant-002` numerique n2 [2] : [indice de directivité, gain d'antenne, bruit isotrope] Quel est l'indice de directivité de l'antenne ?
+  - `hyd-ant-003` qcm n2 [3] : [formation de voies, dépointage, largeur de lobe] Comment évolue la largeur du lobe principal ?
+  - `hyd-ant-004` numerique n1 [4] : [lobes de réseau, échantillonnage spatial, demi-longueur d'onde] Jusqu'à quelle fréquence l'antenne reste-t-elle sans lobe de réseau ?
 
 ### hydroacoustique / sonar — Équation du sonar  (fiche : cours-sonar)
 

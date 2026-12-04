@@ -3271,6 +3271,70 @@
   },
   {
    "schema_version": 0,
+   "id": "cours-antennes",
+   "type": "cours",
+   "titre": "Antennes",
+   "domaine": "hydroacoustique",
+   "sous_domaine": "antennes",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/hydroacoustique/cours-antennes.md",
+   "hash": "1b4876da95",
+   "chapitre": "Antennes",
+   "sections": [
+    {
+     "titre": "Antenne linéaire",
+     "texte": "$N$ capteurs au pas $d$, longueur $L = Nd$. En pondération uniforme, voie dans l'axe (travers) :\n\n$$\\theta_{-3\\,\\mathrm{dB}} \\approx 0{,}886\\,\\frac{\\lambda}{L}$$\n\n1. Premier lobe secondaire uniforme : $-13{,}3\\,\\mathrm{dB}$.\n2. Plus l'antenne est longue en longueurs d'onde, plus le lobe est fin."
+    },
+    {
+     "titre": "Directivité et gain",
+     "texte": "1. Antenne linéaire, $L \\gg \\lambda$, bruit isotrope :\n\n$$DI \\approx 10\\log_{10}\\frac{2L}{\\lambda}$$\n\n2. Au pas $\\lambda/2$, $DI \\approx 10\\log_{10} N$.\n3. Le gain d'antenne $AG$ égale $DI$ si le bruit est isotrope et non corrélé d'un capteur à l'autre."
+    },
+    {
+     "titre": "Formation de voies",
+     "texte": "1. On retarde chaque capteur pour viser l'angle $\\theta_0$, puis on somme.\n2. Dépointer de $\\theta_0$ par rapport au travers élargit le lobe d'un facteur $1/\\cos\\theta_0$.\n3. Une pondération (Hann, Dolph-Tchebychev) abaisse les lobes secondaires et élargit le lobe principal."
+    },
+    {
+     "titre": "Lobes de réseau",
+     "texte": "Pas d'ambiguïté jusqu'au dépointage $\\theta_0$ si :\n\n$$d < \\frac{\\lambda}{1 + |\\sin\\theta_0|}$$\n\nPour dépointer partout : $d \\le \\lambda/2$."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
+   "id": "cours-bruit-ambiant",
+   "type": "cours",
+   "titre": "Bruit ambiant et bruit propre",
+   "domaine": "hydroacoustique",
+   "sous_domaine": "bruit",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/hydroacoustique/cours-bruit-ambiant.md",
+   "hash": "441b7a9711",
+   "chapitre": "Bruit ambiant et bruit propre",
+   "sections": [
+    {
+     "titre": "Courbes de Wenz",
+     "texte": "1. Sous 10 Hz : turbulence océanique et sismique.\n2. De 10 à 200 Hz environ : trafic maritime lointain.\n3. De 500 Hz à 50 kHz environ : vent et état de mer (déferlement, bulles).\n4. Au-dessus de 50 à 100 kHz : agitation thermique, croissance de 6 dB par octave.\n5. La pluie et la biologie ajoutent des contributions locales."
+    },
+    {
+     "titre": "Niveau spectral et bandes",
+     "texte": "Le niveau spectral $N_s$ est donné en dB re 1 µPa²/Hz. Pour un spectre plat dans une bande de largeur $B$ :\n\n$$L_B = N_s + 10\\log_{10} B$$\n\n1. Octave : $B \\approx 0{,}707\\,f_c$.\n2. Tiers d'octave : $B \\approx 0{,}232\\,f_c$."
+    },
+    {
+     "titre": "Bruit rayonné et bruit propre",
+     "texte": "1. Bruit rayonné : ce que le porteur émet au loin. Il fait sa discrétion.\n2. Bruit propre : ce que ses propres capteurs reçoivent. Il limite son sonar.\n3. Le bruit propre contient le bruit d'écoulement sur le dôme, qui rayonne peu au loin."
+    },
+    {
+     "titre": "Signature",
+     "texte": "1. Raies : machines tournantes, hélice (fréquence de pale), auxiliaires.\n2. Large bande : écoulement, cavitation, hélice.\n3. Les raies servent à classer une cible ; la large bande sert à la détecter."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
    "id": "cours-propagation",
    "type": "cours",
    "titre": "Propagation et pertes dans l'océan",
@@ -3294,6 +3358,34 @@
     {
      "titre": "Pertes de propagation",
      "texte": "1. Sphérique : $TL = 20\\log_{10} r$.\n2. Dans un guide de hauteur $H$ : $TL \\approx 20\\log_{10}H + 10\\log_{10}(r/H)$.\n3. Absorption : $+\\alpha r$. Environ 0,07 dB/km à 1 kHz et 1,3 dB/km à 10 kHz (Thorp).\n4. Surface calme : $R = -1$ en pression. Fond : perte qui dépend de l'angle et du sédiment."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
+   "id": "cours-rayonnement-sous-marin",
+   "type": "cours",
+   "titre": "Sources et rayonnement sous-marin",
+   "domaine": "hydroacoustique",
+   "sous_domaine": "rayonnement",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/hydroacoustique/cours-rayonnement-sous-marin.md",
+   "hash": "612765a195",
+   "chapitre": "Sources et rayonnement",
+   "sections": [
+    {
+     "titre": "Sources élémentaires",
+     "texte": "1. Monopôle : variation de volume. Rayonnement omnidirectionnel.\n2. Dipôle : deux monopôles en opposition, ou une force fluctuante. Directivité en $\\cos\\theta$.\n3. Quadripôle : deux dipôles opposés, ou contraintes turbulentes. Encore moins efficace.\n\nSource compacte de taille $d$ ($kd \\ll 1$), à intensité de monopôle égale :\n\n$$\\frac{W_\\mathrm{dip}}{W_\\mathrm{mono}} \\approx \\frac{(kd)^2}{3}$$\n\nLe quadripôle perd encore un facteur de l'ordre de $(kd)^2$."
+    },
+    {
+     "titre": "Champ proche d'un piston",
+     "texte": "Piston de rayon $a$. Distance de Rayleigh :\n\n$$R_0 = \\frac{\\pi a^2}{\\lambda}$$\n\n1. Avant $R_0$ : maxima et minima sur l'axe, pas de décroissance en $1/r$.\n2. Après $R_0$ : champ lointain, décroissance en $1/r$, directivité stable."
+    },
+    {
+     "titre": "Surface libre (miroir de Lloyd)",
+     "texte": "1. La surface impose $p = 0$ : source image de signe opposé.\n2. Source à la profondeur $h$, rasance $\\varphi$, champ lointain :\n\n$$|p| \\propto 2\\left|\\sin(kh\\sin\\varphi)\\right|$$\n\n3. Si $kh \\ll 1$, la source se comporte comme un dipôle vertical : champ faible près de l'horizontale."
     }
    ]
   },
@@ -3324,6 +3416,300 @@
      "texte": "1. Figure de mérite (passif) : $FOM = SL - NL + DI - DT$.\n2. La portée est la distance où $TL = FOM$.\n3. Excès de signal : $SE$ = premier membre moins $DT$. Détection si $SE \\ge 0$."
     }
    ]
+  },
+  {
+   "schema_version": 0,
+   "id": "hyd-ant-001",
+   "type": "numerique",
+   "domaine": "hydroacoustique",
+   "sous_domaine": "antennes",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-antennes",
+   "tags": [
+    "antenne linéaire",
+    "lobe principal",
+    "ouverture"
+   ],
+   "reponse": 3.173,
+   "unite": "{}^\\circ",
+   "tolerance": 0.02,
+   "xp": 10,
+   "fichier": "cards/hydroacoustique/hyd-ant-001.md",
+   "hash": "3ca948f47f",
+   "chapitre": "Antennes",
+   "enonce": "Une antenne linéaire compte 32 hydrophones au pas de $0{,}25\\,\\mathrm{m}$. Pondération uniforme, voie au travers. Fréquence $3\\,\\mathrm{kHz}$, $c = 1500\\,\\mathrm{m/s}$.",
+   "question": "Quelle est l'ouverture du lobe principal à −3 dB, en degrés ?",
+   "formule": "$$\\theta_{-3\\,\\mathrm{dB}} \\approx 0{,}886\\,\\frac{\\lambda}{L}$$",
+   "explication": "$\\lambda = 1500/3000 = 0{,}5\\,\\mathrm{m}$ et $L = 32 \\times 0{,}25 = 8\\,\\mathrm{m}$. On obtient $\\theta \\approx 0{,}886 \\times 0{,}5/8 = 0{,}0554\\,\\mathrm{rad}$, soit $3{,}17{}^\\circ$. Le premier lobe secondaire est à $-13{,}3\\,\\mathrm{dB}$ en pondération uniforme.",
+   "pratique": "À 300 Hz, la même antenne aurait un lobe de 32°. Les antennes remorquées sont longues pour garder un lobe fin en basse fréquence.",
+   "reference": "Van Trees, *Optimum Array Processing*, Wiley."
+  },
+  {
+   "schema_version": 0,
+   "id": "hyd-ant-002",
+   "type": "numerique",
+   "domaine": "hydroacoustique",
+   "sous_domaine": "antennes",
+   "notions": [
+    2
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-antennes",
+   "tags": [
+    "indice de directivité",
+    "gain d'antenne",
+    "bruit isotrope"
+   ],
+   "reponse": 15.05,
+   "unite": "\\mathrm{dB}",
+   "tolerance": 0.01,
+   "xp": 15,
+   "fichier": "cards/hydroacoustique/hyd-ant-002.md",
+   "hash": "445149f1e1",
+   "chapitre": "Antennes",
+   "enonce": "Une antenne linéaire de $8\\,\\mathrm{m}$ travaille à $3\\,\\mathrm{kHz}$ ($c = 1500\\,\\mathrm{m/s}$). Elle compte 32 capteurs au pas $\\lambda/2$. Le bruit est isotrope.",
+   "question": "Quel est l'indice de directivité de l'antenne ?",
+   "formule": "$$DI \\approx 10\\log_{10}\\frac{2L}{\\lambda}$$",
+   "explication": "$\\lambda = 0{,}5\\,\\mathrm{m}$, donc $2L/\\lambda = 32$ et $DI \\approx 15{,}05\\,\\mathrm{dB}$. Au pas $\\lambda/2$, on retrouve $10\\log_{10} N$ avec $N = 32$. En bruit isotrope non corrélé entre capteurs, le gain d'antenne vaut aussi $15\\,\\mathrm{dB}$. Si le bruit est directif (trafic dans une direction), le gain réel diffère du $DI$.",
+   "pratique": "Doubler la longueur d'une antenne linéaire apporte 3 dB de $DI$. Dans l'équation du sonar, ces 3 dB comptent comme 3 dB de bruit en moins.",
+   "reference": "Urick, *Principles of Underwater Sound*, 3e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "hyd-ant-003",
+   "type": "qcm",
+   "domaine": "hydroacoustique",
+   "sous_domaine": "antennes",
+   "notions": [
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-antennes",
+   "tags": [
+    "formation de voies",
+    "dépointage",
+    "largeur de lobe"
+   ],
+   "choix": [
+    {
+     "texte": "Elle ne change pas",
+     "pourquoi": "La longueur projetée de l'antenne vue depuis la voie diminue."
+    },
+    {
+     "texte": "Elle est divisée par 2",
+     "pourquoi": "Le dépointage n'affine jamais le lobe : il l'élargit."
+    },
+    {
+     "texte": "Elle est multipliée par 2",
+     "correct": true
+    },
+    {
+     "texte": "Elle est multipliée par 4",
+     "pourquoi": "Le facteur vaut $1/\\cos\\theta_0$, pas son carré."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/hydroacoustique/hyd-ant-003.md",
+   "hash": "fb38727450",
+   "chapitre": "Antennes",
+   "enonce": "Une antenne linéaire forme une voie au travers avec un lobe de $3{}^\\circ$. On dépointe la voie de $60{}^\\circ$ par rapport au travers, par retards. Capteurs au pas $\\lambda/2$, pondération uniforme.",
+   "question": "Comment évolue la largeur du lobe principal ?",
+   "formule": "$$\\theta_{-3\\,\\mathrm{dB}}(\\theta_0) \\approx \\frac{\\theta_{-3\\,\\mathrm{dB}}(0)}{\\cos\\theta_0}$$",
+   "explication": "Vue depuis la direction visée, l'antenne a une longueur apparente $L\\cos\\theta_0$. À $60{}^\\circ$, $\\cos\\theta_0 = 0{,}5$ : le lobe passe d'environ $3$ à $6{}^\\circ$. Cette formule ne vaut plus près de l'axe de l'antenne (voie en bout), où le lobe devient très large.",
+   "pratique": "Une antenne de flanc localise mal vers l'avant et l'arrière. On combine souvent plusieurs antennes pour couvrir tout l'horizon.",
+   "reference": "Van Trees, *Optimum Array Processing*, Wiley."
+  },
+  {
+   "schema_version": 0,
+   "id": "hyd-ant-004",
+   "type": "numerique",
+   "domaine": "hydroacoustique",
+   "sous_domaine": "antennes",
+   "notions": [
+    4
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-antennes",
+   "tags": [
+    "lobes de réseau",
+    "échantillonnage spatial",
+    "demi-longueur d'onde"
+   ],
+   "reponse": 3000,
+   "unite": "\\mathrm{Hz}",
+   "tolerance": 0.01,
+   "xp": 10,
+   "fichier": "cards/hydroacoustique/hyd-ant-004.md",
+   "hash": "461972f371",
+   "chapitre": "Antennes",
+   "enonce": "Une antenne linéaire a des capteurs au pas $d = 0{,}25\\,\\mathrm{m}$. On veut pouvoir dépointer dans tout le demi-espace, jusqu'à l'axe de l'antenne. $c = 1500\\,\\mathrm{m/s}$.",
+   "question": "Jusqu'à quelle fréquence l'antenne reste-t-elle sans lobe de réseau ?",
+   "formule": "$$d < \\frac{\\lambda}{1 + |\\sin\\theta_0|}$$",
+   "explication": "Avec $\\theta_0 = 90{}^\\circ$, la condition devient $d \\le \\lambda/2$. On obtient $f_{\\max} = c/(2d) = 1500/0{,}5 = 3000\\,\\mathrm{Hz}$. Pour une voie au travers seulement, la limite monte à $c/d = 6\\,\\mathrm{kHz}$. Au-delà, un lobe de réseau aussi fort que le lobe principal crée une ambiguïté de direction.",
+   "pratique": "C'est le critère de Shannon appliqué à l'espace. On l'utilise pour fixer le pas des capteurs à la fréquence maximale de travail.",
+   "reference": "Van Trees, *Optimum Array Processing*, Wiley."
+  },
+  {
+   "schema_version": 0,
+   "id": "hyd-bruit-001",
+   "type": "qcm",
+   "domaine": "hydroacoustique",
+   "sous_domaine": "bruit",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-bruit-ambiant",
+   "tags": [
+    "courbes de Wenz",
+    "trafic maritime",
+    "bruit ambiant"
+   ],
+   "choix": [
+    {
+     "texte": "Le vent et l'état de mer",
+     "pourquoi": "Ils dominent surtout de 500 Hz à quelques dizaines de kHz."
+    },
+    {
+     "texte": "L'agitation thermique",
+     "pourquoi": "Elle ne domine qu'au-dessus de 50 à 100 kHz."
+    },
+    {
+     "texte": "Le trafic maritime lointain",
+     "correct": true
+    },
+    {
+     "texte": "La turbulence océanique",
+     "pourquoi": "Elle domine sous 10 Hz environ."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/hydroacoustique/hyd-bruit-001.md",
+   "hash": "e2a9979241",
+   "chapitre": "Bruit ambiant et bruit propre",
+   "enonce": "Un hydrophone est posé en eau profonde, dans une zone de trafic modéré. On analyse le bruit ambiant vers $50\\,\\mathrm{Hz}$. Mer calme.",
+   "question": "Quelle source domine le bruit ambiant à cette fréquence ?",
+   "formule": "$$10\\,\\mathrm{Hz} < f < 200\\,\\mathrm{Hz} : \\text{trafic}$$",
+   "explication": "Les courbes de Wenz classent les sources par bande. Entre 10 et 200 Hz environ, le bruit des navires lointains domine. Ce bruit se propage loin, car l'absorption est très faible en basse fréquence. Le vent ne domine qu'au-dessus de quelques centaines de hertz. L'agitation thermique n'apparaît qu'en très haute fréquence.",
+   "pratique": "Les sonars passifs basse fréquence voient leur portée liée au trafic de la zone. Le même système porte plus loin en zone peu fréquentée.",
+   "reference": "Wenz, « Acoustic Ambient Noise in the Ocean: Spectra and Sources », *J. Acoust. Soc. Am.*, 1962."
+  },
+  {
+   "schema_version": 0,
+   "id": "hyd-bruit-002",
+   "type": "numerique",
+   "domaine": "hydroacoustique",
+   "sous_domaine": "bruit",
+   "notions": [
+    2
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-bruit-ambiant",
+   "tags": [
+    "niveau spectral",
+    "tiers d'octave",
+    "conversion de bande"
+   ],
+   "reponse": 83.65,
+   "unite": "\\mathrm{dB}",
+   "tolerance": 0.01,
+   "xp": 10,
+   "fichier": "cards/hydroacoustique/hyd-bruit-002.md",
+   "hash": "65c8cbec83",
+   "chapitre": "Bruit ambiant et bruit propre",
+   "enonce": "Le bruit ambiant a un niveau spectral de $60\\,\\mathrm{dB}$ re 1 µPa²/Hz autour de $1\\,\\mathrm{kHz}$. On le suppose plat dans la bande.",
+   "question": "Quel est le niveau dans le tiers d'octave centré sur $1\\,\\mathrm{kHz}$ ?",
+   "formule": "$$B = f_c\\,(2^{1/6} - 2^{-1/6})$$\n\n$$L_B = N_s + 10\\log_{10} B$$",
+   "explication": "La largeur du tiers d'octave vaut $B \\approx 0{,}2316 \\times 1000 = 231{,}6\\,\\mathrm{Hz}$. On ajoute $10\\log_{10} 231{,}6 = 23{,}6\\,\\mathrm{dB}$. Le niveau en bande vaut donc $83{,}6\\,\\mathrm{dB}$ re 1 µPa. Cette conversion n'est juste que si le spectre est plat dans la bande.",
+   "pratique": "Toujours vérifier si une valeur est spectrale (re 1 µPa²/Hz) ou en bande. L'écart dépasse souvent 20 dB.",
+   "reference": "Urick, *Principles of Underwater Sound*, 3e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "hyd-bruit-003",
+   "type": "qcm",
+   "domaine": "hydroacoustique",
+   "sous_domaine": "bruit",
+   "notions": [
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-bruit-ambiant",
+   "tags": [
+    "bruit propre",
+    "bruit d'écoulement",
+    "dôme sonar"
+   ],
+   "choix": [
+    {
+     "texte": "La cavitation de l'hélice",
+     "pourquoi": "La cavitation rayonne fort au loin : la bouée verrait la hausse."
+    },
+    {
+     "texte": "Le bruit d'écoulement turbulent sur le dôme sonar",
+     "correct": true
+    },
+    {
+     "texte": "Une machine tournante plus bruyante à haut régime",
+     "pourquoi": "Une machine rayonne aussi vers la bouée : son niveau monterait."
+    },
+    {
+     "texte": "La hausse du bruit ambiant due au vent",
+     "pourquoi": "Le vent ne dépend pas de la vitesse du porteur et toucherait aussi la bouée."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/hydroacoustique/hyd-bruit-003.md",
+   "hash": "f0df85c45a",
+   "chapitre": "Bruit ambiant et bruit propre",
+   "enonce": "Un bâtiment passe de 10 à 18 nœuds. Le niveau reçu sur son antenne de proue monte de 15 dB. Une bouée placée à 1 km mesure son bruit rayonné : il monte à peine.",
+   "question": "Quelle est la cause la plus probable de la hausse sur l'antenne ?",
+   "formule": "$$\\text{bruit propre} \\ne \\text{bruit rayonné}$$",
+   "explication": "Les fluctuations de pression de la couche limite excitent directement les hydrophones. Ce champ est surtout hydrodynamique et convecté : il rayonne mal au loin. Il fait donc partie du bruit propre, pas du bruit rayonné. Il croît fortement avec la vitesse. Les autres causes proposées rayonneraient aussi vers la bouée.",
+   "pratique": "Le dôme, sa forme et son matériau servent à éloigner et filtrer la couche limite. La vitesse d'écoute du sonar est souvent limitée par ce bruit.",
+   "reference": "Ross, *Mechanics of Underwater Noise*, Pergamon."
+  },
+  {
+   "schema_version": 0,
+   "id": "hyd-bruit-004",
+   "type": "numerique",
+   "domaine": "hydroacoustique",
+   "sous_domaine": "bruit",
+   "notions": [
+    4
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-bruit-ambiant",
+   "tags": [
+    "signature",
+    "raies",
+    "moteur diesel",
+    "fréquence d'allumage"
+   ],
+   "reponse": 75,
+   "unite": "\\mathrm{Hz}",
+   "tolerance": 0.01,
+   "xp": 15,
+   "fichier": "cards/hydroacoustique/hyd-bruit-004.md",
+   "hash": "4f273158bf",
+   "chapitre": "Bruit ambiant et bruit propre",
+   "enonce": "Un groupe électrogène diesel à 4 temps, 6 cylindres, tourne à $1500\\,\\mathrm{tr/min}$. On cherche ses raies dans le spectre rayonné.",
+   "question": "Quelle est la fréquence d'allumage du moteur ?",
+   "formule": "$$f_a = \\frac{N_\\mathrm{cyl}}{2}\\,\\frac{n}{60}$$",
+   "explication": "La fréquence de rotation vaut $1500/60 = 25\\,\\mathrm{Hz}$. En 4 temps, chaque cylindre s'allume un tour sur deux. Avec 6 cylindres : $6/2 \\times 25 = 75\\,\\mathrm{Hz}$. La signature contient aussi la raie à 25 Hz (balourd) et les harmoniques de 75 Hz.",
+   "pratique": "Ces raies sont stables et typées : elles aident à classer une cible. Les suspensions élastiques des machines servent à les réduire.",
+   "reference": "Ross, *Mechanics of Underwater Noise*, Pergamon."
   },
   {
    "schema_version": 0,
@@ -3528,6 +3914,114 @@
    "formule": "$$\\cos\\theta_\\mathrm{max} = \\frac{c_\\mathrm{axe}}{c_\\mathrm{surface}}$$",
    "explication": "Un rayon devient horizontal là où $c = c_\\mathrm{axe}/\\cos\\theta_0$. S'il ne trouve pas cette célérité sous la surface, il la touche.\n\n$\\cos\\theta_\\mathrm{max} = 1480/1520 = 0{,}974$, donc $\\theta_\\mathrm{max} = 13{,}2{}^\\circ$.",
    "pratique": "Les rayons piégés ne touchent ni la surface ni le fond. En basse fréquence, ils portent le son sur des milliers de kilomètres.",
+   "reference": "Jensen, Kuperman, Porter, Schmidt, *Computational Ocean Acoustics*, 2e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "hyd-ray-001",
+   "type": "numerique",
+   "domaine": "hydroacoustique",
+   "sous_domaine": "rayonnement",
+   "notions": [
+    1
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-rayonnement-sous-marin",
+   "tags": [
+    "dipôle",
+    "monopôle",
+    "efficacité de rayonnement"
+   ],
+   "reponse": 24.77,
+   "unite": "\\mathrm{dB}",
+   "tolerance": 0.01,
+   "xp": 15,
+   "fichier": "cards/hydroacoustique/hyd-ray-001.md",
+   "hash": "55447ed372",
+   "chapitre": "Sources et rayonnement",
+   "enonce": "Deux monopôles identiques, en opposition de phase, sont séparés de $d$. On a $kd = 0{,}1$. On compare la puissance de ce dipôle à celle d'un seul des monopôles.",
+   "question": "De combien de dB la puissance du dipôle est-elle inférieure ?",
+   "formule": "$$\\frac{W_\\mathrm{dip}}{W_\\mathrm{mono}} = 2\\left(1 - \\frac{\\sin kd}{kd}\\right)$$\n\n$$\\approx \\frac{(kd)^2}{3}$$",
+   "explication": "Avec $kd = 0{,}1$, le rapport vaut $0{,}01/3 = 3{,}3 \\times 10^{-3}$. Le dipôle rayonne donc $24{,}8\\,\\mathrm{dB}$ de moins. Les deux sources s'annulent presque en champ lointain. Un quadripôle compact perdrait encore environ $(kd)^2$, soit 20 dB de plus.",
+   "pratique": "En basse fréquence, une source compacte rayonne d'abord par son monopôle. Supprimer la variation de volume laisse la composante dipolaire, bien plus faible.",
+   "reference": "Ross, *Mechanics of Underwater Noise*, Pergamon."
+  },
+  {
+   "schema_version": 0,
+   "id": "hyd-ray-002",
+   "type": "numerique",
+   "domaine": "hydroacoustique",
+   "sous_domaine": "rayonnement",
+   "notions": [
+    3
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-rayonnement-sous-marin",
+   "tags": [
+    "champ proche",
+    "distance de Rayleigh",
+    "piston"
+   ],
+   "reponse": 0.9425,
+   "unite": "\\mathrm{m}",
+   "tolerance": 0.02,
+   "xp": 10,
+   "fichier": "cards/hydroacoustique/hyd-ray-002.md",
+   "hash": "2e9f89776c",
+   "chapitre": "Sources et rayonnement",
+   "enonce": "Un transducteur assimilé à un piston bafflé a un diamètre de $0{,}30\\,\\mathrm{m}$. Il émet à $20\\,\\mathrm{kHz}$, avec $c = 1500\\,\\mathrm{m/s}$.",
+   "question": "Quelle est la distance de Rayleigh ?",
+   "formule": "$$R_0 = \\frac{\\pi a^2}{\\lambda}$$",
+   "explication": "$\\lambda = 1500/20\\,000 = 0{,}075\\,\\mathrm{m}$ et $a = 0{,}15\\,\\mathrm{m}$. On obtient $R_0 = \\pi \\times 0{,}0225/0{,}075 = 0{,}94\\,\\mathrm{m}$. Avant cette distance, la pression sur l'axe passe par des maxima et des minima. Au-delà, elle décroît en $1/r$ et la directivité ne change plus.",
+   "pratique": "Mesurer le niveau d'émission ou la directivité demande d'être au-delà de $R_0$, avec une marge. Sinon, on corrige ou on fait une mesure en champ proche avec extrapolation.",
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "hyd-ray-003",
+   "type": "qcm",
+   "domaine": "hydroacoustique",
+   "sous_domaine": "rayonnement",
+   "notions": [
+    4
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-rayonnement-sous-marin",
+   "tags": [
+    "miroir de Lloyd",
+    "surface libre",
+    "source image"
+   ],
+   "choix": [
+    {
+     "texte": "Elle double la pression reçue (+6 dB)",
+     "pourquoi": "Ce serait vrai pour une paroi rigide. La surface libre donne une image de signe opposé."
+    },
+    {
+     "texte": "Elle ne change rien, la source est trop loin de la surface",
+     "pourquoi": "À 5 m et 20 Hz, $kh \\approx 0{,}42$ : la source est proche de la surface en longueurs d'onde."
+    },
+    {
+     "texte": "Elle affaiblit fortement le champ près de l'horizontale",
+     "correct": true
+    },
+    {
+     "texte": "Elle crée une zone d'ombre seulement au-delà de la convergence",
+     "pourquoi": "C'est un effet d'interférence avec l'image, pas de réfraction."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/hydroacoustique/hyd-ray-003.md",
+   "hash": "386881b1b4",
+   "chapitre": "Sources et rayonnement",
+   "enonce": "Une source ponctuelle émet à $20\\,\\mathrm{Hz}$ à $5\\,\\mathrm{m}$ sous une mer calme. Un hydrophone lointain la reçoit sous une rasance faible, environ $10{}^\\circ$. $c = 1500\\,\\mathrm{m/s}$.",
+   "question": "Quel effet a la surface libre sur le niveau reçu ?",
+   "formule": "$$|p| \\propto 2\\left|\\sin(kh\\sin\\varphi)\\right|$$",
+   "explication": "La surface impose $p = 0$ : elle crée une source image en opposition de phase. Ici $kh \\approx 0{,}42$ et $kh\\sin\\varphi \\approx 0{,}073$. Le facteur vaut environ $0{,}15$, soit $-17\\,\\mathrm{dB}$ par rapport à la source seule. La paire source-image forme un dipôle vertical, nul à l'horizontale.",
+   "pratique": "Une source peu profonde rayonne mal en basse fréquence vers l'horizontale. C'est pourquoi l'immersion change la signature basse fréquence d'un porteur.",
    "reference": "Jensen, Kuperman, Porter, Schmidt, *Computational Ocean Acoustics*, 2e éd."
   },
   {
