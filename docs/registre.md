@@ -287,19 +287,26 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 
 ## hydroacoustique
 
-### hydroacoustique / propagation — Propagation dans l'océan
+### hydroacoustique / propagation — Propagation dans l'océan  (fiche : cours-propagation)
 
-- 1. ○ célérité : formules empiriques (Mackenzie, Medwin), dépendance en T, S, z
-- 2. ○ profils de célérité, réfraction, loi de Snell-Descartes
-- 3. ○ chenal SOFAR, zones d'ombre, zones de convergence, chenal de surface
+- 1. · célérité : formules empiriques (Mackenzie, Medwin), dépendance en T, S, z — hyd-prop-001, hyd-prop-002
+- 2. · profils de célérité, réfraction, loi de Snell-Descartes — hyd-prop-003
+- 3. · chenal SOFAR, zones d'ombre, zones de convergence, chenal de surface — hyd-prop-004
 - 4. ○ théorie des rayons, modes normaux : domaines de validité
+  - `hyd-prop-001` numerique n2 [1] : [célérité, Mackenzie] Quelle est la célérité du son ?
+  - `hyd-prop-002` qcm n1 [1] : [célérité, sensibilité, température] Laquelle change le plus la célérité du son ?
+  - `hyd-prop-003` qcm n1 [2] : [réfraction, gradient de célérité, zone d'ombre] Comment se courbent les rayons émis presque horizontalement ?
+  - `hyd-prop-004` numerique n2 [3] : [chenal SOFAR, angle limite, Snell-Descartes] Quel est l'angle maximal, par rapport à l'horizontale, d'un rayon qui…
 
 ### hydroacoustique / pertes — Pertes de propagation
 
-- 1. ○ divergence sphérique et cylindrique, transition
-- 2. ○ absorption : relaxations de l'acide borique et du sulfate de magnésium (Thorp, Francois-Garrison)
-- 3. ○ réflexion sur la surface et le fond, coefficient de Rayleigh, perte au fond
+- 1. · divergence sphérique et cylindrique, transition — hyd-tl-001
+- 2. · absorption : relaxations de l'acide borique et du sulfate de magnésium (Thorp, Francois-Garrison) — hyd-tl-002
+- 3. · réflexion sur la surface et le fond, coefficient de Rayleigh, perte au fond — hyd-tl-003
 - 4. ○ diffusion, réverbération de volume et de surface
+  - `hyd-tl-001` numerique n1 [1] : [divergence cylindrique, transition, guide d'onde] Quelle est la perte de propagation à $10\,\mathrm{km}$ ?
+  - `hyd-tl-002` ordre-grandeur n2 [2] : [absorption, Thorp, sulfate de magnésium] Ordre de grandeur de la perte due à la seule absorption, sur ce traje…
+  - `hyd-tl-003` qcm n1 [3] : [surface libre, coefficient de réflexion, paroi molle] Que vaut le coefficient de réflexion en pression ?
 
 ### hydroacoustique / bruit — Bruit ambiant et bruit propre
 
@@ -323,12 +330,15 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 - 3. ○ formation de voies, pondérations, dépointage
 - 4. ○ lobes de réseau, critère d'échantillonnage spatial (λ/2)
 
-### hydroacoustique / sonar — Équation du sonar
+### hydroacoustique / sonar — Équation du sonar  (fiche : cours-sonar)
 
-- 1. ○ sonar passif : SL − TL − (NL − DI) ≥ DT
-- 2. ○ sonar actif : index de cible, réverbération ou bruit limitant
+- 1. · sonar passif : SL − TL − (NL − DI) ≥ DT — hyd-sonar-001
+- 2. · sonar actif : index de cible, réverbération ou bruit limitant — hyd-sonar-002, hyd-sonar-003
 - 3. ○ seuil de détection, ROC, temps d'intégration
-- 4. ○ portée de détection, figure de mérite
+- 4. · portée de détection, figure de mérite — hyd-sonar-001
+  - `hyd-sonar-001` numerique n1 [1, 4] : [sonar passif, figure de mérite, portée] Quelle est la portée de détection ?
+  - `hyd-sonar-002` qcm n2 [2] : [sonar actif, réverbération, niveau d'émission] Comment évolue le rapport signal sur bruit de l'écho ?
+  - `hyd-sonar-003` code n1 [2] : [sonar actif, aller-retour, excès de signal] Quelle ligne contient l'erreur ?
 
 ### hydroacoustique / transducteurs — Transducteurs
 
