@@ -139,6 +139,8 @@ function onRoute() {
 function route(h) {
   window.scrollTo({ top: 0 });
   const m = h.match(/^#\/cours\/(.+)$/);
+  const pv = h.match(/^#\/carte\/([^/]+)(\/verso)?$/);
+  if (pv) return renderPreview(decodeURIComponent(pv[1]), !!pv[2]);
   if (h === "#/session") return S && !S.done ? renderSession() : up("#/");
   if (h === "#/fin") return S && S.done ? renderEnd() : up("#/");
   if (h === "#/cours") return renderCoursList();
@@ -271,6 +273,16 @@ function answerZone(c) {
 
 function renderSession() { S.answered ? renderBack(false) : renderFront(); }
 
+/** Aperçu d'une carte (#/carte/<id> ou #/carte/<id>/verso) : rien n'est enregistré. */
+function renderPreview(id, verso) {
+  if (COURS[id]) return renderCours(COURS[id]);
+  const c = DECK.find(x => x.id === id);
+  if (!c) { app.innerHTML = `<div class="end"><h1>INTROUVABLE</h1><p>Aucune carte « ${esc(id)} ».</p></div>`; return; }
+  const sel = c.type === "qcm" ? c.choix.findIndex(x => x.correct) : c.type === "code" && c.mode === "bug" ? c.ligne_bug : null;
+  S = { cards: [c], i: 0, answered: verso, correct: true, sel, gains: {}, won: 0, levelups: [], preview: true, done: false };
+  verso ? renderBack(false) : renderFront();
+}
+
 function bindQuit() { app.querySelector("#quit").addEventListener("click", () => up("#/")); }
 
 function renderFront() {
@@ -315,6 +327,7 @@ function check(c, sel) {
 function answer(c) {
   S.answered = true;
   S.correct = check(c, S.sel);
+  if (S.preview) { S.answered = true; return renderBack(false); }
   // Progression enregistrée tout de suite : quitter la session ne perd rien.
   review(c.id, S.correct);
   if (S.correct) {
@@ -426,6 +439,7 @@ function renderBack(animate) {
   }));
   bindReview(c);
   app.querySelector("#next").addEventListener("click", () => {
+    if (last && S.preview) return up("#/");
     if (last) { S.done = true; stack[stack.length - 1] = "#/fin"; location.replace("#/fin"); return; }
     S.i++; S.answered = false; renderFront(); window.scrollTo({ top: 0 });
   });
@@ -610,7 +624,7 @@ async function start() {
     return;
   }
   // Une session ne survit pas à un rechargement : on repart de l'accueil.
-  if (location.hash && !["#/", "#/cours", "#/reglages"].includes(location.hash) && !location.hash.startsWith("#/cours/"))
+  if (location.hash && !["#/", "#/cours", "#/reglages"].includes(location.hash) && !/^#\/(cours|carte)\//.test(location.hash))
     location.replace("#/");
   stack.push(location.hash || "#/");
   window.addEventListener("hashchange", onRoute);

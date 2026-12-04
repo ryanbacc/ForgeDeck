@@ -33,7 +33,8 @@ Détails : [docs/decisions.md](docs/decisions.md) et [docs/format-carte.md](docs
 | `app/vendor/` | KaTeX 0.16.9 et polices (tout marche hors ligne) |
 | `app/sw.js`, `app/manifest.webmanifest`, `app/icons/` | Mode hors ligne et installation |
 | `cards/` | Cartes en Markdown, un sous-dossier par domaine |
-| `tools/` | `build.py` : validation, couverture, `cards.json`, version hors ligne. `review.py` : avis de relecture |
+| `tools/` | `build.py` : validation, couverture, `cards.json`, version hors ligne. `check_render.py` : rendu sur largeurs de téléphone. `review.py` : avis de relecture |
+| `docs/skill/` | Skill `forgedeck-lot` : méthode pour produire un lot de cartes |
 | `docs/programme/` | Programme de chaque domaine : poids et chapitres |
 | `docs/` | Format des cartes, décisions techniques |
 
@@ -44,6 +45,10 @@ Détails : [docs/decisions.md](docs/decisions.md) et [docs/format-carte.md](docs
 3. Commit et push. GitHub Pages publie la nouvelle version.
 
 Tester en local : `python -m http.server -d app`, puis ouvrir `http://localhost:8000/`.
+
+Aperçu d'une carte précise, sans toucher à la progression : `…/#/carte/<id>` (recto) ou `…/#/carte/<id>/verso`.
+
+Contrôle du rendu (formules cassées, débordements) : `python tools/check_render.py` (prérequis : `pip install playwright`, puis `playwright install chromium`).
 
 En ligne : https://ryanbacc.github.io/ForgeDeck/
 

@@ -132,6 +132,7 @@ python tools/build.py --check   # valide seulement
 python tools/build.py           # valide, écrit app/data/cards.json et met à jour app/sw.js
 python tools/build.py --couverture   # couverture chapitre par chapitre
 python tools/review.py avis.json     # applique les avis de relecture du téléphone
+python tools/check_render.py [ids]   # rendu à 360 et 412 px : formules cassées, débordements
 ```
 
 ## 9. Exemples complets

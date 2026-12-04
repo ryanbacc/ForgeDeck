@@ -1,0 +1,150 @@
+---
+name: forgedeck-lot
+description: Produire un lot de 10 à 12 cartes ForgeDeck (dépôt ryanbacc/ForgeDeck) pour un domaine ou un chapitre, vérifiées, rendues et poussées. Utiliser quand Ryan demande « lot <domaine> / <chapitre> », « fais des cartes », « continue les cartes ».
+---
+
+# Lot de cartes ForgeDeck
+
+Ryan compte sur Claude pour produire les cartes. Objectif : des cartes justes, bien expliquées, au moindre coût en tokens. Répondre en français, style simple (phrases courtes, voix active).
+
+## 1. Mise en place (une fois par conversation)
+
+1. Attacher le dépôt `ryanbacc/ForgeDeck` avec accès en écriture (outil `add_repo`, `access: push`), puis le cloner (`git clone --depth 1`).
+2. Vérifier les dépendances en une commande : `python3 -c "import yaml, numpy, scipy"` et `python3 -c "import playwright"`. Installer ce qui manque (`pip install --break-system-packages …`). Si Chromium pour Playwright ne s'installe pas, le dire et sauter l'étape 6b.
+3. `python3 tools/build.py --couverture | grep -vE "^  ok"` : couverture et chapitres vides.
+
+## 2. Choisir la cible
+
+- Si Ryan nomme un domaine ou un chapitre : le prendre.
+- Sinon : **les bases d'abord**. Ordre : acoustique, vibrations, maths, vibroacoustique, programmation, puis hydroacoustique et hélices. Dans le domaine, prendre le chapitre de base le moins couvert.
+- Lire **seulement** la section du chapitre dans `docs/programme/<domaine>.md`. Ne pas relire `docs/format-carte.md` en entier : ce skill contient les règles.
+- `ls cards/<domaine>/` pour voir les identifiants déjà pris.
+
+## 3. Planifier le lot
+
+- 10 à 12 cartes, sur 1 à 3 chapitres voisins. Une fiche de cours par chapitre s'il n'y en a pas.
+- Mélange : 4 à 5 QCM, 3 à 4 calculs (`numerique`), 1 à 2 `ordre-grandeur`, 1 carte `code` si le chapitre s'y prête.
+- Niveaux 1 et 2 surtout ; niveau 3 pour quelques pièges.
+- **Au moins 90 % de cartes de base** : pas de `widget`. Un widget seulement pour un concept majeur qui se montre bien. `build.py` signale si la part de cartes riches dépasse 10 %.
+- Identifiants : `<préfixe>-<chapitre court>-NNN`. Préfixes : `aco` acoustique, `vib` vibrations, `vac` vibroacoustique, `mat` maths, `prog` programmation, `hyd` hydroacoustique, `hel` hélices. Fiches : `cours-<sujet>`.
+
+## 4. Calculer d'abord
+
+Calculer **toutes** les valeurs de référence du lot dans **un seul** appel Python. Ne rédiger qu'ensuite, avec ces valeurs.
+
+## 5. Rédiger
+
+Écrire tous les fichiers dans **un seul message** (appels Write en parallèle). Un fichier = `cards/<domaine>/<id>.md`.
+
+### Règles qui évitent les erreurs déjà rencontrées
+
+1. Énoncé **autonome** : jamais « la carte précédente » (l'ordre est aléatoire).
+2. YAML : mettre entre **guillemets doubles** tout texte qui contient « : ». Formules dans le YAML entre apostrophes : `'$\omega_0$'`.
+3. Dans une formule (`$…$`) : jamais `·`, `×`, `µ`, `°`, `±`, `≈`. Écrire `{\cdot}`, `\times`, `\mu`, `{}^\circ`, `\pm`, `\approx`. Jamais d'exposant sans base : `20\,{}^\circ\mathrm{C}`, pas `20\,^\circ`.
+4. Unités en romain : `\,\mathrm{Hz}`, `\mathrm{N{\cdot}s/m}`. Décimale française : `0{,}42`.
+5. **Largeur** : une formule en bloc tient en environ 30 caractères affichés. Une idée par bloc `$$…$$`. Pas de `\qquad` entre deux formules : faire deux blocs.
+6. Code des cartes `code` : lignes de 40 caractères au plus.
+7. Références : ouvrages réels. Ne pas inventer de numéro de chapitre ; en cas de doute, citer l'ouvrage sans chapitre.
+8. Chaque `numerique` et `ordre-grandeur` a une section `## Verification` qui définit `reponse`. Un QCM calculable définit `correct` (indice à partir de 0) et des `assert`.
+9. Tout nouveau statut : `brouillon`. Ryan relit sur son téléphone.
+
+### Gabarit commun
+
+````markdown
+---
+schema_version: 0
+id: aco-db-001
+type: numerique            # qcm | numerique | ordre-grandeur | code | cours
+domaine: acoustique
+sous_domaine: decibels     # slug d'un chapitre du programme
+niveau: 1                  # 1, 2 ou 3
+statut: brouillon
+cours: cours-decibels      # optionnel
+tags: [addition de niveaux]
+# champs du type, voir ci-dessous
+---
+
+## Enonce
+Contexte et données.
+
+## Question
+Une question courte.
+
+## Formule
+$$L = 10\log_{10}\sum 10^{L_i/10}$$
+
+## Explication
+Réponse développée, avec les valeurs. 3 à 6 phrases.
+
+## En pratique
+Une ou deux phrases d'application.
+
+## Reference
+Auteur, *Titre*, édition.
+
+## Verification
+```python
+reponse = ...
+```
+````
+
+### Champs par type
+
+```yaml
+# qcm : 2 à 6 choix, un seul correct ; « pourquoi » explique chaque erreur
+choix:
+  - texte: Divisée par 4
+    detail: ≈ −6 dB          # optionnel
+    correct: true
+  - texte: Divisée par 2
+    pourquoi: Explication de l'erreur.
+
+# numerique
+reponse: 1036.9
+unite: '\mathrm{N{\cdot}s/m}'
+tolerance: 2%
+
+# ordre-grandeur
+reponse: 1193
+unite: '\mathrm{Hz}'
+facteur: 2
+
+# code (mode bug : ligne_bug ; mode sortie : sortie)
+mode: bug
+langage: python
+ligne_bug: 7
+
+# cours : pas de Question ; sections libres, titres avec accents
+titre: Niveaux en décibels
+```
+
+## 6. Contrôler
+
+1. `python3 tools/build.py | grep -E "ERR|^       [^ ]|valide|riches"`. Corriger toute erreur, relancer.
+2. `python3 tools/check_render.py <ids du lot>`. Il rend chaque carte (recto, verso) et chaque fiche à 360 et 412 px. Corriger : couper les formules trop larges, raccourcir le code, réparer le LaTeX resté brut.
+3. Relire une fois chaque carte pour la physique : hypothèses dites, régime précisé, chiffres cohérents avec le script.
+
+Ne pas écrire de script Playwright à la main. Ne faire de capture d'écran que si un contrôle échoue et que le message ne suffit pas.
+
+## 7. Publier
+
+1. `python3 tools/build.py` (met aussi à jour `app/sw.js`).
+2. `git add -A`, commit avec un message qui liste les sujets du lot, et les lignes d'attribution demandées par le système.
+3. `git -c push.negotiate=true push`.
+
+## 8. Rendre compte à Ryan
+
+Court :
+
+1. Un tableau : N°, type, sujet en quelques mots.
+2. Ce que les contrôles ont attrapé (une ligne par point).
+3. Part de cartes riches et couverture du domaine.
+4. Rappel : relire sur le téléphone (Accueil → « Relire les brouillons »).
+5. Proposer le lot suivant selon l'ordre des bases.
+
+## Économie de tokens
+
+- Une conversation neuve par lot ou par deux lots.
+- Ne pas relire un fichier qu'on vient d'écrire.
+- Filtrer les sorties (`grep`) : jamais la sortie complète de `build.py` ni de longs journaux.
+- Un seul appel pour les calculs, un seul message pour l'écriture, un seul build après l'écriture.
