@@ -3954,6 +3954,42 @@
   },
   {
    "schema_version": 0,
+   "id": "cours-ia",
+   "type": "cours",
+   "titre": "Bonnes pratiques de l'IA",
+   "domaine": "programmation",
+   "sous_domaine": "ia",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/programmation/cours-ia.md",
+   "hash": "2353143f78",
+   "chapitre": "Bonnes pratiques de l'IA",
+   "sections": [
+    {
+     "titre": "Confidentialité",
+     "texte": "1. Ce que tu colles dans un outil externe sort de ton organisation.\n2. Applique les règles de ton employeur : outils autorisés, niveaux de sensibilité, données personnelles.\n3. En cas de doute, n'envoie pas. Anonymise, ou utilise un outil interne validé."
+    },
+    {
+     "titre": "Fiabilité",
+     "texte": "1. Un modèle de langage peut inventer des faits, des références, des numéros de norme : hallucinations.\n2. Vérifie chaque référence à la source. Fais exécuter les calculs par du code.\n3. Un ton assuré n'est pas une preuve."
+    },
+    {
+     "titre": "Rédiger une demande",
+     "texte": "1. Donne le contexte, le but, les contraintes et le format attendu.\n2. Ajoute un exemple de bonne réponse si possible.\n3. Demande les hypothèses et les points incertains."
+    },
+    {
+     "titre": "Code généré",
+     "texte": "1. Lis-le comme le code d'un collègue débutant : il compile souvent, il est parfois faux.\n2. Teste-le sur un cas dont tu connais la réponse (signal synthétique, cas analytique)."
+    },
+    {
+     "titre": "Apprentissage automatique",
+     "texte": "1. Trois jeux séparés : entraînement, validation (réglages), test (jugement final, une seule fois).\n2. Fuite de données : une information du test entre dans l'entraînement (normalisation sur tout le jeu, doublons, voisinage temporel).\n3. Surapprentissage : excellent en entraînement, médiocre en test."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
    "id": "cours-numpy",
    "type": "cours",
    "titre": "NumPy",
@@ -4243,6 +4279,222 @@
    "pratique": "Pour un spectre d'amplitude, multiplie par $2/N$. Avec une fenêtre, divise aussi par son gain cohérent.",
    "reference": "Documentation NumPy, module `numpy.fft`.",
    "code": "import numpy as np\nfs, N = 1000, 1000\nt = np.arange(N) / fs\nx = 2 * np.sin(2 * np.pi * 50 * t)\nX = np.fft.rfft(x)\nprint(round(abs(X[50]), 1))"
+  },
+  {
+   "schema_version": 0,
+   "id": "prog-ia-001",
+   "type": "qcm",
+   "domaine": "programmation",
+   "sous_domaine": "ia",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-ia",
+   "tags": [
+    "confidentialité",
+    "données sensibles",
+    "outil externe"
+   ],
+   "choix": [
+    {
+     "texte": "Vérifier les règles de l'organisation, et ne rien envoyer sans outil autorisé",
+     "correct": true
+    },
+    {
+     "texte": "L'envoyer, car l'outil promet de ne pas garder les données",
+     "pourquoi": "La décision ne t'appartient pas seul : elle relève des règles de ton organisation."
+    },
+    {
+     "texte": "Retirer le nom du client, puis tout envoyer",
+     "pourquoi": "Les chiffres, les plans et les contextes techniques peuvent rester sensibles sans nom."
+    },
+    {
+     "texte": "L'envoyer par morceaux pour limiter le risque",
+     "pourquoi": "Découper ne change rien : chaque morceau sort de l'organisation."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/programmation/prog-ia-001.md",
+   "hash": "126b0b9496",
+   "chapitre": "Bonnes pratiques de l'IA",
+   "enonce": "Tu dois résumer un rapport d'essai interne, non public, qui contient des résultats techniques d'un client. Un assistant IA grand public en ligne le ferait en une minute.",
+   "question": "Quelle est la bonne conduite ?",
+   "formule": "$$\\text{envoyé} = \\text{sorti de l'organisation}$$",
+   "explication": "Tout texte envoyé à un service externe quitte ton périmètre. Selon le contrat et la sensibilité, c'est interdit, même si l'outil est sérieux.\n\nLa règle d'usage est fixée par l'organisation : outils autorisés, niveaux de données admis. À défaut d'outil validé, on fait sans IA.",
+   "pratique": "Pour t'entraîner ou tester un usage, crée un cas fictif avec des données inventées. Tu gardes le gain de méthode sans risque.",
+   "reference": "ANSSI, *Recommandations de sécurité pour un système d'IA générative*."
+  },
+  {
+   "schema_version": 0,
+   "id": "prog-ia-002",
+   "type": "qcm",
+   "domaine": "programmation",
+   "sous_domaine": "ia",
+   "notions": [
+    2
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-ia",
+   "tags": [
+    "hallucination",
+    "références",
+    "vérification"
+   ],
+   "choix": [
+    {
+     "texte": "Vérifier chaque référence à la source avant de la citer",
+     "correct": true
+    },
+    {
+     "texte": "Les citer telles quelles, car elles sont bien formatées",
+     "pourquoi": "Un format parfait n'est pas une preuve d'existence. Les références inventées sont souvent bien formatées."
+    },
+    {
+     "texte": "Demander au même assistant si elles sont exactes",
+     "pourquoi": "Il peut confirmer sa propre erreur. Il faut une source externe."
+    },
+    {
+     "texte": "Garder celles dont l'auteur est connu",
+     "pourquoi": "Un auteur réel peut être associé à un article qui n'existe pas."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/programmation/prog-ia-002.md",
+   "hash": "e4568e1aa7",
+   "chapitre": "Bonnes pratiques de l'IA",
+   "enonce": "Un assistant IA te propose cinq références d'articles pour étayer une note technique. Elles ont auteurs, revue, année et pages.",
+   "question": "Que faire avant de les utiliser ?",
+   "formule": "$$\\text{vraisemblable} \\ne \\text{vrai}$$",
+   "explication": "Un modèle de langage produit un texte vraisemblable. Il peut inventer des références plausibles : bons auteurs, bonne revue, titre inventé.\n\nIl faut retrouver chaque article (DOI, base bibliographique, éditeur) et vérifier qu'il dit ce qu'on lui fait dire.",
+   "pratique": "Même règle pour les numéros de normes, les valeurs de propriétés matériaux et les citations. Les calculs, eux, se font par du code exécuté.",
+   "reference": "ANSSI, *Recommandations de sécurité pour un système d'IA générative*."
+  },
+  {
+   "schema_version": 0,
+   "id": "prog-ia-003",
+   "type": "qcm",
+   "domaine": "programmation",
+   "sous_domaine": "ia",
+   "notions": [
+    3
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-ia",
+   "tags": [
+    "rédiger une demande",
+    "contexte",
+    "format"
+   ],
+   "choix": [
+    {
+     "texte": "Écris une fonction Python qui renvoie la DSP d'un signal (Welch, Hann, 50 %), avec les unités, une docstring et un test sur un sinus connu.",
+     "correct": true
+    },
+    {
+     "texte": "Fais-moi une fonction de spectre.",
+     "pourquoi": "Trop vague : méthode, normalisation, unités et format restent au choix du modèle."
+    },
+    {
+     "texte": "Tu es le meilleur expert mondial. Donne la meilleure fonction de spectre.",
+     "pourquoi": "Les flatteries n'ajoutent aucune contrainte utile. Il manque le contexte et le format."
+    },
+    {
+     "texte": "Écris une fonction de DSP. Fais vite, pas de commentaires.",
+     "pourquoi": "Interdire les explications retire la docstring et le test, qui servent à vérifier."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/programmation/prog-ia-003.md",
+   "hash": "81bafe31b0",
+   "chapitre": "Bonnes pratiques de l'IA",
+   "enonce": "Tu veux qu'un assistant IA t'écrive une fonction de calcul de densité spectrale pour tes mesures de vibration.",
+   "question": "Quelle demande a le plus de chances de donner un résultat utilisable ?",
+   "formule": "$$\\text{contexte} + \\text{but}$$\n\n$$+\\ \\text{contraintes} + \\text{format}$$",
+   "explication": "La bonne demande fixe la méthode (Welch, fenêtre, recouvrement), les unités, le format (docstring) et un moyen de contrôle (test sur un cas connu).\n\nChaque choix laissé ouvert, le modèle le fait à ta place, souvent sans le dire.",
+   "pratique": "Demande aussi : « liste les hypothèses que tu as faites ». Cela fait apparaître les choix cachés.",
+   "reference": "Anthropic, *Prompt engineering overview* (documentation)."
+  },
+  {
+   "schema_version": 0,
+   "id": "prog-ia-004",
+   "type": "code",
+   "mode": "bug",
+   "langage": "python",
+   "domaine": "programmation",
+   "sous_domaine": "ia",
+   "notions": [
+    4
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-ia",
+   "tags": [
+    "code généré",
+    "test sur cas connu",
+    "spectre d'amplitude"
+   ],
+   "ligne_bug": 5,
+   "xp": 10,
+   "fichier": "cards/programmation/prog-ia-004.md",
+   "hash": "33a350ff10",
+   "chapitre": "Bonnes pratiques de l'IA",
+   "enonce": "Un assistant IA a écrit ce code pour lire l'amplitude d'une raie. Tu le testes sur un sinus d'amplitude 3 à 50 Hz. Il affiche 1.5.",
+   "question": "Quelle ligne contient l'erreur ?",
+   "formule": "$$A_k = \\frac{2\\,|X_k|}{N}$$",
+   "explication": "Pour un spectre unilatéral, il faut le facteur 2 : l'énergie des fréquences négatives est repliée sur les positives. Ligne 5 corrigée : `2 * np.abs(...) / N`.\n\nLe code tournait sans erreur. Seul le test sur un cas connu a révélé le défaut.",
+   "pratique": "Garde une petite série de tests de référence (sinus, bruit blanc, impulsion). Passe tout code généré dessus avant usage.",
+   "reference": "Documentation NumPy, module `numpy.fft`.",
+   "code": "import numpy as np\nfs, N = 1000, 1000\nt = np.arange(N) / fs\nx = 3 * np.sin(2 * np.pi * 50 * t)\nA = np.abs(np.fft.rfft(x)) / N\nprint(round(A[50], 2))"
+  },
+  {
+   "schema_version": 0,
+   "id": "prog-ia-005",
+   "type": "qcm",
+   "domaine": "programmation",
+   "sous_domaine": "ia",
+   "notions": [
+    5
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-ia",
+   "tags": [
+    "fuite de données",
+    "normalisation",
+    "jeu de test"
+   ],
+   "choix": [
+    {
+     "texte": "La normalisation a utilisé des informations du jeu de test",
+     "correct": true
+    },
+    {
+     "texte": "Rien, c'est la procédure standard",
+     "pourquoi": "La moyenne et l'écart-type doivent venir du seul jeu d'entraînement."
+    },
+    {
+     "texte": "Le modèle est en surapprentissage",
+     "pourquoi": "Le surapprentissage se voit par un écart entre entraînement et test. Ici, le problème est la fuite."
+    },
+    {
+     "texte": "Le jeu de test est trop petit",
+     "pourquoi": "La taille n'est pas en cause. Le défaut vient de l'ordre des opérations."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/programmation/prog-ia-005.md",
+   "hash": "d7934eda01",
+   "chapitre": "Bonnes pratiques de l'IA",
+   "enonce": "Pour classer des signatures acoustiques, un collègue normalise toutes les données (moyenne nulle, écart-type 1). Puis il sépare en entraînement et test. Le score de test est excellent.",
+   "question": "Quel est le défaut de la méthode ?",
+   "formule": "$$\\mu, \\sigma \\leftarrow \\text{entraînement seul}$$",
+   "explication": "La moyenne et l'écart-type calculés sur tout le jeu contiennent de l'information sur le test. Le modèle « voit » un peu le test : le score est optimiste.\n\nAutres fuites courantes : enregistrements voisins dans le temps répartis dans les deux jeux, doublons, même navire en entraînement et en test.",
+   "pratique": "Sépare d'abord, puis ajuste les traitements sur l'entraînement. Avec scikit-learn, mets la normalisation dans un `Pipeline`.",
+   "reference": "Documentation scikit-learn, *Common pitfalls and recommended practices*."
   },
   {
    "schema_version": 0,
@@ -6659,6 +6911,42 @@
   },
   {
    "schema_version": 0,
+   "id": "cours-simulation",
+   "type": "cours",
+   "titre": "Simulation numérique en acoustique et vibrations",
+   "domaine": "vibroacoustique",
+   "sous_domaine": "numerique",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/vibroacoustique/cours-simulation.md",
+   "hash": "e4cd429c26",
+   "chapitre": "Méthodes numériques",
+   "sections": [
+    {
+     "titre": "Maillage",
+     "texte": "1. Règle : au moins 6 éléments linéaires (ou 3 quadratiques) par longueur d'onde.\n2. En vibration, prends la longueur d'onde de **flexion**. Elle est souvent bien plus courte que l'onde acoustique.\n3. Sur un grand domaine, l'erreur de dispersion s'accumule : il faut plus d'éléments."
+    },
+    {
+     "titre": "Domaines infinis",
+     "texte": "1. Éléments de frontière (BEM) : seul le bord est maillé. Problème extérieur : non-unicité aux fréquences propres de la cavité intérieure (méthodes CHIEF, Burton-Miller).\n2. PML : couche absorbante qui entoure le domaine fini. Mal dimensionnée, elle réfléchit.\n3. Éléments infinis : décroissance imposée hors du domaine."
+    },
+    {
+     "titre": "Couplage fluide-structure",
+     "texte": "1. Formulation déplacement-pression : matrices non symétriques.\n2. Dans l'eau, le couplage est fort : on ne peut pas calculer la structure seule."
+    },
+    {
+     "titre": "Vérification et validation",
+     "texte": "1. Vérifier : résoudre juste les équations (convergence, cas analytique).\n2. Valider : résoudre les bonnes équations (comparaison à l'essai).\n3. Bilan d'énergie : puissance injectée = puissance dissipée + rayonnée."
+    },
+    {
+     "titre": "Pas de calcul",
+     "texte": "1. Harmonique : le pas en fréquence doit être bien plus fin que la bande à −3 dB, $2\\zeta f_n$.\n2. Temporel explicite : $\\Delta t \\le h/c$ (CFL). Résolution spectrale : $1/T$."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
    "id": "cours-transmission",
    "type": "cours",
    "titre": "Transmission sonore",
@@ -6810,6 +7098,283 @@
    "pratique": "Pour une structure, applique la règle à la longueur d'onde de **flexion**, souvent bien plus courte que la longueur d'onde acoustique.",
    "reference": "Ihlenburg, *Finite Element Analysis of Acoustic Scattering*.",
    "code": "c, fmax = 1480.0, 2000.0\nn_par_lambda = 6\nlam = c / fmax\nh = lam / n_par_lambda\nprint(round(h * 1000))"
+  },
+  {
+   "schema_version": 0,
+   "id": "vac-num-002",
+   "type": "qcm",
+   "domaine": "vibroacoustique",
+   "sous_domaine": "numerique",
+   "notions": [
+    2
+   ],
+   "niveau": 3,
+   "statut": "brouillon",
+   "cours": "cours-simulation",
+   "tags": [
+    "éléments de frontière",
+    "fréquences irrégulières",
+    "Burton-Miller"
+   ],
+   "choix": [
+    {
+     "texte": "Aux fréquences propres de la cavité intérieure, avec paroi molle",
+     "correct": true
+    },
+    {
+     "texte": "Aux fréquences propres de la structure dans le vide",
+     "pourquoi": "Le problème vient de la formulation intégrale, pas de la structure."
+    },
+    {
+     "texte": "À la fréquence critique de la coque",
+     "pourquoi": "La coïncidence est une physique réelle, pas un artefact de méthode."
+    },
+    {
+     "texte": "À toutes les fréquences au-dessus de 6 éléments par longueur d'onde",
+     "pourquoi": "Ce critère porte sur la précision du maillage, pas sur l'unicité."
+    }
+   ],
+   "xp": 20,
+   "fichier": "cards/vibroacoustique/vac-num-002.md",
+   "hash": "677af4c4bd",
+   "chapitre": "Méthodes numériques",
+   "enonce": "On calcule le rayonnement extérieur d'un corps fermé par une méthode d'éléments de frontière classique (formulation de Helmholtz directe). À certaines fréquences, les résultats deviennent faux, alors que rien de physique ne s'y passe.",
+   "question": "Où se trouvent ces fréquences ?",
+   "formule": "$$\\text{non-unicité} \\Leftrightarrow k = k_{mn}^{\\mathrm{int}}$$",
+   "explication": "L'équation intégrale extérieure a les mêmes singularités que le problème intérieur associé. Aux fréquences propres de la cavité intérieure (avec une condition de Dirichlet pour la forme directe), la solution n'est plus unique.\n\nCe sont des artefacts numériques. Les corrections CHIEF ou Burton-Miller les suppriment.",
+   "pratique": "Pour un corps de grande taille, ces fréquences sont nombreuses dès les moyennes fréquences. Vérifie que le logiciel applique Burton-Miller.",
+   "reference": "Marburg, Nolte (dir.), *Computational Acoustics of Noise Propagation in Fluids*."
+  },
+  {
+   "schema_version": 0,
+   "id": "vac-num-003",
+   "type": "qcm",
+   "domaine": "vibroacoustique",
+   "sous_domaine": "numerique",
+   "notions": [
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-simulation",
+   "tags": [
+    "PML",
+    "couche absorbante",
+    "réflexions parasites"
+   ],
+   "choix": [
+    {
+     "texte": "La PML est trop mince : l'onde n'y est pas assez atténuée et se réfléchit",
+     "correct": true
+    },
+    {
+     "texte": "Le maillage du domaine utile est trop fin",
+     "pourquoi": "Un maillage fin améliore la précision. Il ne crée pas d'ondes stationnaires."
+    },
+    {
+     "texte": "La source est trop puissante",
+     "pourquoi": "Le problème est linéaire : l'amplitude de la source ne change pas la forme du champ."
+    },
+    {
+     "texte": "C'est normal : une PML réfléchit toujours la moitié de l'énergie",
+     "pourquoi": "Une PML bien dimensionnée réfléchit très peu, souvent moins de 1 %."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/vibroacoustique/vac-num-003.md",
+   "hash": "c4bf46bd4e",
+   "chapitre": "Méthodes numériques",
+   "enonce": "On simule le rayonnement d'une source dans un domaine fini, entouré d'une couche absorbante (PML). Elle fait un dixième de longueur d'onde d'épaisseur, avec une seule couche d'éléments. Le champ calculé montre des ondes stationnaires.",
+   "question": "Quelle est la cause la plus probable ?",
+   "formule": "$$\\text{atténuation} \\propto \\int_0^{e} \\sigma(x)\\,\\mathrm{d}x$$",
+   "explication": "L'onde doit être atténuée à l'aller et au retour dans la PML. Trop mince, ou avec un profil trop brutal mal résolu, elle renvoie une onde vers le domaine. Les ondes aller et retour forment des ondes stationnaires.",
+   "pratique": "Vise une épaisseur d'au moins un quart à une demi-longueur d'onde, avec plusieurs éléments. Teste en déplaçant la PML : le résultat ne doit pas changer.",
+   "reference": "Marburg, Nolte (dir.), *Computational Acoustics of Noise Propagation in Fluids*."
+  },
+  {
+   "schema_version": 0,
+   "id": "vac-num-004",
+   "type": "qcm",
+   "domaine": "vibroacoustique",
+   "sous_domaine": "numerique",
+   "notions": [
+    4
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-simulation",
+   "tags": [
+    "couplage fluide-structure",
+    "eau",
+    "formulation déplacement-pression"
+   ],
+   "choix": [
+    {
+     "texte": "Le fluide lourd modifie fortement les modes de la structure",
+     "correct": true
+    },
+    {
+     "texte": "Le couplage rend le calcul plus rapide",
+     "pourquoi": "Le couplage ajoute des inconnues et casse la symétrie : le calcul est plus lourd."
+    },
+    {
+     "texte": "La structure est plus raide dans l'eau",
+     "pourquoi": "L'eau agit surtout comme une masse ajoutée : les fréquences baissent."
+    },
+    {
+     "texte": "L'eau ne rayonne pas",
+     "pourquoi": "L'eau rayonne très bien. C'est justement ce qu'on veut calculer."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/vibroacoustique/vac-num-004.md",
+   "hash": "19d6fb7b09",
+   "chapitre": "Méthodes numériques",
+   "enonce": "On veut calculer le bruit rayonné dans l'eau par une coque excitée par une machine. Un collègue propose de calculer d'abord la vibration de la coque seule (dans le vide), puis le rayonnement à partir de cette vibration.",
+   "question": "Pourquoi cette méthode découplée est-elle fausse dans l'eau ?",
+   "formule": "$$\\begin{pmatrix} K - \\omega^2 M & -C \\\\ \\omega^2\\rho C^T & H - \\omega^2 Q \\end{pmatrix}$$",
+   "explication": "Dans l'eau, la masse ajoutée et l'amortissement de rayonnement sont du même ordre que la masse de la coque. Les fréquences propres baissent de 30 à 50 % et les formes changent.\n\nIl faut résoudre le système couplé déplacement-pression, non symétrique. Dans l'air, le découplage est souvent acceptable.",
+   "pratique": "Pour un premier ordre de grandeur, ajoute une masse ajoutée estimée à la structure. Le calcul couplé reste nécessaire pour le niveau rayonné.",
+   "reference": "Junger, Feit, *Sound, Structures, and Their Interaction*, 2e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vac-num-005",
+   "type": "numerique",
+   "domaine": "vibroacoustique",
+   "sous_domaine": "numerique",
+   "notions": [
+    5
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-simulation",
+   "tags": [
+    "maillage",
+    "longueur d'onde de flexion",
+    "plaque"
+   ],
+   "reponse": 23.4,
+   "unite": "\\mathrm{mm}",
+   "tolerance": 0.02,
+   "xp": 15,
+   "fichier": "cards/vibroacoustique/vac-num-005.md",
+   "hash": "53505924a2",
+   "chapitre": "Méthodes numériques",
+   "enonce": "On maille une tôle d'acier de $2\\,\\mathrm{mm}$ jusqu'à $1\\,\\mathrm{kHz}$. $E = 210\\,\\mathrm{GPa}$, $\\rho = 7850\\,\\mathrm{kg/m^3}$, $\\nu = 0{,}3$. On applique 6 éléments linéaires par longueur d'onde.",
+   "question": "Quelle taille d'élément maximale faut-il ?",
+   "formule": "$$\\lambda_f = 2\\pi\\left(\\frac{D}{\\rho h\\,\\omega^2}\\right)^{1/4}$$\n\n$$h_e = \\lambda_f/6$$",
+   "explication": "$D = Eh^3/(12(1 - \\nu^2)) = 154\\,\\mathrm{N{\\cdot}m}$. À 1 kHz : $\\lambda_f = 140\\,\\mathrm{mm}$. Donc $h_e = 23\\,\\mathrm{mm}$.\n\nDans l'air, la longueur d'onde acoustique vaut 343 mm. Un maillage réglé sur l'acoustique (57 mm) serait 2,5 fois trop grossier pour la tôle.",
+   "pratique": "Maille la structure sur sa longueur d'onde de flexion, et le fluide sur sa longueur d'onde acoustique. Les maillages peuvent différer à l'interface.",
+   "reference": "Ihlenburg, *Finite Element Analysis of Acoustic Scattering*."
+  },
+  {
+   "schema_version": 0,
+   "id": "vac-num-006",
+   "type": "qcm",
+   "domaine": "vibroacoustique",
+   "sous_domaine": "numerique",
+   "notions": [
+    6
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-simulation",
+   "tags": [
+    "vérification",
+    "validation",
+    "convergence"
+   ],
+   "choix": [
+    {
+     "texte": "Vérification : comparer à une solution analytique et raffiner le maillage",
+     "correct": true
+    },
+    {
+     "texte": "Vérification : comparer aux mesures d'essai",
+     "pourquoi": "Comparer à l'essai, c'est valider : on teste les bonnes équations, pas leur résolution."
+    },
+    {
+     "texte": "Vérification : relire le rapport de calcul",
+     "pourquoi": "La relecture aide, mais ne prouve pas que les équations sont bien résolues."
+    },
+    {
+     "texte": "Vérification : lancer le calcul deux fois",
+     "pourquoi": "Un calcul déterministe redonne le même résultat, juste ou faux."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/vibroacoustique/vac-num-006.md",
+   "hash": "984591b1b6",
+   "chapitre": "Méthodes numériques",
+   "enonce": "On distingue vérification et validation d'un modèle numérique.",
+   "question": "Quelle action relève de la **vérification** ?",
+   "formule": "$$\\text{vérifier} : \\text{équations bien résolues}$$\n\n$$\\text{valider} : \\text{bonnes équations}$$",
+   "explication": "Vérifier, c'est contrôler que le code et le maillage résolvent juste le modèle mathématique : cas analytique, convergence en maillage, bilan d'énergie.\n\nValider, c'est contrôler que le modèle représente le réel : comparaison à l'essai.\n\nOn vérifie d'abord. Sinon, on ne sait pas si un écart à l'essai vient du modèle ou de sa résolution.",
+   "pratique": "Un modèle recalé sur l'essai sans vérification peut compenser une erreur de maillage par un paramètre physique faux.",
+   "reference": "Oberkampf, Roy, *Verification and Validation in Scientific Computing*."
+  },
+  {
+   "schema_version": 0,
+   "id": "vac-num-007",
+   "type": "numerique",
+   "domaine": "vibroacoustique",
+   "sous_domaine": "numerique",
+   "notions": [
+    7
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-simulation",
+   "tags": [
+    "calcul harmonique",
+    "pas en fréquence",
+    "résonance manquée"
+   ],
+   "reponse": 10,
+   "unite": "\\mathrm{Hz}",
+   "tolerance": 0.01,
+   "xp": 15,
+   "fichier": "cards/vibroacoustique/vac-num-007.md",
+   "hash": "52a65a2da6",
+   "chapitre": "Méthodes numériques",
+   "enonce": "Un calcul harmonique balaie de 0 à 2 kHz par pas de $20\\,\\mathrm{Hz}$. Un mode est vers $1\\,\\mathrm{kHz}$, avec un amortissement réduit $\\zeta = 0{,}5\\,\\%$.",
+   "question": "Quelle est la largeur de bande à −3 dB de ce mode ?",
+   "formule": "$$\\Delta f_{-3\\,\\mathrm{dB}} \\approx 2\\zeta f_n$$",
+   "explication": "$\\Delta f = 2 \\times 0{,}005 \\times 1000 = 10\\,\\mathrm{Hz}$.\n\nLe pas de 20 Hz est deux fois plus large que le pic. Le calcul peut tomber à côté et sous-estimer le maximum de 10 dB ou plus.",
+   "pratique": "Prends au moins 3 à 5 points dans la bande à −3 dB : ici, un pas de 2 à 3 Hz autour du mode. Ou calcule les modes d'abord, puis raffine autour de chaque fréquence propre.",
+   "reference": "Géradin, Rixen, *Mechanical Vibrations*, 3e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vac-num-008",
+   "type": "numerique",
+   "domaine": "vibroacoustique",
+   "sous_domaine": "numerique",
+   "notions": [
+    8
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-simulation",
+   "tags": [
+    "CFL",
+    "pas de temps",
+    "schéma explicite"
+   ],
+   "reponse": 0.967,
+   "unite": "\\mathrm{\\mu s}",
+   "tolerance": 0.02,
+   "xp": 15,
+   "fichier": "cards/vibroacoustique/vac-num-008.md",
+   "hash": "74ff925240",
+   "chapitre": "Méthodes numériques",
+   "enonce": "Un calcul temporel explicite porte sur une pièce en acier ($E = 210\\,\\mathrm{GPa}$, $\\rho = 7850\\,\\mathrm{kg/m^3}$). Le plus petit élément mesure $5\\,\\mathrm{mm}$.",
+   "question": "Quel est le pas de temps maximal selon le critère de Courant (CFL) ?",
+   "formule": "$$\\Delta t \\le \\frac{h_\\mathrm{min}}{c}$$\n\n$$c = \\sqrt{E/\\rho}$$",
+   "explication": "$c = \\sqrt{210\\cdot10^9/7850} = 5170\\,\\mathrm{m/s}$. $\\Delta t \\le 0{,}005/5170 = 0{,}97\\,\\mathrm{\\mu s}$.\n\nL'onde ne doit pas traverser plus d'un élément par pas. Sinon, le schéma diverge.\n\nUn seul petit élément impose ce pas à tout le modèle.",
+   "pratique": "Repère les plus petits éléments avant de lancer : un congé maillé finement peut multiplier le temps de calcul par 10. Les codes utilisent parfois la mise à l'échelle de masse, au prix d'une erreur.",
+   "reference": "Cook, Malkus, Plesha, Witt, *Concepts and Applications of Finite Element Analysis*, 4e éd."
   },
   {
    "schema_version": 0,

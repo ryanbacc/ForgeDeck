@@ -299,17 +299,24 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 - 3. ○ coques raidies, modes de panneau
 - 4. ○ coques immergées : couplage avec le fluide
 
-### vibroacoustique / numerique — Méthodes numériques
+### vibroacoustique / numerique — Méthodes numériques  (fiche : cours-simulation)
 
 - 1. · éléments finis : critère de maillage (éléments par longueur d'onde), erreur de dispersion — vac-num-001
-- 2. ○ éléments de frontière, problème de l'unicité (fréquences irrégulières)
-- 3. ○ conditions de non-réflexion, PML, éléments infinis
-- 4. ○ couplage fluide-structure en formulation déplacement-pression
-- 5. ○ maillage vibratoire : éléments par longueur d'onde de flexion, pas seulement acoustique
-- 6. ○ vérification et validation : convergence en maillage, cas analytique, bilan d'énergie
-- 7. ○ calcul harmonique : pas en fréquence et amortissement, résonances manquées
-- 8. ○ calcul temporel : pas de temps, condition CFL, durée et résolution fréquentielle
+- 2. · éléments de frontière, problème de l'unicité (fréquences irrégulières) — vac-num-002
+- 3. · conditions de non-réflexion, PML, éléments infinis — vac-num-003
+- 4. · couplage fluide-structure en formulation déplacement-pression — vac-num-004
+- 5. · maillage vibratoire : éléments par longueur d'onde de flexion, pas seulement acoustique — vac-num-005
+- 6. · vérification et validation : convergence en maillage, cas analytique, bilan d'énergie — vac-num-006
+- 7. · calcul harmonique : pas en fréquence et amortissement, résonances manquées — vac-num-007
+- 8. · calcul temporel : pas de temps, condition CFL, durée et résolution fréquentielle — vac-num-008
   - `vac-num-001` code n1 [1] : [maillage, éléments par longueur d'onde, éléments finis] Qu'affiche ce code ?
+  - `vac-num-002` qcm n3 [2] : [éléments de frontière, fréquences irrégulières, Burton-Miller] Où se trouvent ces fréquences ?
+  - `vac-num-003` qcm n2 [3] : [PML, couche absorbante, réflexions parasites] Quelle est la cause la plus probable ?
+  - `vac-num-004` qcm n2 [4] : [couplage fluide-structure, eau, formulation déplacement-pression] Pourquoi cette méthode découplée est-elle fausse dans l'eau ?
+  - `vac-num-005` numerique n2 [5] : [maillage, longueur d'onde de flexion, plaque] Quelle taille d'élément maximale faut-il ?
+  - `vac-num-006` qcm n1 [6] : [vérification, validation, convergence] Quelle action relève de la **vérification** ?
+  - `vac-num-007` numerique n2 [7] : [calcul harmonique, pas en fréquence, résonance manquée] Quelle est la largeur de bande à −3 dB de ce mode ?
+  - `vac-num-008` numerique n2 [8] : [CFL, pas de temps, schéma explicite] Quel est le pas de temps maximal selon le critère de Courant (CFL) ?
 
 ## mecanique
 
@@ -404,13 +411,18 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `prog-alg-003` numerique n1 [3] : [recherche dichotomique, logarithme, bisect] Combien de comparaisons faut-il au plus ?
   - `prog-alg-004` code n2 [4] : [mémoïsation, lru_cache, Fibonacci] Qu'affiche ce code ? (Bonus : combien de temps faudrait-il sans le ca…
 
-### programmation / ia — Bonnes pratiques de l'IA
+### programmation / ia — Bonnes pratiques de l'IA  (fiche : cours-ia)
 
-- 1. ○ confidentialité : données sensibles, outils externes, règles de l'organisation
-- 2. ○ hallucinations : vérifier les faits, les références et les calculs
-- 3. ○ rédiger une demande : contexte, contraintes, format attendu, exemples
-- 4. ○ relire et tester le code généré
-- 5. ○ apprentissage automatique : jeux d'entraînement, de validation et de test, fuite de données, surapprentissage
+- 1. · confidentialité : données sensibles, outils externes, règles de l'organisation — prog-ia-001
+- 2. · hallucinations : vérifier les faits, les références et les calculs — prog-ia-002
+- 3. · rédiger une demande : contexte, contraintes, format attendu, exemples — prog-ia-003
+- 4. · relire et tester le code généré — prog-ia-004
+- 5. · apprentissage automatique : jeux d'entraînement, de validation et de test, fuite de données, surapprentissage — prog-ia-005
+  - `prog-ia-001` qcm n1 [1] : [confidentialité, données sensibles, outil externe] Quelle est la bonne conduite ?
+  - `prog-ia-002` qcm n1 [2] : [hallucination, références, vérification] Que faire avant de les utiliser ?
+  - `prog-ia-003` qcm n1 [3] : [rédiger une demande, contexte, format] Quelle demande a le plus de chances de donner un résultat utilisable ?
+  - `prog-ia-004` code n1 [4] : [code généré, test sur cas connu, spectre d'amplitude] Quelle ligne contient l'erreur ?
+  - `prog-ia-005` qcm n2 [5] : [fuite de données, normalisation, jeu de test] Quel est le défaut de la méthode ?
 
 ## hydroacoustique
 
