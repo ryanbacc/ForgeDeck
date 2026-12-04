@@ -1039,6 +1039,206 @@
   },
   {
    "schema_version": 0,
+   "id": "aco-mat-001",
+   "type": "numerique",
+   "domaine": "acoustique",
+   "sous_domaine": "materiaux",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-traitements",
+   "tags": [
+    "quart d'onde",
+    "matériau poreux",
+    "épaisseur"
+   ],
+   "reponse": 1715,
+   "unite": "\\mathrm{Hz}",
+   "tolerance": 0.02,
+   "xp": 10,
+   "fichier": "cards/acoustique/aco-mat-001.md",
+   "hash": "6eb388a3ae",
+   "chapitre": "Matériaux et traitements acoustiques",
+   "enonce": "Un panneau de laine minérale de $5\\,\\mathrm{cm}$ est collé contre un mur rigide. Air : $c = 343\\,\\mathrm{m/s}$.",
+   "question": "Au-dessus de quelle fréquence la règle du quart d'onde prévoit-elle une bonne absorption ?",
+   "formule": "$$f = \\frac{c}{4e}$$",
+   "explication": "Contre un mur rigide, la vitesse particulaire est nulle. Elle est maximale à $\\lambda/4$ du mur.\n\nLe poreux dissipe par frottement : il n'agit que là où l'air bouge. Il faut $e \\ge \\lambda/4$.\n\n$f = 343/(4 \\times 0{,}05) = 1715\\,\\mathrm{Hz}$.",
+   "pratique": "Décoller le même panneau de $5\\,\\mathrm{cm}$ du mur place la laine là où la vitesse est plus forte. On gagne en basse fréquence sans ajouter de matière.",
+   "reference": "Cox, D'Antonio, *Acoustic Absorbers and Diffusers*, 3e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-mat-002",
+   "type": "qcm",
+   "domaine": "acoustique",
+   "sous_domaine": "materiaux",
+   "notions": [
+    1
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-traitements",
+   "tags": [
+    "résistivité",
+    "impédance de surface",
+    "matériau poreux"
+   ],
+   "choix": [
+    {
+     "texte": "L'impédance de surface est trop forte, l'onde se réfléchit avant d'entrer",
+     "correct": true
+    },
+    {
+     "texte": "Le matériau est trop épais, l'onde s'y atténue trop",
+     "pourquoi": "Une forte atténuation interne serait favorable. Le problème est l'entrée de l'onde."
+    },
+    {
+     "texte": "La porosité ouverte augmente avec la densité",
+     "pourquoi": "Comprimer une laine réduit la taille des pores et la porosité, ce qui augmente la résistivité."
+    },
+    {
+     "texte": "Un matériau dense absorbe uniquement les basses fréquences",
+     "pourquoi": "Ce comportement décrit plutôt une membrane. Un poreux trop résistif réfléchit à toutes les fréquences."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/acoustique/aco-mat-002.md",
+   "hash": "886c4e1884",
+   "chapitre": "Matériaux et traitements acoustiques",
+   "enonce": "On remplace une laine légère par une laine très comprimée, de résistivité dix fois plus forte, à épaisseur égale. Le coefficient d'absorption baisse.",
+   "question": "Quelle est la cause principale ?",
+   "formule": "$$Z_s \\approx \\sigma\\,e$$\n\nValable en basse fréquence, pour une couche mince.",
+   "explication": "L'absorption exige deux choses : que l'onde entre, puis qu'elle soit dissipée.\n\nUne résistivité trop forte donne une impédance de surface très supérieure à $\\rho c$. L'onde se réfléchit en surface et peu d'énergie entre.\n\nOptimum pratique : résistance totale de la couche $\\sigma e$ de l'ordre de 1 à 3 fois $\\rho c$.",
+   "pratique": "Plus dense n'est pas mieux. On choisit la laine selon sa résistivité et son épaisseur.",
+   "reference": "Cox, D'Antonio, *Acoustic Absorbers and Diffusers*, 3e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-mat-003",
+   "type": "numerique",
+   "domaine": "acoustique",
+   "sous_domaine": "materiaux",
+   "notions": [
+    2
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-traitements",
+   "tags": [
+    "absorbant à membrane",
+    "résonance",
+    "lame d'air"
+   ],
+   "reponse": 84.71,
+   "unite": "\\mathrm{Hz}",
+   "tolerance": 0.02,
+   "xp": 15,
+   "fichier": "cards/acoustique/aco-mat-003.md",
+   "hash": "614395d4a5",
+   "chapitre": "Matériaux et traitements acoustiques",
+   "enonce": "Un panneau souple de masse surfacique $m = 5\\,\\mathrm{kg/m^2}$ est monté devant une lame d'air de $d = 10\\,\\mathrm{cm}$. On néglige la raideur propre du panneau. Air : $\\rho = 1{,}204\\,\\mathrm{kg/m^3}$, $c = 343\\,\\mathrm{m/s}$.",
+   "question": "À quelle fréquence ce panneau absorbe-t-il le mieux ?",
+   "formule": "$$f_0 = \\frac{1}{2\\pi}\\sqrt{\\frac{\\rho c^2}{m\\,d}}$$",
+   "explication": "La lame d'air agit comme un ressort de raideur surfacique $\\rho c^2/d$. Le panneau est la masse.\n\n$\\rho c^2/(m d) = 141\\,650/0{,}5 = 283\\,300\\,\\mathrm{s^{-2}}$. Racine : $532\\,\\mathrm{rad/s}$. Donc $f_0 = 84{,}7\\,\\mathrm{Hz}$.\n\nLa formule pratique $60/\\sqrt{m d}$ donne $84{,}9\\,\\mathrm{Hz}$.",
+   "pratique": "Ces panneaux traitent les modes graves d'une petite salle, là où les poreux minces sont inefficaces.",
+   "reference": "Cox, D'Antonio, *Acoustic Absorbers and Diffusers*, 3e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-mat-004",
+   "type": "qcm",
+   "domaine": "acoustique",
+   "sous_domaine": "materiaux",
+   "notions": [
+    2
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-traitements",
+   "tags": [
+    "panneau perforé",
+    "Helmholtz",
+    "taux de perforation"
+   ],
+   "choix": [
+    {
+     "texte": "Elle baisse",
+     "pourquoi": "Plus de trous, c'est plus de section de col par cellule, donc une masse acoustique plus faible."
+    },
+    {
+     "texte": "Elle monte",
+     "correct": true
+    },
+    {
+     "texte": "Elle ne change pas, seule la largeur de bande change",
+     "pourquoi": "La fréquence dépend directement du taux de perforation, par la masse des cols."
+    },
+    {
+     "texte": "Elle monte puis devient nulle au-delà de 50 %",
+     "pourquoi": "Au-delà de 20 % environ, le panneau devient acoustiquement transparent : l'effet de résonance disparaît, pas la fréquence."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/acoustique/aco-mat-004.md",
+   "hash": "4f25145365",
+   "chapitre": "Matériaux et traitements acoustiques",
+   "enonce": "Un panneau perforé est posé devant une lame d'air d'épaisseur fixe. On double son taux de perforation, à épaisseur et diamètre de trous égaux.",
+   "question": "Comment varie sa fréquence de résonance ?",
+   "formule": "$$f_0 \\approx \\frac{c}{2\\pi}\\sqrt{\\frac{\\varepsilon}{d\\,\\ell'}}$$",
+   "explication": "Chaque trou et sa part de lame d'air forment un résonateur de Helmholtz. $\\varepsilon$ est le taux de perforation, $\\ell'$ l'épaisseur du panneau avec corrections de bout.\n\nDoubler $\\varepsilon$ multiplie $f_0$ par $\\sqrt2$. La masse d'air par unité de surface du panneau baisse.",
+   "pratique": "Pour descendre en fréquence : moins de trous, un panneau plus épais ou une lame d'air plus grande.",
+   "reference": "Cox, D'Antonio, *Acoustic Absorbers and Diffusers*, 3e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-mat-005",
+   "type": "qcm",
+   "domaine": "acoustique",
+   "sous_domaine": "materiaux",
+   "notions": [
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-traitements",
+   "tags": [
+    "salle réverbérante",
+    "ISO 354",
+    "coefficient de Sabine"
+   ],
+   "choix": [
+    {
+     "texte": "Oui, un coefficient d'absorption ne peut pas dépasser 1",
+     "pourquoi": "C'est vrai de l'absorption physique en onde plane, pas du coefficient de Sabine mesuré sur un échantillon fini."
+    },
+    {
+     "texte": "Non, c'est un effet de bord de l'échantillon en champ diffus",
+     "correct": true
+    },
+    {
+     "texte": "Non, c'est normal en incidence normale au tube d'impédance",
+     "pourquoi": "Au tube, α_0 reste entre 0 et 1. Le dépassement vient de la salle réverbérante."
+    },
+    {
+     "texte": "Oui, la salle n'était pas assez réverbérante",
+     "pourquoi": "Une salle mal diffuse fausse la mesure, mais le dépassement de 1 a une cause connue et normale."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/acoustique/aco-mat-005.md",
+   "hash": "512dcc3bc7",
+   "chapitre": "Matériaux et traitements acoustiques",
+   "enonce": "Un rapport d'essai en salle réverbérante (ISO 354) donne $\\alpha_s = 1{,}08$ à $1\\,\\mathrm{kHz}$ pour une laine de $10\\,\\mathrm{cm}$.",
+   "question": "Cette valeur prouve-t-elle une erreur de mesure ?",
+   "formule": "$$\\alpha_s = \\frac{A_2 - A_1}{S}$$",
+   "explication": "On mesure l'aire d'absorption ajoutée par l'échantillon, divisée par sa surface $S$.\n\nLes bords de l'échantillon diffractent l'onde. Il absorbe plus que sa surface géométrique. $\\alpha_s$ peut donc dépasser 1.\n\nAu tube d'impédance, l'échantillon remplit la section. $\\alpha_0$ reste entre 0 et 1, mais en incidence normale seulement.",
+   "pratique": "Pour un calcul de Sabine, on plafonne souvent $\\alpha_s$ à 1, ou on utilise la valeur pondérée $\\alpha_w$ de l'ISO 11654.",
+   "reference": "ISO 354, *Mesurage de l'absorption acoustique en salle réverbérante*."
+  },
+  {
+   "schema_version": 0,
    "id": "aco-mod-001",
    "type": "numerique",
    "domaine": "acoustique",
@@ -1427,6 +1627,158 @@
    "explication": "$(\\mathbf{u}\\cdot\\nabla)\\mathbf{u}$ est un produit de deux perturbations : il est d'ordre 2. On le néglige.\n\nDans $\\rho\\,\\partial_t\\mathbf{u}$, on remplace aussi $\\rho$ par $\\rho_0$ : le reste $\\rho'\\,\\partial_t\\mathbf{u}$ est d'ordre 2.",
    "pratique": "En présence d'un écoulement moyen (tuyère, sillage), on linéarise autour de cet écoulement. Les termes convectifs liés à la vitesse moyenne restent alors.",
    "reference": "Pierce, *Acoustics: An Introduction to Its Physical Principles and Applications*."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-perc-001",
+   "type": "qcm",
+   "domaine": "acoustique",
+   "sous_domaine": "perception",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-perception",
+   "tags": [
+    "seuil d'audition",
+    "sensibilité",
+    "conduit auditif"
+   ],
+   "choix": [
+    {
+     "texte": "Vers 3 à 4 kHz",
+     "correct": true
+    },
+    {
+     "texte": "À 1 kHz exactement",
+     "pourquoi": "1 kHz est la fréquence de référence des phones, pas le minimum du seuil."
+    },
+    {
+     "texte": "Vers 100 Hz",
+     "pourquoi": "En basse fréquence, le seuil remonte : environ 25 dB à 100 Hz."
+    },
+    {
+     "texte": "Vers 12 kHz",
+     "pourquoi": "Au-delà de 8 kHz, le seuil remonte vite, surtout avec l'âge."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/acoustique/aco-perc-001.md",
+   "hash": "85c2183194",
+   "chapitre": "Perception et pondérations",
+   "enonce": "On trace le seuil d'audition d'un jeune adulte en fonction de la fréquence, en dB SPL.",
+   "question": "Où l'oreille est-elle la plus sensible ?",
+   "explication": "Le seuil passe par un minimum vers 3 à 4 kHz, quelques dB sous 0 dB SPL.\n\nLe conduit auditif est un tuyau d'environ 2,5 cm, fermé par le tympan. Sa résonance en quart d'onde tombe vers $343/(4 \\times 0{,}025) \\approx 3{,}4\\,\\mathrm{kHz}$.",
+   "pratique": "Les alarmes et les sons de sécurité visent cette zone. C'est aussi là que la perte auditive due au bruit apparaît d'abord : l'encoche à 4 kHz.",
+   "reference": "ISO 226, *Courbes isosoniques normales*."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-perc-002",
+   "type": "numerique",
+   "domaine": "acoustique",
+   "sous_domaine": "perception",
+   "notions": [
+    2
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-perception",
+   "tags": [
+    "sonie",
+    "sones",
+    "phones"
+   ],
+   "reponse": 4,
+   "unite": "",
+   "tolerance": 0.02,
+   "xp": 10,
+   "fichier": "cards/acoustique/aco-perc-002.md",
+   "hash": "5c6c325988",
+   "chapitre": "Perception et pondérations",
+   "enonce": "Un bruit passe d'un niveau d'isosonie de $60$ phones à $80$ phones.",
+   "question": "Par quel facteur sa sonie perçue, en sones, est-elle multipliée ?",
+   "formule": "$$S = 2^{(P-40)/10}$$",
+   "explication": "60 phones donnent 4 sones. 80 phones donnent 16 sones. Le facteur vaut 4.\n\nChaque +10 phones double la sonie. +20 phones la multiplie par 4.\n\nRemarque : la puissance acoustique, elle, est multipliée par 100.",
+   "pratique": "Réduire un bruit de 10 dB le fait paraître deux fois moins fort. Réduire de 3 dB divise l'énergie par 2, mais se remarque à peine.",
+   "reference": "Zwicker, Fastl, *Psychoacoustics: Facts and Models*."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-perc-003",
+   "type": "qcm",
+   "domaine": "acoustique",
+   "sous_domaine": "perception",
+   "notions": [
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-perception",
+   "tags": [
+    "masquage fréquentiel",
+    "asymétrie",
+    "membrane basilaire"
+   ],
+   "choix": [
+    {
+     "texte": "Le son à 500 Hz masque mieux le son à 1 kHz",
+     "correct": true
+    },
+    {
+     "texte": "Le son à 1 kHz masque mieux le son à 500 Hz",
+     "pourquoi": "C'est l'inverse : l'excitation d'un son s'étend vers les aigus sur la membrane basilaire."
+    },
+    {
+     "texte": "Le masquage est symétrique",
+     "pourquoi": "Il est symétrique en basse intensité seulement. Il s'élargit vers les aigus quand le niveau monte."
+    },
+    {
+     "texte": "Il n'y a pas de masquage, les sons sont à une octave",
+     "pourquoi": "Une octave n'empêche pas le masquage à fort niveau, surtout vers les aigus."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/acoustique/aco-perc-003.md",
+   "hash": "6853042fb6",
+   "chapitre": "Perception et pondérations",
+   "enonce": "On compare deux situations à $80\\,\\mathrm{dB}$ : un son pur à $500\\,\\mathrm{Hz}$ en présence d'un son faible à $1\\,\\mathrm{kHz}$, puis l'inverse.",
+   "question": "Quelle situation donne le plus fort masquage ?",
+   "explication": "Sur la membrane basilaire, l'excitation d'un son s'étale plus vers les régions des fréquences hautes que vers les basses.\n\nÀ fort niveau, un son grave masque donc bien un son plus aigu. Un son aigu masque peu un son plus grave.",
+   "pratique": "Les codeurs MP3 et AAC exploitent cette asymétrie. En diagnostic à l'oreille, un fort bruit basse fréquence peut cacher une raie aiguë.",
+   "reference": "Zwicker, Fastl, *Psychoacoustics: Facts and Models*."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-perc-004",
+   "type": "numerique",
+   "domaine": "acoustique",
+   "sous_domaine": "perception",
+   "notions": [
+    4
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-perception",
+   "tags": [
+    "exposition quotidienne",
+    "LEX8h",
+    "valeurs d'action"
+   ],
+   "reponse": 85.98,
+   "unite": "\\mathrm{dB(A)}",
+   "tolerance": 0.02,
+   "xp": 10,
+   "fichier": "cards/acoustique/aco-perc-004.md",
+   "hash": "75ffa5eb03",
+   "chapitre": "Perception et pondérations",
+   "enonce": "Un technicien passe $2\\,\\mathrm{h}$ par jour près d'un banc d'essai à $92\\,\\mathrm{dB(A)}$. Le reste de sa journée est calme (bruit négligeable).",
+   "question": "Quel est son niveau d'exposition quotidien $L_{EX,8h}$ ?",
+   "formule": "$$L_{EX,8h} = L_{Aeq,T} + 10\\log_{10}\\frac{T}{8\\,\\mathrm{h}}$$",
+   "explication": "$L_{EX,8h} = 92 + 10\\log_{10}(2/8) = 92 - 6{,}0 = 86{,}0\\,\\mathrm{dB(A)}$.\n\nIl dépasse la valeur d'action supérieure de 85 dB(A). L'employeur doit mettre en place un programme de réduction et faire porter les protecteurs.",
+   "pratique": "Règle des 3 dB : à 92 dB(A), la durée qui donne 85 dB(A) sur 8 h est d'environ 1 h 36.",
+   "reference": "Code du travail, articles R4431-1 et suivants ; ISO 9612."
   },
   {
    "schema_version": 0,
@@ -1845,6 +2197,115 @@
   },
   {
    "schema_version": 0,
+   "id": "aco-src-001",
+   "type": "numerique",
+   "domaine": "acoustique",
+   "sous_domaine": "sources",
+   "notions": [
+    1
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-sources",
+   "tags": [
+    "dipôle",
+    "court-circuit acoustique",
+    "basse fréquence"
+   ],
+   "reponse": -19.52,
+   "unite": "\\mathrm{dB}",
+   "tolerance": 0.02,
+   "xp": 15,
+   "fichier": "cards/acoustique/aco-src-001.md",
+   "hash": "90d0e713c5",
+   "chapitre": "Sources sonores et directivité",
+   "enonce": "Deux petites sources identiques, distantes de $d = 10\\,\\mathrm{cm}$, vibrent en opposition de phase à $100\\,\\mathrm{Hz}$. Air : $c = 343\\,\\mathrm{m/s}$. On compare la puissance totale à celle d'une seule source, seule en champ libre.",
+   "question": "Quel est l'écart de niveau de puissance, en dB ?",
+   "formule": "$$\\frac{W}{W_1} = 2\\left(1 - \\frac{\\sin kd}{kd}\\right)$$",
+   "explication": "$k = 2\\pi \\times 100/343 = 1{,}83\\,\\mathrm{m^{-1}}$ et $kd = 0{,}183$.\n\n$W/W_1 = 2(1 - 0{,}9944) = 0{,}0112$, soit $-19{,}5\\,\\mathrm{dB}$.\n\nEn basse fréquence, ce rapport vaut $(kd)^2/3$. Le fluide passe d'une source à l'autre sans être comprimé : c'est le court-circuit acoustique.",
+   "pratique": "Un haut-parleur sans baffle est un dipôle : il perd ses basses. Une enceinte close sépare l'avant de l'arrière et le rend monopôle.",
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-src-002",
+   "type": "qcm",
+   "domaine": "acoustique",
+   "sous_domaine": "sources",
+   "notions": [
+    2
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-sources",
+   "tags": [
+    "facteur de directivité",
+    "coin",
+    "source image"
+   ],
+   "choix": [
+    {
+     "texte": "+3 dB",
+     "pourquoi": "C'est le cas d'une source posée sur un seul plan rigide (Q = 2)."
+    },
+    {
+     "texte": "+6 dB",
+     "pourquoi": "C'est le cas d'une arête, à l'intersection de deux plans (Q = 4)."
+    },
+    {
+     "texte": "+9 dB",
+     "detail": "Q = 8",
+     "correct": true
+    },
+    {
+     "texte": "+18 dB",
+     "pourquoi": "Les 8 sources images sont cohérentes, mais on raisonne en puissance rayonnée dans 1/8 d'espace : le gain est 10 log 8."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/acoustique/aco-src-002.md",
+   "hash": "b46b681e7d",
+   "chapitre": "Sources sonores et directivité",
+   "enonce": "Une petite source omnidirectionnelle, de puissance fixée, est placée dans le coin d'une pièce : à l'intersection de trois plans rigides. On écoute loin d'elle, en champ direct, en basse fréquence.",
+   "question": "Quel gain de niveau de pression obtient-on par rapport au champ libre ?",
+   "formule": "$$DI = 10\\log_{10} Q$$",
+   "explication": "Toute la puissance se répartit dans un huitième d'espace. L'intensité est donc 8 fois plus forte : $Q = 8$ et $DI = 9\\,\\mathrm{dB}$.\n\nCela suppose une source petite devant la longueur d'onde et proche des parois. Sinon, les sources images interfèrent et le gain varie avec la fréquence.",
+   "pratique": "Un caisson de basses dans un coin donne plus de grave. Une machine placée contre un mur ou dans un angle paraît plus bruyante.",
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-src-003",
+   "type": "numerique",
+   "domaine": "acoustique",
+   "sous_domaine": "sources",
+   "notions": [
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-sources",
+   "tags": [
+    "rendement acoustique",
+    "haut-parleur",
+    "sensibilité"
+   ],
+   "reponse": 0.384,
+   "unite": "\\%",
+   "tolerance": 0.02,
+   "xp": 15,
+   "fichier": "cards/acoustique/aco-src-003.md",
+   "hash": "dcddbc95aa",
+   "chapitre": "Sources sonores et directivité",
+   "enonce": "Un haut-parleur monté dans un grand baffle a une sensibilité de $88\\,\\mathrm{dB}$ SPL à $1\\,\\mathrm{m}$ pour $1\\,\\mathrm{W}$ électrique. On suppose un rayonnement uniforme dans le demi-espace. $\\rho c = 413\\,\\mathrm{Pa{\\cdot}s/m}$.",
+   "question": "Quel est son rendement acoustique ?",
+   "formule": "$$W = \\frac{p^2}{\\rho c}\\,2\\pi r^2$$",
+   "explication": "$p = 20\\cdot10^{-6} \\times 10^{88/20} = 0{,}502\\,\\mathrm{Pa}$.\n\n$I = p^2/(\\rho c) = 6{,}1\\cdot10^{-4}\\,\\mathrm{W/m^2}$. Surface du demi-espace à $1\\,\\mathrm{m}$ : $2\\pi\\,\\mathrm{m^2}$.\n\n$W = 3{,}84\\,\\mathrm{mW}$. Le rendement vaut donc 0,38 %.",
+   "pratique": "Plus de 99 % de la puissance électrique finit en chaleur dans la bobine. Chaque +3 dB de sensibilité double le rendement.",
+   "reference": "Beranek, Mellow, *Acoustics: Sound Fields and Transducers*."
+  },
+  {
+   "schema_version": 0,
    "id": "cours-decibels",
    "type": "cours",
    "titre": "Niveaux en décibels",
@@ -1977,6 +2438,38 @@
   },
   {
    "schema_version": 0,
+   "id": "cours-perception",
+   "type": "cours",
+   "titre": "Perception et pondérations",
+   "domaine": "acoustique",
+   "sous_domaine": "perception",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/acoustique/cours-perception.md",
+   "hash": "3481a97b15",
+   "chapitre": "Perception et pondérations",
+   "sections": [
+    {
+     "titre": "Champ auditif",
+     "texte": "1. Fréquences audibles : 20 Hz à 20 kHz chez un jeune adulte.\n2. Seuil d'audition : environ 0 dB à 1 kHz, minimum vers 3 à 4 kHz (résonance du conduit auditif).\n3. Seuil de douleur : 120 à 130 dB.\n4. En basse fréquence, le seuil remonte fortement : environ 25 dB à 100 Hz, 70 dB à 20 Hz."
+    },
+    {
+     "titre": "Sonie",
+     "texte": "1. Phone : niveau d'un son de 1 kHz jugé aussi fort. Courbes isosoniques (ISO 226).\n2. Sone : 1 sone = 40 phones. $S = 2^{(P-40)/10}$.\n3. +10 phones double la sonie perçue."
+    },
+    {
+     "titre": "Masquage",
+     "texte": "1. Un son fort rend inaudible un son plus faible, proche en fréquence.\n2. Le masquage s'étend surtout vers les aigus : un son grave masque mieux un son aigu que l'inverse.\n3. Masquage temporel : environ 5 à 20 ms avant le masqueur, 100 à 200 ms après."
+    },
+    {
+     "titre": "Exposition au travail",
+     "texte": "1. $L_{EX,8h}$ : niveau équivalent en dB(A) ramené à 8 h.\n2. France (Code du travail) : valeur d'action inférieure 80 dB(A), supérieure 85 dB(A), valeur limite 87 dB(A) en tenant compte des protecteurs.\n3. Règle des 3 dB : +3 dB divise par 2 la durée admissible."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
    "id": "cours-salles",
    "type": "cours",
    "titre": "Acoustique des salles",
@@ -2000,6 +2493,62 @@
     {
      "titre": "Champ direct et champ diffus",
      "texte": "1. Champ direct : décroît de 6 dB par doublement de distance.\n2. Champ diffus : niveau à peu près uniforme dans la salle.\n3. Distance critique : les deux champs ont la même énergie.\n\n$$r_c = \\sqrt{\\frac{Q A}{16\\pi}}$$\n\n4. Au-delà de $r_c$, ajouter de l'absorption baisse le niveau de $10\\log_{10}(A_2/A_1)$."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
+   "id": "cours-sources",
+   "type": "cours",
+   "titre": "Sources sonores et directivité",
+   "domaine": "acoustique",
+   "sous_domaine": "sources",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/acoustique/cours-sources.md",
+   "hash": "fda104acc9",
+   "chapitre": "Sources sonores et directivité",
+   "sections": [
+    {
+     "titre": "Monopôle et dipôle",
+     "texte": "1. Monopôle : sphère pulsante, rayonne de façon égale dans toutes les directions.\n2. Dipôle : deux monopôles proches en opposition de phase. Directivité en $\\cos\\theta$, nulle dans le plan médian.\n3. Deux monopôles opposés, distants de $d$ : $W = 2W_1\\,(1 - \\sin kd/kd)$.\n4. En basse fréquence ($kd \\ll 1$) : $W \\approx W_1\\,(kd)^2/3$. Le dipôle rayonne très mal : c'est le court-circuit acoustique."
+    },
+    {
+     "titre": "Directivité",
+     "texte": "1. Facteur de directivité : $Q = I(\\theta)/\\bar I$, rapport à l'intensité moyenne sur la sphère.\n2. Indice de directivité : $DI = 10\\log_{10} Q$.\n3. Source sur un plan rigide : $Q = 2$ (+3 dB). Sur une arête : $Q = 4$ (+6 dB). Dans un coin trièdre : $Q = 8$ (+9 dB)."
+    },
+    {
+     "titre": "Puissance et rendement",
+     "texte": "1. Champ libre : $L_p = L_W - 20\\log_{10} r - 11 + DI$.\n2. Rendement acoustique : $\\eta = W_\\mathrm{acoustique}/W_\\mathrm{fournie}$.\n3. Haut-parleur électrodynamique : $\\eta$ de 0,1 à 1 %. Une machine : $10^{-7}$ à $10^{-5}$ de sa puissance mécanique."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
+   "id": "cours-traitements",
+   "type": "cours",
+   "titre": "Matériaux et traitements acoustiques",
+   "domaine": "acoustique",
+   "sous_domaine": "materiaux",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/acoustique/cours-traitements.md",
+   "hash": "bfc32fc819",
+   "chapitre": "Matériaux et traitements acoustiques",
+   "sections": [
+    {
+     "titre": "Matériaux poreux",
+     "texte": "1. Laines minérales, mousses à cellules ouvertes. L'énergie se dissipe par frottement visqueux dans les pores.\n2. Résistivité au passage de l'air $\\sigma$ (en $\\mathrm{N{\\cdot}s/m^4}$) : de $5000$ à $50\\,000$ pour les laines usuelles.\n3. Trop faible : peu de frottement. Trop forte : l'onde se réfléchit en surface.\n4. Règle du quart d'onde : sur paroi rigide, la vitesse particulaire est maximale à $\\lambda/4$ de la paroi. Un poreux d'épaisseur $e$ absorbe bien au-dessus de $c/(4e)$."
+    },
+    {
+     "titre": "Absorbants résonants",
+     "texte": "1. Membrane ou panneau devant une lame d'air : système masse-ressort.\n\n$$f_0 = \\frac{1}{2\\pi}\\sqrt{\\frac{\\rho c^2}{m\\,d}}$$\n\n2. Panneau perforé : réseau de résonateurs de Helmholtz. Plus de trous ou une lame d'air plus mince : fréquence plus haute.\n3. Ils absorbent dans une bande étroite, en basse fréquence. Un poreux dans la lame d'air élargit la bande."
+    },
+    {
+     "titre": "Mesure de l'absorption",
+     "texte": "1. Tube d'impédance (ISO 10534-2) : incidence normale, petit échantillon, $\\alpha_0$ par la méthode des deux microphones.\n2. Salle réverbérante (ISO 354) : champ diffus, $10\\,\\mathrm{m^2}$ d'échantillon, $\\alpha_s$ par Sabine.\n3. $\\alpha_s$ peut dépasser 1 : effets de bord et de diffraction de l'échantillon."
     }
    ]
   },

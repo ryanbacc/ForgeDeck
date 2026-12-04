@@ -98,24 +98,36 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `aco-sal-002` qcm n2 [2] : [Sabine, similitude, temps de réverbération] Comment varie le temps de réverbération ?
   - `aco-sal-003` numerique n1 [3] : [distance critique, champ diffus, champ direct] À quelle distance le champ direct et le champ diffus ont-ils la même …
 
-### acoustique / sources — Sources sonores et directivité
+### acoustique / sources — Sources sonores et directivité  (fiche : cours-sources)
 
-- 1. ○ monopôle, dipôle : rayonnement et puissance en basse fréquence
-- 2. ○ directivité, facteur et indice de directivité
-- 3. ○ puissance acoustique d'une source, rendement acoustique
+- 1. · monopôle, dipôle : rayonnement et puissance en basse fréquence — aco-src-001
+- 2. · directivité, facteur et indice de directivité — aco-src-002
+- 3. · puissance acoustique d'une source, rendement acoustique — aco-src-003
+  - `aco-src-001` numerique n2 [1] : [dipôle, court-circuit acoustique, basse fréquence] Quel est l'écart de niveau de puissance, en dB ?
+  - `aco-src-002` qcm n1 [2] : [facteur de directivité, coin, source image] Quel gain de niveau de pression obtient-on par rapport au champ libre…
+  - `aco-src-003` numerique n2 [3] : [rendement acoustique, haut-parleur, sensibilité] Quel est son rendement acoustique ?
 
-### acoustique / materiaux — Matériaux et traitements acoustiques
+### acoustique / materiaux — Matériaux et traitements acoustiques  (fiche : cours-traitements)
 
-- 1. ○ matériaux poreux : résistivité au passage de l'air, épaisseur et règle du quart d'onde
-- 2. ○ absorbants résonants : membranes, panneaux perforés
-- 3. ○ mesure de l'absorption : tube d'impédance, salle réverbérante
+- 1. · matériaux poreux : résistivité au passage de l'air, épaisseur et règle du quart d'onde — aco-mat-001, aco-mat-002
+- 2. · absorbants résonants : membranes, panneaux perforés — aco-mat-003, aco-mat-004
+- 3. · mesure de l'absorption : tube d'impédance, salle réverbérante — aco-mat-005
+  - `aco-mat-001` numerique n1 [1] : [quart d'onde, matériau poreux, épaisseur] Au-dessus de quelle fréquence la règle du quart d'onde prévoit-elle u…
+  - `aco-mat-002` qcm n2 [1] : [résistivité, impédance de surface, matériau poreux] Quelle est la cause principale ?
+  - `aco-mat-003` numerique n2 [2] : [absorbant à membrane, résonance, lame d'air] À quelle fréquence ce panneau absorbe-t-il le mieux ?
+  - `aco-mat-004` qcm n2 [2] : [panneau perforé, Helmholtz, taux de perforation] Comment varie sa fréquence de résonance ?
+  - `aco-mat-005` qcm n2 [3] : [salle réverbérante, ISO 354, coefficient de Sabine] Cette valeur prouve-t-elle une erreur de mesure ?
 
-### acoustique / perception — Perception et pondérations
+### acoustique / perception — Perception et pondérations  (fiche : cours-perception)
 
-- 1. ○ champ auditif : seuil d'audition, seuil de douleur, sensibilité selon la fréquence
-- 2. ○ sonie, phones, sones ; une hausse de 10 dB double environ la sonie perçue
-- 3. ○ masquage fréquentiel et temporel
-- 4. ○ exposition au bruit au travail : niveau d'exposition quotidien, valeurs d'action
+- 1. · champ auditif : seuil d'audition, seuil de douleur, sensibilité selon la fréquence — aco-perc-001
+- 2. · sonie, phones, sones ; une hausse de 10 dB double environ la sonie perçue — aco-perc-002
+- 3. · masquage fréquentiel et temporel — aco-perc-003
+- 4. · exposition au bruit au travail : niveau d'exposition quotidien, valeurs d'action — aco-perc-004
+  - `aco-perc-001` qcm n1 [1] : [seuil d'audition, sensibilité, conduit auditif] Où l'oreille est-elle la plus sensible ?
+  - `aco-perc-002` numerique n1 [2] : [sonie, sones, phones] Par quel facteur sa sonie perçue, en sones, est-elle multipliée ?
+  - `aco-perc-003` qcm n2 [3] : [masquage fréquentiel, asymétrie, membrane basilaire] Quelle situation donne le plus fort masquage ?
+  - `aco-perc-004` numerique n1 [4] : [exposition quotidienne, LEX8h, valeurs d'action] Quel est son niveau d'exposition quotidien $L_{EX,8h}$ ?
 
 ### acoustique / mesure — Mesures acoustiques
 
