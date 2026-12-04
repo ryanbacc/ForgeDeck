@@ -1247,6 +1247,81 @@
   },
   {
    "schema_version": 0,
+   "id": "aco-ondes-004",
+   "type": "numerique",
+   "domaine": "acoustique",
+   "sous_domaine": "ondes",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "tags": [
+    "linéarisation",
+    "nombre de Mach acoustique",
+    "petites perturbations"
+   ],
+   "reponse": 0.00141,
+   "unite": "",
+   "tolerance": 0.02,
+   "xp": 10,
+   "fichier": "cards/acoustique/aco-ondes-004.md",
+   "hash": "ad9757cc82",
+   "chapitre": "Équation des ondes et célérité",
+   "enonce": "Un son très fort atteint $140\\,\\mathrm{dB}$ re $20\\,\\mathrm{\\mu Pa}$ dans l'air. On prend $\\rho c = 413\\,\\mathrm{Pa{\\cdot}s/m}$ et $c = 343\\,\\mathrm{m/s}$. Onde plane.",
+   "question": "Que vaut le nombre de Mach acoustique $u/c$ (valeurs efficaces) ?",
+   "formule": "$$\\frac{u}{c} = \\frac{p}{\\rho c^2} = \\frac{\\rho'}{\\rho_0}$$",
+   "explication": "$p = 2\\cdot10^{-5} \\times 10^{7} = 200\\,\\mathrm{Pa}$. $u = 200/413 = 0{,}48\\,\\mathrm{m/s}$. $u/c = 1{,}4\\cdot10^{-3}$.\n\nLa linéarisation néglige les termes d'ordre 2 en $u/c$. Même à 140 dB, ils restent mille fois plus petits que les termes gardés.",
+   "pratique": "Sur une longue distance, les petits effets non linéaires s'accumulent : une onde intense se raidit en choc. C'est le cas du bang supersonique ou des sources sonar de forte puissance.",
+   "reference": "Pierce, *Acoustics: An Introduction to Its Physical Principles and Applications*."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-ondes-005",
+   "type": "qcm",
+   "domaine": "acoustique",
+   "sous_domaine": "ondes",
+   "notions": [
+    1
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "tags": [
+    "linéarisation",
+    "équation d'Euler",
+    "terme convectif"
+   ],
+   "choix": [
+    {
+     "texte": "Le terme convectif ρ (u·∇)u",
+     "correct": true
+    },
+    {
+     "texte": "Le terme ρ ∂u/∂t",
+     "pourquoi": "C'est le terme d'inertie, d'ordre 1. Il est gardé."
+    },
+    {
+     "texte": "Le gradient de pression ∇p",
+     "pourquoi": "C'est la force motrice de l'onde. Sans lui, pas de propagation."
+    },
+    {
+     "texte": "La masse volumique au repos ρ₀",
+     "pourquoi": "ρ₀ est l'état de référence. On linéarise autour de lui."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/acoustique/aco-ondes-005.md",
+   "hash": "61cefada44",
+   "chapitre": "Équation des ondes et célérité",
+   "enonce": "On linéarise l'équation d'Euler $\\rho(\\partial_t \\mathbf{u} + (\\mathbf{u}\\cdot\\nabla)\\mathbf{u}) = -\\nabla p$ autour d'un fluide au repos, pour de petites perturbations.",
+   "question": "Quel terme disparaît ?",
+   "formule": "$$\\rho_0\\, \\frac{\\partial \\mathbf{u}}{\\partial t} = -\\nabla p$$",
+   "explication": "$(\\mathbf{u}\\cdot\\nabla)\\mathbf{u}$ est un produit de deux perturbations : il est d'ordre 2. On le néglige.\n\nDans $\\rho\\,\\partial_t\\mathbf{u}$, on remplace aussi $\\rho$ par $\\rho_0$ : le reste $\\rho'\\,\\partial_t\\mathbf{u}$ est d'ordre 2.",
+   "pratique": "En présence d'un écoulement moyen (tuyère, sillage), on linéarise autour de cet écoulement. Les termes convectifs liés à la vitesse moyenne restent alors.",
+   "reference": "Pierce, *Acoustics: An Introduction to Its Physical Principles and Applications*."
+  },
+  {
+   "schema_version": 0,
    "id": "aco-refl-001",
    "type": "numerique",
    "domaine": "acoustique",
@@ -3872,6 +3947,38 @@
   },
   {
    "schema_version": 0,
+   "id": "cours-experimental",
+   "type": "cours",
+   "titre": "Mesure et identification",
+   "domaine": "vibrations",
+   "sous_domaine": "experimental",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/vibrations/cours-experimental.md",
+   "hash": "97364d2530",
+   "chapitre": "Mesure et identification",
+   "sections": [
+    {
+     "titre": "Estimateurs de FRF",
+     "texte": "1. $H_1 = S_{xy}/S_{xx}$ : non biaisé si le bruit est sur la sortie.\n2. $H_2 = S_{yy}/S_{yx}$ : non biaisé si le bruit est sur l'entrée.\n3. Cohérence : $\\gamma^2 = H_1/H_2$, entre 0 et 1.\n4. Bruit sur la sortie seule : $\\mathrm{RSB} = \\gamma^2/(1 - \\gamma^2)$."
+    },
+    {
+     "titre": "Excitation",
+     "texte": "1. Marteau : bande utile d'environ $1/\\tau$, $\\tau$ durée du choc. Pointe dure, choc court, bande large.\n2. Fenêtre force (sur l'impact) et fenêtre exponentielle (sur la réponse).\n3. La fenêtre exponentielle ajoute un amortissement apparent : il faut le retrancher.\n4. Pot vibrant : bruit aléatoire avec Hann, ou sinus balayé."
+    },
+    {
+     "titre": "Analyse modale",
+     "texte": "1. On identifie fréquences, amortissements et déformées à partir des FRF.\n2. MAC : $\\dfrac{|\\varphi_a^H \\varphi_b|^2}{(\\varphi_a^H\\varphi_a)(\\varphi_b^H\\varphi_b)}$. Proche de 1 : formes semblables.\n3. Le MAC ne voit pas l'échelle. Il est peu sensible aux différences locales."
+    },
+    {
+     "titre": "Capteurs",
+     "texte": "1. La masse de l'accéléromètre abaisse les fréquences : $f' = f/\\sqrt{1 + m_a/m}$.\n2. Vérifie la sensibilité transverse, la fixation et la plage de fréquence utile."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
    "id": "cours-impedance-mecanique",
    "type": "cours",
    "titre": "Impédance mécanique d'un oscillateur",
@@ -4420,6 +4527,221 @@
   },
   {
    "schema_version": 0,
+   "id": "vib-exp-001",
+   "type": "qcm",
+   "domaine": "vibrations",
+   "sous_domaine": "experimental",
+   "notions": [
+    1
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-experimental",
+   "tags": [
+    "estimateur H1",
+    "estimateur H2",
+    "bruit d'entrée"
+   ],
+   "choix": [
+    {
+     "texte": "H2",
+     "correct": true
+    },
+    {
+     "texte": "H1",
+     "pourquoi": "H1 suppose une entrée propre. Avec du bruit sur la force, il sous-estime |H| à la résonance."
+    },
+    {
+     "texte": "La moyenne de H1 et H2",
+     "pourquoi": "Cette moyenne n'a pas de justification. Hv est un autre compromis, mais ce n'est pas une moyenne simple."
+    },
+    {
+     "texte": "Aucun des deux n'est meilleur",
+     "pourquoi": "Le choix dépend de l'endroit où domine le bruit. Ici, c'est l'entrée."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/vibrations/vib-exp-001.md",
+   "hash": "19065c6921",
+   "chapitre": "Mesure et identification",
+   "enonce": "On excite une structure au pot vibrant, en bruit aléatoire. À la résonance, la structure « tire » sur le pot : la force mesurée chute. Le bruit du capteur de force y devient important. La réponse, elle, est forte.",
+   "question": "Quel estimateur de FRF faut-il préférer à la résonance ?",
+   "formule": "$$H_1 = \\frac{S_{xy}}{S_{xx}}$$\n\n$$H_2 = \\frac{S_{yy}}{S_{yx}}$$",
+   "explication": "Le bruit sur l'entrée gonfle $S_{xx}$, au dénominateur de $H_1$. $H_1$ est donc biaisé vers le bas.\n\n$H_2$ n'utilise pas $S_{xx}$ : il reste juste avec du bruit d'entrée. On choisit $H_2$ aux résonances, $H_1$ aux antirésonances.",
+   "pratique": "Une chute de cohérence aux résonances signale ce problème. Trace $H_1$ et $H_2$ ensemble : leur écart montre où se trouve le bruit.",
+   "reference": "Ewins, *Modal Testing*, 2e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-exp-002",
+   "type": "numerique",
+   "domaine": "vibrations",
+   "sous_domaine": "experimental",
+   "notions": [
+    1
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-experimental",
+   "tags": [
+    "cohérence",
+    "rapport signal sur bruit"
+   ],
+   "reponse": 9.54,
+   "unite": "\\mathrm{dB}",
+   "tolerance": 0.02,
+   "xp": 15,
+   "fichier": "cards/vibrations/vib-exp-002.md",
+   "hash": "926f3903c9",
+   "chapitre": "Mesure et identification",
+   "enonce": "Une mesure de FRF donne une cohérence $\\gamma^2 = 0{,}9$ à une fréquence. On suppose que le bruit est seulement sur la sortie et sans lien avec l'entrée.",
+   "question": "Quel est le rapport signal sur bruit de la sortie à cette fréquence, en dB ?",
+   "formule": "$$\\mathrm{RSB} = \\frac{\\gamma^2}{1 - \\gamma^2}$$",
+   "explication": "$\\gamma^2$ est la part de la puissance de sortie expliquée par l'entrée. Le reste, $1 - \\gamma^2$, est le bruit.\n\n$\\mathrm{RSB} = 0{,}9/0{,}1 = 9$, soit $9{,}5\\,\\mathrm{dB}$.\n\nUne cohérence de 0,9 paraît bonne, mais elle laisse un bruit à seulement 10 dB sous le signal.",
+   "pratique": "La cohérence chute aussi pour d'autres raisons : non-linéarité, fuite spectrale, entrées multiples non mesurées. Elle ne se traduit en RSB que si le bruit est la seule cause.",
+   "reference": "Bendat, Piersol, *Random Data*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-exp-003",
+   "type": "ordre-grandeur",
+   "domaine": "vibrations",
+   "sous_domaine": "experimental",
+   "notions": [
+    2
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-experimental",
+   "tags": [
+    "marteau de choc",
+    "durée d'impact",
+    "bande utile"
+   ],
+   "reponse": 5000,
+   "unite": "\\mathrm{Hz}",
+   "facteur": 2,
+   "xp": 10,
+   "fichier": "cards/vibrations/vib-exp-003.md",
+   "hash": "6525c5a576",
+   "chapitre": "Mesure et identification",
+   "enonce": "Un marteau à pointe en acier donne, sur une structure métallique, un choc qui dure environ $0{,}2\\,\\mathrm{ms}$.",
+   "question": "Ordre de grandeur de la fréquence maximale correctement excitée ?",
+   "formule": "$$f_\\mathrm{max} \\approx \\frac{1}{\\tau}$$",
+   "explication": "Le spectre d'un choc bref est plat jusqu'à environ $1/\\tau$, puis il chute. $1/0{,}2\\,\\mathrm{ms} = 5\\,\\mathrm{kHz}$.\n\nAu-delà, la force injectée est trop faible : la cohérence s'effondre.",
+   "pratique": "Pour les basses fréquences, prends une pointe molle (caoutchouc) : le choc est plus long, l'énergie se concentre dans la bande utile.",
+   "reference": "Ewins, *Modal Testing*, 2e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-exp-004",
+   "type": "qcm",
+   "domaine": "vibrations",
+   "sous_domaine": "experimental",
+   "notions": [
+    2
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-experimental",
+   "tags": [
+    "fenêtre exponentielle",
+    "amortissement apparent",
+    "marteau"
+   ],
+   "choix": [
+    {
+     "texte": "Il est surestimé, car la fenêtre ajoute un amortissement apparent",
+     "correct": true
+    },
+    {
+     "texte": "Il est sous-estimé, car la fenêtre coupe la fin de la réponse",
+     "pourquoi": "Couper la fin raccourcit la décroissance : on voit plus d'amortissement, pas moins."
+    },
+    {
+     "texte": "Il est exact, car la fenêtre ne change que le bruit",
+     "pourquoi": "La fenêtre multiplie la réponse par une exponentielle décroissante : elle change la décroissance."
+    },
+    {
+     "texte": "Seules les fréquences propres sont faussées",
+     "pourquoi": "L'effet sur les fréquences est faible. C'est l'amortissement qui est touché."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/vibrations/vib-exp-004.md",
+   "hash": "b3378a3764",
+   "chapitre": "Mesure et identification",
+   "enonce": "On mesure une structure peu amortie au marteau. La réponse ne s'éteint pas dans la fenêtre d'acquisition. On applique une fenêtre exponentielle sur la réponse, puis on identifie les modes.",
+   "question": "Que dire de l'amortissement identifié ?",
+   "formule": "$$e^{-\\zeta\\omega t}\\, e^{-t/\\tau_w} = e^{-(\\zeta\\omega + 1/\\tau_w)t}$$",
+   "explication": "La fenêtre multiplie la réponse libre par une exponentielle décroissante. Les deux taux de décroissance s'additionnent.\n\nL'amortissement apparent vaut $\\zeta + 1/(\\omega\\tau_w)$. Il faut retirer ce terme pour chaque mode.",
+   "pratique": "Choisis la fenêtre la plus douce possible : réponse réduite à environ 1 % en fin de bloc. Note sa constante pour corriger.",
+   "reference": "Ewins, *Modal Testing*, 2e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-exp-005",
+   "type": "numerique",
+   "domaine": "vibrations",
+   "sous_domaine": "experimental",
+   "notions": [
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-experimental",
+   "tags": [
+    "MAC",
+    "corrélation calcul-essai",
+    "déformée"
+   ],
+   "reponse": 0.762,
+   "unite": "",
+   "tolerance": 0.01,
+   "xp": 15,
+   "fichier": "cards/vibrations/vib-exp-005.md",
+   "hash": "93b4d02a2c",
+   "chapitre": "Mesure et identification",
+   "enonce": "On compare une déformée calculée $\\varphi_a = (1, 2, 3)$ et une déformée mesurée $\\varphi_b = (1, 2, 1)$, sur trois points.",
+   "question": "Quelle est la valeur du MAC entre ces deux vecteurs ?",
+   "formule": "$$\\mathrm{MAC} = \\frac{(\\varphi_a^T\\varphi_b)^2}{(\\varphi_a^T\\varphi_a)(\\varphi_b^T\\varphi_b)}$$",
+   "explication": "$\\varphi_a^T\\varphi_b = 1 + 4 + 3 = 8$. $\\varphi_a^T\\varphi_a = 14$. $\\varphi_b^T\\varphi_b = 6$.\n\n$\\mathrm{MAC} = 64/84 = 0{,}76$.\n\nLe troisième point diffère d'un facteur 3, et pourtant le MAC reste à 0,76. C'est le carré d'un cosinus : il pardonne beaucoup.",
+   "pratique": "On exige souvent un MAC supérieur à 0,9 pour apparier deux modes. Avec peu de points de mesure, même ce seuil peut masquer de vraies différences.",
+   "reference": "Ewins, *Modal Testing*, 2e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-exp-006",
+   "type": "numerique",
+   "domaine": "vibrations",
+   "sous_domaine": "experimental",
+   "notions": [
+    4
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-experimental",
+   "tags": [
+    "accéléromètre",
+    "masse ajoutée",
+    "effet de charge"
+   ],
+   "reponse": 488,
+   "unite": "\\mathrm{Hz}",
+   "tolerance": 0.01,
+   "xp": 10,
+   "fichier": "cards/vibrations/vib-exp-006.md",
+   "hash": "da2e17faee",
+   "chapitre": "Mesure et identification",
+   "enonce": "Un panneau léger a un mode à $500\\,\\mathrm{Hz}$. Au point de mesure, sa masse modale vaut $0{,}2\\,\\mathrm{kg}$. On y colle un accéléromètre de $10\\,\\mathrm{g}$.",
+   "question": "Quelle fréquence mesure-t-on ?",
+   "formule": "$$f' = \\frac{f}{\\sqrt{1 + m_a/m}}$$",
+   "explication": "$m_a/m = 0{,}01/0{,}2 = 0{,}05$. $f' = 500/\\sqrt{1{,}05} = 488\\,\\mathrm{Hz}$.\n\nLe décalage de 12 Hz dépasse la précision attendue d'une analyse modale.",
+   "pratique": "Sur une structure légère, utilise un capteur miniature (moins de 1 g) ou un vibromètre laser. Sinon, déplace le capteur et vérifie que la fréquence ne bouge pas.",
+   "reference": "Ewins, *Modal Testing*, 2e éd."
+  },
+  {
+   "schema_version": 0,
    "id": "vib-impedance-001",
    "type": "numerique",
    "domaine": "vibrations",
@@ -4513,6 +4835,83 @@
    "formule": "$$Y = \\frac{1}{8\\sqrt{D\\rho h}}$$\n\n$$P = \\tfrac12 |F|^2\\, \\mathrm{Re}(Y)$$",
    "explication": "$D = Eh^3/(12(1-\\nu^2)) = 1{,}92\\cdot10^4\\,\\mathrm{N{\\cdot}m}$. $\\rho h = 78{,}5\\,\\mathrm{kg/m^2}$.\n\n$Y = 1/(8 \\times 1229) = 1{,}02\\cdot10^{-4}\\,\\mathrm{m/(N{\\cdot}s)}$, réelle et indépendante de $f$.\n\n$P = 0{,}5 \\times 100 \\times 1{,}02\\cdot10^{-4} = 5{,}1\\,\\mathrm{mW}$.",
    "pratique": "Une plaque finie a une mobilité qui oscille autour de cette valeur. La plaque infinie en donne la moyenne en fréquence.",
+   "reference": "Cremer, Heckl, Petersson, *Structure-Borne Sound*, 3e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-impedance-004",
+   "type": "qcm",
+   "domaine": "vibrations",
+   "sous_domaine": "impedance",
+   "notions": [
+    4
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-impedance-mecanique",
+   "tags": [
+    "analogie électrique",
+    "analogie impédance",
+    "masse"
+   ],
+   "choix": [
+    {
+     "texte": "Une inductance",
+     "correct": true
+    },
+    {
+     "texte": "Un condensateur",
+     "pourquoi": "C'est vrai dans l'analogie mobilité (force ↔ courant). Ici, force ↔ tension."
+    },
+    {
+     "texte": "Une résistance",
+     "pourquoi": "La résistance correspond à l'amortisseur visqueux."
+    },
+    {
+     "texte": "Un générateur de courant",
+     "pourquoi": "Un générateur représente une source de force ou de vitesse, pas une masse."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/vibrations/vib-impedance-004.md",
+   "hash": "825711b31f",
+   "chapitre": "Impédance et mobilité",
+   "enonce": "On utilise l'analogie « impédance » : la force correspond à la tension, la vitesse au courant.",
+   "question": "À quel composant électrique correspond une masse ?",
+   "formule": "$$F = j\\omega m\\, v \\quad\\leftrightarrow\\quad U = j\\omega L\\, I$$",
+   "explication": "L'impédance d'une masse vaut $j\\omega m$. Celle d'une inductance vaut $j\\omega L$. Masse ↔ inductance.\n\nDe même : ressort $k/(j\\omega)$ ↔ condensateur $1/(j\\omega C)$, avec $C = 1/k$. Amortisseur $c$ ↔ résistance $R$.",
+   "pratique": "L'analogie mobilité garde la topologie : des éléments en parallèle mécaniquement restent en parallèle électriquement. C'est souvent plus pratique pour dessiner le schéma.",
+   "reference": "Beranek, Mellow, *Acoustics: Sound Fields and Transducers*."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-impedance-005",
+   "type": "numerique",
+   "domaine": "vibrations",
+   "sous_domaine": "impedance",
+   "notions": [
+    4
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-impedance-mecanique",
+   "tags": [
+    "couplage",
+    "mobilité de source",
+    "vitesse libre"
+   ],
+   "reponse": 0.0909,
+   "unite": "\\mathrm{mm/s}",
+   "tolerance": 0.02,
+   "xp": 15,
+   "fichier": "cards/vibrations/vib-impedance-005.md",
+   "hash": "28ea566189",
+   "chapitre": "Impédance et mobilité",
+   "enonce": "Une machine, posée sur des supports très souples, vibre à $1\\,\\mathrm{mm/s}$ en un point d'attache (vitesse libre). Sa mobilité en ce point vaut $Y_s = 10^{-3}\\,\\mathrm{m/(N{\\cdot}s)}$. On la fixe rigidement sur une structure de mobilité $Y_r = 10^{-4}\\,\\mathrm{m/(N{\\cdot}s)}$. Un seul point, une seule direction.",
+   "question": "Quelle vitesse prend le point de liaison ?",
+   "formule": "$$v = v_\\mathrm{libre}\\,\\frac{Y_r}{Y_s + Y_r}$$",
+   "explication": "La structure, plus raide, freine la machine. $v = 1 \\times 10^{-4}/(1{,}1\\cdot10^{-3}) = 0{,}091\\,\\mathrm{mm/s}$.\n\nLa force de blocage vaut $v_\\mathrm{libre}/Y_s = 1\\,\\mathrm{N}$. La force transmise vaut $v/Y_r = 0{,}91\\,\\mathrm{N}$.",
+   "pratique": "La vitesse libre et la mobilité de source caractérisent une machine, indépendamment du récepteur. C'est la base des méthodes de caractérisation de sources (ISO 9611).",
    "reference": "Cremer, Heckl, Petersson, *Structure-Borne Sound*, 3e éd."
   },
   {

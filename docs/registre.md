@@ -7,13 +7,15 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 
 ### acoustique / ondes — Équation des ondes et célérité
 
-- 1. ○ linéarisation : petites perturbations, équations d'Euler et de continuité
+- 1. · linéarisation : petites perturbations, équations d'Euler et de continuité — aco-ondes-004, aco-ondes-005
 - 2. · équation des ondes, célérité adiabatique (Laplace) contre isotherme (Newton) — aco-ondes-002
 - 3. · célérité dans l'air selon la température, dans l'eau, dans les solides — aco-ondes-001
 - 4. · longueur d'onde, nombre d'onde, période, pulsation — aco-ondes-003
   - `aco-ondes-001` numerique n1 [3] : [célérité, gaz parfait] Calculer la célérité du son à $20\,{}^\circ\mathrm{C}$.
   - `aco-ondes-002` qcm n1 [2] : [célérité, Laplace, Newton, adiabatique] D'où vient son erreur ?
   - `aco-ondes-003` ordre-grandeur n1 [4] : [longueur d'onde, eau] Ordre de grandeur de la longueur d'onde ?
+  - `aco-ondes-004` numerique n1 [1] : [linéarisation, nombre de Mach acoustique, petites perturbations] Que vaut le nombre de Mach acoustique $u/c$ (valeurs efficaces) ?
+  - `aco-ondes-005` qcm n2 [1] : [linéarisation, équation d'Euler, terme convectif] Quel terme disparaît ?
 
 ### acoustique / grandeurs — Grandeurs acoustiques  (fiche : cours-grandeurs)
 
@@ -119,10 +121,12 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 - 1. · impédance mécanique, mobilité, accélérance, réceptance — vib-impedance-002
 - 2. · régimes raideur / amortissement / masse — vib-impedance-001
 - 3. · puissance injectée, mobilité ponctuelle d'une plaque et d'une poutre infinies — vib-impedance-003
-- 4. ○ analogies électriques, couplage de sous-systèmes par les mobilités
+- 4. · analogies électriques, couplage de sous-systèmes par les mobilités — vib-impedance-004, vib-impedance-005
   - `vib-impedance-001` numerique n2 [2] : Calculer le module de l'impédance mécanique $|Z|$ à $f = 150\,\mathrm…
   - `vib-impedance-002` code n2 [1] : [réceptance, mobilité, accélérance] Qu'affiche ce code ?
   - `vib-impedance-003` numerique n2 [3] : [mobilité ponctuelle, plaque infinie, puissance injectée] Quelle puissance la force injecte-t-elle dans la plaque ?
+  - `vib-impedance-004` qcm n1 [4] : [analogie électrique, analogie impédance, masse] À quel composant électrique correspond une masse ?
+  - `vib-impedance-005` numerique n2 [4] : [couplage, mobilité de source, vitesse libre] Quelle vitesse prend le point de liaison ?
 
 ### vibrations / mdof — Systèmes à plusieurs degrés de liberté  (fiche : cours-mdof)
 
@@ -173,12 +177,18 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `vib-iso-005` qcm n2 [3] : [couche contrainte, cisaillement, traitement amortissant] Pourquoi la couche contrainte est-elle efficace malgré sa faible épai…
   - `vib-iso-006` qcm n3 [4] : [fondation souple, mobilité, efficacité d'isolation] Que dire du calcul ?
 
-### vibrations / experimental — Mesure et identification
+### vibrations / experimental — Mesure et identification  (fiche : cours-experimental)
 
-- 1. ○ fonctions de réponse en fréquence, estimateurs H1 et H2, cohérence
-- 2. ○ excitation au marteau et au pot, fenêtres, résolution
-- 3. ○ analyse modale expérimentale : identification, MAC
-- 4. ○ capteurs : accéléromètres, chaîne de mesure, effets de masse ajoutée
+- 1. · fonctions de réponse en fréquence, estimateurs H1 et H2, cohérence — vib-exp-001, vib-exp-002
+- 2. · excitation au marteau et au pot, fenêtres, résolution — vib-exp-003, vib-exp-004
+- 3. · analyse modale expérimentale : identification, MAC — vib-exp-005
+- 4. · capteurs : accéléromètres, chaîne de mesure, effets de masse ajoutée — vib-exp-006
+  - `vib-exp-001` qcm n2 [1] : [estimateur H1, estimateur H2, bruit d'entrée] Quel estimateur de FRF faut-il préférer à la résonance ?
+  - `vib-exp-002` numerique n2 [1] : [cohérence, rapport signal sur bruit] Quel est le rapport signal sur bruit de la sortie à cette fréquence, …
+  - `vib-exp-003` ordre-grandeur n1 [2] : [marteau de choc, durée d'impact, bande utile] Ordre de grandeur de la fréquence maximale correctement excitée ?
+  - `vib-exp-004` qcm n2 [2] : [fenêtre exponentielle, amortissement apparent, marteau] Que dire de l'amortissement identifié ?
+  - `vib-exp-005` numerique n2 [3] : [MAC, corrélation calcul-essai, déformée] Quelle est la valeur du MAC entre ces deux vecteurs ?
+  - `vib-exp-006` numerique n1 [4] : [accéléromètre, masse ajoutée, effet de charge] Quelle fréquence mesure-t-on ?
 
 ## maths
 
