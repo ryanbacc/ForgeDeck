@@ -359,28 +359,39 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `vac-tl-003` numerique n2 [3] : [paroi double, masse-air-masse, plaque de plâtre] Quelle est la fréquence de résonance masse-air-masse ?
   - `vac-tl-004` numerique n2 [4] : [indice composite, ouverture, fuite] Quel est l'indice d'affaiblissement de l'ensemble ?
 
-### vibroacoustique / sea — Analyse statistique de l'énergie
+### vibroacoustique / sea — Analyse statistique de l'énergie  (fiche : cours-sea)
 
-- 1. ○ hypothèses de la SEA, sous-systèmes, énergie modale
-- 2. ○ facteurs de perte interne et de couplage, réciprocité
-- 3. ○ densités modales de plaques, poutres et cavités
-- 4. ○ bilan de puissance, limites basse fréquence
+- 1. · hypothèses de la SEA, sous-systèmes, énergie modale — vac-sea-001
+- 2. · facteurs de perte interne et de couplage, réciprocité — vac-sea-002
+- 3. · densités modales de plaques, poutres et cavités — vac-sea-003, vac-sea-004
+- 4. · bilan de puissance, limites basse fréquence — vac-sea-001, vac-sea-005
+  - `vac-sea-001` qcm n1 [1, 4] : [hypothèses SEA, recouvrement modal, basse fréquence] Que penser de cette prédiction ?
+  - `vac-sea-002` numerique n1 [2] : [réciprocité, facteur de couplage, densité modale] Que vaut $\eta_{21}$ ?
+  - `vac-sea-003` numerique n2 [3] : [densité modale, plaque, tiers d'octave] Combien de modes de flexion compte-t-elle dans la bande de tiers d'oc…
+  - `vac-sea-004` ordre-grandeur n1 [3] : [densité modale, cavité, croissance en f²] Quelle est sa densité modale acoustique à $500\,\mathrm{Hz}$ ?
+  - `vac-sea-005` numerique n2 [4] : [bilan de puissance, deux sous-systèmes, rapport d'énergie] Quel est le rapport $E_2/E_1$, en dB ?
 
 ### vibroacoustique / fluide-lourd — Couplage avec un fluide lourd
 
 - 1. · masse ajoutée, chargement fluide d'une plaque dans l'eau — vac-fl-001
 - 2. · baisse des fréquences propres en immersion — vac-fl-001
 - 3. · rayonnement dans l'eau : fréquence critique haute, efficacité faible en basse fréquence — vac-fl-002
-- 4. ○ impédance de rayonnement d'une structure immergée
+- 4. · impédance de rayonnement d'une structure immergée — vac-fl-003
   - `vac-fl-001` numerique n2 [1, 2] : [masse ajoutée, immersion, fréquence propre] Quelle est la fréquence du mode dans l'eau ?
   - `vac-fl-002` ordre-grandeur n2 [3] : [fréquence critique, eau, rayonnement] Quel est l'ordre de grandeur de sa fréquence critique dans l'eau ?
+  - `vac-fl-003` qcm n2 [4] : [impédance de rayonnement, masse ajoutée, résistance de rayonnement] Comment est son impédance de rayonnement ?
 
-### vibroacoustique / coques — Coques cylindriques
+### vibroacoustique / coques — Coques cylindriques  (fiche : cours-coques)
 
-- 1. ○ fréquence d'anneau, modes circonférentiels et axiaux
-- 2. ○ effet de la courbure sur la raideur et le rayonnement
-- 3. ○ coques raidies, modes de panneau
-- 4. ○ coques immergées : couplage avec le fluide
+- 1. · fréquence d'anneau, modes circonférentiels et axiaux — vac-coq-001, vac-coq-002
+- 2. · effet de la courbure sur la raideur et le rayonnement — vac-coq-002, vac-coq-003
+- 3. · coques raidies, modes de panneau — vac-coq-004
+- 4. · coques immergées : couplage avec le fluide — vac-coq-005
+  - `vac-coq-001` numerique n1 [1] : [fréquence d'anneau, cylindre, célérité longitudinale] Quelle est sa fréquence d'anneau ?
+  - `vac-coq-002` qcm n2 [1, 2] : [modes circonférentiels, courbure, raideur membranaire] Pourquoi ?
+  - `vac-coq-003` qcm n2 [2] : [fréquence d'anneau, isolation, creux de transmission] À quelle fréquence se trouve ce second creux ?
+  - `vac-coq-004` numerique n3 [3] : [coque raidie, longueur d'onde de flexion, modes de panneau] À quelle fréquence la longueur d'onde de flexion de la tôle égale-t-e…
+  - `vac-coq-005` qcm n2 [4] : [coque immergée, masse ajoutée, ordre circonférentiel] Quels modes voient leur fréquence baisser le plus ?
 
 ### vibroacoustique / numerique — Méthodes numériques  (fiche : cours-simulation)
 

@@ -9887,6 +9887,42 @@
   },
   {
    "schema_version": 0,
+   "id": "cours-coques",
+   "type": "cours",
+   "titre": "Coques cylindriques",
+   "domaine": "vibroacoustique",
+   "sous_domaine": "coques",
+   "niveau": 2,
+   "statut": "brouillon",
+   "xp": 15,
+   "fichier": "cards/vibroacoustique/cours-coques.md",
+   "hash": "ff6f8bfc41",
+   "chapitre": "Coques cylindriques",
+   "sections": [
+    {
+     "titre": "Fréquence d'anneau",
+     "texte": "$$f_r = \\frac{c_L}{2\\pi a}$$\n\n1. $a$ : rayon. $c_L = \\sqrt{E/(\\rho(1-\\nu^2))}$ : célérité longitudinale de plaque.\n2. À $f_r$, la longueur d'onde longitudinale égale la circonférence. L'anneau « respire » sur son mode $n = 0$.\n3. Sous $f_r$ : la courbure couple flexion et membrane. La coque est plus raide qu'une plaque.\n4. Au-dessus : elle se comporte comme une plaque plane."
+    },
+    {
+     "titre": "Modes",
+     "texte": "1. Mode $(m, n)$ : $m$ demi-ondes axiales, $n$ ondes circonférentielles.\n2. Faible $n$ : déformation surtout membranaire, raide. Fort $n$ : flexion pure, raide aussi.\n3. Le mode le plus bas a donc un $n$ intermédiaire (souvent 3 à 8). Les fréquences ne croissent pas avec $n$ dans l'ordre."
+    },
+    {
+     "titre": "Rayonnement et isolation",
+     "texte": "1. Sous $f_r$, la raideur de courbure élève le rayonnement par rapport à une plaque plane.\n2. L'indice d'affaiblissement d'un cylindre présente un creux à $f_r$ et un autre à la fréquence critique."
+    },
+    {
+     "titre": "Coques raidies",
+     "texte": "1. Couples circulaires et lisses longitudinales découpent la tôle en panneaux.\n2. Quand la longueur d'onde de flexion devient plus petite que l'espacement des raidisseurs, les panneaux vibrent comme des plaques indépendantes.\n3. Un raidissage périodique crée des bandes passantes et des bandes atténuées."
+    },
+    {
+     "titre": "Coque immergée",
+     "texte": "1. L'eau ajoute une masse par mode, d'environ $\\rho_e\\,a/n$ par unité de surface pour $n \\ge 1$.\n2. Les modes à faible $n$ baissent le plus.\n3. Le couplage fluide amortit aussi par rayonnement, surtout près de $f_r$."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
    "id": "cours-rayonnement",
    "type": "cours",
    "titre": "Rayonnement des structures",
@@ -9910,6 +9946,38 @@
     {
      "titre": "Excitation ponctuelle",
      "texte": "1. Une force ponctuelle crée un rayonnement local, même sur une plaque infinie.\n2. Sous $f_c$, plaque infinie mince :\n\n$$W = \\frac{\\rho_0\\, F_\\mathrm{eff}^2}{2\\pi c_0\\, m''^2}$$\n\n3. Cette puissance ne dépend pas de la fréquence ni de la raideur de la plaque."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
+   "id": "cours-sea",
+   "type": "cours",
+   "titre": "Analyse statistique de l'énergie",
+   "domaine": "vibroacoustique",
+   "sous_domaine": "sea",
+   "niveau": 2,
+   "statut": "brouillon",
+   "xp": 15,
+   "fichier": "cards/vibroacoustique/cours-sea.md",
+   "hash": "5da329a33a",
+   "chapitre": "Analyse statistique de l'énergie",
+   "sections": [
+    {
+     "titre": "Hypothèses",
+     "texte": "1. On découpe le système en sous-systèmes : plaques, poutres, cavités.\n2. Inconnue : l'énergie vibratoire moyenne de chaque sous-système, par bande de fréquence.\n3. Il faut beaucoup de modes par bande (au moins 3 à 5), un couplage faible et des excitations non corrélées.\n4. Les modes d'une bande ont la même énergie : équipartition. Énergie modale : $E/N$."
+    },
+    {
+     "titre": "Facteurs de perte",
+     "texte": "1. Perte interne $\\eta_i$ : puissance dissipée $\\omega\\,\\eta_i\\,E_i$.\n2. Couplage $\\eta_{ij}$ : puissance transmise de $i$ vers $j$, $\\omega\\,\\eta_{ij}\\,E_i$.\n3. Réciprocité : $n_i\\,\\eta_{ij} = n_j\\,\\eta_{ji}$, avec $n$ la densité modale.\n4. Puissance nette : $P_{ij} = \\omega\\,\\eta_{ij}\\,n_i\\,(E_i/n_i - E_j/n_j)$. L'énergie va du sous-système à forte énergie modale vers le plus faible."
+    },
+    {
+     "titre": "Densités modales",
+     "texte": "1. Plaque : $n = \\dfrac{S\\sqrt3}{c_L\\,h}$, indépendante de la fréquence.\n2. Poutre en flexion : $n \\propto 1/\\sqrt f$.\n3. Cavité : $n = \\dfrac{4\\pi V f^2}{c^3}$, croît comme $f^2$."
+    },
+    {
+     "titre": "Bilan et limites",
+     "texte": "1. Pour chaque sous-système : puissance injectée = puissance dissipée + puissance nette transmise.\n2. Deux sous-systèmes, excitation sur 1 : $\\dfrac{E_2}{E_1} = \\dfrac{\\eta_{12}}{\\eta_2 + \\eta_{21}}$.\n3. La SEA donne une moyenne sur un ensemble de systèmes semblables. En basse fréquence, avec peu de modes, l'écart à la réalité devient grand : on passe aux éléments finis."
     }
    ]
   },
@@ -10013,6 +10081,207 @@
   },
   {
    "schema_version": 0,
+   "id": "vac-coq-001",
+   "type": "numerique",
+   "domaine": "vibroacoustique",
+   "sous_domaine": "coques",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-coques",
+   "tags": [
+    "fréquence d'anneau",
+    "cylindre",
+    "célérité longitudinale"
+   ],
+   "reponse": 287.6,
+   "unite": "\\mathrm{Hz}",
+   "tolerance": 0.02,
+   "xp": 10,
+   "fichier": "cards/vibroacoustique/vac-coq-001.md",
+   "hash": "39752bac49",
+   "chapitre": "Coques cylindriques",
+   "enonce": "Une coque cylindrique en acier a un rayon $a = 3\\,\\mathrm{m}$. $E = 210\\,\\mathrm{GPa}$, $\\rho = 7850\\,\\mathrm{kg/m^3}$, $\\nu = 0{,}3$.",
+   "question": "Quelle est sa fréquence d'anneau ?",
+   "formule": "$$f_r = \\frac{c_L}{2\\pi a}$$\n\n$$c_L = \\sqrt{\\frac{E}{\\rho(1-\\nu^2)}}$$",
+   "explication": "$c_L = 5422\\,\\mathrm{m/s}$.\n\n$f_r = 5422/(2\\pi \\times 3) = 288\\,\\mathrm{Hz}$.\n\nAvec $c = \\sqrt{E/\\rho}$ (barre), on trouverait $274\\,\\mathrm{Hz}$. L'écart de 5 % vient du coefficient de Poisson.",
+   "pratique": "Une coque de sous-marin de quelques mètres de rayon a sa fréquence d'anneau dans les centaines de Hz : en plein dans la bande du bruit rayonné.",
+   "reference": "Leissa, *Vibration of Shells*, NASA SP-288."
+  },
+  {
+   "schema_version": 0,
+   "id": "vac-coq-002",
+   "type": "qcm",
+   "domaine": "vibroacoustique",
+   "sous_domaine": "coques",
+   "notions": [
+    1,
+    2
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-coques",
+   "tags": [
+    "modes circonférentiels",
+    "courbure",
+    "raideur membranaire"
+   ],
+   "choix": [
+    {
+     "texte": "Le maillage est trop grossier pour n = 2",
+     "pourquoi": "Un maillage grossier rate les n élevés, pas les n faibles. Le résultat est physique."
+    },
+    {
+     "texte": "Les faibles n étirent la paroi, les forts n la fléchissent ; l'optimum est entre les deux",
+     "correct": true
+    },
+    {
+     "texte": "Les modes à faible n sont amortis par l'air intérieur",
+     "pourquoi": "L'air n'a qu'un effet faible sur une coque en acier. Il ne change pas l'ordre des modes."
+    },
+    {
+     "texte": "Les conditions aux limites bloquent les faibles n",
+     "pourquoi": "Les appuis influencent les fréquences, mais l'ordre non monotone existe aussi pour des appuis simples."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/vibroacoustique/vac-coq-002.md",
+   "hash": "70e7481e4b",
+   "chapitre": "Coques cylindriques",
+   "enonce": "Un calcul de coque cylindrique courte, à bords simplement appuyés, donne les fréquences du premier mode axial ($m = 1$). Le plus bas est $n = 5$. Les modes $n = 2$ et $n = 3$ sont nettement plus hauts.",
+   "question": "Pourquoi ?",
+   "explication": "Pour $n$ faible, la déformée ne peut pas se fermer sans allonger la paroi. La raideur membranaire, très forte, domine.\n\nPour $n$ fort, la paroi plie beaucoup sur la circonférence. La raideur de flexion domine et croît comme $n^4$.\n\nLe minimum tombe à un $n$ intermédiaire. C'est l'effet de la courbure.",
+   "pratique": "Une coque courte ou mince a son premier mode à $n$ élevé. Il faut donc un maillage assez fin sur la circonférence.",
+   "reference": "Leissa, *Vibration of Shells*, NASA SP-288."
+  },
+  {
+   "schema_version": 0,
+   "id": "vac-coq-003",
+   "type": "qcm",
+   "domaine": "vibroacoustique",
+   "sous_domaine": "coques",
+   "notions": [
+    2
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-coques",
+   "tags": [
+    "fréquence d'anneau",
+    "isolation",
+    "creux de transmission"
+   ],
+   "choix": [
+    {
+     "texte": "À la fréquence de coïncidence seulement",
+     "pourquoi": "Ce creux existe aussi, mais une coque en a un second, propre à la courbure."
+    },
+    {
+     "texte": "À la fréquence du premier mode de la coque",
+     "pourquoi": "Un premier mode isolé produit un pic étroit, pas le creux large observé."
+    },
+    {
+     "texte": "À la fréquence d'anneau",
+     "correct": true
+    },
+    {
+     "texte": "À la résonance masse-air-masse",
+     "pourquoi": "Elle concerne une paroi double. La coque est ici simple."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/vibroacoustique/vac-coq-003.md",
+   "hash": "df1468e0c5",
+   "chapitre": "Coques cylindriques",
+   "enonce": "On mesure l'indice d'affaiblissement d'un tuyau à paroi simple, de rayon $a$. Outre le creux de coïncidence, on voit un second creux large, plus bas en fréquence.",
+   "question": "À quelle fréquence se trouve ce second creux ?",
+   "formule": "$$f_r = \\frac{c_L}{2\\pi a}$$",
+   "explication": "À la fréquence d'anneau, les ondes de membrane font le tour de la coque en une période. Beaucoup de modes se regroupent près de $f_r$ et la coque répond fortement.\n\nElle rayonne alors bien, et l'isolation chute. Sous $f_r$, la courbure raidit la paroi et modifie fortement l'isolation par rapport à une plaque plane.",
+   "pratique": "Pour les gaines et tuyauteries industrielles, la fréquence d'anneau tombe souvent dans la bande des bruits de soufflage. On la vérifie avant de choisir l'épaisseur.",
+   "reference": "Fahy, Gardonio, *Sound and Structural Vibration*, 2e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vac-coq-004",
+   "type": "numerique",
+   "domaine": "vibroacoustique",
+   "sous_domaine": "coques",
+   "notions": [
+    3
+   ],
+   "niveau": 3,
+   "statut": "brouillon",
+   "cours": "cours-coques",
+   "tags": [
+    "coque raidie",
+    "longueur d'onde de flexion",
+    "modes de panneau"
+   ],
+   "reponse": 218.5,
+   "unite": "\\mathrm{Hz}",
+   "tolerance": 0.02,
+   "xp": 20,
+   "fichier": "cards/vibroacoustique/vac-coq-004.md",
+   "hash": "b59756d3b2",
+   "chapitre": "Coques cylindriques",
+   "enonce": "Une coque en acier de $8\\,\\mathrm{mm}$ est raidie par des couples espacés de $0{,}6\\,\\mathrm{m}$. $E = 210\\,\\mathrm{GPa}$, $\\rho = 7850\\,\\mathrm{kg/m^3}$, $\\nu = 0{,}3$. On néglige la courbure pour les panneaux.",
+   "question": "À quelle fréquence la longueur d'onde de flexion de la tôle égale-t-elle l'espacement des couples ?",
+   "formule": "$$\\omega = k_b^2\\sqrt{\\frac{D}{\\rho h}}$$\n\n$$D = \\frac{E h^3}{12(1-\\nu^2)}$$",
+   "explication": "$D = 9846\\,\\mathrm{N{\\cdot}m}$ et $\\rho h = 62{,}8\\,\\mathrm{kg/m^2}$. Donc $\\sqrt{D/\\rho h} = 12{,}5\\,\\mathrm{m^2/s}$.\n\n$k_b = 2\\pi/0{,}6 = 10{,}47\\,\\mathrm{rad/m}$.\n\n$f = k_b^2 \\times 12{,}5/(2\\pi) = 219\\,\\mathrm{Hz}$.\n\nAu-dessus, les panneaux entre couples vibrent presque indépendamment. Les couples deviennent des lignes quasi fixes.",
+   "pratique": "Sous cette fréquence, il faut modéliser la coque raidie globalement. Au-dessus, un modèle de panneaux (ou la SEA) convient.",
+   "reference": "Fahy, Gardonio, *Sound and Structural Vibration*, 2e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vac-coq-005",
+   "type": "qcm",
+   "domaine": "vibroacoustique",
+   "sous_domaine": "coques",
+   "notions": [
+    4
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-coques",
+   "tags": [
+    "coque immergée",
+    "masse ajoutée",
+    "ordre circonférentiel"
+   ],
+   "choix": [
+    {
+     "texte": "Les modes à fort n circonférentiel",
+     "pourquoi": "À fort n, la pression change de signe sur de courtes distances. Le fluide est peu entraîné : peu de masse ajoutée."
+    },
+    {
+     "texte": "Tous les modes baissent du même facteur",
+     "pourquoi": "La masse ajoutée dépend de la longueur d'onde de la déformée. Elle varie fortement avec n."
+    },
+    {
+     "texte": "Les modes à faible n circonférentiel",
+     "detail": "masse ajoutée ≈ ρa/n",
+     "correct": true
+    },
+    {
+     "texte": "Aucun, l'eau raidit la coque autant qu'elle l'alourdit",
+     "pourquoi": "Un fluide extérieur sans pression statique agit surtout comme une masse en basse fréquence."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/vibroacoustique/vac-coq-005.md",
+   "hash": "1244bb0f9a",
+   "chapitre": "Coques cylindriques",
+   "enonce": "On compare les fréquences propres d'une coque cylindrique dans l'air puis immergée dans l'eau.",
+   "question": "Quels modes voient leur fréquence baisser le plus ?",
+   "formule": "$$m_a \\approx \\frac{\\rho_e\\,a}{n}$$",
+   "explication": "La masse ajoutée par unité de surface est le fluide mis en mouvement par la paroi. Elle s'étend sur une distance de l'ordre de la longueur d'onde circonférentielle, $2\\pi a/n$.\n\nÀ faible $n$, la déformée est large : beaucoup d'eau suit. La masse ajoutée peut dépasser plusieurs fois la masse de la tôle.\n\nÀ fort $n$, les zones de pression positive et négative sont proches. Le fluide circule localement, et la masse ajoutée est faible.",
+   "pratique": "Un modèle « dans l'air » d'une coque immergée surestime fortement les premiers modes de basse fréquence. Il faut le couplage fluide-structure.",
+   "reference": "Junger, Feit, *Sound, Structures, and Their Interaction*, 2e éd."
+  },
+  {
+   "schema_version": 0,
    "id": "vac-fl-001",
    "type": "numerique",
    "domaine": "vibroacoustique",
@@ -10070,6 +10339,52 @@
    "formule": "$$f_c = \\frac{c^2}{2\\pi}\\sqrt{\\frac{m''}{D}}$$",
    "explication": "$f_c$ varie comme $c^2$. Rapport : $(1480/343)^2 = 18{,}6$. Donc $f_c \\approx 1{,}2 \\times 18{,}6 \\approx 22\\,\\mathrm{kHz}$.\n\nDans la bande sonar basse fréquence, une coque est donc presque toujours sous sa fréquence critique.",
    "pratique": "Dans l'eau, le rayonnement d'une coque vient surtout des discontinuités : raidisseurs, bords, points d'attache des machines.",
+   "reference": "Junger, Feit, *Sound, Structures, and Their Interaction*, 2e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vac-fl-003",
+   "type": "qcm",
+   "domaine": "vibroacoustique",
+   "sous_domaine": "fluide-lourd",
+   "notions": [
+    4
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "tags": [
+    "impédance de rayonnement",
+    "masse ajoutée",
+    "résistance de rayonnement"
+   ],
+   "choix": [
+    {
+     "texte": "Surtout réactive, de type masse",
+     "detail": "Im ≫ Re",
+     "correct": true
+    },
+    {
+     "texte": "Surtout résistive, égale à ρcS",
+     "pourquoi": "La partie réelle atteint ρcS seulement pour ka ≫ 1. Ici ka = 0,1."
+    },
+    {
+     "texte": "Surtout réactive, de type raideur",
+     "pourquoi": "Un fluide extérieur infini ne se comprime pas autour d'une petite source : il agit comme une masse."
+    },
+    {
+     "texte": "Nulle, le piston ne rayonne pas sous ka = 1",
+     "pourquoi": "Il rayonne, mais faiblement : la partie réelle varie en (ka)²."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/vibroacoustique/vac-fl-003.md",
+   "hash": "eba697d980",
+   "chapitre": "Couplage avec un fluide lourd",
+   "enonce": "Un piston circulaire de rayon $a$, monté dans un baffle rigide, vibre dans l'eau. À la fréquence étudiée, $ka = 0{,}1$.",
+   "question": "Comment est son impédance de rayonnement ?",
+   "formule": "$$\\frac{Z_r}{\\rho c S} \\approx \\frac{(ka)^2}{2} + j\\,\\frac{8\\,ka}{3\\pi}$$",
+   "explication": "Partie réelle : $(ka)^2/2 = 0{,}005$. Partie imaginaire : $8ka/(3\\pi) = 0{,}085$, environ 17 fois plus.\n\nLa partie imaginaire vaut $j\\omega m_a$ : c'est la masse ajoutée, $m_a = 8\\rho a^3/3$. La partie réelle donne la puissance rayonnée.\n\nDans l'eau, $\\rho$ est 830 fois celui de l'air. La masse ajoutée devient comparable à la masse de la structure.",
+   "pratique": "En basse fréquence, une structure immergée « porte » surtout son eau : les fréquences baissent. Elle rayonne peu, mais l'énergie rayonnée amortit aussi les modes.",
    "reference": "Junger, Feit, *Sound, Structures, and Their Interaction*, 2e éd."
   },
   {
@@ -10501,6 +10816,176 @@
    "explication": "$W = 1{,}2/(2\\pi \\times 343 \\times 15{,}7^2) = 2{,}26\\cdot10^{-6}\\,\\mathrm{W}$, soit $L_W \\approx 63{,}5\\,\\mathrm{dB}$.\n\nCe rayonnement vient du champ proche autour du point d'excitation. Il ne dépend ni de la fréquence ni de la raideur : seulement de la masse surfacique.",
    "pratique": "Doubler $m''$ autour du point d'attache d'une machine baisse ce rayonnement de 6 dB. D'où l'intérêt des masses locales sous les supports.",
    "reference": "Cremer, Heckl, Petersson, *Structure-Borne Sound*, 3e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vac-sea-001",
+   "type": "qcm",
+   "domaine": "vibroacoustique",
+   "sous_domaine": "sea",
+   "notions": [
+    1,
+    4
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-sea",
+   "tags": [
+    "hypothèses SEA",
+    "recouvrement modal",
+    "basse fréquence"
+   ],
+   "choix": [
+    {
+     "texte": "Elle est fiable, car elle repose sur un bilan d'énergie exact",
+     "pourquoi": "Le bilan est exact en moyenne d'ensemble. Avec moins d'un mode par bande, un système réel s'en écarte fortement."
+    },
+    {
+     "texte": "Elle est peu fiable, car la bande contient trop peu de modes",
+     "correct": true
+    },
+    {
+     "texte": "Elle est fiable si l'amortissement est très faible",
+     "pourquoi": "Un amortissement faible rend la réponse encore plus dépendante de la position de chaque mode."
+    },
+    {
+     "texte": "Elle est peu fiable, car le couplage est trop faible",
+     "pourquoi": "Un couplage faible est justement une hypothèse de la SEA."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/vibroacoustique/vac-sea-001.md",
+   "hash": "8b890358b5",
+   "chapitre": "Analyse statistique de l'énergie",
+   "enonce": "On prédit par SEA la vibration d'un panneau dans la bande de tiers d'octave à $63\\,\\mathrm{Hz}$. La bande contient en moyenne 0,8 mode de ce panneau.",
+   "question": "Que penser de cette prédiction ?",
+   "explication": "La SEA suppose plusieurs modes par bande. Elle donne alors une moyenne d'ensemble, avec une dispersion faible.\n\nAvec moins d'un mode, la réponse dépend de la position exacte d'un mode dans la bande. L'écart entre deux panneaux « identiques » peut dépasser 10 dB.",
+   "pratique": "En basse fréquence, on passe aux éléments finis. Les méthodes hybrides (éléments finis + SEA) traitent les cas mixtes.",
+   "reference": "Lyon, DeJong, *Theory and Application of Statistical Energy Analysis*, 2e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vac-sea-002",
+   "type": "numerique",
+   "domaine": "vibroacoustique",
+   "sous_domaine": "sea",
+   "notions": [
+    2
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-sea",
+   "tags": [
+    "réciprocité",
+    "facteur de couplage",
+    "densité modale"
+   ],
+   "reponse": 0.0025,
+   "unite": "",
+   "tolerance": 0.02,
+   "xp": 10,
+   "fichier": "cards/vibroacoustique/vac-sea-002.md",
+   "hash": "06a9cfab34",
+   "chapitre": "Analyse statistique de l'énergie",
+   "enonce": "Deux sous-systèmes sont couplés. Le sous-système 1 a une densité modale $n_1 = 0{,}5\\,\\mathrm{modes/Hz}$, le 2 a $n_2 = 2\\,\\mathrm{modes/Hz}$. Le facteur de couplage de 1 vers 2 vaut $\\eta_{12} = 0{,}01$.",
+   "question": "Que vaut $\\eta_{21}$ ?",
+   "formule": "$$n_1\\,\\eta_{12} = n_2\\,\\eta_{21}$$",
+   "explication": "$\\eta_{21} = n_1\\,\\eta_{12}/n_2 = 0{,}5 \\times 0{,}01/2 = 0{,}0025$.\n\nLe sous-système qui a le plus de modes a le plus petit facteur de couplage vers l'autre. La puissance échangée, elle, ne dépend que de l'écart d'énergie modale.",
+   "pratique": "On ne calcule qu'un des deux facteurs. La réciprocité donne l'autre et assure la cohérence du modèle.",
+   "reference": "Lyon, DeJong, *Theory and Application of Statistical Energy Analysis*, 2e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vac-sea-003",
+   "type": "numerique",
+   "domaine": "vibroacoustique",
+   "sous_domaine": "sea",
+   "notions": [
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-sea",
+   "tags": [
+    "densité modale",
+    "plaque",
+    "tiers d'octave"
+   ],
+   "reponse": 29.59,
+   "unite": "",
+   "tolerance": 0.02,
+   "xp": 15,
+   "fichier": "cards/vibroacoustique/vac-sea-003.md",
+   "hash": "b43a0263ea",
+   "chapitre": "Analyse statistique de l'énergie",
+   "enonce": "Une plaque d'acier de $2\\,\\mathrm{m^2}$ et de $5\\,\\mathrm{mm}$ d'épaisseur. $E = 210\\,\\mathrm{GPa}$, $\\rho = 7850\\,\\mathrm{kg/m^3}$, $\\nu = 0{,}3$.",
+   "question": "Combien de modes de flexion compte-t-elle dans la bande de tiers d'octave centrée sur $1\\,\\mathrm{kHz}$ ?",
+   "formule": "$$n = \\frac{S\\sqrt3}{c_L\\,h}$$\n\n$$c_L = \\sqrt{\\frac{E}{\\rho(1-\\nu^2)}}$$",
+   "explication": "$c_L = 5422\\,\\mathrm{m/s}$. $n = 2 \\times 1{,}732/(5422 \\times 0{,}005) = 0{,}128\\,\\mathrm{modes/Hz}$.\n\nLargeur de la bande : $1000\\,(2^{1/6} - 2^{-1/6}) = 231{,}6\\,\\mathrm{Hz}$.\n\n$N = 0{,}128 \\times 231{,}6 = 29{,}6$ modes. La SEA est bien adaptée.",
+   "pratique": "La densité modale d'une plaque ne dépend pas de la fréquence. Mais la largeur des bandes croît : le nombre de modes par tiers d'octave croît comme $f$.",
+   "reference": "Lyon, DeJong, *Theory and Application of Statistical Energy Analysis*, 2e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vac-sea-004",
+   "type": "ordre-grandeur",
+   "domaine": "vibroacoustique",
+   "sous_domaine": "sea",
+   "notions": [
+    3
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-sea",
+   "tags": [
+    "densité modale",
+    "cavité",
+    "croissance en f²"
+   ],
+   "reponse": 3.89,
+   "unite": "\\mathrm{modes/Hz}",
+   "facteur": 2,
+   "xp": 10,
+   "fichier": "cards/vibroacoustique/vac-sea-004.md",
+   "hash": "d4ab254d4d",
+   "chapitre": "Analyse statistique de l'énergie",
+   "enonce": "Un local de $50\\,\\mathrm{m^3}$ est rempli d'air ($c = 343\\,\\mathrm{m/s}$).",
+   "question": "Quelle est sa densité modale acoustique à $500\\,\\mathrm{Hz}$ ?",
+   "formule": "$$n(f) = \\frac{4\\pi V f^2}{c^3}$$",
+   "explication": "$n = 4\\pi \\times 50 \\times 500^2/343^3 = 3{,}9\\,\\mathrm{modes/Hz}$.\n\nDans un tiers d'octave à 500 Hz (116 Hz de large), cela fait environ 450 modes.\n\nLa densité croît comme $f^2$ : à 50 Hz, elle est 100 fois plus faible.",
+   "pratique": "C'est l'origine de la fréquence de Schroeder : en dessous, on voit les modes un par un ; au-dessus, le champ est diffus.",
+   "reference": "Kuttruff, *Room Acoustics*, 6e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vac-sea-005",
+   "type": "numerique",
+   "domaine": "vibroacoustique",
+   "sous_domaine": "sea",
+   "notions": [
+    4
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-sea",
+   "tags": [
+    "bilan de puissance",
+    "deux sous-systèmes",
+    "rapport d'énergie"
+   ],
+   "reponse": -4.39,
+   "unite": "\\mathrm{dB}",
+   "tolerance": 0.02,
+   "xp": 15,
+   "fichier": "cards/vibroacoustique/vac-sea-005.md",
+   "hash": "80e066b3dc",
+   "chapitre": "Analyse statistique de l'énergie",
+   "enonce": "Deux sous-systèmes sont couplés. Seul le 1 est excité. Couplages : $\\eta_{12} = 0{,}004$ et $\\eta_{21} = 0{,}001$. Perte interne du 2 : $\\eta_2 = 0{,}01$.",
+   "question": "Quel est le rapport $E_2/E_1$, en dB ?",
+   "formule": "$$\\frac{E_2}{E_1} = \\frac{\\eta_{12}}{\\eta_2 + \\eta_{21}}$$",
+   "explication": "Bilan du sous-système 2 : il reçoit $\\omega\\eta_{12}E_1$. Il dissipe $\\omega\\eta_2E_2$ et renvoie $\\omega\\eta_{21}E_2$ vers le 1.\n\n$E_2/E_1 = 0{,}004/0{,}011 = 0{,}364$, soit $-4{,}4\\,\\mathrm{dB}$.",
+   "pratique": "Pour isoler le sous-système 2, deux leviers : réduire le couplage $\\eta_{12}$ (découplage élastique) ou augmenter sa perte $\\eta_2$ (revêtement amortissant).",
+   "reference": "Lyon, DeJong, *Theory and Application of Statistical Energy Analysis*, 2e éd."
   },
   {
    "schema_version": 0,
