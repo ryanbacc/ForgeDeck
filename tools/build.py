@@ -1,0 +1,355 @@
+"""ForgeDeck : valide les cartes et produit app/data/cards.json.
+
+Usage :
+    python tools/build.py            # valide et écrit cards.json
+    python tools/build.py --check    # valide seulement
+
+Dépendances : PyYAML (fourni avec Anaconda). Les scripts de vérification
+des cartes peuvent utiliser numpy et scipy.
+
+Code de sortie : 0 si toutes les cartes sont valides, 1 sinon.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import subprocess
+import sys
+import unicodedata
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+CARDS_DIR = ROOT / "cards"
+OUT = ROOT / "app" / "data" / "cards.json"
+
+SCHEMA_VERSION = 0
+TYPES = {"qcm", "numerique", "ordre-grandeur", "code", "cours"}
+STATUTS = {"brouillon", "relu"}
+WIDGETS = {"piston", "masse-ressort", "rayonnement", "impedance"}
+XP_PAR_NIVEAU = {1: 10, 2: 15, 3: 20}
+
+COMMUNS = {"schema_version", "id", "type", "domaine", "sous_domaine", "niveau", "statut"}
+OPTIONNELS = {"tags", "cours", "widget", "widget_verso", "widget_params"}
+PAR_TYPE = {
+    "qcm": ({"choix"}, set()),
+    "numerique": ({"reponse", "unite", "tolerance"}, set()),
+    "ordre-grandeur": ({"reponse", "unite", "facteur"}, set()),
+    "code": ({"mode", "langage"}, {"ligne_bug", "sortie"}),
+    "cours": ({"titre"}, set()),
+}
+# Sections du corps. Les noms sont comparés sans accents ni majuscules.
+SECTIONS_QUESTION = {"enonce", "question", "code", "formule", "explication",
+                     "en pratique", "reference", "verification", "tests"}
+SECTIONS_OBLIGATOIRES = {"question", "explication"}
+
+TIMEOUT_VERIF = 60  # secondes par script
+
+
+class CardError(Exception):
+    pass
+
+
+def norm(s: str) -> str:
+    s = unicodedata.normalize("NFD", s.strip().lower())
+    return "".join(c for c in s if unicodedata.category(c) != "Mn")
+
+
+# --------------------------------------------------------------------- parsing
+def parse(path: Path) -> tuple[dict, dict[str, str], list[str]]:
+    """Renvoie (en-tête YAML, sections, ordre des sections)."""
+    text = path.read_text(encoding="utf-8").replace("\r\n", "\n")
+    m = re.match(r"^---\n(.*?)\n---\n(.*)$", text, re.S)
+    if not m:
+        raise CardError("en-tête YAML absent (le fichier doit commencer par ---)")
+    try:
+        head = yaml.safe_load(m.group(1)) or {}
+    except yaml.YAMLError as e:
+        raise CardError(f"YAML invalide : {e}") from None
+    if not isinstance(head, dict):
+        raise CardError("l'en-tête YAML doit être un dictionnaire")
+
+    sections: dict[str, str] = {}
+    order: list[str] = []
+    titles: dict[str, str] = {}
+    current = None
+    buf: list[str] = []
+    in_fence = False
+    for line in m.group(2).split("\n"):
+        if line.startswith("```"):
+            in_fence = not in_fence
+        if not in_fence and line.startswith("## "):
+            if current is not None:
+                sections[current] = "\n".join(buf).strip()
+            title = line[3:].strip()
+            current = norm(title)
+            if current in sections:
+                raise CardError(f"section « {title} » en double")
+            titles[current] = title
+            order.append(current)
+            buf = []
+        elif current is not None:
+            buf.append(line)
+        elif line.strip():
+            raise CardError("texte avant la première section ## ")
+    if current is not None:
+        sections[current] = "\n".join(buf).strip()
+    head["_titres"] = titles
+    return head, sections, order
+
+
+def code_block(section: str, what: str) -> str:
+    m = re.search(r"```[a-zA-Z]*\n(.*?)\n```", section, re.S)
+    if not m:
+        raise CardError(f"section {what} : bloc de code ``` absent")
+    return m.group(1)
+
+
+# ---------------------------------------------------------------- validations
+def check_fields(h: dict) -> None:
+    missing = COMMUNS - h.keys()
+    if missing:
+        raise CardError(f"champs manquants : {', '.join(sorted(missing))}")
+    if h["schema_version"] != SCHEMA_VERSION:
+        raise CardError(f"schema_version {h['schema_version']} inconnu (attendu {SCHEMA_VERSION})")
+    if h["type"] not in TYPES:
+        raise CardError(f"type « {h['type']} » inconnu ({', '.join(sorted(TYPES))})")
+    if h["statut"] not in STATUTS:
+        raise CardError(f"statut « {h['statut']} » inconnu ({', '.join(sorted(STATUTS))})")
+    if h["niveau"] not in XP_PAR_NIVEAU:
+        raise CardError("niveau doit valoir 1, 2 ou 3")
+    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", str(h["id"])):
+        raise CardError("id : minuscules, chiffres et tirets seulement")
+
+    req, opt = PAR_TYPE[h["type"]]
+    missing = req - h.keys()
+    if missing:
+        raise CardError(f"champs manquants pour le type {h['type']} : {', '.join(sorted(missing))}")
+    unknown = h.keys() - COMMUNS - OPTIONNELS - req - opt - {"_titres"}
+    if unknown:
+        raise CardError(f"champs inconnus : {', '.join(sorted(unknown))}")
+
+    for w in ("widget", "widget_verso"):
+        if w in h and h[w] not in WIDGETS:
+            raise CardError(f"{w} « {h[w]} » inconnu ({', '.join(sorted(WIDGETS))})")
+
+    t = h["type"]
+    if t == "qcm":
+        ch = h["choix"]
+        if not isinstance(ch, list) or not 2 <= len(ch) <= 6:
+            raise CardError("choix : liste de 2 à 6 éléments")
+        for i, c in enumerate(ch):
+            if not isinstance(c, dict) or "texte" not in c:
+                raise CardError(f"choix {i + 1} : champ texte manquant")
+            extra = c.keys() - {"texte", "detail", "correct", "pourquoi"}
+            if extra:
+                raise CardError(f"choix {i + 1} : champs inconnus {sorted(extra)}")
+        if sum(bool(c.get("correct")) for c in ch) != 1:
+            raise CardError("choix : il faut exactement une bonne réponse (correct: true)")
+    elif t == "numerique":
+        if not isinstance(h["reponse"], (int, float)):
+            raise CardError("reponse doit être un nombre")
+        if not re.fullmatch(r"\d+(\.\d+)?%", str(h["tolerance"])):
+            raise CardError("tolerance : format attendu « 2% »")
+    elif t == "ordre-grandeur":
+        if not isinstance(h["reponse"], (int, float)) or h["reponse"] <= 0:
+            raise CardError("reponse doit être un nombre positif")
+        if not isinstance(h["facteur"], (int, float)) or h["facteur"] <= 1:
+            raise CardError("facteur doit être un nombre > 1")
+    elif t == "code":
+        if h["mode"] == "bug":
+            if not isinstance(h.get("ligne_bug"), int):
+                raise CardError("mode bug : ligne_bug (entier) obligatoire")
+        elif h["mode"] == "sortie":
+            if "sortie" not in h:
+                raise CardError("mode sortie : champ sortie obligatoire")
+        else:
+            raise CardError("mode doit valoir bug ou sortie")
+        if h["langage"] != "python":
+            raise CardError("seul le langage python est géré pour l'instant")
+
+
+def check_sections(h: dict, s: dict[str, str]) -> None:
+    if h["type"] == "cours":
+        if not s:
+            raise CardError("une carte de cours doit avoir au moins une section")
+        return
+    unknown = s.keys() - SECTIONS_QUESTION
+    if unknown:
+        raise CardError(f"sections inconnues : {', '.join(h['_titres'][u] for u in unknown)}")
+    missing = SECTIONS_OBLIGATOIRES - s.keys()
+    if missing:
+        raise CardError(f"sections manquantes : {', '.join(sorted(missing))}")
+    if h["type"] == "code":
+        if "code" not in s:
+            raise CardError("type code : section ## Code obligatoire")
+        if h["mode"] == "bug":
+            n = len(code_block(s["code"], "Code").split("\n"))
+            if not 1 <= h["ligne_bug"] <= n:
+                raise CardError(f"ligne_bug = {h['ligne_bug']} hors du code ({n} lignes)")
+    elif h["type"] in {"numerique", "ordre-grandeur"} and "verification" not in s:
+        raise CardError("une carte de calcul doit avoir une section ## Verification")
+
+
+TEXT_RE = re.compile(r"\\(?:text|mathrm|textrm|textit|textbf)\{([^{}]*)\}")
+
+
+def check_latex(label: str, text: str) -> None:
+    """Contrôles légers. Le rendu complet est vérifié par le navigateur."""
+    # Retire les blocs de code et le code en ligne.
+    text = re.sub(r"```.*?```", "", text, flags=re.S)
+    text = re.sub(r"`[^`]*`", "", text)
+    if len(re.findall(r"(?<!\\)\$", text)) % 2:
+        raise CardError(f"{label} : nombre impair de $ (formule non fermée)")
+    for content in TEXT_RE.findall(text):
+        for ch in content:
+            if ord(ch) > 127 and not unicodedata.category(ch).startswith("L"):
+                raise CardError(
+                    f"{label} : caractère « {ch} » interdit dans \\text{{{content}}}. "
+                    r"Utilise \cdot, \times, \mu ou ^\circ hors du texte."
+                )
+    maths = re.findall(r"\$\$(.+?)\$\$", text, re.S)
+    rest = re.sub(r"\$\$.+?\$\$", "", text, flags=re.S)
+    maths += re.findall(r"(?<!\\)\$(.+?)(?<!\\)\$", rest, re.S)
+    for f in maths:
+        f_sans_texte = TEXT_RE.sub("", f)
+        bad = [ch for ch in f_sans_texte if ch in "·×µ°±≈≤≥→"]
+        if bad:
+            raise CardError(f"{label} : caractère « {bad[0]} » dans une formule. "
+                            r"Utilise \cdot, \times, \mu, ^\circ, \pm, \approx, \le, \ge, \to.")
+
+
+# ------------------------------------------------------------- vérifications
+RUNNER = r"""
+import json, sys
+ns = {}
+exec(compile(sys.stdin.read(), "<verification>", "exec"), ns)
+out = {k: ns[k] for k in ("reponse", "correct") if k in ns}
+for k, v in out.items():
+    try:
+        out[k] = float(v) if k == "reponse" else int(v)
+    except Exception:
+        out[k] = repr(v)
+print("__FORGEDECK__" + json.dumps(out))
+"""
+
+
+def run_python(code: str) -> subprocess.CompletedProcess:
+    return subprocess.run(
+        [sys.executable, "-I", "-c", RUNNER], input=code, text=True,
+        capture_output=True, timeout=TIMEOUT_VERIF,
+    )
+
+
+def run_verification(h: dict, s: dict[str, str]) -> None:
+    t = h["type"]
+    if t == "code" and h["mode"] == "sortie":
+        code = code_block(s["code"], "Code")
+        r = subprocess.run([sys.executable, "-I", "-c", code], text=True,
+                           capture_output=True, timeout=TIMEOUT_VERIF)
+        if r.returncode:
+            raise CardError(f"le code de la carte plante :\n{r.stderr.strip()}")
+        if r.stdout.strip() != str(h["sortie"]).strip():
+            raise CardError(f"sortie annoncée {h['sortie']!r}, sortie réelle {r.stdout.strip()!r}")
+
+    if "verification" not in s:
+        return
+    r = run_python(code_block(s["verification"], "Verification"))
+    if r.returncode:
+        raise CardError(f"le script de vérification échoue :\n{r.stderr.strip()}")
+    m = re.search(r"__FORGEDECK__(.*)", r.stdout)
+    res = json.loads(m.group(1)) if m else {}
+
+    if t == "numerique":
+        if "reponse" not in res:
+            raise CardError("le script de vérification doit définir la variable reponse")
+        tol = float(str(h["tolerance"]).rstrip("%")) / 100
+        calc, ann = res["reponse"], float(h["reponse"])
+        # La réponse annoncée doit être bien plus précise que la tolérance du joueur.
+        if abs(ann - calc) > 0.1 * tol * abs(calc):
+            raise CardError(f"reponse annoncée {ann:g}, calculée {calc:.6g}")
+    elif t == "ordre-grandeur":
+        if "reponse" not in res:
+            raise CardError("le script de vérification doit définir la variable reponse")
+        calc, ann = res["reponse"], float(h["reponse"])
+        if abs(ann - calc) > 0.02 * abs(calc):
+            raise CardError(f"reponse annoncée {ann:g}, calculée {calc:.6g}")
+    elif t == "qcm" and "correct" in res:
+        idx = next(i for i, c in enumerate(h["choix"]) if c.get("correct"))
+        if res["correct"] != idx:
+            raise CardError(f"le script désigne le choix {res['correct'] + 1}, la carte le choix {idx + 1}")
+
+
+# ------------------------------------------------------------------- export
+def export(h: dict, s: dict[str, str], order: list[str], path: Path) -> dict:
+    out = {k: v for k, v in h.items() if not k.startswith("_")}
+    out["xp"] = XP_PAR_NIVEAU[h["niveau"]]
+    out["fichier"] = path.relative_to(ROOT).as_posix()
+    if h["type"] == "cours":
+        out["sections"] = [{"titre": h["_titres"][k], "texte": s[k]} for k in order]
+        return out
+    for key, name in (("enonce", "enonce"), ("question", "question"), ("formule", "formule"),
+                      ("explication", "explication"), ("en pratique", "pratique"),
+                      ("reference", "reference")):
+        if key in s:
+            out[name] = s[key]
+    if "code" in s:
+        out["code"] = code_block(s["code"], "Code")
+    if h["type"] == "numerique":
+        out["tolerance"] = float(str(h["tolerance"]).rstrip("%")) / 100
+    return out
+
+
+def build(check_only: bool) -> int:
+    files = sorted(CARDS_DIR.rglob("*.md"))
+    cards, errors, ids = [], [], {}
+    for path in files:
+        rel = path.relative_to(ROOT).as_posix()
+        try:
+            h, s, order = parse(path)
+            check_fields(h)
+            if path.stem != h["id"]:
+                raise CardError(f"le nom du fichier doit être {h['id']}.md")
+            if h["id"] in ids:
+                raise CardError(f"id déjà utilisé par {ids[h['id']]}")
+            ids[h["id"]] = rel
+            check_sections(h, s)
+            for k, v in s.items():
+                check_latex(f"section {h['_titres'][k]}", v)
+            for i, c in enumerate(h.get("choix", [])):
+                for f in ("texte", "detail", "pourquoi"):
+                    if f in c:
+                        check_latex(f"choix {i + 1}", str(c[f]))
+            run_verification(h, s)
+            cards.append(export(h, s, order, path))
+            print(f"  ok   {rel}")
+        except CardError as e:
+            errors.append(rel)
+            print(f"  ERR  {rel}\n       {str(e).replace(chr(10), chr(10) + '       ')}")
+        except subprocess.TimeoutExpired:
+            errors.append(rel)
+            print(f"  ERR  {rel}\n       script trop long (> {TIMEOUT_VERIF} s)")
+
+    # Liens vers les fiches de cours.
+    cours = {c["id"] for c in cards if c["type"] == "cours"}
+    for c in cards:
+        if "cours" in c and c["cours"] not in cours:
+            print(f"  ATT  {c['fichier']} : fiche de cours « {c['cours']} » introuvable")
+
+    print(f"\n{len(cards)} carte(s) valide(s), {len(errors)} en erreur.")
+    if errors:
+        return 1
+    if not check_only:
+        OUT.parent.mkdir(parents=True, exist_ok=True)
+        OUT.write_text(json.dumps({"schema_version": SCHEMA_VERSION, "cards": cards},
+                                  ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"Écrit : {OUT.relative_to(ROOT).as_posix()}")
+    return 0
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    p.add_argument("--check", action="store_true", help="valide sans écrire cards.json")
+    sys.exit(build(p.parse_args().check))

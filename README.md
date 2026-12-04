@@ -27,10 +27,21 @@ Détails : [docs/decisions.md](docs/decisions.md) et [docs/format-carte.md](docs
 
 | Dossier | Contenu |
 |---|---|
-| `app/` | Moteur PWA (HTML, JS, CSS, service worker) |
-| `cards/` | Cartes, un sous-dossier par domaine |
-| `tools/` | Scripts Python : validation, génération de l'index |
+| `app/` | Application : `prototype.html`, `theme.css` |
+| `app/js/` | `engine.js` (moteur), `widgets.js` (figures) |
+| `app/data/` | `cards.json`, généré par `build.py` — ne pas modifier à la main |
+| `app/vendor/` | KaTeX 0.16.9 (rendu des formules, hors ligne) |
+| `cards/` | Cartes en Markdown, un sous-dossier par domaine |
+| `tools/` | `build.py` : validation des cartes et génération de `cards.json` |
 | `docs/` | Format des cartes, décisions techniques |
+
+## Ajouter une carte
+
+1. Écrire le fichier `.md` dans `cards/<domaine>/` (voir [docs/format-carte.md](docs/format-carte.md)).
+2. Lancer `python tools/build.py`. Corriger les erreurs signalées.
+3. Commit et push. GitHub Pages publie la nouvelle version.
+
+Tester en local : `python -m http.server -d app`, puis ouvrir `http://localhost:8000/prototype.html`.
 
 ## Règle de contenu
 
@@ -38,4 +49,6 @@ Le dépôt est public. Il contient uniquement du contenu scientifique général.
 
 ## État
 
-Phase 1 : définition du format de carte et du design. Le moteur n'est pas encore codé.
+Phase 1 terminée : format de carte v0, validateur, prototype jouable avec 7 cartes de test (toutes en `brouillon`).
+
+Prochaine phase : sauvegarde de la progression, répétition espacée, choix des domaines, mode hors ligne (PWA installable).

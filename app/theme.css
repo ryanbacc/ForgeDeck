@@ -30,6 +30,8 @@
   --dom-hydroacoustique: #7FB7FF;
   --dom-vibrations: #FFB86B;
   --dom-programmation: #C9A2FF;
+  --dom-vibroacoustique: #6FE0E0;
+  --dom-helices: #9BE36B;
 
   /* Typographie */
   --font-ui: "Inter", system-ui, sans-serif;

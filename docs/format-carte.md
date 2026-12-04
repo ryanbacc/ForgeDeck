@@ -1,127 +1,141 @@
-# Format de carte (brouillon v0)
+# Format de carte (v0)
 
-Statut : brouillon. Le format sera figé après la rédaction des premières cartes de test.
+Statut : testé sur 7 cartes (dossier `cards/`). Ce document décrit exactement ce que `tools/build.py` accepte. Il sert aussi de consigne pour une IA qui rédige des cartes.
 
-## Fichier
+## 1. Fichier
 
 1. Une carte = un fichier `.md` dans `cards/<domaine>/`.
-2. Nom du fichier = identifiant de la carte : `vib-impedance-001.md`.
+2. Nom du fichier = `id` de la carte : `vib-impedance-001.md`.
 3. Le fichier commence par un en-tête YAML entre deux lignes `---`.
-4. Le corps est en Markdown. Les formules sont en LaTeX : `$...$` en ligne, `$$...$$` en bloc.
+4. Le corps est découpé en sections `## Titre`. Rien avant la première section.
+5. Texte en Markdown simple : paragraphes, listes `1.` et `-`, `**gras**`, `*italique*`, `` `code` ``.
+6. Formules en LaTeX : `$...$` en ligne, `$$...$$` en bloc (seul sur son paragraphe).
 
-## Champs communs
+## 2. En-tête : champs communs
 
-| Champ | Obligatoire | Description |
+| Champ | Obligatoire | Valeurs |
 |---|---|---|
-| `schema_version` | oui | Version du format. Valeur actuelle : `0` |
-| `id` | oui | Identifiant unique et stable. Ne change jamais |
+| `schema_version` | oui | `0` |
+| `id` | oui | minuscules, chiffres, tirets. Ne change jamais (les scores y sont liés) |
 | `type` | oui | `qcm`, `numerique`, `ordre-grandeur`, `code`, `cours` |
-| `domaine` | oui | Exemple : `vibrations` |
-| `sous_domaine` | oui | Exemple : `impedance` |
-| `niveau` | oui | Entier de 1 à 5 |
+| `domaine` | oui | `hydroacoustique`, `vibrations`, `vibroacoustique`, `helices`, `programmation`… |
+| `sous_domaine` | oui | texte libre : `impedance`, `rayonnement`… |
+| `niveau` | oui | `1`, `2` ou `3` (étoiles). XP : 10, 15, 20 |
 | `statut` | oui | `brouillon` ou `relu` |
-| `tags` | non | Liste de mots-clés |
-| `cours` | non | Identifiant de la fiche de cours liée |
-| `widget` | non | Nom d'un widget prédéfini |
-| `widget_params` | non | Paramètres du widget |
+| `tags` | non | liste : `[FFT, normalisation]` |
+| `cours` | non | `id` d'une fiche de cours. Un bouton « Voir la fiche » apparaît au verso |
+| `widget` | non | figure du recto : `piston`, `masse-ressort`, `rayonnement`, `impedance` |
+| `widget_verso` | non | figure du verso (mêmes noms) |
+| `widget_params` | non | paramètres des widgets : `{m: 2.0, k: 8.0e5, c: 40, f: 150}` |
 
-## Sections du corps
-
-1. `## Question` : obligatoire (sauf type `cours`).
-2. `## Explication` : obligatoire. Réponse développée.
-3. `## Verification` : optionnelle. Script Python qui recalcule la réponse. Exécuté par `build.py`.
-
-## Champs par type
+## 3. En-tête : champs par type
 
 ### `qcm`
 
 ```yaml
 choix:
-  - texte: "..."
-    correct: true
-  - texte: "..."
-    correct: false
-    pourquoi: "Explication de l'erreur"
+  - texte: Divisée par 2
+    detail: ≈ −3 dB                 # optionnel, petite ligne sous le choix
+    pourquoi: Explication de l'erreur   # optionnel, affiché si le joueur choisit ce choix
+  - texte: Divisée par 4
+    correct: true                   # exactement un choix correct
 ```
+
+2 à 6 choix.
 
 ### `numerique`
 
 ```yaml
-reponse: 1.037e3
-unite: "N.s/m"
-tolerance: "2%"
+reponse: 1036.9
+unite: '\mathrm{N{\cdot}s/m}'      # LaTeX, entre apostrophes
+tolerance: 2%
 ```
 
 ### `ordre-grandeur`
 
 ```yaml
-reponse: 1.0e-3
-unite: "m"
-facteur: 3      # juste si la réponse est entre reponse/3 et reponse*3
+reponse: 1193
+unite: '\mathrm{Hz}'
+facteur: 2                          # juste si entre reponse/2 et reponse×2
 ```
 
 ### `code`
 
 ```yaml
-mode: bug | sortie | ecrire
+mode: bug        # ou : sortie
 langage: python
+ligne_bug: 5     # mode bug : numéro de la ligne fausse dans ## Code
+sortie: '1000.0' # mode sortie : texte exact affiché par le programme
 ```
-
-Le code de départ est dans un bloc ```` ```python ```` de la section `## Question`. Les tests sont dans une section `## Tests`.
 
 ### `cours`
 
-Pas de question. Le corps contient la fiche de rappel.
-
-## Exemple
-
-```markdown
----
-schema_version: 0
-id: vib-impedance-001
-type: numerique
-domaine: vibrations
-sous_domaine: impedance
-niveau: 4
-statut: brouillon
-reponse: 1.037e3
-unite: "N.s/m"
-tolerance: "2%"
-widget: masse-ressort
-widget_params: {m: 2.0, k: 8.0e5, c: 40}
-cours: cours-impedance-mecanique
----
-
-## Question
-Un système masse-ressort-amortisseur a $m = 2\,\text{kg}$,
-$k = 8\cdot10^5\,\text{N/m}$, $c = 40\,\text{N·s/m}$.
-Calculer $|Z(\omega)|$ à $f = 150\,\text{Hz}$.
-
-## Explication
-$Z(\omega) = c + j\left(\omega m - \dfrac{k}{\omega}\right)$ ...
-
-## Verification
-```python
-import numpy as np
-m, k, c, f = 2.0, 8.0e5, 40, 150
-w = 2*np.pi*f
-reponse = abs(c + 1j*(w*m - k/w))
-```
+```yaml
+titre: Impédance mécanique d'un oscillateur
 ```
 
-Note : le script de vérification recalcule la réponse (1036,9 N·s/m). Une erreur dans le champ `reponse` bloque la carte.
+## 4. Corps : sections
 
-## Widgets prévus (v1)
+Pour tous les types sauf `cours` :
 
-1. `masse-ressort`
-2. `trace-fonction`
-3. `onde-1d`
+| Section | Obligatoire | Rôle |
+|---|---|---|
+| `## Enonce` | non | contexte, données (recto) |
+| `## Question` | oui | la question, courte (recto, en gras) |
+| `## Code` | type `code` | un bloc ```` ```python ```` |
+| `## Formule` | non | formule clé, en blocs `$$...$$` (verso) |
+| `## Explication` | oui | réponse développée (verso) |
+| `## En pratique` | non | une phrase d'application (verso) |
+| `## Reference` | non | ouvrage, chapitre (verso) |
+| `## Verification` | `numerique` et `ordre-grandeur` | script Python exécuté par `build.py` |
 
-À compléter : `diagramme-bode`, `directivite`.
+Accents et majuscules sont ignorés dans les titres de section : `## Énoncé` = `## Enonce`.
 
-## Règles LaTeX (rendu KaTeX)
+Pour `cours` : sections libres. Leurs titres sont affichés tels quels, donc avec accents.
 
-1. Pas de caractère spécial Unicode dans `\text{...}` : `·`, `×`, `µ`, `°` cassent le rendu. Écrire `\mathrm{N{\cdot}s/m}`, `\times`, `\mu`, `^\circ`.
-2. Unités en romain : `\,\mathrm{Hz}` ou `\,\text{Hz}` (lettres simples seulement).
+## 5. Script de vérification
+
+Bloc ```` ```python ```` dans `## Verification`. Il peut utiliser numpy et scipy.
+
+| Type | Le script doit | Contrôle |
+|---|---|---|
+| `numerique` | définir `reponse` | écart < 10 % de la tolérance |
+| `ordre-grandeur` | définir `reponse` | écart < 2 % |
+| `qcm` | définir `correct` (indice à partir de 0) — optionnel | même choix que `correct: true` |
+| tous | peut contenir des `assert` | un échec bloque la carte |
+
+Pour `code` en mode `sortie`, `build.py` exécute aussi le code de la carte et compare sa sortie au champ `sortie`.
+
+## 6. Règles LaTeX (rendu KaTeX)
+
+1. Pas de caractère Unicode spécial dans une formule ni dans `\text{}` : `·`, `×`, `µ`, `°`, `±`, `≈`. Écrire `{\cdot}`, `\times`, `\mu`, `^\circ`, `\pm`, `\approx`. `build.py` bloque ces erreurs.
+2. Unités : `\,\mathrm{N{\cdot}s/m}`, `\,\mathrm{Hz}`.
 3. Décimale française : `0{,}42`.
-4. `tools/build.py` rendra chaque formule avec KaTeX en mode strict et bloquera la carte en cas d'erreur.
+4. **Largeur d'écran** : une formule en bloc doit tenir sur un téléphone (environ 30 caractères affichés). Couper une longue formule en plusieurs blocs `$$...$$`, un par idée.
+5. Hors formule (texte normal), les caractères Unicode sont permis : « 20 µPa », « ≈ −3 dB ».
+
+## 7. Qualité
+
+1. Une carte écrite par une IA part en `statut: brouillon`.
+2. Elle passe en `relu` seulement après relecture humaine.
+3. `build.py` vérifie le format, le LaTeX, les calculs et le code. Il ne vérifie pas la physique de l'énoncé.
+
+## 8. Commandes
+
+```bash
+python tools/build.py --check   # valide seulement
+python tools/build.py           # valide et écrit app/data/cards.json
+```
+
+## 9. Exemples complets
+
+Voir `cards/` : un exemple de chaque type.
+
+| Type | Exemple |
+|---|---|
+| `qcm` | `cards/hydroacoustique/hyd-piston-001.md` |
+| `numerique` | `cards/vibrations/vib-impedance-001.md` |
+| `ordre-grandeur` | `cards/vibroacoustique/vac-coincidence-001.md` |
+| `code` (bug) | `cards/programmation/prog-db-001.md` |
+| `code` (sortie) | `cards/programmation/prog-fft-001.md` |
+| `cours` | `cards/vibrations/cours-impedance-mecanique.md` |

@@ -1,0 +1,223 @@
+{
+ "schema_version": 0,
+ "cards": [
+  {
+   "schema_version": 0,
+   "id": "hel-efforts-paliers-001",
+   "type": "qcm",
+   "domaine": "helices",
+   "sous_domaine": "efforts instationnaires",
+   "niveau": 3,
+   "statut": "brouillon",
+   "tags": [
+    "sillage",
+    "harmoniques",
+    "efforts aux paliers",
+    "fréquence de pale"
+   ],
+   "choix": [
+    {
+     "texte": "Les harmoniques d'ordre Z et ses multiples",
+     "correct": true
+    },
+    {
+     "texte": "Les harmoniques d'ordre Z ± 1",
+     "pourquoi": "Elles donnent les efforts transverses et les moments de flexion, pas la poussée."
+    },
+    {
+     "texte": "L'harmonique d'ordre 1",
+     "pourquoi": "Elle s'annule dans la somme sur les pales pour la poussée."
+    },
+    {
+     "texte": "Toutes les harmoniques",
+     "pourquoi": "La somme sur Z pales régulièrement espacées filtre la plupart des ordres."
+    }
+   ],
+   "xp": 20,
+   "fichier": "cards/helices/hel-efforts-paliers-001.md",
+   "enonce": "Une hélice à $Z$ pales tourne dans le sillage non uniforme d'une coque. On décompose la vitesse axiale du sillage en harmoniques circonférentielles d'ordre $q$.",
+   "question": "Quelles harmoniques du sillage créent la fluctuation de poussée sur l'arbre, à la fréquence de passage de pale et ses multiples ?",
+   "formule": "$$\\sum_{k=0}^{Z-1} e^{\\,j q\\,\\frac{2\\pi k}{Z}} = \\begin{cases} Z & \\text{si } q = mZ \\\\ 0 & \\text{sinon} \\end{cases}$$",
+   "explication": "Chaque pale voit la même harmonique $q$ avec un déphasage $2\\pi k q / Z$. La poussée totale est la somme sur les pales : seules les harmoniques $q = mZ$ survivent. Pour les efforts transverses, la projection sur les axes ajoute un facteur $e^{\\pm j\\theta}$ : ce sont alors les harmoniques $q = mZ \\pm 1$ qui comptent.",
+   "pratique": "Pour réduire la poussée fluctuante, on travaille l'harmonique $Z$ du sillage. Pour les efforts transverses, on regarde les harmoniques $Z \\pm 1$.",
+   "reference": "Breslin, Andersen, *Hydrodynamics of Ship Propellers*, Cambridge University Press, 1994."
+  },
+  {
+   "schema_version": 0,
+   "id": "hyd-piston-001",
+   "type": "qcm",
+   "domaine": "hydroacoustique",
+   "sous_domaine": "rayonnement",
+   "niveau": 3,
+   "statut": "brouillon",
+   "tags": [
+    "piston bafflé",
+    "impédance de rayonnement",
+    "basses fréquences"
+   ],
+   "widget": "piston",
+   "widget_verso": "rayonnement",
+   "choix": [
+    {
+     "texte": "Divisée par 2",
+     "detail": "≈ −3 dB",
+     "pourquoi": "Ce serait vrai si la résistance de rayonnement variait comme f, pas comme f²."
+    },
+    {
+     "texte": "Divisée par 4",
+     "detail": "≈ −6 dB",
+     "correct": true
+    },
+    {
+     "texte": "Inchangée",
+     "detail": "0 dB",
+     "pourquoi": "Vrai seulement pour ka ≫ 1, où la résistance tend vers ρcS."
+    },
+    {
+     "texte": "Divisée par 8",
+     "detail": "≈ −9 dB",
+     "pourquoi": "Aucun régime du piston bafflé ne donne une loi en f³."
+    }
+   ],
+   "xp": 20,
+   "fichier": "cards/hydroacoustique/hyd-piston-001.md",
+   "enonce": "Un émetteur sonar se comporte comme un piston bafflé de rayon $a = 5\\,\\mathrm{cm}$. Il émet à $2\\,\\mathrm{kHz}$ dans l'eau, donc $ka \\approx 0{,}42$. Tu descends à $1\\,\\mathrm{kHz}$, à vitesse de piston constante.",
+   "question": "Comment varie la puissance rayonnée ?",
+   "formule": "$$R_r = \\rho c S\\left[1 - \\frac{J_1(2ka)}{ka}\\right]$$\n\n$$ka \\ll 1 : \\quad R_r \\approx \\rho c S\\,\\frac{(ka)^2}{2}$$\n\n$$W = \\tfrac12 R_r |u|^2 \\propto f^2$$",
+   "explication": "À $ka \\ll 1$, le piston est petit devant $\\lambda$. Il déplace le fluide sans le comprimer : la réactance (masse ajoutée $8\\rho a^3/3$) domine. Diviser $f$ par 2 divise $R_r$ par 4. Le calcul exact donne $-5{,}9\\,\\mathrm{dB}$ (points roses).",
+   "pratique": "Un sonar basse fréquence demande une grande antenne.",
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd., chap. 7."
+  },
+  {
+   "schema_version": 0,
+   "id": "prog-db-001",
+   "type": "code",
+   "mode": "bug",
+   "langage": "python",
+   "domaine": "programmation",
+   "sous_domaine": "acoustique numérique",
+   "niveau": 1,
+   "statut": "brouillon",
+   "tags": [
+    "décibels",
+    "niveau de pression"
+   ],
+   "ligne_bug": 5,
+   "xp": 10,
+   "fichier": "cards/programmation/prog-db-001.md",
+   "enonce": "Cette fonction doit renvoyer le niveau de pression acoustique en dB (réf. 20 µPa). Pour 1 Pa efficace, elle renvoie 47 dB au lieu de 94 dB.",
+   "question": "Touche la ligne qui contient le bug.",
+   "formule": "$$L_p = 20\\log_{10}\\frac{p_\\mathrm{rms}}{p_\\mathrm{ref}}$$\n\n$$\\phantom{L_p} = 10\\log_{10}\\frac{p_\\mathrm{rms}^2}{p_\\mathrm{ref}^2}$$",
+   "explication": "La pression est une grandeur de champ. Le décibel est défini sur une puissance, proportionnelle à $p^2$. Avec un rapport de pressions, il faut donc $20\\log_{10}$. Ici le résultat est divisé par 2 : $47$ au lieu de $94\\,\\mathrm{dB}$.",
+   "pratique": "Pour une puissance ou une intensité : 10 log. Pour une pression, une vitesse, une tension : 20 log.",
+   "reference": "IEC 60027-3, grandeurs logarithmiques.",
+   "code": "import numpy as np\n\ndef spl(p, p_ref=20e-6):\n    p_rms = np.sqrt(np.mean(p**2))\n    return 10 * np.log10(p_rms / p_ref)"
+  },
+  {
+   "schema_version": 0,
+   "id": "prog-fft-001",
+   "type": "code",
+   "mode": "sortie",
+   "langage": "python",
+   "domaine": "programmation",
+   "sous_domaine": "traitement du signal",
+   "niveau": 1,
+   "statut": "brouillon",
+   "tags": [
+    "FFT",
+    "normalisation",
+    "numpy"
+   ],
+   "sortie": "1000.0",
+   "xp": 10,
+   "fichier": "cards/programmation/prog-fft-001.md",
+   "enonce": "Un sinus d'amplitude 2 à 50 Hz est échantillonné sur exactement 50 périodes.",
+   "question": "Qu'affiche ce code ?",
+   "formule": "$$|X_k| = \\frac{A N}{2}$$\n\n$$A = \\frac{2|X_k|}{N}$$",
+   "explication": "`numpy` ne normalise pas la FFT directe. Un sinus d'amplitude $A$ tombant pile sur une raie donne $|X_k| = AN/2 = 2 \\times 1000 / 2 = 1000$. La raie 50 correspond à $50\\,\\mathrm{Hz}$ car $\\Delta f = f_s/N = 1\\,\\mathrm{Hz}$.",
+   "pratique": "Pour un spectre d'amplitude, multiplie par $2/N$. Avec une fenêtre, divise aussi par son gain cohérent.",
+   "reference": "Documentation NumPy, module `numpy.fft`.",
+   "code": "import numpy as np\nfs, N = 1000, 1000\nt = np.arange(N) / fs\nx = 2 * np.sin(2 * np.pi * 50 * t)\nX = np.fft.rfft(x)\nprint(round(abs(X[50]), 1))"
+  },
+  {
+   "schema_version": 0,
+   "id": "cours-impedance-mecanique",
+   "type": "cours",
+   "titre": "Impédance mécanique d'un oscillateur",
+   "domaine": "vibrations",
+   "sous_domaine": "impedance",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/vibrations/cours-impedance-mecanique.md",
+   "sections": [
+    {
+     "titre": "Définition",
+     "texte": "L'impédance mécanique relie la force à la vitesse au même point, en régime harmonique $e^{j\\omega t}$ :\n\n$$Z(\\omega) = \\frac{F}{v} = c + j\\left(\\omega m - \\frac{k}{\\omega}\\right)$$"
+    },
+    {
+     "titre": "Trois régimes",
+     "texte": "1. **Sous la résonance** ($\\omega \\ll \\omega_0$) : $Z \\approx -jk/\\omega$. Le système est piloté par la raideur.\n2. **À la résonance** ($\\omega = \\omega_0 = \\sqrt{k/m}$) : $Z = c$. Seul l'amortissement limite la vitesse.\n3. **Au-dessus** ($\\omega \\gg \\omega_0$) : $Z \\approx j\\omega m$. Le système est piloté par la masse."
+    },
+    {
+     "titre": "À retenir",
+     "texte": "1. La mobilité est l'inverse de l'impédance : $Y = v/F = 1/Z$.\n2. La puissance injectée vaut $P = \\tfrac12 |F|^2\\,\\mathrm{Re}(Y)$.\n3. Analogie électrique force-tension : $m \\leftrightarrow L$, $k \\leftrightarrow 1/C$, $c \\leftrightarrow R$."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-impedance-001",
+   "type": "numerique",
+   "domaine": "vibrations",
+   "sous_domaine": "impedance",
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-impedance-mecanique",
+   "widget": "masse-ressort",
+   "widget_verso": "impedance",
+   "widget_params": {
+    "m": 2.0,
+    "k": "8.0e5",
+    "c": 40,
+    "f": 150
+   },
+   "reponse": 1036.9,
+   "unite": "\\mathrm{N{\\cdot}s/m}",
+   "tolerance": 0.02,
+   "xp": 15,
+   "fichier": "cards/vibrations/vib-impedance-001.md",
+   "enonce": "Un système masse-ressort-amortisseur a $m = 2\\,\\mathrm{kg}$, $k = 8\\cdot10^5\\,\\mathrm{N/m}$, $c = 40\\,\\mathrm{N{\\cdot}s/m}$.",
+   "question": "Calculer le module de l'impédance mécanique $|Z|$ à $f = 150\\,\\mathrm{Hz}$.",
+   "formule": "$$Z(\\omega) = c + j\\left(\\omega m - \\frac{k}{\\omega}\\right)$$\n\n$$f_0 = \\frac{1}{2\\pi}\\sqrt{\\frac{k}{m}} \\approx 100{,}7\\,\\mathrm{Hz}$$",
+   "explication": "$\\omega = 942{,}5\\,\\mathrm{rad/s}$. Partie masse : $\\omega m = 1885$. Partie raideur : $k/\\omega = 848{,}8$. La masse domine : on est au-dessus de $f_0$. $|Z| = \\sqrt{40^2 + 1036{,}1^2} \\approx 1036{,}9\\,\\mathrm{N{\\cdot}s/m}$.",
+   "pratique": "Au-dessus de la résonance, l'amortissement ne pèse presque plus sur $|Z|$.",
+   "reference": "Thomson, Dahleh, *Theory of Vibration with Applications*, 5e éd., chap. 3."
+  },
+  {
+   "schema_version": 0,
+   "id": "vac-coincidence-001",
+   "type": "ordre-grandeur",
+   "domaine": "vibroacoustique",
+   "sous_domaine": "rayonnement des plaques",
+   "niveau": 2,
+   "statut": "brouillon",
+   "tags": [
+    "fréquence critique",
+    "ondes de flexion",
+    "coïncidence"
+   ],
+   "reponse": 1193,
+   "unite": "\\mathrm{Hz}",
+   "facteur": 2,
+   "xp": 15,
+   "fichier": "cards/vibroacoustique/vac-coincidence-001.md",
+   "enonce": "Une plaque d'acier de $10\\,\\mathrm{mm}$ rayonne dans l'air ($c_0 = 343\\,\\mathrm{m/s}$). Acier : $E = 210\\,\\mathrm{GPa}$, $\\rho = 7800\\,\\mathrm{kg/m^3}$, $\\nu = 0{,}3$.",
+   "question": "Donne l'ordre de grandeur de sa fréquence critique (coïncidence).",
+   "formule": "$$f_c = \\frac{c_0^2}{2\\pi}\\sqrt{\\frac{\\rho h}{D}} = \\frac{\\sqrt{12}\\,c_0^2}{2\\pi\\,c_L\\,h}$$\n\n$$f_c \\approx \\frac{c_0^2}{1{,}8\\,c_L h}$$\n\n$$c_L = \\sqrt{\\frac{E}{\\rho(1-\\nu^2)}}$$",
+   "explication": "La vitesse des ondes de flexion croît comme $\\sqrt{\\omega}$. À $f_c$, elle égale $c_0$ et la plaque rayonne efficacement. Ici $c_L \\approx 5440\\,\\mathrm{m/s}$, donc $f_c \\approx 343^2/(1{,}81 \\times 54{,}4)$, soit $f_c \\approx 1{,}2\\,\\mathrm{kHz}$.\n\nRetenir : $f_c\\,h \\approx 12\\,\\mathrm{Hz{\\cdot}m}$ pour l'acier ou l'aluminium dans l'air.",
+   "pratique": "Doubler l'épaisseur divise $f_c$ par 2. Une tôle épaisse rayonne bien dès les basses fréquences.",
+   "reference": "Fahy, Gardonio, *Sound and Structural Vibration*, 2e éd., chap. 1 et 3."
+  }
+ ]
+}
