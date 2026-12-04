@@ -218,20 +218,24 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 
 ### vibrations / mdof — Systèmes à plusieurs degrés de liberté  (fiche : cours-mdof)
 
-- 1. · matrices de masse et de raideur, problème aux valeurs propres généralisé — vib-mdof-001
-- 2. · orthogonalité, masses et raideurs modales, normalisation — vib-mdof-002
-- 3. · amortissement de Rayleigh, amortissement modal, hypothèse de Basile — vib-mdof-003
-- 4. · superposition modale, troncature, correction statique — vib-mdof-004
+- 1. · matrices de masse et de raideur, problème aux valeurs propres généralisé — vib-mdof-001, vib-mdof-008
+- 2. · orthogonalité, masses et raideurs modales, normalisation — vib-mdof-002, vib-mdof-005
+- 3. · amortissement de Rayleigh, amortissement modal, hypothèse de Basile — vib-mdof-003, vib-mdof-006
+- 4. · superposition modale, troncature, correction statique — vib-mdof-004, vib-mdof-007
   - `vib-mdof-001` numerique n2 [1] : [valeurs propres, 2 DDL, système en chaîne] Quelle est la première fréquence propre ?
   - `vib-mdof-002` qcm n2 [2] : [orthogonalité, modes propres, masse modale] Quelle relation est toujours vraie ?
   - `vib-mdof-003` numerique n2 [3] : [amortissement de Rayleigh, amortissement modal] Quel amortissement réduit obtient-on à $31{,}6\,\mathrm{Hz}$, en pour…
   - `vib-mdof-004` qcm n3 [4] : [troncature modale, correction statique, superposition modale] Que dire du déplacement calculé ?
+  - `vib-mdof-005` numerique n2 [2] : [masse modale, normalisation, mode propre] On normalise ce mode à masse modale unitaire. Que vaut sa composante …
+  - `vib-mdof-006` qcm n2 [3] : [amortissement proportionnel à la raideur, Rayleigh, modes élevés] Quel amortissement réduit ce modèle donne-t-il à un mode à $200\,\mat…
+  - `vib-mdof-007` qcm n2 [4] : [masse modale effective, troncature, excitation par la base] Quel critère faut-il utiliser pour choisir les modes à garder ?
+  - `vib-mdof-008` numerique n2 [1] : [quotient de Rayleigh, vecteur d'essai, borne supérieure] Quelle fréquence le quotient de Rayleigh donne-t-il ?
 
 ### vibrations / continus — Milieux continus  (fiche : cours-continus)
 
-- 1. · corde, barre, poutre d'Euler-Bernoulli et de Timoshenko — vib-cont-003
-- 2. · relations de dispersion, vitesse de phase et de groupe des ondes de flexion — vib-cont-002
-- 3. · conditions aux limites, fréquences propres de poutres et de plaques simples — vib-cont-001, vib-cont-004
+- 1. · corde, barre, poutre d'Euler-Bernoulli et de Timoshenko — vib-cont-003, vib-cont-009
+- 2. · relations de dispersion, vitesse de phase et de groupe des ondes de flexion — vib-cont-002, vib-cont-010
+- 3. · conditions aux limites, fréquences propres de poutres et de plaques simples — vib-cont-001, vib-cont-004, vib-cont-007, vib-cont-008, vib-cont-011, vib-cont-012, vib-cont-013
 - 4. · densité modale — vib-cont-005
 - 5. · ondes dans les solides : compression, cisaillement, ondes de Rayleigh et de Lamb — vib-cont-006
   - `vib-cont-001` numerique n1 [3] : [poutre bi-appuyée, Euler-Bernoulli, fréquence propre] Quelle est sa première fréquence propre de flexion ?
@@ -240,6 +244,13 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `vib-cont-004` qcm n2 [3] : [poutre console, conditions aux limites, rapport de fréquences] Que vaut le rapport $f_2/f_1$ de ses deux premières fréquences de fle…
   - `vib-cont-005` qcm n2 [4] : [densité modale, plaque, flexion] Comment varie la densité modale avec la fréquence ?
   - `vib-cont-006` qcm n2 [5] : [ondes de compression, ondes de cisaillement, ondes de Rayleigh, ondes de Lamb] Quel classement des célérités est juste ?
+  - `vib-cont-007` qcm n1 [3] : [poutre bi-appuyée, nœuds, déformée modale] Où sont les nœuds de ce mode, entre les deux appuis ?
+  - `vib-cont-008` numerique n2 [3] : [poutre console, encastrée-libre, fréquence propre] Quelle est sa première fréquence propre de flexion ?
+  - `vib-cont-009` qcm n2 [1] : [Timoshenko, Euler-Bernoulli, cisaillement, inertie de rotation] Que donne le modèle d'Euler-Bernoulli pour ce mode, par rapport au mo…
+  - `vib-cont-010` numerique n2 [2] : [longueur d'onde de flexion, plaque, rigidité de flexion] Quelle est la longueur d'onde de flexion, en mètres ?
+  - `vib-cont-011` qcm n3 [3] : [poutre libre-libre, bi-encastrée, modes de corps rigide] Comment se compare la première fréquence propre **élastique** du cas …
+  - `vib-cont-012` ordre-grandeur n1 [3] : [plaque appuyée, premier mode, fréquence propre] Quel est l'ordre de grandeur de sa première fréquence propre de flexi…
+  - `vib-cont-013` code n2 [3] : [poutre bi-appuyée, pulsation, fréquence] Touche la ligne qui contient le bug.
 
 ### vibrations / aleatoire — Vibrations aléatoires  (fiche : cours-aleatoire)
 

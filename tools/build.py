@@ -34,7 +34,7 @@ SCHEMA_VERSION = 0
 TYPES = {"qcm", "numerique", "ordre-grandeur", "code", "cours"}
 STATUTS = {"brouillon", "relu"}
 WIDGETS = {"piston", "masse-ressort", "rayonnement", "impedance", "transmissibilite",
-           "onde-plane", "tuyau-modes", "hydrophone"}
+           "onde-plane", "tuyau-modes", "hydrophone", "poutre-modes"}
 XP_PAR_NIVEAU = {1: 10, 2: 15, 3: 20}
 
 COMMUNS = {"schema_version", "id", "type", "domaine", "sous_domaine", "niveau", "statut"}

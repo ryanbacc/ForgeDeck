@@ -228,6 +228,71 @@ ${nodeMarks}
 </svg>`;
   },
 
+  // Mode de flexion d'une poutre d'Euler-Bernoulli. Paramètres : bouts ("appuye-appuye",
+  // "encastre-libre", "encastre-encastre", "libre-libre"), n (rang du mode, 1 à 4).
+  "poutre-modes": (p = {}) => {
+    const { bouts = "appuye-appuye", n = 1 } = p;
+    const X0 = 40, L = 240, Y = 88, AMP = 34, N = 16, T = "1.4s";
+    const RAC = {
+      "encastre-libre": [1.8751, 4.6941, 7.8548, 10.9955],
+      "encastre-encastre": [4.7300, 7.8532, 10.9956, 14.1372],
+      "libre-libre": [4.7300, 7.8532, 10.9956, 14.1372],
+    };
+    const k = Math.min(Math.max(n, 1), 4) - 1;
+    const ch = Math.cosh, sh = Math.sinh, co = Math.cos, si = Math.sin;
+    let phi, ratio;
+    if (bouts === "appuye-appuye") {
+      phi = u => si((k + 1) * Math.PI * u);
+      ratio = (k + 1) ** 2;
+    } else {
+      const b = RAC[bouts][k], b1 = RAC[bouts][0];
+      ratio = (b / b1) ** 2;
+      if (bouts === "libre-libre") {
+        const s = (ch(b) - co(b)) / (sh(b) - si(b));
+        phi = u => ch(b * u) + co(b * u) - s * (sh(b * u) + si(b * u));
+      } else {
+        const s = bouts === "encastre-libre" ? (ch(b) + co(b)) / (sh(b) + si(b)) : (ch(b) - co(b)) / (sh(b) - si(b));
+        phi = u => ch(b * u) - co(b * u) - s * (sh(b * u) - si(b * u));
+      }
+    }
+    const M = 200, us = [];
+    for (let i = 0; i <= M; i++) us.push(i / M);
+    const vals = us.map(phi), vmax = Math.max(...vals.map(Math.abs));
+    const curve = a => us.map((u, i) => `${(X0 + L * u).toFixed(1)},${(Y - AMP * a * vals[i] / vmax).toFixed(1)}`).join(" ");
+    const frames = [];
+    for (let i = 0; i <= N; i++) frames.push(curve(Math.cos(2 * Math.PI * i / N)));
+    // nœuds : changements de signe à l'intérieur, et appuis
+    const nodes = [];
+    for (let i = 1; i < M; i++) if (vals[i] === 0 || vals[i] * vals[i + 1] < 0) nodes.push(X0 + L * us[i]);
+    const marks = nodes.map(x => `<circle cx="${x.toFixed(1)}" cy="${Y}" r="4" fill="none" stroke="#FF5C8A" stroke-width="1.8"/>`).join("");
+    const appui = x => `<path d="M${x} ${Y + 2}l-9 15h18z" fill="#5D60A8"/><path d="M${x - 13} ${Y + 19}h26" stroke="#5D60A8" stroke-width="2"/>`;
+    const mur = (x, dir) => {
+      let h = `<rect x="${dir < 0 ? x - 6 : x}" y="${Y - 38}" width="6" height="76" fill="#5D60A8"/>`;
+      for (let j = 0; j < 7; j++) h += `<path d="M${dir < 0 ? x - 6 : x + 6} ${Y - 34 + j * 11}l${dir < 0 ? -8 : 8} 8" stroke="#5D60A8" stroke-width="1.5"/>`;
+      return h;
+    };
+    const [g, d] = bouts.split("-");
+    const bout = (t, x, dir) => t === "appuye" ? appui(x) : t === "encastre" ? mur(x, dir) : "";
+    const noms = { "appuye-appuye": "bi-appuyée", "encastre-libre": "console", "encastre-encastre": "bi-encastrée", "libre-libre": "libre – libre" };
+    const r = ratio < 10 ? ratio.toFixed(2).replace(".", ",") : ratio.toFixed(1).replace(".", ",");
+    return `
+<svg viewBox="0 0 320 170" role="img" aria-label="Poutre ${noms[bouts]}, mode de flexion ${n}. La déformée oscille entre deux enveloppes ; les cercles marquent les nœuds, points qui restent immobiles. La fréquence de ce mode vaut ${r} fois celle du mode 1.">
+<path d="M${X0} ${Y}H${X0 + L}" stroke="#3D3F8F" stroke-dasharray="3 4"/>
+<polyline fill="none" stroke="#3D3F8F" stroke-width="1.5" stroke-dasharray="4 4" points="${curve(1)}"/>
+<polyline fill="none" stroke="#3D3F8F" stroke-width="1.5" stroke-dasharray="4 4" points="${curve(-1)}"/>
+<polyline fill="none" stroke="#FFD166" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" points="${frames[0]}">
+<animate attributeName="points" values="${frames.join(";")}" dur="${T}" repeatCount="indefinite"/>
+</polyline>
+${bout(g, X0, -1)}${bout(d, X0 + L, 1)}
+${marks}
+<g font-family="Inter" font-size="11">
+<text x="${X0}" y="14" fill="#C9C7F0">${noms[bouts]} · mode ${n}</text>
+<text x="${X0 + L}" y="14" fill="#FFD166" text-anchor="end">f${n} / f1 = ${n === 1 ? "1" : r}</text>
+<text x="${X0 + L}" y="162" fill="#FF5C8A" text-anchor="end">○ nœud</text>
+</g>
+</svg>`;
+  },
+
   // Bruit d'écoulement : tourbillons convectés devant un petit et un grand hydrophone. Les jauges sont calculées ici.
   hydrophone: () => {
     const P = 160, T = "3.2s", N = 32, WALL = 92;

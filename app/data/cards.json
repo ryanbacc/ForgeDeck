@@ -11973,6 +11973,275 @@
   },
   {
    "schema_version": 0,
+   "id": "vib-cont-007",
+   "type": "qcm",
+   "domaine": "vibrations",
+   "sous_domaine": "continus",
+   "notions": [
+    3
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-continus",
+   "tags": [
+    "poutre bi-appuyée",
+    "nœuds",
+    "déformée modale"
+   ],
+   "widget_verso": "poutre-modes",
+   "widget_params": {
+    "bouts": "appuye-appuye",
+    "n": 3
+   },
+   "choix": [
+    {
+     "texte": "À L/4, L/2 et 3L/4",
+     "pourquoi": "Ce sont les nœuds intérieurs du mode 4. Le mode n a n − 1 nœuds intérieurs."
+    },
+    {
+     "texte": "À L/2 seulement",
+     "pourquoi": "C'est le nœud du mode 2 : une demi-onde de chaque côté du milieu."
+    },
+    {
+     "texte": "À L/3 et 2L/3",
+     "correct": true
+    },
+    {
+     "texte": "Il n'y a pas de nœud intérieur",
+     "pourquoi": "Seul le mode 1 n'a pas de nœud entre les appuis."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/vibrations/vib-cont-007.md",
+   "hash": "7b56ddf954",
+   "chapitre": "Milieux continus",
+   "enonce": "Une poutre d'Euler-Bernoulli de longueur $L$ repose sur deux appuis simples. On regarde son troisième mode de flexion.",
+   "question": "Où sont les nœuds de ce mode, entre les deux appuis ?",
+   "formule": "$$\\phi_n(x) = \\sin\\frac{n\\pi x}{L}$$\n\n$$f_n = n^2 f_1$$",
+   "explication": "Pour une poutre bi-appuyée, la déformée du mode $n$ est un sinus qui contient $n$ demi-ondes sur la longueur. Le mode 3 s'annule donc en $x = L/3$ et $x = 2L/3$, en plus des appuis.\n\nLa fréquence croît comme $n^2$ : $f_3 = 9 f_1$. C'est la marque de la dispersion des ondes de flexion.",
+   "pratique": "Une force placée sur un nœud n'excite pas ce mode, et un capteur placé sur un nœud ne le voit pas. En essai, on place l'excitation et le capteur loin des nœuds des modes visés.",
+   "reference": "S. S. Rao, *Mechanical Vibrations*, Pearson."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-cont-008",
+   "type": "numerique",
+   "domaine": "vibrations",
+   "sous_domaine": "continus",
+   "notions": [
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-continus",
+   "tags": [
+    "poutre console",
+    "encastrée-libre",
+    "fréquence propre"
+   ],
+   "reponse": 16.76,
+   "unite": "\\mathrm{Hz}",
+   "tolerance": 0.02,
+   "xp": 15,
+   "fichier": "cards/vibrations/vib-cont-008.md",
+   "hash": "5ba898f978",
+   "chapitre": "Milieux continus",
+   "enonce": "Une lame en acier est encastrée à un bout et libre à l'autre. Longueur $L = 0{,}5\\,\\mathrm{m}$. Section rectangulaire : largeur $20\\,\\mathrm{mm}$, épaisseur $h = 5\\,\\mathrm{mm}$. Elle fléchit dans le sens de l'épaisseur. $E = 210\\,\\mathrm{GPa}$, $\\rho = 7800\\,\\mathrm{kg/m^3}$. Modèle d'Euler-Bernoulli.",
+   "question": "Quelle est sa première fréquence propre de flexion ?",
+   "formule": "$$f_1 = \\frac{(\\beta_1 L)^2}{2\\pi L^2}\\sqrt{\\frac{EI}{\\rho A}}$$\n\n$$\\beta_1 L = 1{,}875$$\n\n$$\\frac{EI}{\\rho A} = \\frac{E h^2}{12\\rho}$$",
+   "explication": "Pour une section rectangulaire, $I/A = h^2/12$ : la largeur disparaît. On trouve $\\sqrt{EI/(\\rho A)} = 7{,}50\\,\\mathrm{m^2/s}$.\n\nAvec $(\\beta_1 L)^2 = 3{,}516$ et $L^2 = 0{,}25\\,\\mathrm{m^2}$, on obtient $f_1 \\approx 16{,}8\\,\\mathrm{Hz}$.\n\n$\\beta_1 L = 1{,}875$ est la première racine de $\\cosh\\beta L \\cos\\beta L = -1$. Le mode suivant est à $6{,}27 f_1$.",
+   "pratique": "La console est le cas le plus souple : à longueur égale, sa première fréquence est 6,3 fois plus basse que celle de la poutre bi-encastrée. Une antenne, un tuyau en porte-à-faux ou une pale suivent ce modèle en première approche.",
+   "reference": "R. D. Blevins, *Formulas for Natural Frequency and Mode Shape*, Krieger."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-cont-009",
+   "type": "qcm",
+   "domaine": "vibrations",
+   "sous_domaine": "continus",
+   "notions": [
+    1
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-continus",
+   "tags": [
+    "Timoshenko",
+    "Euler-Bernoulli",
+    "cisaillement",
+    "inertie de rotation"
+   ],
+   "choix": [
+    {
+     "texte": "Une fréquence trop basse",
+     "pourquoi": "Les deux effets oubliés ajoutent de la souplesse et de l'inertie. Les retirer rend le modèle trop raide, donc trop haut en fréquence."
+    },
+    {
+     "texte": "Une fréquence trop haute",
+     "correct": true
+    },
+    {
+     "texte": "La même fréquence, car le modèle de Timoshenko ne change que les contraintes",
+     "pourquoi": "Le cisaillement et l'inertie de rotation changent la relation de dispersion, donc les fréquences propres."
+    },
+    {
+     "texte": "Une fréquence trop haute, car il néglige l'amortissement",
+     "pourquoi": "Aucun des deux modèles ne contient d'amortissement. La différence vient de la déformation de cisaillement et de l'inertie de rotation."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/vibrations/vib-cont-009.md",
+   "hash": "0b3f6bf9ad",
+   "chapitre": "Milieux continus",
+   "enonce": "Une poutre en acier a une hauteur $h = 0{,}2\\,\\mathrm{m}$. On calcule un de ses modes de flexion élevés : la longueur d'onde de flexion vaut environ $1\\,\\mathrm{m}$, soit $5h$.",
+   "question": "Que donne le modèle d'Euler-Bernoulli pour ce mode, par rapport au modèle de Timoshenko ?",
+   "formule": "$$\\text{E-B valable si } \\lambda_B \\gtrsim 10\\,h$$",
+   "explication": "Euler-Bernoulli suppose que les sections restent droites et normales à la fibre neutre. Il néglige la déformation de cisaillement et l'inertie de rotation des sections.\n\nLe cisaillement ajoute de la souplesse. L'inertie de rotation ajoute de l'inertie. Les deux baissent la fréquence. Euler-Bernoulli surestime donc la fréquence, et l'écart croît quand $\\lambda_B/h$ diminue.\n\nIci, $\\lambda_B \\approx 5h$ : l'écart dépasse quelques pour cent. Le modèle de Timoshenko est nécessaire.",
+   "pratique": "En éléments finis, les éléments de poutre « Timoshenko » sont le choix par défaut pour les poutres épaisses et les modes élevés. Pour les plaques, le même rôle revient à la théorie de Mindlin.",
+   "reference": "S. Timoshenko, D. H. Young, W. Weaver, *Vibration Problems in Engineering*, Wiley."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-cont-010",
+   "type": "numerique",
+   "domaine": "vibrations",
+   "sous_domaine": "continus",
+   "notions": [
+    2
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-continus",
+   "tags": [
+    "longueur d'onde de flexion",
+    "plaque",
+    "rigidité de flexion"
+   ],
+   "reponse": 0.3141,
+   "unite": "\\mathrm{m}",
+   "tolerance": 0.02,
+   "xp": 15,
+   "fichier": "cards/vibrations/vib-cont-010.md",
+   "hash": "a32196649e",
+   "chapitre": "Milieux continus",
+   "enonce": "Une tôle en acier a une épaisseur $h = 10\\,\\mathrm{mm}$. $E = 210\\,\\mathrm{GPa}$, $\\rho = 7800\\,\\mathrm{kg/m^3}$, $\\nu = 0{,}3$. On la fait vibrer en flexion à $f = 1\\,\\mathrm{kHz}$. Théorie des plaques minces.",
+   "question": "Quelle est la longueur d'onde de flexion, en mètres ?",
+   "formule": "$$D = \\frac{E h^3}{12(1-\\nu^2)}$$\n\n$$k_B^4 = \\frac{\\rho h\\,\\omega^2}{D}$$\n\n$$\\lambda_B = \\frac{2\\pi}{k_B}$$",
+   "explication": "La rigidité de flexion vaut $D \\approx 19{,}2\\,\\mathrm{kN{\\cdot}m}$. La masse surfacique vaut $\\rho h = 78\\,\\mathrm{kg/m^2}$.\n\nOn trouve $k_B \\approx 20\\,\\mathrm{rad/m}$, donc $\\lambda_B \\approx 0{,}31\\,\\mathrm{m}$.\n\n$\\lambda_B$ varie comme $1/\\sqrt{f}$ et comme $\\sqrt{h}$. À la même fréquence, l'onde acoustique dans l'air mesure $0{,}34\\,\\mathrm{m}$ : on est près de la fréquence critique de cette tôle.",
+   "pratique": "$\\lambda_B$ fixe la taille des mailles (6 éléments par longueur d'onde au moins) et l'écart entre raidisseurs utile. On la compare aussi à la longueur d'onde acoustique pour situer la coïncidence.",
+   "reference": "L. Cremer, M. Heckl, B. A. T. Petersson, *Structure-Borne Sound*, Springer."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-cont-011",
+   "type": "qcm",
+   "domaine": "vibrations",
+   "sous_domaine": "continus",
+   "notions": [
+    3
+   ],
+   "niveau": 3,
+   "statut": "brouillon",
+   "cours": "cours-continus",
+   "tags": [
+    "poutre libre-libre",
+    "bi-encastrée",
+    "modes de corps rigide"
+   ],
+   "choix": [
+    {
+     "texte": "Elles sont égales",
+     "correct": true
+    },
+    {
+     "texte": "La fréquence libre-libre est nettement plus basse",
+     "pourquoi": "L'intuition « sans appui, donc plus souple » est fausse ici. Les deux cas ont la même équation aux fréquences, cosh βL cos βL = 1."
+    },
+    {
+     "texte": "La fréquence libre-libre est nulle",
+     "pourquoi": "Les deux modes à 0 Hz sont des modes de corps rigide (translation et rotation). La question porte sur le premier mode élastique."
+    },
+    {
+     "texte": "La fréquence libre-libre est nettement plus haute",
+     "pourquoi": "Aucune liaison n'ajoute de raideur dans le cas libre-libre. Les deux fréquences sont égales."
+    }
+   ],
+   "xp": 20,
+   "fichier": "cards/vibrations/vib-cont-011.md",
+   "hash": "6b5c9c740f",
+   "chapitre": "Milieux continus",
+   "enonce": "Une même poutre d'Euler-Bernoulli est étudiée dans deux cas : libre aux deux bouts, puis encastrée aux deux bouts.",
+   "question": "Comment se compare la première fréquence propre **élastique** du cas libre-libre à celle du cas bi-encastré ?",
+   "formule": "$$\\cosh\\beta L\\,\\cos\\beta L = 1$$\n\n$$\\beta_1 L = 4{,}730$$",
+   "explication": "Dans les deux cas, l'équation aux fréquences est $\\cosh\\beta L \\cos\\beta L = 1$. Les racines non nulles sont donc les mêmes : $\\beta_1 L = 4{,}730$, puis $7{,}853$.\n\nLes déformées diffèrent. La poutre libre-libre a deux nœuds en $0{,}224\\,L$ et $0{,}776\\,L$, et ses bouts bougent le plus. La poutre bi-encastrée a des bouts fixes.\n\nLe cas libre-libre a en plus deux modes de corps rigide à $0\\,\\mathrm{Hz}$.",
+   "pratique": "En essai « libre-libre », on suspend la pièce par des élastiques fixés près des nœuds $0{,}224\\,L$. On vérifie que les modes de suspension restent bien en dessous du premier mode élastique.",
+   "reference": "R. D. Blevins, *Formulas for Natural Frequency and Mode Shape*, Krieger."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-cont-012",
+   "type": "ordre-grandeur",
+   "domaine": "vibrations",
+   "sous_domaine": "continus",
+   "notions": [
+    3
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-continus",
+   "tags": [
+    "plaque appuyée",
+    "premier mode",
+    "fréquence propre"
+   ],
+   "reponse": 18.8,
+   "unite": "\\mathrm{Hz}",
+   "facteur": 2,
+   "xp": 10,
+   "fichier": "cards/vibrations/vib-cont-012.md",
+   "hash": "bea8a8164d",
+   "chapitre": "Milieux continus",
+   "enonce": "Un panneau en aluminium mesure $1\\,\\mathrm{m} \\times 0{,}8\\,\\mathrm{m}$, épaisseur $3\\,\\mathrm{mm}$. Ses quatre bords sont simplement appuyés. $E = 70\\,\\mathrm{GPa}$, $\\rho = 2700\\,\\mathrm{kg/m^3}$, $\\nu = 0{,}33$.",
+   "question": "Quel est l'ordre de grandeur de sa première fréquence propre de flexion ?",
+   "formule": "$$f_{11} = \\frac{\\pi}{2}\\sqrt{\\frac{D}{\\rho h}}\\left(\\frac{1}{a^2}+\\frac{1}{b^2}\\right)$$",
+   "explication": "$D = E h^3/(12(1-\\nu^2)) \\approx 177\\,\\mathrm{N{\\cdot}m}$. La masse surfacique vaut $8{,}1\\,\\mathrm{kg/m^2}$, donc $\\sqrt{D/\\rho h} \\approx 4{,}68\\,\\mathrm{m^2/s}$.\n\nAvec $1/a^2 + 1/b^2 = 2{,}56\\,\\mathrm{m^{-2}}$, on trouve $f_{11} \\approx 19\\,\\mathrm{Hz}$.\n\nUn panneau mince de la taille d'une porte a donc son premier mode vers $20\\,\\mathrm{Hz}$. Il a des centaines de modes sous quelques kilohertz.",
+   "pratique": "Les capots et les panneaux de carrosserie minces ont des premiers modes bas. On les raidit par des nervures ou par un emboutissage pour pousser ces modes hors des excitations du moteur.",
+   "reference": "A. W. Leissa, *Vibration of Plates*, NASA SP-160."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-cont-013",
+   "type": "code",
+   "mode": "bug",
+   "langage": "python",
+   "domaine": "vibrations",
+   "sous_domaine": "continus",
+   "notions": [
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-continus",
+   "tags": [
+    "poutre bi-appuyée",
+    "pulsation",
+    "fréquence"
+   ],
+   "ligne_bug": 11,
+   "xp": 15,
+   "fichier": "cards/vibrations/vib-cont-013.md",
+   "hash": "e66542369b",
+   "chapitre": "Milieux continus",
+   "enonce": "Ce code calcule la première fréquence propre, en hertz, d'une poutre en acier bi-appuyée de $2\\,\\mathrm{m}$. Il affiche `37.0`. Un essai au marteau mesure $5{,}9\\,\\mathrm{Hz}$.",
+   "question": "Touche la ligne qui contient le bug.",
+   "formule": "$$\\omega_n = \\beta_n^2\\sqrt{\\frac{EI}{\\rho A}}$$\n\n$$f_n = \\frac{\\omega_n}{2\\pi}$$",
+   "explication": "$\\beta_n^2\\sqrt{EI/(\\rho A)}$ est une **pulsation**, en $\\mathrm{rad/s}$. La fonction la renvoie comme une fréquence.\n\nIl faut diviser par $2\\pi$ : `return beta**2 * c / (2 * np.pi)`. On obtient $5{,}9\\,\\mathrm{Hz}$, ce que donne l'essai.\n\nUn rapport de $6{,}28$ entre calcul et mesure signale presque toujours cette confusion.",
+   "pratique": "Nommer les variables `omega` et `f` évite le piège. Un contrôle d'unités, ou un cas test connu, l'attrape tout de suite.",
+   "reference": "S. S. Rao, *Mechanical Vibrations*, Pearson.",
+   "code": "import numpy as np\n\nE, rho = 210e9, 7800\nL, b, h = 2.0, 0.05, 0.01\nI = b * h**3 / 12\nA = b * h\nc = np.sqrt(E * I / (rho * A))\n\ndef f_n(n):\n    beta = n * np.pi / L\n    return beta**2 * c\n\nprint(round(f_n(1), 1))"
+  },
+  {
+   "schema_version": 0,
    "id": "vib-exp-001",
    "type": "qcm",
    "domaine": "vibrations",
@@ -12946,6 +13215,161 @@
    "explication": "Pour $\\omega \\ll \\omega_i$, un mode écarté répond comme un ressort : $q_i \\approx \\varphi_i^T F/k_i$. Au point d'excitation, chaque terme $\\varphi_i\\varphi_i^T/k_i$ est positif. Les oublier rend la structure trop raide.\n\nL'erreur est forte au point d'excitation. Elle l'est aussi pour les contraintes locales, qui demandent beaucoup de modes.",
    "pratique": "On ajoute des modes d'accélération (correction statique) : un calcul statique par cas de charge suffit.",
    "reference": "Géradin, Rixen, *Mechanical Vibrations*, 3e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-mdof-005",
+   "type": "numerique",
+   "domaine": "vibrations",
+   "sous_domaine": "mdof",
+   "notions": [
+    2
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-mdof",
+   "tags": [
+    "masse modale",
+    "normalisation",
+    "mode propre"
+   ],
+   "reponse": 0.08165,
+   "unite": "\\mathrm{kg^{-1/2}}",
+   "tolerance": 0.01,
+   "xp": 15,
+   "fichier": "cards/vibrations/vib-mdof-005.md",
+   "hash": "07f905cc17",
+   "chapitre": "Systèmes à plusieurs degrés de liberté",
+   "enonce": "Un système à deux degrés de liberté a pour matrice de masse $\\mathbf{M} = \\mathrm{diag}(2m,\\ m)$, avec $m = 100\\,\\mathrm{kg}$. Son premier mode propre, normé à 1 sur la masse 1, vaut $\\boldsymbol{\\phi}_1 = (1,\\ 2)^T$.",
+   "question": "On normalise ce mode à masse modale unitaire. Que vaut sa composante sur la masse 2 ?",
+   "formule": "$$m_1 = \\boldsymbol{\\phi}_1^T \\mathbf{M}\\,\\boldsymbol{\\phi}_1$$\n\n$$\\hat{\\boldsymbol{\\phi}}_1 = \\frac{\\boldsymbol{\\phi}_1}{\\sqrt{m_1}}$$",
+   "explication": "La masse modale vaut $m_1 = 2m \\times 1^2 + m \\times 2^2 = 6m = 600\\,\\mathrm{kg}$.\n\nOn divise le vecteur par $\\sqrt{600} = 24{,}5\\,\\mathrm{kg^{1/2}}$. La composante sur la masse 2 vaut $2/24{,}5 \\approx 0{,}0816\\,\\mathrm{kg^{-1/2}}$.\n\nLa masse modale dépend de la normalisation choisie. Elle n'a donc pas de sens physique seule. Le rapport raideur modale sur masse modale, lui, donne toujours $\\omega_1^2$.",
+   "pratique": "Les codes éléments finis normalisent souvent les modes à masse unitaire. Les déformées sortent alors en $\\mathrm{kg^{-1/2}}$ : il ne faut pas les lire comme des déplacements.",
+   "reference": "M. Géradin, D. Rixen, *Mechanical Vibrations: Theory and Application to Structural Dynamics*, Wiley."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-mdof-006",
+   "type": "qcm",
+   "domaine": "vibrations",
+   "sous_domaine": "mdof",
+   "notions": [
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-mdof",
+   "tags": [
+    "amortissement proportionnel à la raideur",
+    "Rayleigh",
+    "modes élevés"
+   ],
+   "choix": [
+    {
+     "texte": "2 %",
+     "pourquoi": "Un ζ constant demande un amortissement modal, pas C = βK. Avec C = βK, ζ croît avec la fréquence."
+    },
+    {
+     "texte": "0,1 %",
+     "pourquoi": "C'est la loi en 1/ω de l'amortissement proportionnel à la masse (C = αM), pas à la raideur."
+    },
+    {
+     "texte": "40 %",
+     "detail": "ζ croît comme ω",
+     "correct": true
+    },
+    {
+     "texte": "8,9 %",
+     "pourquoi": "Ce serait une croissance en racine de ω. Avec C = βK, ζ = βω/2 croît comme ω."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/vibrations/vib-mdof-006.md",
+   "hash": "c558d3097e",
+   "chapitre": "Systèmes à plusieurs degrés de liberté",
+   "enonce": "Un modèle éléments finis utilise un amortissement proportionnel à la raideur seule : $\\mathbf{C} = \\beta\\mathbf{K}$. On règle $\\beta$ pour obtenir $\\zeta = 2\\,\\%$ sur le premier mode, à $10\\,\\mathrm{Hz}$.",
+   "question": "Quel amortissement réduit ce modèle donne-t-il à un mode à $200\\,\\mathrm{Hz}$ ?",
+   "formule": "$$\\zeta_i = \\frac{\\beta\\,\\omega_i}{2}$$",
+   "explication": "Avec $\\mathbf{C} = \\beta\\mathbf{K}$, chaque mode reçoit $\\zeta_i = \\beta\\omega_i/2$. L'amortissement croît donc comme la fréquence.\n\nÀ $200\\,\\mathrm{Hz}$, soit 20 fois $10\\,\\mathrm{Hz}$, on trouve $\\zeta = 20 \\times 2\\,\\% = 40\\,\\%$.\n\nLes modes élevés sont alors presque effacés de la réponse. Le calcul sous-estime leurs pics.",
+   "pratique": "Pour un calcul large bande, on préfère un amortissement modal constant, ou un amortissement de Rayleigh complet ($\\alpha\\mathbf{M} + \\beta\\mathbf{K}$) réglé sur les deux bornes de la bande utile. On vérifie toujours la courbe $\\zeta(f)$ obtenue.",
+   "reference": "R. W. Clough, J. Penzien, *Dynamics of Structures*, McGraw-Hill."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-mdof-007",
+   "type": "qcm",
+   "domaine": "vibrations",
+   "sous_domaine": "mdof",
+   "notions": [
+    4
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-mdof",
+   "tags": [
+    "masse modale effective",
+    "troncature",
+    "excitation par la base"
+   ],
+   "choix": [
+    {
+     "texte": "Garder les 10 premiers modes",
+     "pourquoi": "Un nombre fixe ne garantit rien. Un mode local très participant peut se trouver au rang 30."
+    },
+    {
+     "texte": "Garder les modes jusqu'à la masse modale effective cumulée de 90 % de la masse totale, dans la direction excitée",
+     "correct": true
+    },
+    {
+     "texte": "Garder les modes dont la masse modale dépasse 1 % de la masse totale",
+     "pourquoi": "La masse modale dépend de la normalisation des modes. Elle ne mesure pas la participation à une excitation par la base."
+    },
+    {
+     "texte": "Garder seulement les modes sous la fréquence maximale de l'excitation",
+     "pourquoi": "Les modes au-dessus de la bande contribuent par leur réponse quasi statique. Les couper fausse les efforts aux appuis."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/vibrations/vib-mdof-007.md",
+   "hash": "2e1475074e",
+   "chapitre": "Systèmes à plusieurs degrés de liberté",
+   "enonce": "On calcule par superposition modale la réponse d'un support d'équipement à un choc vertical transmis par sa base. Le modèle éléments finis compte 200 modes sous $2\\,\\mathrm{kHz}$.",
+   "question": "Quel critère faut-il utiliser pour choisir les modes à garder ?",
+   "formule": "$$\\Gamma_i = \\frac{\\boldsymbol{\\phi}_i^T \\mathbf{M}\\,\\mathbf{r}}{\\boldsymbol{\\phi}_i^T \\mathbf{M}\\,\\boldsymbol{\\phi}_i}$$\n\n$$m_{\\mathrm{eff},i} = \\Gamma_i^2\\, \\boldsymbol{\\phi}_i^T \\mathbf{M}\\,\\boldsymbol{\\phi}_i$$",
+   "explication": "Pour une excitation par la base, $\\mathbf{r}$ est le vecteur des déplacements de corps rigide dans la direction excitée. La masse modale effective $m_{\\mathrm{eff},i}$ mesure la part de masse mise en mouvement par le mode $i$.\n\nElle ne dépend pas de la normalisation. La somme sur tous les modes vaut la masse totale. Le critère usuel garde les modes jusqu'à 90 % de la masse totale dans chaque direction excitée.\n\nSi ce seuil demande trop de modes, on ajoute une correction statique pour les modes coupés.",
+   "pratique": "Les règles de calcul sismique et de tenue aux chocs demandent ce critère de 90 %. Un tableau des masses effectives cumulées est la première vérification d'un calcul modal.",
+   "reference": "R. W. Clough, J. Penzien, *Dynamics of Structures*, McGraw-Hill."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-mdof-008",
+   "type": "numerique",
+   "domaine": "vibrations",
+   "sous_domaine": "mdof",
+   "notions": [
+    1
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-mdof",
+   "tags": [
+    "quotient de Rayleigh",
+    "vecteur d'essai",
+    "borne supérieure"
+   ],
+   "reponse": 6.497,
+   "unite": "\\mathrm{Hz}",
+   "tolerance": 0.01,
+   "xp": 15,
+   "fichier": "cards/vibrations/vib-mdof-008.md",
+   "hash": "163957dde0",
+   "chapitre": "Systèmes à plusieurs degrés de liberté",
+   "enonce": "Un système à deux degrés de liberté a pour matrices :\n\n$$\\mathbf{M} = m\\begin{pmatrix}2 & 0\\\\ 0 & 1\\end{pmatrix}$$\n\n$$\\mathbf{K} = k\\begin{pmatrix}3 & -1\\\\ -1 & 1\\end{pmatrix}$$\n\navec $m = 80\\,\\mathrm{kg}$ et $k = 2 \\times 10^5\\,\\mathrm{N/m}$. On estime le premier mode avec le vecteur d'essai $\\mathbf{x} = (1,\\ 1)^T$.",
+   "question": "Quelle fréquence le quotient de Rayleigh donne-t-il ?",
+   "formule": "$$R(\\mathbf{x}) = \\frac{\\mathbf{x}^T\\mathbf{K}\\,\\mathbf{x}}{\\mathbf{x}^T\\mathbf{M}\\,\\mathbf{x}}$$\n\n$$f \\approx \\frac{\\sqrt{R}}{2\\pi}$$",
+   "explication": "$\\mathbf{x}^T\\mathbf{K}\\mathbf{x} = k(3 - 2 + 1) = 2k$ et $\\mathbf{x}^T\\mathbf{M}\\mathbf{x} = 3m$. Donc $R = 2k/(3m) = 1667\\,\\mathrm{s^{-2}}$ et $f \\approx 6{,}50\\,\\mathrm{Hz}$.\n\nLe vrai premier mode est $(1,\\ 2)^T$, avec $\\omega_1^2 = k/(2m)$, soit $f_1 = 5{,}63\\,\\mathrm{Hz}$. L'estimation dépasse de 15 %.\n\nLe quotient de Rayleigh est toujours une borne supérieure de $\\omega_1^2$. Une erreur du premier ordre sur le vecteur ne donne qu'une erreur du second ordre sur la fréquence.",
+   "pratique": "Avec la déformée statique sous poids propre comme vecteur d'essai, la méthode de Rayleigh donne souvent la première fréquence à quelques pour cent près. C'est un bon contrôle rapide d'un calcul éléments finis.",
+   "reference": "M. Géradin, D. Rixen, *Mechanical Vibrations: Theory and Application to Structural Dynamics*, Wiley."
   },
   {
    "schema_version": 0,
