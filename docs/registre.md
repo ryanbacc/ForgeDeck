@@ -232,20 +232,27 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 
 ## vibroacoustique
 
-### vibroacoustique / rayonnement-plaques — Rayonnement des structures
+### vibroacoustique / rayonnement-plaques — Rayonnement des structures  (fiche : cours-rayonnement)
 
 - 1. · nombre d'onde de flexion, fréquence critique (coïncidence) — vac-coincidence-001
-- 2. ○ facteur de rayonnement : sous et au-dessus de la fréquence critique, effets de bord et de coin
-- 3. ○ court-circuit acoustique, modes de bord et de coin
-- 4. ○ puissance rayonnée par une plaque excitée ponctuellement
+- 2. · facteur de rayonnement : sous et au-dessus de la fréquence critique, effets de bord et de coin — vac-ray-001
+- 3. · court-circuit acoustique, modes de bord et de coin — vac-ray-002
+- 4. · puissance rayonnée par une plaque excitée ponctuellement — vac-ray-003
   - `vac-coincidence-001` ordre-grandeur n2 [1] : [fréquence critique, ondes de flexion, coïncidence] Donne l'ordre de grandeur de sa fréquence critique (coïncidence).
+  - `vac-ray-001` qcm n1 [2] : [facteur de rayonnement, fréquence critique] Où $\sigma$ dépasse-t-il nettement 1 ?
+  - `vac-ray-002` qcm n2 [3] : [court-circuit acoustique, modes de coin, modes de bord] Par où la plaque rayonne-t-elle surtout ?
+  - `vac-ray-003` numerique n3 [4] : [excitation ponctuelle, plaque infinie, puissance rayonnée] Quelle puissance acoustique la zone excitée rayonne-t-elle, en microw…
 
-### vibroacoustique / transmission — Transmission sonore
+### vibroacoustique / transmission — Transmission sonore  (fiche : cours-transmission)
 
-- 1. ○ loi de masse, incidence normale et champ diffus
-- 2. ○ creux de coïncidence, rôle de l'amortissement
-- 3. ○ paroi double : fréquence masse-air-masse, ponts phoniques
-- 4. ○ indice d'affaiblissement, isolement, transmissions latérales
+- 1. · loi de masse, incidence normale et champ diffus — vac-tl-001
+- 2. · creux de coïncidence, rôle de l'amortissement — vac-tl-002
+- 3. · paroi double : fréquence masse-air-masse, ponts phoniques — vac-tl-003
+- 4. · indice d'affaiblissement, isolement, transmissions latérales — vac-tl-004
+  - `vac-tl-001` numerique n1 [1] : [loi de masse, champ diffus, indice d'affaiblissement] Quel est son indice d'affaiblissement en champ diffus, selon la loi d…
+  - `vac-tl-002` qcm n2 [2] : [coïncidence, amortissement, revêtement amortissant] Dans quelle zone l'indice d'affaiblissement s'améliore-t-il ?
+  - `vac-tl-003` numerique n2 [3] : [paroi double, masse-air-masse, plaque de plâtre] Quelle est la fréquence de résonance masse-air-masse ?
+  - `vac-tl-004` numerique n2 [4] : [indice composite, ouverture, fuite] Quel est l'indice d'affaiblissement de l'ensemble ?
 
 ### vibroacoustique / sea — Analyse statistique de l'énergie
 
@@ -256,10 +263,12 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 
 ### vibroacoustique / fluide-lourd — Couplage avec un fluide lourd
 
-- 1. ○ masse ajoutée, chargement fluide d'une plaque dans l'eau
-- 2. ○ baisse des fréquences propres en immersion
-- 3. ○ rayonnement dans l'eau : fréquence critique haute, efficacité faible en basse fréquence
+- 1. · masse ajoutée, chargement fluide d'une plaque dans l'eau — vac-fl-001
+- 2. · baisse des fréquences propres en immersion — vac-fl-001
+- 3. · rayonnement dans l'eau : fréquence critique haute, efficacité faible en basse fréquence — vac-fl-002
 - 4. ○ impédance de rayonnement d'une structure immergée
+  - `vac-fl-001` numerique n2 [1, 2] : [masse ajoutée, immersion, fréquence propre] Quelle est la fréquence du mode dans l'eau ?
+  - `vac-fl-002` ordre-grandeur n2 [3] : [fréquence critique, eau, rayonnement] Quel est l'ordre de grandeur de sa fréquence critique dans l'eau ?
 
 ### vibroacoustique / coques — Coques cylindriques
 
@@ -270,10 +279,11 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 
 ### vibroacoustique / numerique — Méthodes numériques
 
-- 1. ○ éléments finis : critère de maillage (éléments par longueur d'onde), erreur de dispersion
+- 1. · éléments finis : critère de maillage (éléments par longueur d'onde), erreur de dispersion — vac-num-001
 - 2. ○ éléments de frontière, problème de l'unicité (fréquences irrégulières)
 - 3. ○ conditions de non-réflexion, PML, éléments infinis
 - 4. ○ couplage fluide-structure en formulation déplacement-pression
+  - `vac-num-001` code n1 [1] : [maillage, éléments par longueur d'onde, éléments finis] Qu'affiche ce code ?
 
 ## hydroacoustique
 

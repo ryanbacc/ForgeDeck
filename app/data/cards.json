@@ -3376,6 +3376,66 @@
   },
   {
    "schema_version": 0,
+   "id": "cours-rayonnement",
+   "type": "cours",
+   "titre": "Rayonnement des structures",
+   "domaine": "vibroacoustique",
+   "sous_domaine": "rayonnement-plaques",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/vibroacoustique/cours-rayonnement.md",
+   "hash": "19dcd5f381",
+   "chapitre": "Rayonnement des structures",
+   "sections": [
+    {
+     "titre": "Facteur de rayonnement",
+     "texte": "$$\\sigma = \\frac{W}{\\rho c\\, S\\, \\langle \\overline{v^2} \\rangle}$$\n\n1. Au-dessus de $f_c$ : $\\sigma \\approx 1$. La plaque rayonne comme un piston.\n2. Près de $f_c$ : $\\sigma$ dépasse 1, pic de coïncidence.\n3. Sous $f_c$ : $\\sigma \\ll 1$."
+    },
+    {
+     "titre": "Court-circuit acoustique",
+     "texte": "1. Sous $f_c$, l'onde de flexion est plus courte que l'onde acoustique.\n2. Les zones voisines en opposition de phase s'annulent.\n3. Seules les zones non compensées rayonnent : les coins (modes de coin), puis les bords (modes de bord)."
+    },
+    {
+     "titre": "Excitation ponctuelle",
+     "texte": "1. Une force ponctuelle crée un rayonnement local, même sur une plaque infinie.\n2. Sous $f_c$, plaque infinie mince :\n\n$$W = \\frac{\\rho_0\\, F_\\mathrm{eff}^2}{2\\pi c_0\\, m''^2}$$\n\n3. Cette puissance ne dépend pas de la fréquence ni de la raideur de la plaque."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
+   "id": "cours-transmission",
+   "type": "cours",
+   "titre": "Transmission sonore",
+   "domaine": "vibroacoustique",
+   "sous_domaine": "transmission",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/vibroacoustique/cours-transmission.md",
+   "hash": "d3727c7444",
+   "chapitre": "Transmission sonore",
+   "sections": [
+    {
+     "titre": "Loi de masse",
+     "texte": "1. Sous la fréquence critique, une paroi simple se comporte comme une masse.\n2. Incidence normale : $R_0 \\approx 20\\log_{10}(m'' f) - 42\\,\\mathrm{dB}$.\n3. Champ diffus : $R \\approx R_0 - 5\\,\\mathrm{dB}$.\n4. +6 dB par doublement de la masse ou de la fréquence."
+    },
+    {
+     "titre": "Coïncidence",
+     "texte": "1. À $f_c$, la longueur d'onde de flexion égale la trace de l'onde acoustique.\n2. $R$ chute dans un creux. Sa profondeur dépend de l'amortissement $\\eta$.\n3. Au-dessus de $f_c$, $R$ croît d'environ 9 dB par octave, et $+10\\log_{10}\\eta$.\n4. Sous $f_c$, l'amortissement n'a presque pas d'effet sur $R$."
+    },
+    {
+     "titre": "Paroi double",
+     "texte": "$$f_0 = \\frac{1}{2\\pi}\\sqrt{\\frac{\\rho c^2}{d}\\,\\frac{m_1 + m_2}{m_1 m_2}}$$\n\n1. Sous $f_0$ : comme une paroi simple de masse $m_1 + m_2$.\n2. À $f_0$ : résonance, $R$ chute.\n3. Au-dessus : gain rapide, environ 18 dB par octave.\n4. Les ponts phoniques (liaisons rigides) court-circuitent ce gain."
+    },
+    {
+     "titre": "Indice composite",
+     "texte": "1. $\\tau_\\mathrm{moy} = \\sum S_i \\tau_i / \\sum S_i$, avec $\\tau = 10^{-R/10}$.\n2. Une petite ouverture domine vite le résultat.\n3. Isolement réel : il faut ajouter les transmissions latérales par la structure."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
    "id": "vac-coincidence-001",
    "type": "ordre-grandeur",
    "domaine": "vibroacoustique",
@@ -3403,6 +3463,359 @@
    "explication": "La vitesse des ondes de flexion croît comme $\\sqrt{\\omega}$. À $f_c$, elle égale $c_0$ et la plaque rayonne efficacement. Ici $c_L \\approx 5440\\,\\mathrm{m/s}$, donc $f_c \\approx 343^2/(1{,}81 \\times 54{,}4)$, soit $f_c \\approx 1{,}2\\,\\mathrm{kHz}$.\n\nRetenir : $f_c\\,h \\approx 12\\,\\mathrm{Hz{\\cdot}m}$ pour l'acier ou l'aluminium dans l'air.",
    "pratique": "Doubler l'épaisseur divise $f_c$ par 2. Une tôle épaisse rayonne bien dès les basses fréquences.",
    "reference": "Fahy, Gardonio, *Sound and Structural Vibration*, 2e éd., chap. 1 et 3."
+  },
+  {
+   "schema_version": 0,
+   "id": "vac-fl-001",
+   "type": "numerique",
+   "domaine": "vibroacoustique",
+   "sous_domaine": "fluide-lourd",
+   "notions": [
+    1,
+    2
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "tags": [
+    "masse ajoutée",
+    "immersion",
+    "fréquence propre"
+   ],
+   "reponse": 57.5,
+   "unite": "\\mathrm{Hz}",
+   "tolerance": 0.03,
+   "xp": 15,
+   "fichier": "cards/vibroacoustique/vac-fl-001.md",
+   "hash": "292a1ac6b0",
+   "chapitre": "Couplage avec un fluide lourd",
+   "enonce": "Un panneau d'acier de $10\\,\\mathrm{mm}$ ($m'' = 78{,}5\\,\\mathrm{kg/m^2}$) a un mode à $100\\,\\mathrm{Hz}$ dans l'air. Sa longueur d'onde de flexion vaut $1\\,\\mathrm{m}$. On le mouille d'un seul côté par de l'eau ($\\rho = 1000\\,\\mathrm{kg/m^3}$). Le mode est subsonique : $k \\gg k_0$.",
+   "question": "Quelle est la fréquence du mode dans l'eau ?",
+   "formule": "$$m_a \\approx \\frac{\\rho_w}{k}$$\n\n$$f_w = \\frac{f_\\mathrm{air}}{\\sqrt{1 + m_a/m''}}$$",
+   "explication": "$k = 2\\pi/1 = 6{,}28\\,\\mathrm{m^{-1}}$. Masse ajoutée : $m_a = 1000/6{,}28 = 159\\,\\mathrm{kg/m^2}$, deux fois la masse du panneau.\n\n$f_w = 100/\\sqrt{1 + 159/78{,}5} = 100/\\sqrt{3{,}03} = 57\\,\\mathrm{Hz}$.\n\nLa masse ajoutée vaut celle d'une couche d'eau d'épaisseur $\\lambda/(2\\pi)$.",
+   "pratique": "En immersion, les fréquences propres baissent de 30 à 50 % pour des tôles de coque. Un recalage fait dans l'air ne vaut pas pour l'eau.",
+   "reference": "Junger, Feit, *Sound, Structures, and Their Interaction*, 2e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vac-fl-002",
+   "type": "ordre-grandeur",
+   "domaine": "vibroacoustique",
+   "sous_domaine": "fluide-lourd",
+   "notions": [
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "tags": [
+    "fréquence critique",
+    "eau",
+    "rayonnement"
+   ],
+   "reponse": 22300,
+   "unite": "\\mathrm{Hz}",
+   "facteur": 2,
+   "xp": 15,
+   "fichier": "cards/vibroacoustique/vac-fl-002.md",
+   "hash": "cf3eaa600d",
+   "chapitre": "Couplage avec un fluide lourd",
+   "enonce": "Une plaque d'acier de $10\\,\\mathrm{mm}$ a une fréquence critique d'environ $1{,}2\\,\\mathrm{kHz}$ dans l'air. On la place dans l'eau ($c = 1480\\,\\mathrm{m/s}$). On néglige l'effet de la masse ajoutée sur la vitesse des ondes de flexion.",
+   "question": "Quel est l'ordre de grandeur de sa fréquence critique dans l'eau ?",
+   "formule": "$$f_c = \\frac{c^2}{2\\pi}\\sqrt{\\frac{m''}{D}}$$",
+   "explication": "$f_c$ varie comme $c^2$. Rapport : $(1480/343)^2 = 18{,}6$. Donc $f_c \\approx 1{,}2 \\times 18{,}6 \\approx 22\\,\\mathrm{kHz}$.\n\nDans la bande sonar basse fréquence, une coque est donc presque toujours sous sa fréquence critique.",
+   "pratique": "Dans l'eau, le rayonnement d'une coque vient surtout des discontinuités : raidisseurs, bords, points d'attache des machines.",
+   "reference": "Junger, Feit, *Sound, Structures, and Their Interaction*, 2e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vac-num-001",
+   "type": "code",
+   "mode": "sortie",
+   "langage": "python",
+   "domaine": "vibroacoustique",
+   "sous_domaine": "numerique",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "tags": [
+    "maillage",
+    "éléments par longueur d'onde",
+    "éléments finis"
+   ],
+   "sortie": "123",
+   "xp": 10,
+   "fichier": "cards/vibroacoustique/vac-num-001.md",
+   "hash": "b4d98be62d",
+   "chapitre": "Méthodes numériques",
+   "enonce": "On prépare un maillage éléments finis d'un domaine d'eau. On applique la règle de 6 éléments linéaires par longueur d'onde à la fréquence maximale.",
+   "question": "Qu'affiche ce code ?",
+   "formule": "$$h \\le \\frac{c}{n\\, f_\\mathrm{max}}$$",
+   "explication": "$\\lambda = 1480/2000 = 0{,}74\\,\\mathrm{m}$. $h = 0{,}74/6 = 0{,}123\\,\\mathrm{m}$. Le code affiche la taille en millimètres : 123.\n\nLa règle de 6 éléments contrôle l'erreur locale. Sur de grands domaines, l'erreur de dispersion s'accumule : il faut alors plus d'éléments.",
+   "pratique": "Pour une structure, applique la règle à la longueur d'onde de **flexion**, souvent bien plus courte que la longueur d'onde acoustique.",
+   "reference": "Ihlenburg, *Finite Element Analysis of Acoustic Scattering*.",
+   "code": "c, fmax = 1480.0, 2000.0\nn_par_lambda = 6\nlam = c / fmax\nh = lam / n_par_lambda\nprint(round(h * 1000))"
+  },
+  {
+   "schema_version": 0,
+   "id": "vac-ray-001",
+   "type": "qcm",
+   "domaine": "vibroacoustique",
+   "sous_domaine": "rayonnement-plaques",
+   "notions": [
+    2
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-rayonnement",
+   "tags": [
+    "facteur de rayonnement",
+    "fréquence critique"
+   ],
+   "choix": [
+    {
+     "texte": "Au voisinage de la fréquence critique",
+     "correct": true
+    },
+    {
+     "texte": "Très au-dessus de la fréquence critique",
+     "pourquoi": "Là, σ tend vers 1 sans le dépasser durablement."
+    },
+    {
+     "texte": "Très en dessous de la fréquence critique",
+     "pourquoi": "Le court-circuit acoustique rend σ très inférieur à 1."
+    },
+    {
+     "texte": "Jamais",
+     "pourquoi": "σ n'est pas borné à 1 : il présente un pic à la coïncidence."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/vibroacoustique/vac-ray-001.md",
+   "hash": "c7774b0ccd",
+   "chapitre": "Rayonnement des structures",
+   "enonce": "Une plaque finie, bafflée, est excitée en champ réverbérant de vibration. On trace son facteur de rayonnement $\\sigma$ en fonction de la fréquence.",
+   "question": "Où $\\sigma$ dépasse-t-il nettement 1 ?",
+   "formule": "$$\\sigma \\approx \\frac{1}{\\sqrt{1 - f_c/f}} \\quad (f > f_c)$$",
+   "explication": "Au-dessus de $f_c$, $\\sigma \\approx (1 - f_c/f)^{-1/2}$ : il tend vers 1 par valeurs supérieures. Près de $f_c$, cette formule diverge ; la taille finie de la plaque limite le pic.\n\nSous $f_c$, le court-circuit acoustique rend $\\sigma$ petit.",
+   "pratique": "Pour réduire le bruit rayonné, on cherche à repousser $f_c$ au-dessus de la bande gênante : plaque plus mince ou moins raide.",
+   "reference": "Fahy, Gardonio, *Sound and Structural Vibration*, 2e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vac-ray-002",
+   "type": "qcm",
+   "domaine": "vibroacoustique",
+   "sous_domaine": "rayonnement-plaques",
+   "notions": [
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-rayonnement",
+   "tags": [
+    "court-circuit acoustique",
+    "modes de coin",
+    "modes de bord"
+   ],
+   "choix": [
+    {
+     "texte": "Par ses coins, puis ses bords",
+     "correct": true
+    },
+    {
+     "texte": "Par sa zone centrale",
+     "pourquoi": "Au centre, les zones en opposition de phase se compensent."
+    },
+    {
+     "texte": "Uniformément sur toute sa surface",
+     "pourquoi": "C'est le comportement au-dessus de f_c, pas en dessous."
+    },
+    {
+     "texte": "Elle ne rayonne pas du tout",
+     "pourquoi": "La compensation est incomplète aux frontières : il reste un rayonnement."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/vibroacoustique/vac-ray-002.md",
+   "hash": "e4f3a99017",
+   "chapitre": "Rayonnement des structures",
+   "enonce": "Une plaque rectangulaire bafflée vibre sur un mode résonant. La fréquence est bien inférieure à la fréquence critique.",
+   "question": "Par où la plaque rayonne-t-elle surtout ?",
+   "formule": "$$k_f > k_0 \\quad (f < f_c)$$",
+   "explication": "L'onde de flexion est plus courte que l'onde acoustique. Les cellules voisines, en opposition de phase, échangent du fluide sans rayonner : c'est le court-circuit acoustique.\n\nPrès des bords, une partie des cellules n'a pas de voisine pour la compenser. Aux coins, la compensation manque dans deux directions. Les modes de coin rayonnent donc encore plus mal que les modes de bord, mais ils dominent en très basse fréquence.",
+   "pratique": "Sous $f_c$, fixer ou amortir les bords d'un panneau agit sur le rayonnement. Le centre compte peu.",
+   "reference": "Fahy, Gardonio, *Sound and Structural Vibration*, 2e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vac-ray-003",
+   "type": "numerique",
+   "domaine": "vibroacoustique",
+   "sous_domaine": "rayonnement-plaques",
+   "notions": [
+    4
+   ],
+   "niveau": 3,
+   "statut": "brouillon",
+   "cours": "cours-rayonnement",
+   "tags": [
+    "excitation ponctuelle",
+    "plaque infinie",
+    "puissance rayonnée"
+   ],
+   "reponse": 2.26,
+   "unite": "\\mathrm{\\mu W}",
+   "tolerance": 0.02,
+   "xp": 20,
+   "fichier": "cards/vibroacoustique/vac-ray-003.md",
+   "hash": "24145157fe",
+   "chapitre": "Rayonnement des structures",
+   "enonce": "Une force ponctuelle harmonique de $1\\,\\mathrm{N}$ efficace agit sur une grande tôle d'acier de $2\\,\\mathrm{mm}$ ($m'' = 15{,}7\\,\\mathrm{kg/m^2}$). La fréquence est sous la fréquence critique. La plaque rayonne d'un seul côté dans l'air : $\\rho_0 = 1{,}2\\,\\mathrm{kg/m^3}$, $c_0 = 343\\,\\mathrm{m/s}$.",
+   "question": "Quelle puissance acoustique la zone excitée rayonne-t-elle, en microwatts ?",
+   "formule": "$$W = \\frac{\\rho_0\\, F_\\mathrm{eff}^2}{2\\pi c_0\\, m''^2}$$",
+   "explication": "$W = 1{,}2/(2\\pi \\times 343 \\times 15{,}7^2) = 2{,}26\\cdot10^{-6}\\,\\mathrm{W}$, soit $L_W \\approx 63{,}5\\,\\mathrm{dB}$.\n\nCe rayonnement vient du champ proche autour du point d'excitation. Il ne dépend ni de la fréquence ni de la raideur : seulement de la masse surfacique.",
+   "pratique": "Doubler $m''$ autour du point d'attache d'une machine baisse ce rayonnement de 6 dB. D'où l'intérêt des masses locales sous les supports.",
+   "reference": "Cremer, Heckl, Petersson, *Structure-Borne Sound*, 3e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vac-tl-001",
+   "type": "numerique",
+   "domaine": "vibroacoustique",
+   "sous_domaine": "transmission",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-transmission",
+   "tags": [
+    "loi de masse",
+    "champ diffus",
+    "indice d'affaiblissement"
+   ],
+   "reponse": 36.9,
+   "unite": "\\mathrm{dB}",
+   "tolerance": 0.02,
+   "xp": 10,
+   "fichier": "cards/vibroacoustique/vac-tl-001.md",
+   "hash": "ebf7f73ad9",
+   "chapitre": "Transmission sonore",
+   "enonce": "Une tôle d'acier de $2\\,\\mathrm{mm}$ ($\\rho = 7850\\,\\mathrm{kg/m^3}$) sépare deux locaux. On étudie la transmission à $1\\,\\mathrm{kHz}$, sous sa fréquence critique.",
+   "question": "Quel est son indice d'affaiblissement en champ diffus, selon la loi de masse ?",
+   "formule": "$$R \\approx 20\\log_{10}(m'' f) - 47$$",
+   "explication": "$m'' = 7850 \\times 0{,}002 = 15{,}7\\,\\mathrm{kg/m^2}$. $R = 20\\log_{10}(15\\,700) - 47 = 83{,}9 - 47 = 36{,}9\\,\\mathrm{dB}$.\n\nEn incidence normale, on aurait environ 5 dB de plus : $41{,}9\\,\\mathrm{dB}$.\n\nHypothèse vérifiée : la fréquence critique de cette tôle est vers 6 kHz.",
+   "pratique": "La loi de masse est un plafond optimiste pour une paroi simple. Les fuites et les transmissions latérales réduisent l'isolement réel.",
+   "reference": "Fahy, Gardonio, *Sound and Structural Vibration*, 2e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vac-tl-002",
+   "type": "qcm",
+   "domaine": "vibroacoustique",
+   "sous_domaine": "transmission",
+   "notions": [
+    2
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-transmission",
+   "tags": [
+    "coïncidence",
+    "amortissement",
+    "revêtement amortissant"
+   ],
+   "choix": [
+    {
+     "texte": "Autour et au-dessus de la fréquence critique",
+     "correct": true
+    },
+    {
+     "texte": "Sous la fréquence critique",
+     "pourquoi": "Là, la plaque suit la loi de masse. L'amortissement n'y change presque rien."
+    },
+    {
+     "texte": "De façon égale à toutes les fréquences",
+     "pourquoi": "L'effet de l'amortissement dépend du régime : nul en loi de masse, fort à la coïncidence."
+    },
+    {
+     "texte": "Nulle part, car la masse ne change pas",
+     "pourquoi": "Au-dessus de f_c, la transmission est résonante. L'amortissement la limite."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/vibroacoustique/vac-tl-002.md",
+   "hash": "251d883976",
+   "chapitre": "Transmission sonore",
+   "enonce": "On colle un revêtement viscoélastique très léger sur une paroi simple. Il multiplie le facteur de perte par 10. La masse surfacique ne change presque pas.",
+   "question": "Dans quelle zone l'indice d'affaiblissement s'améliore-t-il ?",
+   "formule": "Pour $f > f_c$ :\n\n$$R \\approx R_0 + 10\\log_{10}\\frac{2\\eta f}{\\pi f_c}$$",
+   "explication": "Sous $f_c$, la transmission vient de la réponse forcée de masse : $\\eta$ n'y joue pas. À et au-dessus de $f_c$, la plaque rayonne par ses ondes libres coïncidentes. Leur amplitude dépend de $\\eta$.\n\nMultiplier $\\eta$ par 10 gagne environ 10 dB au-dessus de $f_c$ et comble en partie le creux.",
+   "pratique": "Un traitement amortissant n'aide l'isolement que si $f_c$ tombe dans la bande gênante. Sinon, il faut ajouter de la masse ou une paroi double.",
+   "reference": "Fahy, Gardonio, *Sound and Structural Vibration*, 2e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vac-tl-003",
+   "type": "numerique",
+   "domaine": "vibroacoustique",
+   "sous_domaine": "transmission",
+   "notions": [
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-transmission",
+   "tags": [
+    "paroi double",
+    "masse-air-masse",
+    "plaque de plâtre"
+   ],
+   "reponse": 101,
+   "unite": "\\mathrm{Hz}",
+   "tolerance": 0.02,
+   "xp": 15,
+   "fichier": "cards/vibroacoustique/vac-tl-003.md",
+   "hash": "a0c9d7a6e1",
+   "chapitre": "Transmission sonore",
+   "enonce": "Une cloison double est faite de deux plaques de $10\\,\\mathrm{kg/m^2}$ chacune. Elles sont séparées par une lame d'air de $70\\,\\mathrm{mm}$. Air : $\\rho = 1{,}2\\,\\mathrm{kg/m^3}$, $c = 343\\,\\mathrm{m/s}$.",
+   "question": "Quelle est la fréquence de résonance masse-air-masse ?",
+   "formule": "$$f_0 = \\frac{1}{2\\pi}\\sqrt{\\frac{\\rho c^2}{d}\\,\\frac{m_1 + m_2}{m_1 m_2}}$$",
+   "explication": "$\\rho c^2/d = 1{,}2 \\times 343^2/0{,}07 = 2{,}02\\cdot10^6\\,\\mathrm{Pa/m}$. $(m_1 + m_2)/(m_1 m_2) = 0{,}2\\,\\mathrm{m^2/kg}$.\n\n$f_0 = \\sqrt{4{,}03\\cdot10^5}/(2\\pi) = 101\\,\\mathrm{Hz}$.\n\nLa lame d'air agit comme un ressort entre deux masses.",
+   "pratique": "On place $f_0$ sous la bande utile : lame plus épaisse ou plaques plus lourdes. Un absorbant dans la lame amortit la résonance.",
+   "reference": "Fahy, Gardonio, *Sound and Structural Vibration*, 2e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vac-tl-004",
+   "type": "numerique",
+   "domaine": "vibroacoustique",
+   "sous_domaine": "transmission",
+   "notions": [
+    4
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-transmission",
+   "tags": [
+    "indice composite",
+    "ouverture",
+    "fuite"
+   ],
+   "reponse": 20.0,
+   "unite": "\\mathrm{dB}",
+   "tolerance": 0.02,
+   "xp": 15,
+   "fichier": "cards/vibroacoustique/vac-tl-004.md",
+   "hash": "b39e1fa9a6",
+   "chapitre": "Transmission sonore",
+   "enonce": "Une paroi a un indice $R = 50\\,\\mathrm{dB}$. Une ouverture occupe $1\\,\\%$ de sa surface. On suppose que l'ouverture transmet toute l'énergie incidente ($\\tau = 1$).",
+   "question": "Quel est l'indice d'affaiblissement de l'ensemble ?",
+   "formule": "$$\\tau_\\mathrm{moy} = \\sum_i \\frac{S_i}{S}\\,\\tau_i$$\n\n$$R = -10\\log_{10}\\tau_\\mathrm{moy}$$",
+   "explication": "Paroi : $\\tau = 10^{-5}$ sur 99 % de la surface. Ouverture : $\\tau = 1$ sur 1 %.\n\n$\\tau_\\mathrm{moy} = 0{,}99\\cdot10^{-5} + 0{,}01 \\approx 0{,}01$. Donc $R \\approx 20\\,\\mathrm{dB}$.\n\nL'ouverture seule fixe le résultat : la paroi perd 30 dB.",
+   "pratique": "Un isolement élevé exige une étanchéité parfaite : joints de porte, passages de câbles, trappes.",
+   "reference": "Fahy, Gardonio, *Sound and Structural Vibration*, 2e éd."
   }
  ]
 }
