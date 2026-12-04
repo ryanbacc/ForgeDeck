@@ -51,3 +51,16 @@ poids: 18
 - excitation au marteau et au pot, fenêtres, résolution
 - analyse modale expérimentale : identification, MAC
 - capteurs : accéléromètres, chaîne de mesure, effets de masse ajoutée
+
+## rotors — Dynamique des machines tournantes
+
+- balourd, force tournante, équilibrage statique et dynamique
+- vitesse critique, rotor de Jeffcott
+- effets gyroscopiques, diagramme de Campbell
+- raies caractéristiques : 1×, 2×, engrènement, roulements
+
+## chocs — Chocs et transitoires
+
+- réponse d'un oscillateur à une impulsion, réponse indicielle
+- spectre de réponse au choc (SRS)
+- durée d'impulsion et contenu fréquentiel

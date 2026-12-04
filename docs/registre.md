@@ -98,6 +98,32 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `aco-sal-002` qcm n2 [2] : [Sabine, similitude, temps de réverbération] Comment varie le temps de réverbération ?
   - `aco-sal-003` numerique n1 [3] : [distance critique, champ diffus, champ direct] À quelle distance le champ direct et le champ diffus ont-ils la même …
 
+### acoustique / sources — Sources sonores et directivité
+
+- 1. ○ monopôle, dipôle : rayonnement et puissance en basse fréquence
+- 2. ○ directivité, facteur et indice de directivité
+- 3. ○ puissance acoustique d'une source, rendement acoustique
+
+### acoustique / materiaux — Matériaux et traitements acoustiques
+
+- 1. ○ matériaux poreux : résistivité au passage de l'air, épaisseur et règle du quart d'onde
+- 2. ○ absorbants résonants : membranes, panneaux perforés
+- 3. ○ mesure de l'absorption : tube d'impédance, salle réverbérante
+
+### acoustique / perception — Perception et pondérations
+
+- 1. ○ champ auditif : seuil d'audition, seuil de douleur, sensibilité selon la fréquence
+- 2. ○ sonie, phones, sones ; une hausse de 10 dB double environ la sonie perçue
+- 3. ○ masquage fréquentiel et temporel
+- 4. ○ exposition au bruit au travail : niveau d'exposition quotidien, valeurs d'action
+
+### acoustique / mesure — Mesures acoustiques
+
+- 1. ○ microphones : types, sensibilité, champ libre, pression, diffus
+- 2. ○ sonomètre : classes, pondérations temporelles et fréquentielles, étalonnage
+- 3. ○ intensimétrie : sonde p-p, erreur de phase, indice pression-intensité
+- 4. ○ détermination de la puissance acoustique : pression (ISO 3744) et intensité (ISO 9614)
+
 ## vibrations
 
 ### vibrations / sdof — Oscillateur à un degré de liberté  (fiche : cours-sdof)
@@ -189,6 +215,19 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `vib-exp-004` qcm n2 [2] : [fenêtre exponentielle, amortissement apparent, marteau] Que dire de l'amortissement identifié ?
   - `vib-exp-005` numerique n2 [3] : [MAC, corrélation calcul-essai, déformée] Quelle est la valeur du MAC entre ces deux vecteurs ?
   - `vib-exp-006` numerique n1 [4] : [accéléromètre, masse ajoutée, effet de charge] Quelle fréquence mesure-t-on ?
+
+### vibrations / rotors — Dynamique des machines tournantes
+
+- 1. ○ balourd, force tournante, équilibrage statique et dynamique
+- 2. ○ vitesse critique, rotor de Jeffcott
+- 3. ○ effets gyroscopiques, diagramme de Campbell
+- 4. ○ raies caractéristiques : 1×, 2×, engrènement, roulements
+
+### vibrations / chocs — Chocs et transitoires
+
+- 1. ○ réponse d'un oscillateur à une impulsion, réponse indicielle
+- 2. ○ spectre de réponse au choc (SRS)
+- 3. ○ durée d'impulsion et contenu fréquentiel
 
 ## maths
 
@@ -350,6 +389,31 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `mec-ef-005` qcm n2 [5] : [verrouillage en cisaillement, éléments linéaires, flexion] Que donne le modèle pour la flèche ?
   - `mec-ef-006` qcm n1 [6, 5] : [convergence, raffinement local, singularité] Que conclure ?
 
+### mecanique / stabilite — Flambement et stabilité
+
+- 1. ○ flambement d'Euler : charge critique, longueur de flambement selon les appuis
+- 2. ○ élancement, domaine de validité d'Euler, flambement plastique
+- 3. ○ voilement des plaques et coques minces (principe)
+
+### mecanique / torsion-cisaillement — Torsion et cisaillement
+
+- 1. ○ torsion d'un arbre circulaire : contrainte, angle, moment quadratique polaire
+- 2. ○ sections ouvertes et fermées : rigidité en torsion très différente
+- 3. ○ cisaillement en flexion, effort tranchant, contrainte moyenne et maximale
+
+### mecanique / energie — Méthodes énergétiques et hyperstatisme
+
+- 1. ○ énergie de déformation, théorème de Castigliano
+- 2. ○ systèmes hyperstatiques : degré d'hyperstatisme, équations de compatibilité
+- 3. ○ méthode de Rayleigh : estimation d'une fréquence propre par l'énergie
+
+### mecanique / materiaux — Matériaux et thermique
+
+- 1. ○ essai de traction : limite élastique, résistance, allongement, ductile et fragile
+- 2. ○ ordres de grandeur : E, ρ, limite élastique de l'acier, de l'aluminium, du titane, des composites
+- 3. ○ dilatation thermique, contraintes d'origine thermique
+- 4. ○ assemblages : boulons, précharge, soudures (principes)
+
 ## programmation
 
 ### programmation / numpy — NumPy  (fiche : cours-numpy)
@@ -423,6 +487,13 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `prog-ia-003` qcm n1 [3] : [rédiger une demande, contexte, format] Quelle demande a le plus de chances de donner un résultat utilisable ?
   - `prog-ia-004` code n1 [4] : [code généré, test sur cas connu, spectre d'amplitude] Quelle ligne contient l'erreur ?
   - `prog-ia-005` qcm n2 [5] : [fuite de données, normalisation, jeu de test] Quel est le défaut de la méthode ?
+
+### programmation / outils — Outils du développeur
+
+- 1. ○ versionnage avec git : commit, branche, fusion, historique
+- 2. ○ tests automatiques : pytest, cas de référence, tolérances sur les flottants
+- 3. ○ environnements virtuels et dépendances
+- 4. ○ profilage : trouver la partie lente avant d'optimiser
 
 ## hydroacoustique
 

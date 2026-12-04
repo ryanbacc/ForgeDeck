@@ -11,7 +11,11 @@
     "ondes-spheriques": "Ondes sphériques et divergence",
     "reflexion": "Réflexion et transmission",
     "modes": "Tuyaux, cavités et résonateurs",
-    "salles": "Acoustique des salles"
+    "salles": "Acoustique des salles",
+    "sources": "Sources sonores et directivité",
+    "materiaux": "Matériaux et traitements acoustiques",
+    "perception": "Perception et pondérations",
+    "mesure": "Mesures acoustiques"
    },
    "notions": {
     "ondes": [
@@ -61,6 +65,28 @@
      "absorption, coefficient d'absorption, aire d'absorption équivalente",
      "formule de Sabine, temps de réverbération",
      "champ direct et champ diffus, distance critique"
+    ],
+    "sources": [
+     "monopôle, dipôle : rayonnement et puissance en basse fréquence",
+     "directivité, facteur et indice de directivité",
+     "puissance acoustique d'une source, rendement acoustique"
+    ],
+    "materiaux": [
+     "matériaux poreux : résistivité au passage de l'air, épaisseur et règle du quart d'onde",
+     "absorbants résonants : membranes, panneaux perforés",
+     "mesure de l'absorption : tube d'impédance, salle réverbérante"
+    ],
+    "perception": [
+     "champ auditif : seuil d'audition, seuil de douleur, sensibilité selon la fréquence",
+     "sonie, phones, sones ; une hausse de 10 dB double environ la sonie perçue",
+     "masquage fréquentiel et temporel",
+     "exposition au bruit au travail : niveau d'exposition quotidien, valeurs d'action"
+    ],
+    "mesure": [
+     "microphones : types, sensibilité, champ libre, pression, diffus",
+     "sonomètre : classes, pondérations temporelles et fréquentielles, étalonnage",
+     "intensimétrie : sonde p-p, erreur de phase, indice pression-intensité",
+     "détermination de la puissance acoustique : pression (ISO 3744) et intensité (ISO 9614)"
     ]
    }
   },
@@ -229,7 +255,11 @@
    "poids": 12.0,
    "chapitres": {
     "rdm": "Résistance des matériaux",
-    "elements-finis": "Méthode des éléments finis"
+    "elements-finis": "Méthode des éléments finis",
+    "stabilite": "Flambement et stabilité",
+    "torsion-cisaillement": "Torsion et cisaillement",
+    "energie": "Méthodes énergétiques et hyperstatisme",
+    "materiaux": "Matériaux et thermique"
    },
    "notions": {
     "rdm": [
@@ -247,6 +277,27 @@
      "matrice de masse cohérente et concentrée",
      "convergence en maillage, verrouillage (cisaillement, incompressibilité)",
      "qualité de maillage : distorsion, rapport d'aspect, raffinement local"
+    ],
+    "stabilite": [
+     "flambement d'Euler : charge critique, longueur de flambement selon les appuis",
+     "élancement, domaine de validité d'Euler, flambement plastique",
+     "voilement des plaques et coques minces (principe)"
+    ],
+    "torsion-cisaillement": [
+     "torsion d'un arbre circulaire : contrainte, angle, moment quadratique polaire",
+     "sections ouvertes et fermées : rigidité en torsion très différente",
+     "cisaillement en flexion, effort tranchant, contrainte moyenne et maximale"
+    ],
+    "energie": [
+     "énergie de déformation, théorème de Castigliano",
+     "systèmes hyperstatiques : degré d'hyperstatisme, équations de compatibilité",
+     "méthode de Rayleigh : estimation d'une fréquence propre par l'énergie"
+    ],
+    "materiaux": [
+     "essai de traction : limite élastique, résistance, allongement, ductile et fragile",
+     "ordres de grandeur : E, ρ, limite élastique de l'acier, de l'aluminium, du titane, des composites",
+     "dilatation thermique, contraintes d'origine thermique",
+     "assemblages : boulons, précharge, soudures (principes)"
     ]
    }
   },
@@ -258,7 +309,8 @@
     "numerique": "Calcul numérique",
     "python": "Python avancé",
     "algorithmes": "Algorithmes",
-    "ia": "Bonnes pratiques de l'IA"
+    "ia": "Bonnes pratiques de l'IA",
+    "outils": "Outils du développeur"
    },
    "notions": {
     "numpy": [
@@ -297,6 +349,12 @@
      "rédiger une demande : contexte, contraintes, format attendu, exemples",
      "relire et tester le code généré",
      "apprentissage automatique : jeux d'entraînement, de validation et de test, fuite de données, surapprentissage"
+    ],
+    "outils": [
+     "versionnage avec git : commit, branche, fusion, historique",
+     "tests automatiques : pytest, cas de référence, tolérances sur les flottants",
+     "environnements virtuels et dépendances",
+     "profilage : trouver la partie lente avant d'optimiser"
     ]
    }
   },
@@ -309,7 +367,9 @@
     "continus": "Milieux continus",
     "aleatoire": "Vibrations aléatoires",
     "isolation": "Isolation et contrôle des vibrations",
-    "experimental": "Mesure et identification"
+    "experimental": "Mesure et identification",
+    "rotors": "Dynamique des machines tournantes",
+    "chocs": "Chocs et transitoires"
    },
    "notions": {
     "sdof": [
@@ -353,6 +413,17 @@
      "excitation au marteau et au pot, fenêtres, résolution",
      "analyse modale expérimentale : identification, MAC",
      "capteurs : accéléromètres, chaîne de mesure, effets de masse ajoutée"
+    ],
+    "rotors": [
+     "balourd, force tournante, équilibrage statique et dynamique",
+     "vitesse critique, rotor de Jeffcott",
+     "effets gyroscopiques, diagramme de Campbell",
+     "raies caractéristiques : 1×, 2×, engrènement, roulements"
+    ],
+    "chocs": [
+     "réponse d'un oscillateur à une impulsion, réponse indicielle",
+     "spectre de réponse au choc (SRS)",
+     "durée d'impulsion et contenu fréquentiel"
     ]
    }
   },

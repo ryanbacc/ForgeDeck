@@ -45,3 +45,10 @@ poids: 10
 - rédiger une demande : contexte, contraintes, format attendu, exemples
 - relire et tester le code généré
 - apprentissage automatique : jeux d'entraînement, de validation et de test, fuite de données, surapprentissage
+
+## outils — Outils du développeur
+
+- versionnage avec git : commit, branche, fusion, historique
+- tests automatiques : pytest, cas de référence, tolérances sur les flottants
+- environnements virtuels et dépendances
+- profilage : trouver la partie lente avant d'optimiser
