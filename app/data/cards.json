@@ -2,7 +2,7 @@
  "schema_version": 0,
  "programme": {
   "acoustique": {
-   "poids": 25.0,
+   "poids": 22.0,
    "chapitres": {
     "ondes": "Équation des ondes et célérité",
     "grandeurs": "Grandeurs acoustiques",
@@ -65,7 +65,7 @@
    }
   },
   "helices": {
-   "poids": 5.0,
+   "poids": 4.0,
    "chapitres": {
     "geometrie": "Géométrie et performances",
     "sillage": "Sillage",
@@ -114,7 +114,7 @@
    }
   },
   "hydroacoustique": {
-   "poids": 10.0,
+   "poids": 8.0,
    "chapitres": {
     "propagation": "Propagation dans l'océan",
     "pertes": "Pertes de propagation",
@@ -170,7 +170,7 @@
    }
   },
   "maths": {
-   "poids": 15.0,
+   "poids": 13.0,
    "chapitres": {
     "complexes": "Nombres complexes et notation harmonique",
     "edo": "Équations différentielles linéaires",
@@ -225,6 +225,31 @@
     ]
    }
   },
+  "mecanique": {
+   "poids": 12.0,
+   "chapitres": {
+    "rdm": "Résistance des matériaux",
+    "elements-finis": "Méthode des éléments finis"
+   },
+   "notions": {
+    "rdm": [
+     "contrainte, déformation, loi de Hooke, module d'Young, coefficient de Poisson",
+     "traction, flexion simple : moment, contrainte de flexion σ = M y / I, module de flexion",
+     "moments quadratiques usuels, théorème de Huygens",
+     "flèches usuelles de poutres (console, bi-appuyée)",
+     "critères de résistance : von Mises, limite élastique, coefficient de sécurité",
+     "concentrations de contraintes et fatigue : courbe de Wöhler, limite d'endurance"
+    ],
+    "elements-finis": [
+     "formulation faible, principe des travaux virtuels",
+     "fonctions de forme, éléments linéaires et quadratiques, intégration de Gauss",
+     "assemblage, conditions aux limites, mouvements de corps rigide",
+     "matrice de masse cohérente et concentrée",
+     "convergence en maillage, verrouillage (cisaillement, incompressibilité)",
+     "qualité de maillage : distorsion, rapport d'aspect, raffinement local"
+    ]
+   }
+  },
   "programmation": {
    "poids": 10.0,
    "chapitres": {
@@ -232,7 +257,8 @@
     "traitement-signal": "Traitement du signal",
     "numerique": "Calcul numérique",
     "python": "Python avancé",
-    "algorithmes": "Algorithmes"
+    "algorithmes": "Algorithmes",
+    "ia": "Bonnes pratiques de l'IA"
    },
    "notions": {
     "numpy": [
@@ -264,11 +290,18 @@
      "structures de données : listes, dictionnaires, ensembles, tas",
      "tri, recherche, récursivité",
      "programmation dynamique"
+    ],
+    "ia": [
+     "confidentialité : données sensibles, outils externes, règles de l'organisation",
+     "hallucinations : vérifier les faits, les références et les calculs",
+     "rédiger une demande : contexte, contraintes, format attendu, exemples",
+     "relire et tester le code généré",
+     "apprentissage automatique : jeux d'entraînement, de validation et de test, fuite de données, surapprentissage"
     ]
    }
   },
   "vibrations": {
-   "poids": 20.0,
+   "poids": 18.0,
    "chapitres": {
     "sdof": "Oscillateur à un degré de liberté",
     "impedance": "Impédance et mobilité",
@@ -324,7 +357,7 @@
    }
   },
   "vibroacoustique": {
-   "poids": 15.0,
+   "poids": 13.0,
    "chapitres": {
     "rayonnement-plaques": "Rayonnement des structures",
     "transmission": "Transmission sonore",
@@ -368,7 +401,11 @@
      "éléments finis : critère de maillage (éléments par longueur d'onde), erreur de dispersion",
      "éléments de frontière, problème de l'unicité (fréquences irrégulières)",
      "conditions de non-réflexion, PML, éléments infinis",
-     "couplage fluide-structure en formulation déplacement-pression"
+     "couplage fluide-structure en formulation déplacement-pression",
+     "maillage vibratoire : éléments par longueur d'onde de flexion, pas seulement acoustique",
+     "vérification et validation : convergence en maillage, cas analytique, bilan d'énergie",
+     "calcul harmonique : pas en fréquence et amortissement, résonances manquées",
+     "calcul temporel : pas de temps, condition CFL, durée et résolution fréquentielle"
     ]
    }
   }
@@ -3351,6 +3388,537 @@
    "explication": "Le signal reste identique. L'écart-type du bruit baisse en $1/\\sqrt N$, donc sa puissance en $1/N$.\n\nGain : $10\\log_{10} N = 20\\,\\mathrm{dB}$, donc $N = 100$.\n\nPiège : écrire $20\\log_{10} N$, ce qui donnerait $N = 10$.",
    "pratique": "Chaque gain de 10 dB coûte 10 fois plus de mesures. Au-delà de quelques centaines d'essais, mieux vaut améliorer le capteur ou l'excitation.",
    "reference": "Bendat, Piersol, *Random Data*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "cours-elements-finis",
+   "type": "cours",
+   "titre": "Méthode des éléments finis",
+   "domaine": "mecanique",
+   "sous_domaine": "elements-finis",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/mecanique/cours-elements-finis.md",
+   "hash": "09a6c72dab",
+   "chapitre": "Méthode des éléments finis",
+   "sections": [
+    {
+     "titre": "Formulation",
+     "texte": "1. Forme forte : équation locale. Forme faible : on multiplie par une fonction test et on intègre par parties.\n2. Les déplacements imposés (Dirichlet) sont imposés à l'espace des solutions. Les efforts imposés (Neumann) apparaissent naturellement dans le second membre.\n3. En mécanique, c'est le principe des travaux virtuels."
+    },
+    {
+     "titre": "Éléments",
+     "texte": "1. Fonctions de forme : interpolation du champ entre les nœuds.\n2. Linéaires : champ de contrainte constant par élément. Quadratiques : bien meilleurs en flexion.\n3. Intégration de Gauss : $n$ points intègrent exactement un polynôme de degré $2n - 1$."
+    },
+    {
+     "titre": "Assemblage",
+     "texte": "1. On somme les matrices élémentaires dans $K$ et $M$ globales.\n2. Une structure libre a 6 modes de corps rigide : $K$ est singulière.\n3. Masse cohérente : surestime les fréquences. Masse concentrée : les sous-estime en général."
+    },
+    {
+     "titre": "Qualité",
+     "texte": "1. Vérifier la convergence : raffiner et comparer.\n2. Verrouillage : éléments linéaires trop raides en flexion mince ou en quasi-incompressible.\n3. Éviter les éléments très déformés ou très allongés. Raffiner près des gradients."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
+   "id": "cours-rdm",
+   "type": "cours",
+   "titre": "Résistance des matériaux",
+   "domaine": "mecanique",
+   "sous_domaine": "rdm",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/mecanique/cours-rdm.md",
+   "hash": "075c57500e",
+   "chapitre": "Résistance des matériaux",
+   "sections": [
+    {
+     "titre": "Loi de Hooke",
+     "texte": "1. $\\sigma = E\\,\\varepsilon$. Acier : $E \\approx 210\\,\\mathrm{GPa}$. Aluminium : $70\\,\\mathrm{GPa}$.\n2. Coefficient de Poisson : $\\varepsilon_t = -\\nu\\,\\varepsilon_l$. Métaux : $\\nu \\approx 0{,}3$. $\\nu = 0{,}5$ : matériau incompressible."
+    },
+    {
+     "titre": "Flexion simple",
+     "texte": "$$\\sigma = \\frac{M\\, y}{I}$$\n\n1. La contrainte est maximale sur la fibre la plus éloignée de l'axe neutre.\n2. Module de flexion : $W = I/y_\\mathrm{max}$."
+    },
+    {
+     "titre": "Moments quadratiques",
+     "texte": "1. Rectangle : $I = b h^3/12$. Doubler $h$ multiplie $I$ par 8.\n2. Cercle plein : $I = \\pi d^4/64$.\n3. Huygens : $I_\\Delta = I_G + A\\,d^2$."
+    },
+    {
+     "titre": "Flèches usuelles",
+     "texte": "1. Console, force en bout : $\\delta = F L^3/(3EI)$.\n2. Bi-appuyée, force au milieu : $\\delta = F L^3/(48EI)$."
+    },
+    {
+     "titre": "Résistance",
+     "texte": "1. Von Mises : $\\sigma_\\mathrm{VM} = \\sqrt{\\sigma^2 + 3\\tau^2}$ en traction plus cisaillement.\n2. Coefficient de sécurité : $R_e/\\sigma_\\mathrm{VM}$.\n3. Concentration de contrainte : $\\sigma_\\mathrm{max} = K_t\\,\\sigma_\\mathrm{nom}$. Trou dans une plaque : $K_t \\approx 3$.\n4. Fatigue : courbe de Wöhler. L'acier a une limite d'endurance vers $10^6$ à $10^7$ cycles."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-ef-001",
+   "type": "qcm",
+   "domaine": "mecanique",
+   "sous_domaine": "elements-finis",
+   "notions": [
+    1
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-elements-finis",
+   "tags": [
+    "formulation faible",
+    "conditions aux limites",
+    "Neumann"
+   ],
+   "choix": [
+    {
+     "texte": "Elle apparaît d'elle-même dans le second membre (condition naturelle)",
+     "correct": true
+    },
+    {
+     "texte": "Elle doit être imposée directement sur les degrés de liberté",
+     "pourquoi": "C'est le cas des déplacements imposés (conditions essentielles)."
+    },
+    {
+     "texte": "Elle est perdue dans la formulation faible",
+     "pourquoi": "L'intégration par parties la fait apparaître comme un terme de bord."
+    },
+    {
+     "texte": "Elle impose de réduire l'ordre des éléments",
+     "pourquoi": "Le type de condition n'impose pas l'ordre des éléments."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/mecanique/mec-ef-001.md",
+   "hash": "7d876cb67c",
+   "chapitre": "Méthode des éléments finis",
+   "enonce": "On passe de la forme forte à la forme faible d'un problème d'élasticité, par intégration par parties. Sur une partie du bord, on impose un effort surfacique (condition de Neumann).",
+   "question": "Comment cette condition entre-t-elle dans la formulation ?",
+   "formule": "$$\\int_\\Omega \\sigma(u) : \\varepsilon(v)\\,\\mathrm{d}\\Omega = \\int_{\\Gamma_N} t \\cdot v\\,\\mathrm{d}\\Gamma$$",
+   "explication": "L'intégration par parties fait apparaître une intégrale de bord. Sur la partie où l'effort est connu, on y remplace la traction par sa valeur : elle passe au second membre.\n\nLes déplacements imposés, eux, sont « essentiels » : on les impose à l'espace des solutions, et les fonctions test s'y annulent.",
+   "pratique": "Un bord sans condition est un bord libre : effort nul. C'est automatique en éléments finis, ce qui cache parfois un oubli d'appui.",
+   "reference": "Zienkiewicz, Taylor, *The Finite Element Method*, vol. 1."
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-ef-002",
+   "type": "numerique",
+   "domaine": "mecanique",
+   "sous_domaine": "elements-finis",
+   "notions": [
+    2
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-elements-finis",
+   "tags": [
+    "intégration de Gauss",
+    "quadrature"
+   ],
+   "reponse": 3,
+   "unite": "",
+   "tolerance": 0.01,
+   "xp": 10,
+   "fichier": "cards/mecanique/mec-ef-002.md",
+   "hash": "b68248a99b",
+   "chapitre": "Méthode des éléments finis",
+   "enonce": "Pour un élément 1D, on doit intégrer exactement un polynôme de degré 5.",
+   "question": "Combien de points de Gauss faut-il au minimum ?",
+   "formule": "$$\\deg_\\mathrm{max} = 2n - 1$$",
+   "explication": "$n$ points de Gauss intègrent exactement les polynômes jusqu'au degré $2n - 1$. Pour le degré 5 : $2n - 1 \\ge 5$, donc $n = 3$.\n\nLa méthode choisit à la fois les positions et les poids des points : d'où ce gain par rapport aux trapèzes.",
+   "pratique": "Une intégration réduite (moins de points) assouplit l'élément et combat le verrouillage. Mais elle peut créer des modes parasites à énergie nulle (hourglass).",
+   "reference": "Zienkiewicz, Taylor, *The Finite Element Method*, vol. 1."
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-ef-003",
+   "type": "qcm",
+   "domaine": "mecanique",
+   "sous_domaine": "elements-finis",
+   "notions": [
+    3
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-elements-finis",
+   "tags": [
+    "modes de corps rigide",
+    "structure libre",
+    "analyse modale"
+   ],
+   "choix": [
+    {
+     "texte": "6",
+     "correct": true
+    },
+    {
+     "texte": "0",
+     "pourquoi": "Sans appui, rien n'empêche les mouvements d'ensemble : ils donnent des fréquences nulles."
+    },
+    {
+     "texte": "3",
+     "pourquoi": "C'est le nombre en 2D plan (2 translations, 1 rotation)."
+    },
+    {
+     "texte": "1",
+     "pourquoi": "En 3D, il y a 3 translations et 3 rotations."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/mecanique/mec-ef-003.md",
+   "hash": "86c6add7d7",
+   "chapitre": "Méthode des éléments finis",
+   "enonce": "On fait l'analyse modale d'une pièce 3D sans aucun appui (conditions libre-libre), en éléments volumiques.",
+   "question": "Combien de modes à fréquence nulle (ou quasi nulle) doit-on trouver ?",
+   "formule": "$$K \\varphi_\\mathrm{rigide} = 0$$",
+   "explication": "Trois translations et trois rotations ne déforment pas la pièce : elles ne stockent aucune énergie. Elles donnent 6 valeurs propres nulles.\n\nLe solveur les trouve à quelques millihertz, à cause des arrondis.",
+   "pratique": "C'est un bon test de maillage : moins de 6 modes nuls signale un appui caché. Plus de 6 signale une pièce mal connectée (éléments non fusionnés).",
+   "reference": "Géradin, Rixen, *Mechanical Vibrations*, 3e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-ef-004",
+   "type": "code",
+   "mode": "sortie",
+   "langage": "python",
+   "domaine": "mecanique",
+   "sous_domaine": "elements-finis",
+   "notions": [
+    4
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-elements-finis",
+   "tags": [
+    "masse cohérente",
+    "masse concentrée",
+    "barre"
+   ],
+   "sortie": "1.103 0.9",
+   "xp": 15,
+   "fichier": "cards/mecanique/mec-ef-004.md",
+   "hash": "e6285e89a6",
+   "chapitre": "Méthode des éléments finis",
+   "enonce": "Une barre encastrée-libre est modélisée par **un seul** élément linéaire. On compare la première pulsation propre obtenue avec masse cohérente et avec masse concentrée, à la valeur exacte. Pulsations en unités de $c/L$.",
+   "question": "Qu'affiche ce code ?",
+   "formule": "$$\\omega^2 = \\frac{k}{m}, \\quad k = \\frac{EA}{L}$$",
+   "explication": "Masse cohérente : le nœud libre porte $\\rho A L/3$, d'où $\\omega = \\sqrt3\\,c/L$. Concentrée : il porte $\\rho AL/2$, d'où $\\sqrt2\\,c/L$. Exact : $\\pi/2\\,c/L$.\n\nRapports : 1,103 et 0,900. La masse cohérente surestime de 10 %, la concentrée sous-estime de 10 %.",
+   "pratique": "Avec un maillage fin, les deux convergent. Les codes explicites préfèrent la masse concentrée : elle est diagonale, donc rapide à inverser.",
+   "reference": "Cook, Malkus, Plesha, Witt, *Concepts and Applications of Finite Element Analysis*, 4e éd.",
+   "code": "import numpy as np\nw_coh = np.sqrt(3)\nw_lump = np.sqrt(2)\nw_ex = np.pi / 2\nprint(round(w_coh / w_ex, 3),\n      round(w_lump / w_ex, 3))"
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-ef-005",
+   "type": "qcm",
+   "domaine": "mecanique",
+   "sous_domaine": "elements-finis",
+   "notions": [
+    5
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-elements-finis",
+   "tags": [
+    "verrouillage en cisaillement",
+    "éléments linéaires",
+    "flexion"
+   ],
+   "choix": [
+    {
+     "texte": "Trop raide, à cause du verrouillage en cisaillement",
+     "correct": true
+    },
+    {
+     "texte": "Trop souple, car les éléments linéaires sont pauvres",
+     "pourquoi": "Un modèle en déplacements converge par en dessous en flèche : il est trop raide, pas trop souple."
+    },
+    {
+     "texte": "Exact, car la flexion est linéaire",
+     "pourquoi": "Le champ de flexion varie linéairement dans l'épaisseur, mais un hexaèdre linéaire ne le représente pas sans cisaillement parasite."
+    },
+    {
+     "texte": "Instable, avec des modes parasites",
+     "pourquoi": "Ce risque vient de l'intégration réduite, pas de l'intégration complète."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/mecanique/mec-ef-005.md",
+   "hash": "846a1810ca",
+   "chapitre": "Méthode des éléments finis",
+   "enonce": "On maille une poutre mince en flexion avec une seule couche d'hexaèdres linéaires (8 nœuds), en intégration complète.",
+   "question": "Que donne le modèle pour la flèche ?",
+   "formule": "$$\\delta_\\mathrm{EF} \\ll \\delta_\\mathrm{exact}$$",
+   "explication": "L'élément linéaire ne sait pas représenter une flexion pure sans créer un cisaillement parasite. Ce cisaillement absorbe de l'énergie : l'élément paraît très raide.\n\nLa flèche peut être sous-estimée d'un facteur 10 ou plus, et les fréquences propres surestimées.",
+   "pratique": "Utilise des éléments quadratiques, plusieurs couches, des éléments à modes incompatibles, ou des coques et poutres pour les structures minces.",
+   "reference": "Cook, Malkus, Plesha, Witt, *Concepts and Applications of Finite Element Analysis*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-ef-006",
+   "type": "qcm",
+   "domaine": "mecanique",
+   "sous_domaine": "elements-finis",
+   "notions": [
+    6,
+    5
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-elements-finis",
+   "tags": [
+    "convergence",
+    "raffinement local",
+    "singularité"
+   ],
+   "choix": [
+    {
+     "texte": "Le pic est une singularité et n'a pas de valeur physique",
+     "correct": true
+    },
+    {
+     "texte": "Le maillage converge, il faut prendre la valeur la plus fine",
+     "pourquoi": "Une valeur qui croît sans limite quand h diminue ne converge pas."
+    },
+    {
+     "texte": "Il faut passer en éléments linéaires",
+     "pourquoi": "Le type d'élément ne supprime pas une singularité de la géométrie."
+    },
+    {
+     "texte": "Le matériau a plastifié",
+     "pourquoi": "Le calcul est élastique linéaire : il ne modélise pas la plasticité."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/mecanique/mec-ef-006.md",
+   "hash": "df5fa71d74",
+   "chapitre": "Méthode des éléments finis",
+   "enonce": "Un modèle élastique a un angle rentrant vif (sans congé). On raffine le maillage dans le coin : la contrainte maximale passe de 200 à 300, puis 450 MPa, sans se stabiliser.",
+   "question": "Que conclure ?",
+   "formule": "$$\\sigma \\propto r^{-\\lambda}, \\quad 0 < \\lambda < 1$$",
+   "explication": "En élasticité, un angle vif rentrant donne une contrainte infinie au sommet. Raffiner fait monter le pic sans fin : il n'y a pas de convergence.\n\nLa vraie pièce a un rayon de fabrication. Il faut le modéliser, ou lire les contraintes à une distance du coin.",
+   "pratique": "Vérifie toujours la convergence d'une contrainte locale en raffinant deux fois. Une valeur qui ne se stabilise pas est un artefact.",
+   "reference": "Cook, Malkus, Plesha, Witt, *Concepts and Applications of Finite Element Analysis*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-rdm-001",
+   "type": "numerique",
+   "domaine": "mecanique",
+   "sous_domaine": "rdm",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-rdm",
+   "tags": [
+    "traction",
+    "loi de Hooke",
+    "allongement"
+   ],
+   "reponse": 0.606,
+   "unite": "\\mathrm{mm}",
+   "tolerance": 0.02,
+   "xp": 10,
+   "fichier": "cards/mecanique/mec-rdm-001.md",
+   "hash": "7420c87934",
+   "chapitre": "Résistance des matériaux",
+   "enonce": "Une tige d'acier de $1\\,\\mathrm{m}$ et de $10\\,\\mathrm{mm}$ de diamètre porte une charge de traction de $10\\,\\mathrm{kN}$. $E = 210\\,\\mathrm{GPa}$.",
+   "question": "De combien s'allonge-t-elle ?",
+   "formule": "$$\\sigma = \\frac{F}{A}$$\n\n$$\\Delta L = \\frac{\\sigma}{E}\\,L$$",
+   "explication": "$A = \\pi \\times 0{,}005^2 = 7{,}85\\cdot10^{-5}\\,\\mathrm{m^2}$. $\\sigma = 127\\,\\mathrm{MPa}$.\n\n$\\varepsilon = 127\\cdot10^6/210\\cdot10^9 = 6{,}1\\cdot10^{-4}$. $\\Delta L = 0{,}61\\,\\mathrm{mm}$.\n\nLa contrainte reste sous la limite élastique d'un acier courant (235 MPa) : Hooke s'applique.",
+   "pratique": "Retiens l'ordre de grandeur : un acier chargé à la moitié de sa limite élastique s'allonge d'environ 0,05 %, soit 0,5 mm par mètre.",
+   "reference": "Timoshenko, Gere, *Mechanics of Materials*."
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-rdm-002",
+   "type": "numerique",
+   "domaine": "mecanique",
+   "sous_domaine": "rdm",
+   "notions": [
+    2
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-rdm",
+   "tags": [
+    "flexion",
+    "contrainte de flexion",
+    "console"
+   ],
+   "reponse": 187.5,
+   "unite": "\\mathrm{MPa}",
+   "tolerance": 0.02,
+   "xp": 10,
+   "fichier": "cards/mecanique/mec-rdm-002.md",
+   "hash": "3424f39e58",
+   "chapitre": "Résistance des matériaux",
+   "enonce": "Une console de $1\\,\\mathrm{m}$ porte une force de $1\\,\\mathrm{kN}$ à son bout libre. Sa section est un rectangle plein de $20\\,\\mathrm{mm}$ de large et $40\\,\\mathrm{mm}$ de haut, fléchi dans le sens de la hauteur.",
+   "question": "Quelle est la contrainte maximale de flexion à l'encastrement ?",
+   "formule": "$$\\sigma = \\frac{M\\, y_\\mathrm{max}}{I}$$\n\n$$I = \\frac{b h^3}{12}$$",
+   "explication": "$M = 1000 \\times 1 = 1000\\,\\mathrm{N{\\cdot}m}$. $I = 0{,}02 \\times 0{,}04^3/12 = 1{,}07\\cdot10^{-7}\\,\\mathrm{m^4}$. $y_\\mathrm{max} = 20\\,\\mathrm{mm}$.\n\n$\\sigma = 1000 \\times 0{,}02/1{,}07\\cdot10^{-7} = 187{,}5\\,\\mathrm{MPa}$.\n\nLa contrainte est en traction en haut, en compression en bas, nulle sur l'axe neutre.",
+   "pratique": "C'est 80 % de la limite d'un acier S235. Avec un coefficient de sécurité de 1,5, cette poutre est trop faible.",
+   "reference": "Timoshenko, Gere, *Mechanics of Materials*."
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-rdm-003",
+   "type": "qcm",
+   "domaine": "mecanique",
+   "sous_domaine": "rdm",
+   "notions": [
+    3
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-rdm",
+   "tags": [
+    "moment quadratique",
+    "raideur en flexion",
+    "hauteur de section"
+   ],
+   "choix": [
+    {
+     "texte": "Divisée par 8",
+     "correct": true
+    },
+    {
+     "texte": "Divisée par 2",
+     "pourquoi": "Ce serait vrai pour la largeur b, qui intervient à la puissance 1."
+    },
+    {
+     "texte": "Divisée par 4",
+     "pourquoi": "La hauteur intervient au cube dans I = bh³/12."
+    },
+    {
+     "texte": "Divisée par 16",
+     "pourquoi": "C'est la puissance 4, valable pour le diamètre d'un arbre plein."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/mecanique/mec-rdm-003.md",
+   "hash": "61f7c568b0",
+   "chapitre": "Résistance des matériaux",
+   "enonce": "Une poutre rectangulaire fléchit dans le sens de sa hauteur $h$. On divise $h$ par 2, à largeur égale. Même chargement, même portée.",
+   "question": "Comment varie la raideur en flexion $EI$ ?",
+   "formule": "$$I = \\frac{b h^3}{12}$$",
+   "explication": "$I$ varie comme $h^3$ : diviser $h$ par 2 divise $I$ par 8. La flèche est multipliée par 8.\n\nLa masse, elle, n'est divisée que par 2. C'est pourquoi on donne de la hauteur aux poutres, et qu'on utilise des profilés en I.",
+   "pratique": "Une tôle raidie par des nervures gagne beaucoup de raideur pour peu de masse. Huygens montre pourquoi : la matière loin de l'axe neutre compte en $d^2$.",
+   "reference": "Timoshenko, Gere, *Mechanics of Materials*."
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-rdm-004",
+   "type": "numerique",
+   "domaine": "mecanique",
+   "sous_domaine": "rdm",
+   "notions": [
+    4
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-rdm",
+   "tags": [
+    "flèche",
+    "console",
+    "rigidité"
+   ],
+   "reponse": 14.9,
+   "unite": "\\mathrm{mm}",
+   "tolerance": 0.02,
+   "xp": 10,
+   "fichier": "cards/mecanique/mec-rdm-004.md",
+   "hash": "a10b7ae0ad",
+   "chapitre": "Résistance des matériaux",
+   "enonce": "Une console en acier de $1\\,\\mathrm{m}$ ($E = 210\\,\\mathrm{GPa}$) a une section $20 \\times 40\\,\\mathrm{mm}$, fléchie selon la hauteur : $I = 1{,}07\\cdot10^{-7}\\,\\mathrm{m^4}$. Elle porte $1\\,\\mathrm{kN}$ à son bout.",
+   "question": "Quelle est la flèche en bout ?",
+   "formule": "$$\\delta = \\frac{F L^3}{3 E I}$$",
+   "explication": "$\\delta = 1000 \\times 1/(3 \\times 210\\cdot10^9 \\times 1{,}07\\cdot10^{-7}) = 0{,}0149\\,\\mathrm{m} = 14{,}9\\,\\mathrm{mm}$.\n\nLa raideur statique en bout vaut $3EI/L^3 = 67\\,\\mathrm{kN/m}$.",
+   "pratique": "Cette raideur et la masse en bout donnent une estimation rapide de la première fréquence propre : $f \\approx \\frac{1}{2\\pi}\\sqrt{k/m}$.",
+   "reference": "Timoshenko, Gere, *Mechanics of Materials*."
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-rdm-005",
+   "type": "numerique",
+   "domaine": "mecanique",
+   "sous_domaine": "rdm",
+   "notions": [
+    5
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-rdm",
+   "tags": [
+    "von Mises",
+    "contrainte équivalente",
+    "coefficient de sécurité"
+   ],
+   "reponse": 132.3,
+   "unite": "\\mathrm{MPa}",
+   "tolerance": 0.02,
+   "xp": 15,
+   "fichier": "cards/mecanique/mec-rdm-005.md",
+   "hash": "33e4e4c5a5",
+   "chapitre": "Résistance des matériaux",
+   "enonce": "Un arbre subit, au point le plus chargé, une contrainte normale $\\sigma = 100\\,\\mathrm{MPa}$ (flexion) et une contrainte de cisaillement $\\tau = 50\\,\\mathrm{MPa}$ (torsion).",
+   "question": "Quelle est la contrainte équivalente de von Mises ?",
+   "formule": "$$\\sigma_\\mathrm{VM} = \\sqrt{\\sigma^2 + 3\\tau^2}$$",
+   "explication": "$\\sigma_\\mathrm{VM} = \\sqrt{100^2 + 3 \\times 50^2} = \\sqrt{17\\,500} = 132\\,\\mathrm{MPa}$.\n\nAvec $R_e = 235\\,\\mathrm{MPa}$, le coefficient de sécurité vaut $235/132 = 1{,}78$.\n\nAdditionner simplement $\\sigma$ et $\\tau$ (150 MPa) serait faux : ce ne sont pas des grandeurs de même nature.",
+   "pratique": "Von Mises vaut pour les matériaux ductiles. Pour un matériau fragile (fonte), on utilise plutôt la contrainte principale maximale.",
+   "reference": "Timoshenko, Gere, *Mechanics of Materials*."
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-rdm-006",
+   "type": "qcm",
+   "domaine": "mecanique",
+   "sous_domaine": "rdm",
+   "notions": [
+    6
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-rdm",
+   "tags": [
+    "concentration de contrainte",
+    "fatigue",
+    "trou"
+   ],
+   "choix": [
+    {
+     "texte": "Environ 150 MPa",
+     "correct": true
+    },
+    {
+     "texte": "50 MPa",
+     "pourquoi": "C'est la contrainte nominale. Le bord du trou en voit environ trois fois plus."
+    },
+    {
+     "texte": "Environ 100 MPa",
+     "pourquoi": "Le facteur théorique d'un trou circulaire en plaque large vaut 3, pas 2."
+    },
+    {
+     "texte": "Environ 500 MPa",
+     "pourquoi": "Ce facteur 10 correspondrait à une fissure très aiguë, pas à un trou circulaire."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/mecanique/mec-rdm-006.md",
+   "hash": "262bb05aaf",
+   "chapitre": "Résistance des matériaux",
+   "enonce": "Une large plaque est tendue à $50\\,\\mathrm{MPa}$ loin de toute singularité. On y perce un petit trou circulaire. On reste en régime élastique.",
+   "question": "Quelle contrainte maximale règne au bord du trou ?",
+   "formule": "$$\\sigma_\\mathrm{max} = K_t\\,\\sigma_\\mathrm{nom}, \\quad K_t \\approx 3$$",
+   "explication": "Les lignes d'effort contournent le trou et se resserrent sur ses bords. Pour un trou circulaire dans une plaque infinie, $K_t = 3$. Donc $\\sigma_\\mathrm{max} \\approx 150\\,\\mathrm{MPa}$.\n\n$K_t$ ne dépend pas de la taille du trou, seulement de sa forme.",
+   "pratique": "En statique, un matériau ductile plastifie localement et tolère le pic. En fatigue, ce pic amorce les fissures : c'est là que les pièces cassent.",
+   "reference": "Pilkey, Pilkey, *Peterson's Stress Concentration Factors*, 3e éd."
   },
   {
    "schema_version": 0,

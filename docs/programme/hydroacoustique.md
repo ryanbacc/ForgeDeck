@@ -1,6 +1,6 @@
 ---
 domaine: hydroacoustique
-poids: 10
+poids: 8
 ---
 
 ## propagation — Propagation dans l'océan

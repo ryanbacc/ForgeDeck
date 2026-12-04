@@ -21,13 +21,14 @@ Priorité aux bases (choix de Ryan, 2026-12-04). Les domaines spécialisés vien
 
 | Domaine | Poids | Raison |
 |---|---|---|
-| acoustique | 25 % | bases : ondes, décibels, impédance, réflexion, modes |
-| vibrations | 20 % | bases : oscillateurs, modes, milieux continus |
-| vibroacoustique | 15 % | bases : rayonnement, transmission |
-| maths | 15 % | niveau prépa, appliqué à la physique |
-| programmation | 10 % | Python numérique, pièges classiques |
-| hydroacoustique | 10 % | spécialité, plus tard |
-| hélices | 5 % | spécialité, plus tard |
+| acoustique | 22 % | bases : ondes, décibels, impédance, réflexion, modes |
+| vibrations | 18 % | bases : oscillateurs, modes, milieux continus |
+| vibroacoustique | 13 % | bases : rayonnement, transmission, simulation |
+| maths | 13 % | niveau prépa, appliqué à la physique |
+| mecanique | 12 % | bases : RDM, éléments finis (ajouté le 2026-12-04) |
+| programmation | 10 % | Python numérique, pièges classiques, bonnes pratiques IA |
+| hydroacoustique | 8 % | spécialité, plus tard |
+| hélices | 4 % | spécialité, plus tard |
 
 Les poids servent aussi au tirage des **nouvelles** cartes : un domaine en retard sur son poids passe en priorité.
 

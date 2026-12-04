@@ -1,6 +1,6 @@
 ---
 domaine: helices
-poids: 5
+poids: 4
 ---
 
 ## geometrie — Géométrie et performances

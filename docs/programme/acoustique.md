@@ -1,6 +1,6 @@
 ---
 domaine: acoustique
-poids: 25
+poids: 22
 ---
 
 ## ondes — Équation des ondes et célérité

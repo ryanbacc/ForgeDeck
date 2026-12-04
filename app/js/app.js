@@ -13,9 +13,10 @@ const DOM_COLORS = {
   vibroacoustique: "var(--dom-vibroacoustique)",
   helices: "var(--dom-helices)",
   programmation: "var(--dom-programmation)",
-  maths: "var(--dom-maths)"
+  maths: "var(--dom-maths)",
+  mecanique: "var(--dom-mecanique)"
 };
-const DOM_LABEL = { helices: "hélices" };
+const DOM_LABEL = { helices: "hélices", mecanique: "mécanique" };
 const TYPE_LABEL = { qcm: "QCM", numerique: "Calcul", "ordre-grandeur": "Ordre de grandeur", code: "Code", cours: "Cours" };
 
 const svg = (d, extra = "") => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${d}</svg>`;
@@ -216,9 +217,20 @@ function renderHome() {
 }
 
 /* ================================================================ session */
+/** Copie d'un QCM avec ses choix mélangés (Fisher-Yates) : la bonne réponse change de place à chaque session. */
+function shuffleChoices(c) {
+  if (c.type !== "qcm") return c;
+  const ch = c.choix.slice();
+  for (let i = ch.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [ch[i], ch[j]] = [ch[j], ch[i]];
+  }
+  return { ...c, choix: ch };
+}
+
 function startSession(built, domaine = null, relecture = false) {
   if (!built.cards.length) return toast("Aucune carte disponible.");
-  S = { cards: built.cards, i: 0, answered: false, correct: false, sel: null,
+  S = { cards: built.cards.map(shuffleChoices), i: 0, answered: false, correct: false, sel: null,
         gains: {}, won: 0, levelups: [], domaine, relecture, done: false };
   go("#/session");
 }

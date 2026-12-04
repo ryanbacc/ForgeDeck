@@ -1,6 +1,6 @@
 ---
 domaine: vibroacoustique
-poids: 15
+poids: 13
 ---
 
 ## rayonnement-plaques — Rayonnement des structures
@@ -44,3 +44,7 @@ poids: 15
 - éléments de frontière, problème de l'unicité (fréquences irrégulières)
 - conditions de non-réflexion, PML, éléments infinis
 - couplage fluide-structure en formulation déplacement-pression
+- maillage vibratoire : éléments par longueur d'onde de flexion, pas seulement acoustique
+- vérification et validation : convergence en maillage, cas analytique, bilan d'énergie
+- calcul harmonique : pas en fréquence et amortissement, résonances manquées
+- calcul temporel : pas de temps, condition CFL, durée et résolution fréquentielle

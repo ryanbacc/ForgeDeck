@@ -1,6 +1,6 @@
 ---
 domaine: maths
-poids: 15
+poids: 13
 ---
 
 Niveau visé : mathématiques de classe préparatoire, appliquées à la physique.

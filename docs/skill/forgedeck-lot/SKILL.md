@@ -16,7 +16,7 @@ Ryan compte sur Claude pour produire les cartes. Objectif : des cartes justes, b
 ## 2. Choisir la cible
 
 - Si Ryan nomme un domaine ou un chapitre : le prendre.
-- Sinon : **les bases d'abord**. Ordre : acoustique, vibrations, maths, vibroacoustique, programmation, puis hydroacoustique et hélices. Dans le domaine, prendre le chapitre de base le moins couvert.
+- Sinon : **les bases d'abord**. Ordre : acoustique, vibrations, maths, mécanique, vibroacoustique, programmation, puis hydroacoustique et hélices. Dans le domaine, prendre le chapitre de base le moins couvert.
 - Lire **seulement** la section du chapitre dans `docs/registre.md` (par exemple `sed -n '/^### acoustique \/ modes/,/^### /p' docs/registre.md`). Elle donne les notions numérotées (`·` couverte, `○` non couverte) et les cartes existantes. Ne pas relire `docs/programme/` ni `docs/format-carte.md` : le registre et ce skill suffisent.
 - Les identifiants pris sont dans le registre.
 
@@ -27,7 +27,7 @@ Ryan compte sur Claude pour produire les cartes. Objectif : des cartes justes, b
 - Mélange : 4 à 5 QCM, 3 à 4 calculs (`numerique`), 1 à 2 `ordre-grandeur`, 1 carte `code` si le chapitre s'y prête.
 - Niveaux 1 et 2 surtout ; niveau 3 pour quelques pièges.
 - **Au moins 90 % de cartes de base** : pas de `widget`. Un widget seulement pour un concept majeur qui se montre bien. `build.py` signale si la part de cartes riches dépasse 10 %.
-- Identifiants : `<préfixe>-<chapitre court>-NNN`. Préfixes : `aco` acoustique, `vib` vibrations, `vac` vibroacoustique, `mat` maths, `prog` programmation, `hyd` hydroacoustique, `hel` hélices. Fiches : `cours-<sujet>`.
+- Identifiants : `<préfixe>-<chapitre court>-NNN`. Préfixes : `aco` acoustique, `vib` vibrations, `vac` vibroacoustique, `mat` maths, `prog` programmation, `hyd` hydroacoustique, `hel` hélices, `mec` mécanique. Fiches : `cours-<sujet>`.
 
 ## 4. Calculer d'abord
 

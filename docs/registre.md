@@ -305,7 +305,112 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 - 2. ○ éléments de frontière, problème de l'unicité (fréquences irrégulières)
 - 3. ○ conditions de non-réflexion, PML, éléments infinis
 - 4. ○ couplage fluide-structure en formulation déplacement-pression
+- 5. ○ maillage vibratoire : éléments par longueur d'onde de flexion, pas seulement acoustique
+- 6. ○ vérification et validation : convergence en maillage, cas analytique, bilan d'énergie
+- 7. ○ calcul harmonique : pas en fréquence et amortissement, résonances manquées
+- 8. ○ calcul temporel : pas de temps, condition CFL, durée et résolution fréquentielle
   - `vac-num-001` code n1 [1] : [maillage, éléments par longueur d'onde, éléments finis] Qu'affiche ce code ?
+
+## mecanique
+
+### mecanique / rdm — Résistance des matériaux  (fiche : cours-rdm)
+
+- 1. · contrainte, déformation, loi de Hooke, module d'Young, coefficient de Poisson — mec-rdm-001
+- 2. · traction, flexion simple : moment, contrainte de flexion σ = M y / I, module de flexion — mec-rdm-002
+- 3. · moments quadratiques usuels, théorème de Huygens — mec-rdm-003
+- 4. · flèches usuelles de poutres (console, bi-appuyée) — mec-rdm-004
+- 5. · critères de résistance : von Mises, limite élastique, coefficient de sécurité — mec-rdm-005
+- 6. · concentrations de contraintes et fatigue : courbe de Wöhler, limite d'endurance — mec-rdm-006
+  - `mec-rdm-001` numerique n1 [1] : [traction, loi de Hooke, allongement] De combien s'allonge-t-elle ?
+  - `mec-rdm-002` numerique n1 [2] : [flexion, contrainte de flexion, console] Quelle est la contrainte maximale de flexion à l'encastrement ?
+  - `mec-rdm-003` qcm n1 [3] : [moment quadratique, raideur en flexion, hauteur de section] Comment varie la raideur en flexion $EI$ ?
+  - `mec-rdm-004` numerique n1 [4] : [flèche, console, rigidité] Quelle est la flèche en bout ?
+  - `mec-rdm-005` numerique n2 [5] : [von Mises, contrainte équivalente, coefficient de sécurité] Quelle est la contrainte équivalente de von Mises ?
+  - `mec-rdm-006` qcm n2 [6] : [concentration de contrainte, fatigue, trou] Quelle contrainte maximale règne au bord du trou ?
+
+### mecanique / elements-finis — Méthode des éléments finis  (fiche : cours-elements-finis)
+
+- 1. · formulation faible, principe des travaux virtuels — mec-ef-001
+- 2. · fonctions de forme, éléments linéaires et quadratiques, intégration de Gauss — mec-ef-002
+- 3. · assemblage, conditions aux limites, mouvements de corps rigide — mec-ef-003
+- 4. · matrice de masse cohérente et concentrée — mec-ef-004
+- 5. · convergence en maillage, verrouillage (cisaillement, incompressibilité) — mec-ef-005, mec-ef-006
+- 6. · qualité de maillage : distorsion, rapport d'aspect, raffinement local — mec-ef-006
+  - `mec-ef-001` qcm n2 [1] : [formulation faible, conditions aux limites, Neumann] Comment cette condition entre-t-elle dans la formulation ?
+  - `mec-ef-002` numerique n1 [2] : [intégration de Gauss, quadrature] Combien de points de Gauss faut-il au minimum ?
+  - `mec-ef-003` qcm n1 [3] : [modes de corps rigide, structure libre, analyse modale] Combien de modes à fréquence nulle (ou quasi nulle) doit-on trouver ?
+  - `mec-ef-004` code n2 [4] : [masse cohérente, masse concentrée, barre] Qu'affiche ce code ?
+  - `mec-ef-005` qcm n2 [5] : [verrouillage en cisaillement, éléments linéaires, flexion] Que donne le modèle pour la flèche ?
+  - `mec-ef-006` qcm n1 [6, 5] : [convergence, raffinement local, singularité] Que conclure ?
+
+## programmation
+
+### programmation / numpy — NumPy  (fiche : cours-numpy)
+
+- 1. · broadcasting, formes, axes — prog-np-001
+- 2. · vues et copies, indexation avancée — prog-np-002
+- 3. · types : entiers qui débordent, float32 contre float64 — prog-np-003
+- 4. · vectorisation contre boucles — prog-np-004
+  - `prog-np-001` code n1 [1] : [broadcasting, forme] Qu'affiche ce code ?
+  - `prog-np-002` code n2 [2] : [vue, copie, indexation avancée] Qu'affiche ce code ?
+  - `prog-np-003` code n2 [3] : [int16, débordement, données brutes] Qu'affiche ce code ?
+  - `prog-np-004` qcm n2 [4] : [vectorisation, np.vectorize, performance] Qu'a-t-on gagné en vitesse par rapport à une boucle `for` ?
+
+### programmation / traitement-signal — Traitement du signal  (fiche : cours-traitement-signal)
+
+- 1. · normalisation de la FFT, spectre d'amplitude et de puissance — prog-fft-001
+- 2. · Welch, fenêtres, recouvrement — prog-sig-001, prog-sig-002
+- 3. · filtres numériques : conception, filtfilt, stabilité — prog-sig-003, prog-sig-004
+- 4. · décibels : grandeurs de champ et de puissance, références — prog-db-001
+  - `prog-db-001` code n1 [4] : [décibels, niveau de pression] Touche la ligne qui contient le bug.
+  - `prog-fft-001` code n1 [1] : [FFT, normalisation, numpy] Qu'affiche ce code ?
+  - `prog-sig-001` qcm n1 [2] : [Welch, résolution, variance] Quel est l'effet sur la DSP ?
+  - `prog-sig-002` numerique n2 [2] : [Welch, recouvrement, nombre de moyennes] Combien de segments sont moyennés ?
+  - `prog-sig-003` code n1 [3] : [butter, fréquence normalisée, scipy] Quelle ligne contient l'erreur ?
+  - `prog-sig-004` qcm n3 [3] : [stabilité, sos, filtre IIR] Quelle est la cause ?
+
+### programmation / numerique — Calcul numérique  (fiche : cours-calcul-numerique)
+
+- 1. · précision des flottants, epsilon machine, annulation catastrophique — prog-num-001
+- 2. · conditionnement d'un problème — prog-num-003
+- 3. · intégration et dérivation numériques — prog-num-004, prog-num-005
+- 4. · résolution d'ODE : pas, stabilité, raideur — prog-num-002
+  - `prog-num-001` code n2 [1] : [annulation catastrophique, flottants, cosinus] Qu'affiche ce code ?
+  - `prog-num-002` numerique n2 [4] : [Euler explicite, stabilité, équation raide] Au-delà de quel pas la solution numérique diverge-t-elle ?
+  - `prog-num-003` qcm n2 [2] : [conditionnement, système linéaire, chiffres significatifs] Combien de chiffres significatifs de $x$ peut-on espérer justes ?
+  - `prog-num-004` ordre-grandeur n2 [3] : [différence finie, pas optimal, erreur d'arrondi] Ordre de grandeur du pas $h$ qui minimise l'erreur totale ?
+  - `prog-num-005` code n1 [3] : [méthode des trapèzes, intégration numérique] Qu'affiche ce code ?
+
+### programmation / python — Python avancé  (fiche : cours-python)
+
+- 1. · mutabilité, arguments par défaut mutables — prog-py-001
+- 2. · portée des variables, fermetures — prog-py-003
+- 3. · générateurs, itérateurs, décorateurs — prog-py-004, prog-py-005
+- 4. · pièges classiques : égalité et identité, copie superficielle — prog-py-002
+  - `prog-py-001` code n1 [1] : [argument par défaut mutable] Qu'affiche ce code ?
+  - `prog-py-002` code n2 [4] : [copie superficielle, liste de listes] Qu'affiche ce code ?
+  - `prog-py-003` code n2 [2] : [fermeture, liaison tardive, lambda] Qu'affiche ce code ?
+  - `prog-py-004` code n1 [3] : [générateur, épuisement, itérateur] Qu'affiche ce code ?
+  - `prog-py-005` code n1 [3] : [décorateur, fonction d'ordre supérieur] Qu'affiche ce code ?
+
+### programmation / algorithmes — Algorithmes
+
+- 1. · complexité, notation grand O — prog-alg-001
+- 2. · structures de données : listes, dictionnaires, ensembles, tas — prog-alg-001, prog-alg-002
+- 3. · tri, recherche, récursivité — prog-alg-003
+- 4. · programmation dynamique — prog-alg-004
+  - `prog-alg-001` qcm n1 [1, 2] : [complexité, liste, ensemble] Quelle modification change l'ordre de complexité ?
+  - `prog-alg-002` code n1 [2] : [tas, heapq, file de priorité] Qu'affiche ce code ?
+  - `prog-alg-003` numerique n1 [3] : [recherche dichotomique, logarithme, bisect] Combien de comparaisons faut-il au plus ?
+  - `prog-alg-004` code n2 [4] : [mémoïsation, lru_cache, Fibonacci] Qu'affiche ce code ? (Bonus : combien de temps faudrait-il sans le ca…
+
+### programmation / ia — Bonnes pratiques de l'IA
+
+- 1. ○ confidentialité : données sensibles, outils externes, règles de l'organisation
+- 2. ○ hallucinations : vérifier les faits, les références et les calculs
+- 3. ○ rédiger une demande : contexte, contraintes, format attendu, exemples
+- 4. ○ relire et tester le code généré
+- 5. ○ apprentissage automatique : jeux d'entraînement, de validation et de test, fuite de données, surapprentissage
 
 ## hydroacoustique
 
@@ -368,67 +473,6 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 - 2. ○ transducteur Tonpilz, résonance, bande passante
 - 3. ○ schéma électrique équivalent (Van Dyke), coefficient de couplage
 - 4. ○ sensibilité en émission et en réception, hydrophones
-
-## programmation
-
-### programmation / numpy — NumPy  (fiche : cours-numpy)
-
-- 1. · broadcasting, formes, axes — prog-np-001
-- 2. · vues et copies, indexation avancée — prog-np-002
-- 3. · types : entiers qui débordent, float32 contre float64 — prog-np-003
-- 4. · vectorisation contre boucles — prog-np-004
-  - `prog-np-001` code n1 [1] : [broadcasting, forme] Qu'affiche ce code ?
-  - `prog-np-002` code n2 [2] : [vue, copie, indexation avancée] Qu'affiche ce code ?
-  - `prog-np-003` code n2 [3] : [int16, débordement, données brutes] Qu'affiche ce code ?
-  - `prog-np-004` qcm n2 [4] : [vectorisation, np.vectorize, performance] Qu'a-t-on gagné en vitesse par rapport à une boucle `for` ?
-
-### programmation / traitement-signal — Traitement du signal  (fiche : cours-traitement-signal)
-
-- 1. · normalisation de la FFT, spectre d'amplitude et de puissance — prog-fft-001
-- 2. · Welch, fenêtres, recouvrement — prog-sig-001, prog-sig-002
-- 3. · filtres numériques : conception, filtfilt, stabilité — prog-sig-003, prog-sig-004
-- 4. · décibels : grandeurs de champ et de puissance, références — prog-db-001
-  - `prog-db-001` code n1 [4] : [décibels, niveau de pression] Touche la ligne qui contient le bug.
-  - `prog-fft-001` code n1 [1] : [FFT, normalisation, numpy] Qu'affiche ce code ?
-  - `prog-sig-001` qcm n1 [2] : [Welch, résolution, variance] Quel est l'effet sur la DSP ?
-  - `prog-sig-002` numerique n2 [2] : [Welch, recouvrement, nombre de moyennes] Combien de segments sont moyennés ?
-  - `prog-sig-003` code n1 [3] : [butter, fréquence normalisée, scipy] Quelle ligne contient l'erreur ?
-  - `prog-sig-004` qcm n3 [3] : [stabilité, sos, filtre IIR] Quelle est la cause ?
-
-### programmation / numerique — Calcul numérique  (fiche : cours-calcul-numerique)
-
-- 1. · précision des flottants, epsilon machine, annulation catastrophique — prog-num-001
-- 2. · conditionnement d'un problème — prog-num-003
-- 3. · intégration et dérivation numériques — prog-num-004, prog-num-005
-- 4. · résolution d'ODE : pas, stabilité, raideur — prog-num-002
-  - `prog-num-001` code n2 [1] : [annulation catastrophique, flottants, cosinus] Qu'affiche ce code ?
-  - `prog-num-002` numerique n2 [4] : [Euler explicite, stabilité, équation raide] Au-delà de quel pas la solution numérique diverge-t-elle ?
-  - `prog-num-003` qcm n2 [2] : [conditionnement, système linéaire, chiffres significatifs] Combien de chiffres significatifs de $x$ peut-on espérer justes ?
-  - `prog-num-004` ordre-grandeur n2 [3] : [différence finie, pas optimal, erreur d'arrondi] Ordre de grandeur du pas $h$ qui minimise l'erreur totale ?
-  - `prog-num-005` code n1 [3] : [méthode des trapèzes, intégration numérique] Qu'affiche ce code ?
-
-### programmation / python — Python avancé  (fiche : cours-python)
-
-- 1. · mutabilité, arguments par défaut mutables — prog-py-001
-- 2. · portée des variables, fermetures — prog-py-003
-- 3. · générateurs, itérateurs, décorateurs — prog-py-004, prog-py-005
-- 4. · pièges classiques : égalité et identité, copie superficielle — prog-py-002
-  - `prog-py-001` code n1 [1] : [argument par défaut mutable] Qu'affiche ce code ?
-  - `prog-py-002` code n2 [4] : [copie superficielle, liste de listes] Qu'affiche ce code ?
-  - `prog-py-003` code n2 [2] : [fermeture, liaison tardive, lambda] Qu'affiche ce code ?
-  - `prog-py-004` code n1 [3] : [générateur, épuisement, itérateur] Qu'affiche ce code ?
-  - `prog-py-005` code n1 [3] : [décorateur, fonction d'ordre supérieur] Qu'affiche ce code ?
-
-### programmation / algorithmes — Algorithmes
-
-- 1. · complexité, notation grand O — prog-alg-001
-- 2. · structures de données : listes, dictionnaires, ensembles, tas — prog-alg-001, prog-alg-002
-- 3. · tri, recherche, récursivité — prog-alg-003
-- 4. · programmation dynamique — prog-alg-004
-  - `prog-alg-001` qcm n1 [1, 2] : [complexité, liste, ensemble] Quelle modification change l'ordre de complexité ?
-  - `prog-alg-002` code n1 [2] : [tas, heapq, file de priorité] Qu'affiche ce code ?
-  - `prog-alg-003` numerique n1 [3] : [recherche dichotomique, logarithme, bisect] Combien de comparaisons faut-il au plus ?
-  - `prog-alg-004` code n2 [4] : [mémoïsation, lru_cache, Fibonacci] Qu'affiche ce code ? (Bonus : combien de temps faudrait-il sans le ca…
 
 ## helices
 

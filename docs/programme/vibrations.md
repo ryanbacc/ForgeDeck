@@ -1,6 +1,6 @@
 ---
 domaine: vibrations
-poids: 20
+poids: 18
 ---
 
 ## sdof — Oscillateur à un degré de liberté

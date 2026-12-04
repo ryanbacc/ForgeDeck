@@ -37,3 +37,11 @@ poids: 10
 - structures de données : listes, dictionnaires, ensembles, tas
 - tri, recherche, récursivité
 - programmation dynamique
+
+## ia — Bonnes pratiques de l'IA
+
+- confidentialité : données sensibles, outils externes, règles de l'organisation
+- hallucinations : vérifier les faits, les références et les calculs
+- rédiger une demande : contexte, contraintes, format attendu, exemples
+- relire et tester le code généré
+- apprentissage automatique : jeux d'entraînement, de validation et de test, fuite de données, surapprentissage
