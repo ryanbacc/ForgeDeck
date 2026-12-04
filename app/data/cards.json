@@ -6672,6 +6672,46 @@
   },
   {
    "schema_version": 0,
+   "id": "cours-probabilites",
+   "type": "cours",
+   "domaine": "maths",
+   "sous_domaine": "probabilites",
+   "niveau": 1,
+   "statut": "brouillon",
+   "titre": "Probabilités et statistiques",
+   "xp": 10,
+   "fichier": "cards/maths/cours-probabilites.md",
+   "hash": "687a0137b8",
+   "chapitre": "Probabilités et statistiques",
+   "sections": [
+    {
+     "titre": "Moyenne et dispersion",
+     "texte": "La moyenne $\\mu$ donne la position. La variance $\\sigma^2$ donne la dispersion. Pour des variables indépendantes, les variances s'ajoutent.\n\n$$\\sigma_{X+Y}^2 = \\sigma_X^2 + \\sigma_Y^2$$"
+    },
+    {
+     "titre": "Loi normale",
+     "texte": "Une loi normale place 68,3 % des valeurs dans $\\pm 1\\sigma$, 95,4 % dans $\\pm 2\\sigma$ et 99,7 % dans $\\pm 3\\sigma$."
+    },
+    {
+     "titre": "Propagation des incertitudes",
+     "texte": "Pour $y = f(x_1, \\dots, x_n)$ avec des entrées indépendantes :\n\n$$u_y^2 = \\sum \\left(\\frac{\\partial f}{\\partial x_i}\\right)^2 u_{x_i}^2$$\n\nPour un niveau $L = 20\\log_{10}(p/p_0)$, une incertitude relative $u_p/p$ donne $u_L \\approx 8{,}69\\,u_p/p$ en décibels."
+    },
+    {
+     "titre": "Moyennage",
+     "texte": "La moyenne de $N$ mesures indépendantes a un écart-type divisé par $\\sqrt{N}$. Pour une densité spectrale estimée sur $n_d$ blocs, l'erreur aléatoire normalisée vaut :\n\n$$\\varepsilon = \\frac{1}{\\sqrt{n_d}}$$"
+    },
+    {
+     "titre": "Corrélation",
+     "texte": "Le coefficient de corrélation vaut $\\rho = \\mathrm{cov}(X,Y)/(\\sigma_X\\sigma_Y)$. Il est compris entre −1 et 1. Un bruit indépendant ajouté à un signal réduit $\\rho$."
+    },
+    {
+     "titre": "Références",
+     "texte": "Bendat, Piersol, *Random Data*, 4e éd. — JCGM 100, *Guide pour l'expression de l'incertitude de mesure* (GUM)."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
    "id": "cours-systemes-lineaires",
    "type": "cours",
    "titre": "Systèmes linéaires et transformées",
@@ -7491,6 +7531,150 @@
   },
   {
    "schema_version": 0,
+   "id": "mat-edo-005",
+   "type": "numerique",
+   "domaine": "maths",
+   "sous_domaine": "edo",
+   "notions": [
+    3
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-edo-analyse",
+   "tags": [
+    "premier ordre",
+    "régime sinusoïdal",
+    "déphasage",
+    "filtre passe-bas"
+   ],
+   "reponse": 72.34,
+   "unite": "{}^\\circ",
+   "tolerance": 0.01,
+   "xp": 10,
+   "fichier": "cards/maths/mat-edo-005.md",
+   "hash": "5709759464",
+   "chapitre": "Équations différentielles linéaires",
+   "enonce": "Un système du premier ordre obéit à $\\tau\\dot{y} + y = x(t)$, avec $\\tau = 10\\,\\mathrm{ms}$. L'entrée vaut $x(t) = \\cos(\\omega t)$ à $f = 50\\,\\mathrm{Hz}$. On attend la fin du régime transitoire.",
+   "question": "De combien de degrés la sortie est-elle en retard sur l'entrée ?",
+   "formule": "$$H(j\\omega) = \\frac{1}{1 + j\\omega\\tau}$$\n\n$$\\varphi = \\arctan(\\omega\\tau)$$",
+   "explication": "En régime permanent, on cherche $y = \\mathrm{Re}(Y e^{j\\omega t})$. L'équation donne $Y = X/(1 + j\\omega\\tau)$.\n\nIci $\\omega\\tau = 2\\pi \\times 50 \\times 0{,}01 = 3{,}14$. Le retard vaut $\\arctan(3{,}14) = 72{,}3{}^\\circ$. Le gain vaut $1/\\sqrt{1 + 3{,}14^2} = 0{,}30$.\n\nLe retard tend vers $90{}^\\circ$ quand $\\omega\\tau \\gg 1$. Il vaut $45{}^\\circ$ à la fréquence de coupure $1/(2\\pi\\tau) = 15{,}9\\,\\mathrm{Hz}$.",
+   "pratique": "Un capteur ou un filtre anti-repliement du premier ordre décale la phase bien avant de réduire l'amplitude. Corrige-le avant de calculer une fonction de transfert entre deux voies.",
+   "reference": "Kreyszig, *Advanced Engineering Mathematics*."
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-edo-006",
+   "type": "qcm",
+   "domaine": "maths",
+   "sous_domaine": "edo",
+   "notions": [
+    1,
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-edo-analyse",
+   "tags": [
+    "résonance",
+    "solution particulière",
+    "terme séculaire",
+    "sans amortissement"
+   ],
+   "choix": [
+    {
+     "texte": "Elle croît linéairement avec le temps",
+     "detail": "$x_p = \\dfrac{t\\sin\\omega_0 t}{2\\omega_0}$",
+     "correct": true
+    },
+    {
+     "texte": "Elle reste bornée, d'amplitude $1/\\omega_0^2$",
+     "pourquoi": "La forme $A\\cos\\omega_0 t$ est solution de l'équation homogène. Elle ne peut pas être solution particulière."
+    },
+    {
+     "texte": "Elle croît exponentiellement",
+     "pourquoi": "Les racines $\\pm j\\omega_0$ ont une partie réelle nulle. La croissance est en $t$, pas en $e^{\\alpha t}$."
+    },
+    {
+     "texte": "Elle n'existe pas",
+     "pourquoi": "Elle existe toujours. Il faut multiplier l'essai par $t$, car $j\\omega_0$ est racine de l'équation caractéristique."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/maths/mat-edo-006.md",
+   "hash": "a06bb4cc39",
+   "chapitre": "Équations différentielles linéaires",
+   "enonce": "On résout $\\ddot{x} + \\omega_0^2 x = \\cos(\\omega_0 t)$, sans amortissement. Le forçage est exactement à la pulsation propre.",
+   "question": "Comment se comporte la solution particulière ?",
+   "formule": "$$x_p = t\\,(A\\cos\\omega_0 t + B\\sin\\omega_0 t)$$",
+   "explication": "L'essai habituel $A\\cos\\omega_0 t$ est solution de l'équation homogène. Il donne 0 au premier membre. On multiplie donc l'essai par $t$.\n\nOn trouve $A = 0$ et $B = 1/(2\\omega_0)$. L'amplitude croît linéairement : c'est un terme séculaire.\n\nAvec un amortissement $\\zeta > 0$, même faible, la solution reste bornée. Son amplitude vaut $1/(2\\zeta\\omega_0^2)$.",
+   "pratique": "Un modèle sans amortissement prédit des amplitudes infinies à la résonance. Ajoute toujours un amortissement modal, même estimé, avant de calculer une réponse forcée.",
+   "reference": "Kreyszig, *Advanced Engineering Mathematics*."
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-edo-007",
+   "type": "numerique",
+   "domaine": "maths",
+   "sous_domaine": "edo",
+   "notions": [
+    2
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-edo-analyse",
+   "tags": [
+    "pseudo-périodique",
+    "décrément logarithmique",
+    "amortissement"
+   ],
+   "reponse": 1.3696,
+   "unite": "",
+   "tolerance": 0.01,
+   "xp": 10,
+   "fichier": "cards/maths/mat-edo-007.md",
+   "hash": "fe467879cc",
+   "chapitre": "Équations différentielles linéaires",
+   "enonce": "On observe la réponse libre de $\\ddot{x} + 0{,}4\\,\\dot{x} + 16\\,x = 0$. Le régime est pseudo-périodique.",
+   "question": "Que vaut le rapport entre deux maxima successifs, $x_n/x_{n+1}$ ?",
+   "formule": "$$\\zeta = \\frac{0{,}4}{2\\omega_0}$$\n\n$$\\delta = \\frac{2\\pi\\zeta}{\\sqrt{1 - \\zeta^2}}$$",
+   "explication": "L'équation donne $\\omega_0 = 4\\,\\mathrm{rad/s}$ et $2\\zeta\\omega_0 = 0{,}4$, donc $\\zeta = 0{,}05$.\n\nDeux maxima successifs sont séparés d'une pseudo-période. L'enveloppe $e^{-\\zeta\\omega_0 t}$ baisse alors d'un facteur $e^{\\delta}$. Ici $\\delta = 0{,}3146$, donc le rapport vaut $1{,}370$.\n\nPour $\\zeta$ petit, $\\delta \\approx 2\\pi\\zeta$. L'erreur est ici de 0,1 %.",
+   "pratique": "On mesure $\\zeta$ sur un essai au marteau en sens inverse : $\\zeta \\approx \\ln(x_n/x_{n+N})/(2\\pi N)$. Prendre $N$ grand réduit l'erreur de lecture.",
+   "reference": "Rao, *Mechanical Vibrations*."
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-edo-008",
+   "type": "code",
+   "mode": "bug",
+   "langage": "python",
+   "domaine": "maths",
+   "sous_domaine": "edo",
+   "notions": [
+    4
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-edo-analyse",
+   "tags": [
+    "solve_ivp",
+    "système du premier ordre",
+    "vecteur d'état"
+   ],
+   "ligne_bug": 6,
+   "xp": 15,
+   "fichier": "cards/maths/mat-edo-008.md",
+   "hash": "fcc68696be",
+   "chapitre": "Équations différentielles linéaires",
+   "enonce": "On intègre $\\ddot{x} + 2\\zeta\\omega_0\\dot{x} + \\omega_0^2 x = 0$ avec `solve_ivp`. On écrit l'équation comme un système du premier ordre en $(x, v)$. La solution obtenue n'oscille pas comme prévu.",
+   "question": "Quelle ligne contient l'erreur ?",
+   "formule": "$$\\dot{x} = v$$\n\n$$\\dot{v} = -2\\zeta\\omega_0 v - \\omega_0^2 x$$",
+   "explication": "La fonction doit renvoyer les dérivées dans l'ordre de l'état. L'état vaut `[x, v]`, donc la dérivée vaut `[v, a]`.\n\nLa ligne 6 renvoie `[a, v]`. Le solveur intègre alors $\\dot{x} = a$ et $\\dot{v} = v$. La seconde équation fait croître $v$ comme $e^{t}$ : la solution diverge.\n\nCorrection : `return [v, a]`.",
+   "pratique": "Nomme l'état en tête de fonction et renvoie les dérivées dans le même ordre. Un test simple sur $\\zeta = 0$ doit redonner $\\cos(\\omega_0 t)$.",
+   "reference": "Documentation SciPy, `scipy.integrate.solve_ivp`.",
+   "code": "from scipy.integrate import solve_ivp\n\ndef f(t, y, w0=2.0, z=0.1):\n    x, v = y\n    a = -2*z*w0*v - w0**2*x\n    return [a, v]\n\nsol = solve_ivp(f, (0, 10), [1, 0])"
+  },
+  {
+   "schema_version": 0,
    "id": "mat-edp-001",
    "type": "qcm",
    "domaine": "maths",
@@ -7955,6 +8139,165 @@
   },
   {
    "schema_version": 0,
+   "id": "mat-fs-004",
+   "type": "numerique",
+   "domaine": "maths",
+   "sous_domaine": "fonctions-speciales",
+   "notions": [
+    1
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-fonctions-speciales",
+   "tags": [
+    "Bessel",
+    "membrane circulaire",
+    "mode (1",
+    "1)",
+    "spectre non harmonique"
+   ],
+   "reponse": 1.5933,
+   "unite": "",
+   "tolerance": 0.01,
+   "xp": 15,
+   "fichier": "cards/maths/mat-fs-004.md",
+   "hash": "0d6b7d94a7",
+   "chapitre": "Fonctions spéciales",
+   "enonce": "Une membrane circulaire est tendue et fixée sur son bord. Son mode fondamental $(0,1)$ a un cercle nodal : le bord. Le mode $(1,1)$ a en plus un diamètre nodal.",
+   "question": "Que vaut le rapport $f_{11}/f_{01}$ ?",
+   "formule": "$$f_{mn} = \\frac{j_{mn}\\,c}{2\\pi a}$$\n\n$$\\frac{f_{11}}{f_{01}} = \\frac{j_{11}}{j_{01}}$$",
+   "explication": "Les fréquences propres suivent les zéros $j_{mn}$ de $J_m$. Le premier zéro de $J_0$ vaut $j_{01} = 2{,}405$. Le premier zéro de $J_1$ vaut $j_{11} = 3{,}832$.\n\nLe rapport vaut $3{,}832/2{,}405 = 1{,}593$. Ce n'est pas un entier : le spectre n'est pas harmonique, au contraire d'une corde.\n\nLe rapport ne dépend ni du rayon, ni de la tension, ni de la masse surfacique.",
+   "pratique": "C'est pourquoi une timbale sonne moins « accordée » qu'une corde. Les facteurs d'instrument ajustent la charge d'air pour rapprocher les partiels d'une série harmonique.",
+   "reference": "Morse, Ingard, *Theoretical Acoustics*."
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-fs-005",
+   "type": "qcm",
+   "domaine": "maths",
+   "sous_domaine": "fonctions-speciales",
+   "notions": [
+    2
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-fonctions-speciales",
+   "tags": [
+    "Hankel",
+    "source linéique",
+    "champ proche",
+    "singularité logarithmique"
+   ],
+   "choix": [
+    {
+     "texte": "En $1/\\sqrt{r}$",
+     "pourquoi": "Comportement en champ lointain ($kr \\gg 1$), pas près de l'axe."
+    },
+    {
+     "texte": "En $1/r$",
+     "pourquoi": "C'est la singularité d'une source ponctuelle en 3D, pas d'une source linéique."
+    },
+    {
+     "texte": "En $\\ln(kr)$ : singularité logarithmique",
+     "correct": true
+    },
+    {
+     "texte": "Constante, sans singularité",
+     "pourquoi": "Ce serait $J_0$, qui est régulière. La partie $Y_0$ de $H_0^{(2)}$ diverge en 0."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/maths/mat-fs-005.md",
+   "hash": "9d506047a8",
+   "chapitre": "Fonctions spéciales",
+   "enonce": "Une source linéique infinie pulse dans un fluide. Le champ de pression vaut $p \\propto H_0^{(2)}(kr)$, convention $e^{j\\omega t}$. On regarde le champ très près de l'axe, avec $kr \\ll 1$.",
+   "question": "Comment varie l'amplitude de la pression avec $r$ dans cette zone ?",
+   "formule": "$$H_0^{(2)} = J_0 - jY_0$$\n\n$$Y_0(x) \\approx \\frac{2}{\\pi}\\ln\\frac{x}{2}$$",
+   "explication": "Pour $x \\ll 1$, $J_0(x) \\approx 1$ reste borné. $Y_0(x)$ diverge comme $\\ln x$. Le terme dominant est donc $-jY_0$, qui varie comme $\\ln(kr)$.\n\nLa singularité logarithmique est plus faible que la singularité en $1/r$ de la source ponctuelle. Loin de l'axe, l'asymptote de Hankel donne la décroissance en $1/\\sqrt{kr}$.",
+   "pratique": "Un code de calcul 2D (BEM, éléments finis) doit traiter cette singularité logarithmique dans l'intégration près de la source. Une règle de Gauss standard converge mal.",
+   "reference": "Abramowitz, Stegun, *Handbook of Mathematical Functions*."
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-fs-006",
+   "type": "numerique",
+   "domaine": "maths",
+   "sous_domaine": "fonctions-speciales",
+   "notions": [
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-fonctions-speciales",
+   "tags": [
+    "piston bafflé",
+    "directivité",
+    "angle à −3 dB",
+    "ouverture"
+   ],
+   "reponse": 8.457,
+   "unite": "{}^\\circ",
+   "tolerance": 0.02,
+   "xp": 15,
+   "fichier": "cards/maths/mat-fs-006.md",
+   "hash": "7351fc46db",
+   "chapitre": "Fonctions spéciales",
+   "enonce": "Un piston circulaire de rayon $a = 15\\,\\mathrm{cm}$ est monté dans un baffle plan infini. Il rayonne à $f = 4\\,\\mathrm{kHz}$ dans l'air ($c = 343\\,\\mathrm{m/s}$). La directivité en pression vaut $D(\\theta) = 2J_1(x)/x$ avec $x = ka\\sin\\theta$.",
+   "question": "À quel angle par rapport à l'axe le niveau baisse-t-il de 3 dB, en degrés ?",
+   "formule": "$$\\frac{2J_1(x)}{x} = \\frac{1}{\\sqrt{2}}$$\n\n$$\\sin\\theta_{3} = \\frac{1{,}616}{ka}$$",
+   "explication": "On cherche la racine de $2J_1(x)/x = 0{,}707$. Elle vaut $x = 1{,}616$.\n\nIci $ka = 2\\pi \\times 4000 \\times 0{,}15/343 = 10{,}99$. Donc $\\sin\\theta_3 = 0{,}147$ et $\\theta_3 = 8{,}46{}^\\circ$.\n\nL'ouverture totale à −3 dB vaut environ $17{}^\\circ$. Elle se réduit quand $ka$ augmente.",
+   "pratique": "Retiens $x_{3\\,\\mathrm{dB}} = 1{,}616$ et $x_{0} = 3{,}832$ (premier zéro). Ces deux nombres donnent vite l'ouverture d'un transducteur plan, en air comme en sonar.",
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-fs-007",
+   "type": "qcm",
+   "domaine": "maths",
+   "sous_domaine": "fonctions-speciales",
+   "notions": [
+    3
+   ],
+   "niveau": 3,
+   "statut": "brouillon",
+   "cours": "cours-fonctions-speciales",
+   "tags": [
+    "piston bafflé",
+    "basse fréquence",
+    "lobes secondaires",
+    "zéro de J1"
+   ],
+   "choix": [
+    {
+     "texte": "Un zéro, vers $60{}^\\circ$",
+     "pourquoi": "Il faudrait $ka\\sin\\theta = 3{,}832$, donc $\\sin\\theta = 1{,}92$ : impossible."
+    },
+    {
+     "texte": "Deux zéros et un lobe secondaire",
+     "pourquoi": "Il faut $ka > 7{,}02$ pour voir le deuxième zéro de $J_1$."
+    },
+    {
+     "texte": "Aucun zéro : un seul lobe, sans lobe secondaire",
+     "correct": true
+    },
+    {
+     "texte": "Une infinité de zéros, car $J_1$ oscille sans fin",
+     "pourquoi": "$x = ka\\sin\\theta$ ne dépasse jamais $ka$. Seuls les zéros inférieurs à $ka$ comptent."
+    }
+   ],
+   "xp": 20,
+   "fichier": "cards/maths/mat-fs-007.md",
+   "hash": "7334e04d08",
+   "chapitre": "Fonctions spéciales",
+   "enonce": "Un piston circulaire bafflé rayonne avec $ka = 2$. Sa directivité vaut $D(\\theta) = 2J_1(x)/x$ avec $x = ka\\sin\\theta$, pour $0 \\le \\theta \\le 90{}^\\circ$.",
+   "question": "Combien de zéros présente le diagramme de directivité ?",
+   "formule": "$$0 \\le x \\le ka = 2$$\n\n$$j_{11} = 3{,}832$$",
+   "explication": "Quand $\\theta$ va de 0 à $90{}^\\circ$, $x$ va de 0 à $ka$. Un zéro de directivité exige $x = j_{1n}$.\n\nLe premier zéro de $J_1$ (hors origine) vaut 3,832. Il est supérieur à 2 : le diagramme n'a aucun zéro. Il a un seul lobe, large. Sur le côté ($\\theta = 90{}^\\circ$), $D = 2J_1(2)/2 = 0{,}58$, soit environ −4,7 dB.\n\nLe premier zéro n'apparaît que pour $ka > 3{,}832$.",
+   "pratique": "Un transducteur petit devant la longueur d'onde n'a pas de lobes secondaires. Pour former un faisceau étroit, il faut $ka$ grand, donc un diamètre de plusieurs longueurs d'onde.",
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
+  },
+  {
+   "schema_version": 0,
    "id": "mat-proba-001",
    "type": "numerique",
    "domaine": "maths",
@@ -8072,6 +8415,163 @@
    "pratique": "C'est la base de la localisation de sources (différence de temps d'arrivée) et de l'alignement de voies de mesure. Pour de longs signaux, utilise `scipy.signal.correlate`, qui passe par la FFT.",
    "reference": "Bendat, Piersol, *Random Data*, 4e éd.",
    "code": "import numpy as np\nrng = np.random.default_rng(0)\nx = rng.standard_normal(1000)\ny = np.roll(x, 25)\nc = np.correlate(y, x, \"full\")\nprint(np.argmax(c) - (len(x) - 1))"
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-proba-005",
+   "type": "qcm",
+   "domaine": "maths",
+   "sous_domaine": "probabilites",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-probabilites",
+   "tags": [
+    "loi normale",
+    "trois sigma",
+    "valeurs aberrantes"
+   ],
+   "choix": [
+    {
+     "texte": "Environ 4,6 %",
+     "pourquoi": "C'est la part hors de $\\pm 2\\sigma$."
+    },
+    {
+     "texte": "Environ 1 %",
+     "pourquoi": "1 % hors de l'intervalle correspond à $\\pm 2{,}58\\sigma$."
+    },
+    {
+     "texte": "Environ 0,27 %",
+     "detail": "soit 1 valeur sur 370",
+     "correct": true
+    },
+    {
+     "texte": "Environ 0,003 %",
+     "pourquoi": "C'est l'ordre de grandeur hors de $\\pm 4\\sigma$ (0,006 %)."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/maths/mat-proba-005.md",
+   "hash": "a09860be08",
+   "chapitre": "Probabilités et statistiques",
+   "enonce": "Un bruit de mesure suit une loi normale de moyenne nulle et d'écart-type $\\sigma$. On enregistre un grand nombre d'échantillons.",
+   "question": "Quelle part des échantillons sort de l'intervalle $\\pm 3\\sigma$ ?",
+   "formule": "$$P(|X| > 3\\sigma) = 2\\,[1 - \\Phi(3)]$$",
+   "explication": "La loi normale place 99,73 % des valeurs dans $\\pm 3\\sigma$. Il reste 0,27 %, soit une valeur sur 370 environ.\n\nSur un signal d'un million d'échantillons, on attend donc environ 2700 dépassements de $3\\sigma$. Un dépassement n'est pas forcément une anomalie.",
+   "pratique": "Le facteur de crête d'un bruit gaussien n'est pas 3 : sur un long enregistrement, il dépasse souvent 4. Dimensionne la plage d'un acquisiteur en conséquence.",
+   "reference": "Bendat, Piersol, *Random Data*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-proba-006",
+   "type": "numerique",
+   "domaine": "maths",
+   "sous_domaine": "probabilites",
+   "notions": [
+    2
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-probabilites",
+   "tags": [
+    "propagation des incertitudes",
+    "niveau de pression",
+    "décibel"
+   ],
+   "reponse": 0.4343,
+   "unite": "\\mathrm{dB}",
+   "tolerance": 0.02,
+   "xp": 15,
+   "fichier": "cards/maths/mat-proba-006.md",
+   "hash": "6f4fd8af16",
+   "chapitre": "Probabilités et statistiques",
+   "enonce": "Un microphone mesure une pression efficace $p$ avec une incertitude-type relative de 5 %. On calcule le niveau $L_p = 20\\log_{10}(p/p_0)$.",
+   "question": "Quelle est l'incertitude-type sur $L_p$, en décibels ?",
+   "formule": "$$\\frac{\\partial L_p}{\\partial p} = \\frac{20}{p\\,\\ln 10}$$\n\n$$u_L = \\frac{20}{\\ln 10}\\,\\frac{u_p}{p}$$",
+   "explication": "On dérive le logarithme : $d(\\log_{10} p) = dp/(p\\ln 10)$. Le facteur $20/\\ln 10$ vaut 8,69.\n\nDonc $u_L = 8{,}69 \\times 0{,}05 = 0{,}43\\,\\mathrm{dB}$. L'incertitude absolue en décibels ne dépend que de l'incertitude relative sur $p$.\n\nSi l'incertitude porte sur une grandeur énergétique (intensité, puissance), le facteur devient $10/\\ln 10 = 4{,}34$.",
+   "pratique": "Retiens : 10 % sur la pression donnent environ 0,9 dB. Une classe 1 de sonomètre ($\\pm 1\\,\\mathrm{dB}$ environ) correspond donc à un peu plus de 10 % sur la pression.",
+   "reference": "JCGM 100, *Guide pour l'expression de l'incertitude de mesure* (GUM)."
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-proba-007",
+   "type": "ordre-grandeur",
+   "domaine": "maths",
+   "sous_domaine": "probabilites",
+   "notions": [
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-probabilites",
+   "tags": [
+    "densité spectrale",
+    "Welch",
+    "erreur aléatoire",
+    "durée d'acquisition"
+   ],
+   "reponse": 100,
+   "unite": "\\mathrm{s}",
+   "facteur": 2,
+   "xp": 15,
+   "fichier": "cards/maths/mat-proba-007.md",
+   "hash": "009a793f81",
+   "chapitre": "Probabilités et statistiques",
+   "enonce": "On estime la densité spectrale d'un bruit stationnaire avec une résolution $\\Delta f = 1\\,\\mathrm{Hz}$. On moyenne des blocs sans recouvrement. On vise une erreur aléatoire normalisée de 10 %.",
+   "question": "Quelle durée d'enregistrement faut-il, en secondes ?",
+   "formule": "$$\\varepsilon = \\frac{1}{\\sqrt{n_d}}$$\n\n$$T = \\frac{n_d}{\\Delta f}$$",
+   "explication": "Pour $\\varepsilon = 0{,}1$, il faut $n_d = 100$ blocs. Chaque bloc dure $1/\\Delta f = 1\\,\\mathrm{s}$. La durée totale vaut donc 100 s.\n\nDiviser l'erreur par 2 demande 4 fois plus de blocs. Affiner la résolution d'un facteur 2 double aussi la durée.",
+   "pratique": "Un recouvrement de 50 % avec une fenêtre de Hann récupère une bonne part des blocs. La durée nécessaire baisse alors presque de moitié.",
+   "reference": "Bendat, Piersol, *Random Data*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-proba-008",
+   "type": "qcm",
+   "domaine": "maths",
+   "sous_domaine": "probabilites",
+   "notions": [
+    4
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-probabilites",
+   "tags": [
+    "coefficient de corrélation",
+    "bruit additif",
+    "rapport signal sur bruit"
+   ],
+   "choix": [
+    {
+     "texte": "$\\rho = 0{,}5$",
+     "pourquoi": "C'est le rapport des variances. $\\rho$ fait intervenir les écarts-types."
+    },
+    {
+     "texte": "$\\rho = 0$",
+     "pourquoi": "Le signal $x$ est présent dans $y$ : la covariance vaut $\\sigma_x^2$, pas 0."
+    },
+    {
+     "texte": "$\\rho = 1$",
+     "pourquoi": "Il faudrait $y$ proportionnel à $x$. Le bruit ajouté réduit $\\rho$."
+    },
+    {
+     "texte": "$\\rho \\approx 0{,}71$",
+     "detail": "$1/\\sqrt{2}$",
+     "correct": true
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/maths/mat-proba-008.md",
+   "hash": "35fa12eff2",
+   "chapitre": "Probabilités et statistiques",
+   "enonce": "Deux voies mesurent $x$ et $y = x + n$. Le signal $x$ et le bruit $n$ sont indépendants, de moyenne nulle et de même variance $\\sigma^2$.",
+   "question": "Que vaut le coefficient de corrélation entre $x$ et $y$ ?",
+   "formule": "$$\\rho = \\frac{\\mathrm{cov}(x, y)}{\\sigma_x\\,\\sigma_y}$$",
+   "explication": "$\\mathrm{cov}(x, x + n) = \\sigma^2 + 0 = \\sigma^2$. Les variances s'ajoutent : $\\sigma_y = \\sigma\\sqrt{2}$.\n\nDonc $\\rho = \\sigma^2/(\\sigma \\cdot \\sigma\\sqrt{2}) = 1/\\sqrt{2} \\approx 0{,}71$.\n\nEn général, $\\rho^2 = \\mathrm{RSB}/(1 + \\mathrm{RSB})$ avec RSB le rapport des variances. Ici RSB = 1, soit 0 dB.",
+   "pratique": "C'est la même structure que la cohérence $\\gamma^2$ entre deux voies. Une cohérence de 0,5 signale un bruit aussi fort que le signal utile.",
+   "reference": "Bendat, Piersol, *Random Data*, 4e éd."
   },
   {
    "schema_version": 0,

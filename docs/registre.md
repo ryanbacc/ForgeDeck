@@ -339,14 +339,18 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 
 ### maths / edo — Équations différentielles linéaires  (fiche : cours-edo-analyse)
 
-- 1. · équations du premier et du second ordre à coefficients constants — mat-edo-002
-- 2. · équation caractéristique, régimes apériodique, critique, pseudo-périodique — mat-edo-001
-- 3. · solution particulière en régime sinusoïdal, régime transitoire — mat-edo-003
-- 4. · systèmes différentiels linéaires — mat-edo-004
+- 1. · équations du premier et du second ordre à coefficients constants — mat-edo-002, mat-edo-006
+- 2. · équation caractéristique, régimes apériodique, critique, pseudo-périodique — mat-edo-001, mat-edo-007
+- 3. · solution particulière en régime sinusoïdal, régime transitoire — mat-edo-003, mat-edo-005, mat-edo-006
+- 4. · systèmes différentiels linéaires — mat-edo-004, mat-edo-008
   - `mat-edo-001` qcm n1 [2] : [équation caractéristique, régime critique] Quel est le régime de la solution ?
   - `mat-edo-002` numerique n1 [1] : [premier ordre, constante de temps, décroissance exponentielle] Au bout de combien de temps $x$ vaut-il 1 % de $x_0$ ?
   - `mat-edo-003` qcm n1 [3] : [régime transitoire, solution particulière, régime permanent] Que contient sa réponse pendant les premières oscillations ?
   - `mat-edo-004` qcm n2 [4] : [système différentiel, valeurs propres, stabilité] Quel est le comportement des solutions ?
+  - `mat-edo-005` numerique n1 [3] : [premier ordre, régime sinusoïdal, déphasage, filtre passe-bas] De combien de degrés la sortie est-elle en retard sur l'entrée ?
+  - `mat-edo-006` qcm n2 [1, 3] : [résonance, solution particulière, terme séculaire, sans amortissement] Comment se comporte la solution particulière ?
+  - `mat-edo-007` numerique n1 [2] : [pseudo-périodique, décrément logarithmique, amortissement] Que vaut le rapport entre deux maxima successifs, $x_n/x_{n+1}$ ?
+  - `mat-edo-008` code n2 [4] : [solve_ivp, système du premier ordre, vecteur d'état] Quelle ligne contient l'erreur ?
 
 ### maths / analyse — Analyse pour le physicien
 
@@ -394,16 +398,20 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `mat-alg-004` numerique n1 [4] : [moindres carrés, régression par l'origine] Que vaut $a$ ?
   - `mat-alg-005` code n1 [4] : [lstsq, droite de régression] Qu'affiche ce code ?
 
-### maths / probabilites — Probabilités et statistiques
+### maths / probabilites — Probabilités et statistiques  (fiche : cours-probabilites)
 
-- 1. · moyenne, variance, écart-type, loi normale — mat-proba-002
-- 2. · incertitudes de mesure, propagation des incertitudes — mat-proba-003
-- 3. · moyennage et réduction du bruit en racine de N — mat-proba-001
-- 4. · corrélation — mat-proba-004
+- 1. · moyenne, variance, écart-type, loi normale — mat-proba-002, mat-proba-005
+- 2. · incertitudes de mesure, propagation des incertitudes — mat-proba-003, mat-proba-006
+- 3. · moyennage et réduction du bruit en racine de N — mat-proba-001, mat-proba-007
+- 4. · corrélation — mat-proba-004, mat-proba-008
   - `mat-proba-001` numerique n2 [3] : [moyennage synchrone, rapport signal sur bruit, racine de N] Combien d'essais faut-il pour gagner $20\,\mathrm{dB}$ de rapport sig…
   - `mat-proba-002` numerique n1 [1] : [variance, somme de variables indépendantes, écart-type] Quel est l'écart-type de leur somme ?
   - `mat-proba-003` numerique n2 [2] : [propagation des incertitudes, intensité, incertitude relative] Quelle est l'incertitude relative sur $I$ ?
   - `mat-proba-004` code n2 [4] : [intercorrélation, estimation de retard] Qu'affiche ce code ?
+  - `mat-proba-005` qcm n1 [1] : [loi normale, trois sigma, valeurs aberrantes] Quelle part des échantillons sort de l'intervalle $\pm 3\sigma$ ?
+  - `mat-proba-006` numerique n2 [2] : [propagation des incertitudes, niveau de pression, décibel] Quelle est l'incertitude-type sur $L_p$, en décibels ?
+  - `mat-proba-007` ordre-grandeur n2 [3] : [densité spectrale, Welch, erreur aléatoire, durée d'acquisition] Quelle durée d'enregistrement faut-il, en secondes ?
+  - `mat-proba-008` qcm n2 [4] : [coefficient de corrélation, bruit additif, rapport signal sur bruit] Que vaut le coefficient de corrélation entre $x$ et $y$ ?
 
 ### maths / analyse-vectorielle — Analyse vectorielle  (fiche : cours-analyse-vectorielle)
 
@@ -430,12 +438,16 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 
 ### maths / fonctions-speciales — Fonctions spéciales  (fiche : cours-fonctions-speciales)
 
-- 1. · fonctions de Bessel J₀, J₁ : zéros, modes d'une membrane circulaire — mat-fs-001
-- 2. · fonctions de Hankel : onde cylindrique sortante, comportement asymptotique en 1/√r — mat-fs-002
-- 3. · directivité du piston : 2J₁(x)/x — mat-fs-003
+- 1. · fonctions de Bessel J₀, J₁ : zéros, modes d'une membrane circulaire — mat-fs-001, mat-fs-004
+- 2. · fonctions de Hankel : onde cylindrique sortante, comportement asymptotique en 1/√r — mat-fs-002, mat-fs-005
+- 3. · directivité du piston : 2J₁(x)/x — mat-fs-003, mat-fs-006, mat-fs-007
   - `mat-fs-001` numerique n1 [1] : [Bessel, zéro de J0, membrane circulaire] Quelle est la fréquence de son premier mode, en hertz ?
   - `mat-fs-002` qcm n2 [2] : [Hankel, onde cylindrique, convention temporelle, champ lointain] Quelle fonction décrit la pression rayonnée, et comment décroît son a…
   - `mat-fs-003` numerique n2 [3] : [piston bafflé, directivité, zéro de J1, lobe principal] À quel angle par rapport à l'axe se trouve le premier zéro de directi…
+  - `mat-fs-004` numerique n2 [1] : [Bessel, membrane circulaire, mode (1, 1)] Que vaut le rapport $f_{11}/f_{01}$ ?
+  - `mat-fs-005` qcm n2 [2] : [Hankel, source linéique, champ proche, singularité logarithmique] Comment varie l'amplitude de la pression avec $r$ dans cette zone ?
+  - `mat-fs-006` numerique n2 [3] : [piston bafflé, directivité, angle à −3 dB, ouverture] À quel angle par rapport à l'axe le niveau baisse-t-il de 3 dB, en de…
+  - `mat-fs-007` qcm n3 [3] : [piston bafflé, basse fréquence, lobes secondaires, zéro de J1] Combien de zéros présente le diagramme de directivité ?
 
 ## vibroacoustique
 
