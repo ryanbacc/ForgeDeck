@@ -2986,6 +2986,34 @@
   },
   {
    "schema_version": 0,
+   "id": "cours-algebre-edp",
+   "type": "cours",
+   "titre": "Équation des ondes et algèbre linéaire",
+   "domaine": "maths",
+   "sous_domaine": "edp",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/maths/cours-algebre-edp.md",
+   "hash": "870fb63c9c",
+   "chapitre": "Équation des ondes",
+   "sections": [
+    {
+     "titre": "Équation de d'Alembert",
+     "texte": "$$\\frac{\\partial^2 p}{\\partial t^2} = c^2 \\frac{\\partial^2 p}{\\partial x^2}$$\n\n1. Solution générale 1D : $f(x - ct) + g(x + ct)$. $f$ va vers les $x$ croissants, $g$ vers les $x$ décroissants.\n2. Séparation de variables : $p = X(x)\\,T(t)$. Sur un domaine borné, elle donne les modes.\n3. Corde fixée aux deux bouts : $X_n = \\sin(n\\pi x/L)$, $f_n = nc/(2L)$."
+    },
+    {
+     "titre": "Helmholtz",
+     "texte": "1. En régime harmonique $e^{j\\omega t}$ : $\\nabla^2 p + k^2 p = 0$, avec $k = \\omega/c$.\n2. Conditions usuelles : paroi rigide $\\partial p/\\partial n = 0$ (Neumann). Surface libre $p = 0$ (Dirichlet). Paroi absorbante : impédance (Robin)."
+    },
+    {
+     "titre": "Algèbre linéaire",
+     "texte": "1. $A\\mathbf{v} = \\lambda\\mathbf{v}$. Matrice symétrique réelle : valeurs propres réelles, vecteurs propres orthogonaux.\n2. Problème généralisé $K\\mathbf{x} = \\omega^2 M\\mathbf{x}$ : utiliser `scipy.linalg.eigh(K, M)`, qui garde la symétrie.\n3. Moindres carrés : minimiser $\\|A\\mathbf{x} - \\mathbf{b}\\|^2$. Solution : $A^TA\\,\\mathbf{x} = A^T\\mathbf{b}$, calculée par `np.linalg.lstsq`.\n4. Projection orthogonale sur un vecteur $\\mathbf{u}$ : $(\\mathbf{v}\\cdot\\mathbf{u}/\\mathbf{u}\\cdot\\mathbf{u})\\,\\mathbf{u}$."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
    "id": "cours-complexes",
    "type": "cours",
    "titre": "Nombres complexes et notation harmonique",
@@ -3079,6 +3107,190 @@
      "texte": "1. Durée d'observation $T = N/f_s$. Résolution : $\\Delta f = 1/T = f_s/N$.\n2. Augmenter $f_s$ à $N$ fixé dégrade la résolution.\n3. Le zéro-padding interpole le spectre. Il n'améliore pas la résolution."
     }
    ]
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-alg-001",
+   "type": "numerique",
+   "domaine": "maths",
+   "sous_domaine": "algebre-lineaire",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-algebre-edp",
+   "tags": [
+    "valeurs propres",
+    "matrice 2x2",
+    "polynôme caractéristique"
+   ],
+   "reponse": 3,
+   "unite": "",
+   "tolerance": 0.01,
+   "xp": 10,
+   "fichier": "cards/maths/mat-alg-001.md",
+   "hash": "a77fe3b0c5",
+   "chapitre": "Algèbre linéaire",
+   "enonce": "On considère la matrice $A = \\begin{pmatrix} 2 & 1 \\\\ 1 & 2 \\end{pmatrix}$.",
+   "question": "Quelle est sa plus grande valeur propre ?",
+   "formule": "$$\\det(A - \\lambda I) = (2 - \\lambda)^2 - 1 = 0$$",
+   "explication": "$(2 - \\lambda)^2 = 1$ donne $\\lambda = 1$ ou $\\lambda = 3$.\n\nVecteurs propres : $(1, 1)$ pour 3, $(1, -1)$ pour 1. Ils sont orthogonaux, car $A$ est symétrique.\n\nContrôle rapide : somme = trace = 4, produit = déterminant = 3.",
+   "pratique": "Ce sont les deux modes de deux masses égales couplées : en phase et en opposition de phase.",
+   "reference": "Strang, *Introduction to Linear Algebra*, 5e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-alg-002",
+   "type": "qcm",
+   "domaine": "maths",
+   "sous_domaine": "algebre-lineaire",
+   "notions": [
+    2
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-algebre-edp",
+   "tags": [
+    "matrice symétrique",
+    "théorème spectral",
+    "orthogonalité"
+   ],
+   "choix": [
+    {
+     "texte": "Valeurs propres réelles, vecteurs propres orthogonaux",
+     "correct": true
+    },
+    {
+     "texte": "Valeurs propres toutes positives",
+     "pourquoi": "Il faut en plus que la matrice soit définie positive."
+    },
+    {
+     "texte": "Valeurs propres distinctes",
+     "pourquoi": "Des valeurs propres multiples sont possibles, par exemple pour l'identité."
+    },
+    {
+     "texte": "La matrice est inversible",
+     "pourquoi": "Une valeur propre peut être nulle, comme pour une structure libre."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/maths/mat-alg-002.md",
+   "hash": "2e1c0dec54",
+   "chapitre": "Algèbre linéaire",
+   "enonce": "Une matrice $A$ est réelle et symétrique : $A^T = A$.",
+   "question": "Que garantit le théorème spectral ?",
+   "formule": "$$A = Q \\Lambda Q^T, \\quad Q^T Q = I$$",
+   "explication": "Une matrice réelle symétrique a des valeurs propres réelles. Elle se diagonalise dans une base orthonormée de vecteurs propres.\n\nPositivité et inversibilité demandent des hypothèses en plus.",
+   "pratique": "C'est pourquoi les matrices de masse et de raideur donnent des fréquences réelles et des modes orthogonaux. Utilise `eigh`, plus rapide et plus stable que `eig` pour ces matrices.",
+   "reference": "Strang, *Introduction to Linear Algebra*, 5e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-alg-003",
+   "type": "qcm",
+   "domaine": "maths",
+   "sous_domaine": "algebre-lineaire",
+   "notions": [
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-algebre-edp",
+   "tags": [
+    "problème généralisé",
+    "eigh",
+    "symétrie"
+   ],
+   "choix": [
+    {
+     "texte": "eigh(K, M) garde la symétrie : valeurs réelles, modes M-orthogonaux",
+     "correct": true
+    },
+    {
+     "texte": "Les deux sont équivalents, eigh est juste plus court",
+     "pourquoi": "inv(M) @ K n'est pas symétrique : eig peut rendre des valeurs légèrement complexes."
+    },
+    {
+     "texte": "eig(inv(M) @ K) est plus précis, car il évite la factorisation",
+     "pourquoi": "Inverser M explicitement coûte cher et ajoute des erreurs d'arrondi."
+    },
+    {
+     "texte": "eigh ne marche que si M est l'identité",
+     "pourquoi": "eigh accepte un second argument M symétrique défini positif."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/maths/mat-alg-003.md",
+   "hash": "836b4a0033",
+   "chapitre": "Algèbre linéaire",
+   "enonce": "On veut les modes d'un modèle : $K\\mathbf{x} = \\omega^2 M\\mathbf{x}$, avec $K$ et $M$ symétriques, $M$ définie positive. Deux codes sont proposés : `scipy.linalg.eigh(K, M)` et `numpy.linalg.eig(inv(M) @ K)`.",
+   "question": "Pourquoi préférer le premier ?",
+   "formule": "$$M = L L^T$$\n\n$$L^{-1} K L^{-T}\\, \\mathbf{y} = \\omega^2 \\mathbf{y}$$",
+   "explication": "`eigh` factorise $M$ (Cholesky) et se ramène à un problème symétrique. Les valeurs propres sortent réelles, triées, et les vecteurs sont normés par rapport à $M$.\n\n$M^{-1}K$ n'est pas symétrique. `eig` le traite comme une matrice quelconque : petites parties imaginaires parasites, vecteurs non orthogonaux, calcul plus lent.",
+   "pratique": "Pour les grands modèles creux, `scipy.sparse.linalg.eigsh(K, M=M, sigma=0)` donne les premiers modes sans tout calculer.",
+   "reference": "Géradin, Rixen, *Mechanical Vibrations*, 3e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-alg-004",
+   "type": "numerique",
+   "domaine": "maths",
+   "sous_domaine": "algebre-lineaire",
+   "notions": [
+    4
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-algebre-edp",
+   "tags": [
+    "moindres carrés",
+    "régression par l'origine"
+   ],
+   "reponse": 2.071,
+   "unite": "",
+   "tolerance": 0.01,
+   "xp": 10,
+   "fichier": "cards/maths/mat-alg-004.md",
+   "hash": "74b910f56f",
+   "chapitre": "Algèbre linéaire",
+   "enonce": "On mesure trois points $(x, y)$ : $(1, 2)$, $(2, 3)$, $(3, 7)$. On cherche la droite $y = a\\,x$ (passant par l'origine) au sens des moindres carrés.",
+   "question": "Que vaut $a$ ?",
+   "formule": "$$a = \\frac{\\sum x_i y_i}{\\sum x_i^2}$$",
+   "explication": "$\\sum x_i y_i = 2 + 6 + 21 = 29$. $\\sum x_i^2 = 1 + 4 + 9 = 14$. $a = 29/14 = 2{,}07$.\n\nC'est la projection orthogonale du vecteur $\\mathbf{y}$ sur la droite engendrée par $\\mathbf{x}$.",
+   "pratique": "C'est la façon de recaler une sensibilité de capteur à partir de plusieurs points d'étalonnage. Trace toujours les résidus : le point 3 s'écarte nettement.",
+   "reference": "Strang, *Introduction to Linear Algebra*, 5e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-alg-005",
+   "type": "code",
+   "mode": "sortie",
+   "langage": "python",
+   "domaine": "maths",
+   "sous_domaine": "algebre-lineaire",
+   "notions": [
+    4
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-algebre-edp",
+   "tags": [
+    "lstsq",
+    "droite de régression"
+   ],
+   "sortie": "2.0 1.0",
+   "xp": 10,
+   "fichier": "cards/maths/mat-alg-005.md",
+   "hash": "d8c2a86b52",
+   "chapitre": "Algèbre linéaire",
+   "enonce": "On ajuste une droite $y = a\\,x + b$ sur quatre points avec `numpy`.",
+   "question": "Qu'affiche ce code ?",
+   "formule": "$$\\begin{pmatrix} x & 1 \\end{pmatrix}\\begin{pmatrix} a \\\\ b \\end{pmatrix} \\approx y$$",
+   "explication": "Les points sont exactement sur $y = 2x + 1$. Les moindres carrés retrouvent $a = 2$, $b = 1$, avec un résidu nul.\n\nLa colonne de 1 dans $A$ porte l'ordonnée à l'origine. Sans elle, on forcerait la droite à passer par 0.",
+   "pratique": "`lstsq` résout par décomposition en valeurs singulières : c'est plus stable que de former $A^TA$.",
+   "reference": "Documentation NumPy, `numpy.linalg.lstsq`.",
+   "code": "import numpy as np\nx = np.array([0, 1, 2, 3.])\ny = np.array([1, 3, 5, 7.])\nA = np.c_[x, np.ones(4)]\n(a, b), *_ = np.linalg.lstsq(A, y)\nprint(round(a, 2), round(b, 2))"
   },
   {
    "schema_version": 0,
@@ -3524,6 +3736,174 @@
    "explication": "$\\lambda = -0{,}5 \\pm 1{,}94j$. Parties réelles négatives : stable. Parties imaginaires non nulles : oscillations.\n\nC'est l'oscillateur $\\ddot x + \\dot x + 4x = 0$ : $\\omega_0 = 2$, $\\zeta = 0{,}25$.",
    "pratique": "`scipy.integrate.solve_ivp` attend cette forme d'ordre 1. On pose $\\mathbf{x} = (x, \\dot x)$.",
    "reference": "Kreyszig, *Advanced Engineering Mathematics*, 10e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-edp-001",
+   "type": "qcm",
+   "domaine": "maths",
+   "sous_domaine": "edp",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-algebre-edp",
+   "tags": [
+    "d'Alembert",
+    "onde progressive",
+    "sens de propagation"
+   ],
+   "choix": [
+    {
+     "texte": "Vers les x croissants, sans changer de forme",
+     "correct": true
+    },
+    {
+     "texte": "Vers les x décroissants, sans changer de forme",
+     "pourquoi": "C'est le cas de g(x + ct)."
+    },
+    {
+     "texte": "Vers les x croissants, en s'étalant",
+     "pourquoi": "L'équation de d'Alembert est non dispersive : le profil se conserve."
+    },
+    {
+     "texte": "Il reste sur place et oscille",
+     "pourquoi": "C'est une onde stationnaire, somme de deux ondes opposées."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/maths/mat-edp-001.md",
+   "hash": "f8f785d2b4",
+   "chapitre": "Équation des ondes",
+   "enonce": "Une solution de l'équation des ondes 1D s'écrit $p(x, t) = f(x - ct)$, avec $c > 0$ et $f$ une fonction quelconque.",
+   "question": "Comment évolue le profil $f$ au cours du temps ?",
+   "formule": "$$x - ct = (x + c\\,\\Delta t)$$\n\n$$\\quad - c\\,(t + \\Delta t)$$",
+   "explication": "La valeur qu'on voyait en $x$ à l'instant $t$ se retrouve en $x + c\\Delta t$ à l'instant $t + \\Delta t$. Le profil glisse vers les $x$ croissants à la vitesse $c$, sans déformation.",
+   "pratique": "Retiens le signe : $x - ct$ va vers les $x$ positifs. Avec $e^{j(\\omega t - kx)}$, c'est la même onde en régime harmonique.",
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-edp-002",
+   "type": "numerique",
+   "domaine": "maths",
+   "sous_domaine": "edp",
+   "notions": [
+    2
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-algebre-edp",
+   "tags": [
+    "corde vibrante",
+    "séparation de variables",
+    "modes"
+   ],
+   "reponse": 143,
+   "unite": "\\mathrm{m/s}",
+   "tolerance": 0.01,
+   "xp": 10,
+   "fichier": "cards/maths/mat-edp-002.md",
+   "hash": "295bfa2c08",
+   "chapitre": "Équation des ondes",
+   "enonce": "Une corde de guitare a une longueur vibrante de $0{,}65\\,\\mathrm{m}$. Elle est fixée aux deux bouts. Son fondamental vaut $110\\,\\mathrm{Hz}$ (la grave).",
+   "question": "Quelle est la célérité des ondes transverses sur la corde ?",
+   "formule": "$$f_n = \\frac{n\\,c}{2L}$$",
+   "explication": "La séparation de variables donne les modes $\\sin(n\\pi x/L)$. Le mode 1 contient une demi-longueur d'onde : $\\lambda_1 = 2L = 1{,}3\\,\\mathrm{m}$.\n\n$c = 2L f_1 = 1{,}3 \\times 110 = 143\\,\\mathrm{m/s}$.",
+   "pratique": "$c = \\sqrt{T/\\mu}$ : connaissant la masse linéique, on en tire la tension. Les modes suivants sont à 220, 330, 440 Hz : harmoniques exactes, car la corde n'est pas dispersive.",
+   "reference": "Fletcher, Rossing, *The Physics of Musical Instruments*, 2e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-edp-003",
+   "type": "qcm",
+   "domaine": "maths",
+   "sous_domaine": "edp",
+   "notions": [
+    3
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-algebre-edp",
+   "tags": [
+    "équation de Helmholtz",
+    "régime harmonique"
+   ],
+   "choix": [
+    {
+     "texte": "$\\nabla^2 \\hat p + k^2 \\hat p = 0$",
+     "correct": true
+    },
+    {
+     "texte": "$\\nabla^2 \\hat p - k^2 \\hat p = 0$",
+     "pourquoi": "Ce signe donne des solutions exponentielles, pas des ondes. C'est l'équation de diffusion stationnaire."
+    },
+    {
+     "texte": "$\\nabla^2 \\hat p = 0$",
+     "pourquoi": "C'est Laplace : la limite statique, k = 0."
+    },
+    {
+     "texte": "$\\nabla^2 \\hat p + j k \\hat p = 0$",
+     "pourquoi": "Dériver deux fois en temps donne −ω², pas jω."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/maths/mat-edp-003.md",
+   "hash": "419e5d5c15",
+   "chapitre": "Équation des ondes",
+   "enonce": "On cherche les solutions harmoniques $p = \\mathrm{Re}(\\hat p\\, e^{j\\omega t})$ de l'équation des ondes $\\partial_t^2 p = c^2 \\nabla^2 p$. On note $k = \\omega/c$.",
+   "question": "Quelle équation vérifie l'amplitude complexe $\\hat p$ ?",
+   "formule": "$$\\partial_t^2 \\to (j\\omega)^2 = -\\omega^2$$",
+   "explication": "On remplace $\\partial_t^2$ par $-\\omega^2$ : $-\\omega^2\\hat p = c^2\\nabla^2\\hat p$. On divise par $c^2$ : $\\nabla^2\\hat p + k^2\\hat p = 0$.\n\nC'est l'équation que résolvent les codes acoustiques en fréquence (éléments finis, éléments de frontière).",
+   "pratique": "Le temps a disparu. On résout un problème par fréquence. Les résonances apparaissent quand $k^2$ approche une valeur propre du Laplacien du domaine.",
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-edp-004",
+   "type": "qcm",
+   "domaine": "maths",
+   "sous_domaine": "edp",
+   "notions": [
+    4
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-algebre-edp",
+   "tags": [
+    "conditions aux limites",
+    "Neumann",
+    "paroi rigide"
+   ],
+   "choix": [
+    {
+     "texte": "La dérivée normale de la pression est nulle (Neumann)",
+     "correct": true
+    },
+    {
+     "texte": "La pression est nulle (Dirichlet)",
+     "pourquoi": "C'est la paroi molle, comme la surface de l'eau vue de l'eau."
+    },
+    {
+     "texte": "La pression égale ρc fois la vitesse (impédance)",
+     "pourquoi": "C'est une condition de paroi absorbante, ou une condition de sortie en onde plane."
+    },
+    {
+     "texte": "Aucune condition n'est nécessaire",
+     "pourquoi": "Sans condition au bord, le problème n'a pas de solution unique."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/maths/mat-edp-004.md",
+   "hash": "a803ffdd75",
+   "chapitre": "Équation des ondes",
+   "enonce": "On résout l'équation de Helmholtz dans une cavité. Une paroi est rigide et immobile.",
+   "question": "Quelle condition impose-t-on sur cette paroi ?",
+   "formule": "$$\\rho_0\\, j\\omega\\, u_n = -\\frac{\\partial p}{\\partial n} = 0$$",
+   "explication": "La paroi ne bouge pas : la vitesse normale du fluide y est nulle. Par l'équation d'Euler, le gradient normal de pression est nul.\n\nC'est pourquoi la pression est **maximale** (ventre) contre une paroi rigide.",
+   "pratique": "Dans un code éléments finis acoustique, Neumann homogène est la condition par défaut : une frontière sans condition est une paroi rigide.",
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
   },
   {
    "schema_version": 0,

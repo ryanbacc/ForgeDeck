@@ -276,19 +276,28 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `mat-four-004` numerique n1 [4] : [résolution fréquentielle, durée d'observation] Combien de points faut-il par bloc ?
   - `mat-four-005` code n1 [4] : [axe des fréquences, rfftfreq, numpy] Quelle ligne contient l'erreur ?
 
-### maths / edp — Équation des ondes
+### maths / edp — Équation des ondes  (fiche : cours-algebre-edp)
 
-- 1. ○ équation de d'Alembert, solutions progressives
-- 2. ○ séparation de variables, ondes stationnaires, modes
-- 3. ○ équation de Helmholtz
-- 4. ○ conditions aux limites usuelles
+- 1. · équation de d'Alembert, solutions progressives — mat-edp-001
+- 2. · séparation de variables, ondes stationnaires, modes — mat-edp-002
+- 3. · équation de Helmholtz — mat-edp-003
+- 4. · conditions aux limites usuelles — mat-edp-004
+  - `mat-edp-001` qcm n1 [1] : [d'Alembert, onde progressive, sens de propagation] Comment évolue le profil $f$ au cours du temps ?
+  - `mat-edp-002` numerique n1 [2] : [corde vibrante, séparation de variables, modes] Quelle est la célérité des ondes transverses sur la corde ?
+  - `mat-edp-003` qcm n1 [3] : [équation de Helmholtz, régime harmonique] Quelle équation vérifie l'amplitude complexe $\hat p$ ?
+  - `mat-edp-004` qcm n1 [4] : [conditions aux limites, Neumann, paroi rigide] Quelle condition impose-t-on sur cette paroi ?
 
 ### maths / algebre-lineaire — Algèbre linéaire
 
-- 1. ○ valeurs et vecteurs propres, diagonalisation
-- 2. ○ matrices symétriques, base orthonormée de vecteurs propres
-- 3. ○ problème aux valeurs propres généralisé K x = ω² M x
-- 4. ○ produit scalaire, projection, moindres carrés
+- 1. · valeurs et vecteurs propres, diagonalisation — mat-alg-001
+- 2. · matrices symétriques, base orthonormée de vecteurs propres — mat-alg-002
+- 3. · problème aux valeurs propres généralisé K x = ω² M x — mat-alg-003
+- 4. · produit scalaire, projection, moindres carrés — mat-alg-004, mat-alg-005
+  - `mat-alg-001` numerique n1 [1] : [valeurs propres, matrice 2x2, polynôme caractéristique] Quelle est sa plus grande valeur propre ?
+  - `mat-alg-002` qcm n1 [2] : [matrice symétrique, théorème spectral, orthogonalité] Que garantit le théorème spectral ?
+  - `mat-alg-003` qcm n2 [3] : [problème généralisé, eigh, symétrie] Pourquoi préférer le premier ?
+  - `mat-alg-004` numerique n1 [4] : [moindres carrés, régression par l'origine] Que vaut $a$ ?
+  - `mat-alg-005` code n1 [4] : [lstsq, droite de régression] Qu'affiche ce code ?
 
 ### maths / probabilites — Probabilités et statistiques
 
