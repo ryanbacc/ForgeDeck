@@ -1919,6 +1919,482 @@
   },
   {
    "schema_version": 0,
+   "id": "cours-complexes",
+   "type": "cours",
+   "titre": "Nombres complexes et notation harmonique",
+   "domaine": "maths",
+   "sous_domaine": "complexes",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/maths/cours-complexes.md",
+   "hash": "23eb2d8dcc",
+   "chapitre": "Nombres complexes et notation harmonique",
+   "sections": [
+    {
+     "titre": "Formes",
+     "texte": "1. Algébrique : $z = a + jb$. Exponentielle : $z = |z|\\,e^{j\\varphi}$.\n2. Module : $|z| = \\sqrt{a^2 + b^2}$.\n3. Argument : $\\varphi = \\mathrm{atan2}(b, a)$. Le simple $\\arctan(b/a)$ se trompe de quadrant si $a < 0$.\n4. $|z_1 z_2| = |z_1||z_2|$ et $\\arg(z_1 z_2) = \\arg z_1 + \\arg z_2$."
+    },
+    {
+     "titre": "Notation harmonique",
+     "texte": "1. Convention des ingénieurs : $x(t) = \\mathrm{Re}(X e^{j\\omega t})$.\n2. Convention des physiciens : $x(t) = \\mathrm{Re}(X e^{-i\\omega t})$. Les phases changent de signe.\n3. $X$ est une amplitude crête complexe : module = amplitude, argument = phase."
+    },
+    {
+     "titre": "Dérivation et intégration",
+     "texte": "1. En $e^{j\\omega t}$ : dériver = multiplier par $j\\omega$, soit une avance de $90{}^\\circ$.\n2. Intégrer = diviser par $j\\omega$, soit un retard de $90{}^\\circ$.\n3. En $e^{-i\\omega t}$ : dériver = multiplier par $-i\\omega$."
+    },
+    {
+     "titre": "Moyennes",
+     "texte": "1. $\\langle a\\,b \\rangle = \\tfrac12 \\mathrm{Re}(A B^*)$, avec $A$ et $B$ en amplitudes crête.\n2. Cas particulier : $\\langle x^2 \\rangle = \\tfrac12 |X|^2$, donc $x_\\mathrm{eff} = |X|/\\sqrt2$."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
+   "id": "cours-fourier",
+   "type": "cours",
+   "titre": "Séries et transformée de Fourier",
+   "domaine": "maths",
+   "sous_domaine": "fourier",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/maths/cours-fourier.md",
+   "hash": "5d12007641",
+   "chapitre": "Séries et transformée de Fourier",
+   "sections": [
+    {
+     "titre": "Série de Fourier",
+     "texte": "1. Un signal de période $T$ se décompose en raies aux fréquences $n/T$.\n2. Carré symétrique d'amplitude $A$ : harmoniques impaires, d'amplitude $4A/(n\\pi)$.\n3. Triangle : harmoniques impaires, en $1/n^2$.\n4. Plus le signal est régulier, plus son spectre décroît vite."
+    },
+    {
+     "titre": "Transformée de Fourier",
+     "texte": "1. Retard : $x(t - \\tau) \\to X(f)\\,e^{-j2\\pi f\\tau}$. Le module ne change pas.\n2. Dilatation : un signal court a un spectre large.\n3. Parseval : $\\int |x|^2\\,\\mathrm{d}t = \\int |X|^2\\,\\mathrm{d}f$."
+    },
+    {
+     "titre": "Échantillonnage",
+     "texte": "1. Shannon : $f_s > 2 f_\\mathrm{max}$.\n2. Une fréquence $f$ au-delà de $f_s/2$ apparaît en $|f - k f_s|$ (repliement).\n3. Un filtre anti-repliement analogique est obligatoire avant le convertisseur."
+    },
+    {
+     "titre": "Résolution",
+     "texte": "1. Durée d'observation $T = N/f_s$. Résolution : $\\Delta f = 1/T = f_s/N$.\n2. Augmenter $f_s$ à $N$ fixé dégrade la résolution.\n3. Le zéro-padding interpole le spectre. Il n'améliore pas la résolution."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-cplx-001",
+   "type": "numerique",
+   "domaine": "maths",
+   "sous_domaine": "complexes",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-complexes",
+   "tags": [
+    "argument",
+    "quadrant",
+    "atan2"
+   ],
+   "reponse": 135,
+   "unite": "{}^\\circ",
+   "tolerance": 0.01,
+   "xp": 10,
+   "fichier": "cards/maths/mat-cplx-001.md",
+   "hash": "a799d3f4fd",
+   "chapitre": "Nombres complexes et notation harmonique",
+   "enonce": "On considère le nombre complexe $z = -1 + j$.",
+   "question": "Quel est son argument, en degrés, entre $-180{}^\\circ$ et $180{}^\\circ$ ?",
+   "formule": "$$\\varphi = \\mathrm{atan2}(\\mathrm{Im}\\,z,\\ \\mathrm{Re}\\,z)$$",
+   "explication": "$z$ est dans le deuxième quadrant : partie réelle négative, partie imaginaire positive. Donc $\\varphi = 135{}^\\circ$.\n\nLe calcul naïf $\\arctan(1/(-1)) = -45{}^\\circ$ donne le point opposé, $1 - j$. L'erreur vaut $180{}^\\circ$.",
+   "pratique": "Utilise toujours `np.angle` ou `np.arctan2` pour une phase de FRF. `np.arctan(b/a)` perd le quadrant.",
+   "reference": "Kreyszig, *Advanced Engineering Mathematics*, 10e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-cplx-002",
+   "type": "qcm",
+   "domaine": "maths",
+   "sous_domaine": "complexes",
+   "notions": [
+    2
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-complexes",
+   "tags": [
+    "notation complexe",
+    "convention",
+    "phase"
+   ],
+   "choix": [
+    {
+     "texte": "$2\\sin\\omega t$",
+     "correct": true
+    },
+    {
+     "texte": "$-2\\sin\\omega t$",
+     "pourquoi": "C'est le résultat pour une phase de +π/2."
+    },
+    {
+     "texte": "$2\\cos\\omega t$",
+     "pourquoi": "La phase de −π/2 n'a pas été prise en compte."
+    },
+    {
+     "texte": "$-2\\cos\\omega t$",
+     "pourquoi": "C'est le résultat pour une phase de π."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/maths/mat-cplx-002.md",
+   "hash": "89ed957e2c",
+   "chapitre": "Nombres complexes et notation harmonique",
+   "enonce": "On utilise la convention $x(t) = \\mathrm{Re}(X e^{j\\omega t})$. L'amplitude complexe vaut $X = 2\\,e^{-j\\pi/2} = -2j$.",
+   "question": "Quel est le signal temporel $x(t)$ ?",
+   "formule": "$$x(t) = |X| \\cos(\\omega t + \\arg X)$$",
+   "explication": "$x(t) = 2\\cos(\\omega t - \\pi/2) = 2\\sin\\omega t$.\n\nUne phase de $-\\pi/2$ est un retard d'un quart de période par rapport au cosinus.",
+   "pratique": "Si un logiciel donne une phase de $-90{}^\\circ$, vérifie sa convention. En $e^{-i\\omega t}$, le même signal aurait une phase de $+90{}^\\circ$.",
+   "reference": "Kreyszig, *Advanced Engineering Mathematics*, 10e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-cplx-003",
+   "type": "qcm",
+   "domaine": "maths",
+   "sous_domaine": "complexes",
+   "notions": [
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-complexes",
+   "tags": [
+    "dérivation",
+    "convention des physiciens"
+   ],
+   "choix": [
+    {
+     "texte": "$-i\\omega$",
+     "correct": true
+    },
+    {
+     "texte": "$i\\omega$",
+     "pourquoi": "C'est la convention des ingénieurs, e^{jωt}."
+    },
+    {
+     "texte": "$i/\\omega$",
+     "pourquoi": "Une dérivation multiplie par une pulsation. Elle ne divise pas."
+    },
+    {
+     "texte": "$-\\omega^2$",
+     "pourquoi": "C'est l'effet d'une dérivation seconde."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/maths/mat-cplx-003.md",
+   "hash": "4052893cea",
+   "chapitre": "Nombres complexes et notation harmonique",
+   "enonce": "Un ouvrage de physique écrit les champs harmoniques sous la forme $p(t) = \\mathrm{Re}(P e^{-i\\omega t})$.",
+   "question": "Par quoi faut-il multiplier $P$ pour obtenir l'amplitude complexe de $\\partial p/\\partial t$ ?",
+   "formule": "$$\\frac{\\partial}{\\partial t} e^{-i\\omega t} = -i\\omega\\, e^{-i\\omega t}$$",
+   "explication": "On dérive l'exponentielle : le facteur est $-i\\omega$.\n\nToutes les formules changent alors : une impédance de masse vaut $-i\\omega m$ au lieu de $j\\omega m$. On passe d'une convention à l'autre en remplaçant $j$ par $-i$.",
+   "pratique": "Les codes d'acoustique sous-marine et beaucoup d'ouvrages de physique utilisent $e^{-i\\omega t}$. Vérifie avant de mélanger leurs formules avec les tiennes.",
+   "reference": "Morse, Ingard, *Theoretical Acoustics*."
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-cplx-004",
+   "type": "numerique",
+   "domaine": "maths",
+   "sous_domaine": "complexes",
+   "notions": [
+    4
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-complexes",
+   "tags": [
+    "valeur efficace",
+    "notation complexe",
+    "somme de sinusoïdes"
+   ],
+   "reponse": 3.536,
+   "unite": "",
+   "tolerance": 0.01,
+   "xp": 10,
+   "fichier": "cards/maths/mat-cplx-004.md",
+   "hash": "8bea871e8e",
+   "chapitre": "Nombres complexes et notation harmonique",
+   "enonce": "On considère le signal $x(t) = 3\\cos\\omega t + 4\\sin\\omega t$.",
+   "question": "Quelle est sa valeur efficace ?",
+   "formule": "$$X = 3 - 4j$$\n\n$$x_\\mathrm{eff} = \\frac{|X|}{\\sqrt2}$$",
+   "explication": "En convention $e^{j\\omega t}$, $\\sin\\omega t = \\mathrm{Re}(-j e^{j\\omega t})$. Donc $X = 3 - 4j$ et $|X| = 5$.\n\n$\\langle x^2 \\rangle = |X|^2/2 = 12{,}5$, donc $x_\\mathrm{eff} = 3{,}54$.\n\nErreur courante : additionner les valeurs efficaces, $(3 + 4)/\\sqrt2 = 4{,}95$. Les deux termes sont en quadrature.",
+   "pratique": "Deux composantes de même fréquence s'additionnent en complexes. Deux composantes de fréquences différentes s'additionnent en carrés de valeurs efficaces.",
+   "reference": "Kreyszig, *Advanced Engineering Mathematics*, 10e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-edo-001",
+   "type": "qcm",
+   "domaine": "maths",
+   "sous_domaine": "edo",
+   "notions": [
+    2
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "tags": [
+    "équation caractéristique",
+    "régime critique"
+   ],
+   "choix": [
+    {
+     "texte": "Critique",
+     "correct": true
+    },
+    {
+     "texte": "Pseudo-périodique",
+     "pourquoi": "Il faudrait un discriminant négatif. Ici il est nul."
+    },
+    {
+     "texte": "Apériodique",
+     "pourquoi": "Il faudrait deux racines réelles distinctes. Ici la racine est double."
+    },
+    {
+     "texte": "Divergent",
+     "pourquoi": "La racine double vaut −2 : la solution tend vers 0."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/maths/mat-edo-001.md",
+   "hash": "caa32da2f1",
+   "chapitre": "Équations différentielles linéaires",
+   "enonce": "On étudie l'équation $\\ddot x + 4\\dot x + 4x = 0$.",
+   "question": "Quel est le régime de la solution ?",
+   "formule": "$$r^2 + 4r + 4 = 0$$\n\n$$\\Delta = 16 - 16 = 0$$",
+   "explication": "Le discriminant est nul : racine double $r = -2$. La solution s'écrit $x = (A + Bt)\\,e^{-2t}$.\n\nEn notation d'oscillateur : $\\omega_0 = 2$ et $2\\zeta\\omega_0 = 4$, donc $\\zeta = 1$.",
+   "pratique": "Le régime critique revient le plus vite à l'équilibre sans dépassement. On le vise pour les aiguilles d'appareils et les amortisseurs de portes.",
+   "reference": "Kreyszig, *Advanced Engineering Mathematics*, 10e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-four-001",
+   "type": "qcm",
+   "domaine": "maths",
+   "sous_domaine": "fourier",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-fourier",
+   "tags": [
+    "série de Fourier",
+    "signal carré",
+    "harmoniques"
+   ],
+   "choix": [
+    {
+     "texte": "1/3",
+     "correct": true
+    },
+    {
+     "texte": "1/9",
+     "pourquoi": "C'est le cas d'un signal triangulaire, en 1/n²."
+    },
+    {
+     "texte": "1/2",
+     "pourquoi": "Les amplitudes du carré décroissent en 1/n, et n = 3 ici."
+    },
+    {
+     "texte": "0",
+     "pourquoi": "Ce sont les harmoniques paires qui sont nulles pour un carré symétrique."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/maths/mat-four-001.md",
+   "hash": "b402c42d93",
+   "chapitre": "Séries et transformée de Fourier",
+   "enonce": "Un signal carré symétrique (valeur moyenne nulle, rapport cyclique 50 %) a une fréquence de $100\\,\\mathrm{Hz}$.",
+   "question": "Quel est le rapport entre l'amplitude de la raie à $300\\,\\mathrm{Hz}$ et celle de la raie à $100\\,\\mathrm{Hz}$ ?",
+   "formule": "$$x(t) = \\frac{4A}{\\pi}\\sum_{n\\ \\mathrm{impair}} \\frac{\\sin(2\\pi n f_0 t)}{n}$$",
+   "explication": "Le carré symétrique ne contient que des harmoniques impaires. Leur amplitude vaut $4A/(n\\pi)$. Pour $n = 3$ : rapport $1/3$, soit $-9{,}5\\,\\mathrm{dB}$.\n\nLe carré a des discontinuités : son spectre décroît lentement, en $1/n$.",
+   "pratique": "Un signal de commande en créneaux (PWM, relais) rayonne loin en fréquence. Arrondir les fronts accélère la décroissance du spectre.",
+   "reference": "Oppenheim, Willsky, *Signals and Systems*, 2e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-four-002",
+   "type": "qcm",
+   "domaine": "maths",
+   "sous_domaine": "fourier",
+   "notions": [
+    2
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-fourier",
+   "tags": [
+    "transformée de Fourier",
+    "retard",
+    "phase linéaire"
+   ],
+   "choix": [
+    {
+     "texte": "Module inchangé, phase qui décroît linéairement avec f",
+     "correct": true
+    },
+    {
+     "texte": "Module multiplié par un facteur qui dépend de τ",
+     "pourquoi": "|e^{−j2πfτ}| = 1 : un retard ne change pas le module."
+    },
+    {
+     "texte": "Phase constante égale à −2πτ",
+     "pourquoi": "La phase vaut −2πfτ : elle dépend de la fréquence."
+    },
+    {
+     "texte": "Spectre décalé en fréquence de 1/τ",
+     "pourquoi": "Un décalage en fréquence vient d'une modulation e^{j2πf₀t}, pas d'un retard."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/maths/mat-four-002.md",
+   "hash": "8a224edf82",
+   "chapitre": "Séries et transformée de Fourier",
+   "enonce": "Un signal $x(t)$ a pour transformée de Fourier $X(f)$. On le retarde d'une durée $\\tau$ : $y(t) = x(t - \\tau)$.",
+   "question": "Comment le spectre de $y$ se déduit-il de celui de $x$ ?",
+   "formule": "$$Y(f) = X(f)\\, e^{-j2\\pi f\\tau}$$",
+   "explication": "On pose $u = t - \\tau$ dans l'intégrale de Fourier. Il sort un facteur $e^{-j2\\pi f\\tau}$, de module 1.\n\nLa phase ajoutée est $-2\\pi f\\tau$ : une droite de pente $-2\\pi\\tau$. La pente donne le retard.",
+   "pratique": "Sur une FRF mesurée, une phase qui décroît linéairement trahit un retard pur : propagation, ou décalage entre voies d'acquisition.",
+   "reference": "Oppenheim, Willsky, *Signals and Systems*, 2e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-four-003",
+   "type": "numerique",
+   "domaine": "maths",
+   "sous_domaine": "fourier",
+   "notions": [
+    3
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-fourier",
+   "tags": [
+    "repliement",
+    "Shannon",
+    "échantillonnage"
+   ],
+   "reponse": 300,
+   "unite": "\\mathrm{Hz}",
+   "tolerance": 0.01,
+   "xp": 10,
+   "fichier": "cards/maths/mat-four-003.md",
+   "hash": "a6b029fa84",
+   "chapitre": "Séries et transformée de Fourier",
+   "enonce": "Un sinus de $1300\\,\\mathrm{Hz}$ est échantillonné à $f_s = 1000\\,\\mathrm{Hz}$, sans filtre anti-repliement.",
+   "question": "À quelle fréquence apparaît-il dans le spectre (entre 0 et $f_s/2$) ?",
+   "formule": "$$f_a = |f - k f_s|$$",
+   "explication": "On retire le multiple de $f_s$ le plus proche : $|1300 - 1000| = 300\\,\\mathrm{Hz}$.\n\nLes échantillons de 1300 Hz et de 300 Hz sont identiques. Rien ne permet de les distinguer après coup.",
+   "pratique": "Le repliement se corrige seulement avant l'échantillonnage, par un filtre analogique. Aucun traitement numérique ne le rattrape.",
+   "reference": "Oppenheim, Schafer, *Discrete-Time Signal Processing*, 3e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-four-004",
+   "type": "numerique",
+   "domaine": "maths",
+   "sous_domaine": "fourier",
+   "notions": [
+    4
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-fourier",
+   "tags": [
+    "résolution fréquentielle",
+    "durée d'observation"
+   ],
+   "reponse": 102400,
+   "unite": "",
+   "tolerance": 0.01,
+   "xp": 10,
+   "fichier": "cards/maths/mat-four-004.md",
+   "hash": "74b8ade7ef",
+   "chapitre": "Séries et transformée de Fourier",
+   "enonce": "Un analyseur échantillonne à $f_s = 51{,}2\\,\\mathrm{kHz}$. On veut une résolution de $0{,}5\\,\\mathrm{Hz}$ par FFT directe, sans zéro-padding.",
+   "question": "Combien de points faut-il par bloc ?",
+   "formule": "$$\\Delta f = \\frac{f_s}{N} = \\frac{1}{T}$$",
+   "explication": "$N = f_s/\\Delta f = 51\\,200/0{,}5 = 102\\,400$ points. Le bloc dure $T = 2\\,\\mathrm{s}$.\n\nLa résolution ne dépend que de la durée. Échantillonner plus vite à $N$ fixé la dégrade.",
+   "pratique": "Pour séparer des raies proches, sous-échantillonne d'abord (décimation) si la bande utile est basse. $N$ diminue à durée égale.",
+   "reference": "Oppenheim, Schafer, *Discrete-Time Signal Processing*, 3e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-four-005",
+   "type": "code",
+   "mode": "bug",
+   "langage": "python",
+   "domaine": "maths",
+   "sous_domaine": "fourier",
+   "notions": [
+    4
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-fourier",
+   "tags": [
+    "axe des fréquences",
+    "rfftfreq",
+    "numpy"
+   ],
+   "ligne_bug": 6,
+   "xp": 10,
+   "fichier": "cards/maths/mat-four-005.md",
+   "hash": "9eb0a0b988",
+   "chapitre": "Séries et transformée de Fourier",
+   "enonce": "On cherche la fréquence d'un sinus de 50 Hz. Le code affiche $5\\cdot10^{-5}$ au lieu de 50.",
+   "question": "Quelle ligne contient l'erreur ?",
+   "formule": "$$f_k = \\frac{k}{N\\,\\Delta t}$$",
+   "explication": "`rfftfreq` attend le **pas de temps** $\\Delta t = 1/f_s$, pas $f_s$. Il faut `np.fft.rfftfreq(N, 1/fs)`.\n\nAvec `fs` à la place, l'axe est divisé par $f_s^2 = 10^6$ : 50 Hz devient $5\\cdot10^{-5}$.",
+   "pratique": "Écris l'argument nommé : `rfftfreq(N, d=1/fs)`. L'erreur saute alors aux yeux.",
+   "reference": "Documentation NumPy, module `numpy.fft`.",
+   "code": "import numpy as np\nfs, N = 1000, 1000\nt = np.arange(N) / fs\nx = np.sin(2 * np.pi * 50 * t)\nX = np.abs(np.fft.rfft(x))\nf = np.fft.rfftfreq(N, fs)\nprint(f[np.argmax(X)])"
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-proba-001",
+   "type": "numerique",
+   "domaine": "maths",
+   "sous_domaine": "probabilites",
+   "notions": [
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "tags": [
+    "moyennage synchrone",
+    "rapport signal sur bruit",
+    "racine de N"
+   ],
+   "reponse": 100,
+   "unite": "",
+   "tolerance": 0.01,
+   "xp": 15,
+   "fichier": "cards/maths/mat-proba-001.md",
+   "hash": "5da26197f6",
+   "chapitre": "Probabilités et statistiques",
+   "enonce": "On mesure une réponse répétable noyée dans un bruit aléatoire indépendant d'un essai à l'autre. On fait un moyennage temporel synchrone de $N$ essais.",
+   "question": "Combien d'essais faut-il pour gagner $20\\,\\mathrm{dB}$ de rapport signal sur bruit ?",
+   "formule": "$$\\sigma_N = \\frac{\\sigma}{\\sqrt N}$$\n\n$$\\Delta \\mathrm{RSB} = 10\\log_{10} N$$",
+   "explication": "Le signal reste identique. L'écart-type du bruit baisse en $1/\\sqrt N$, donc sa puissance en $1/N$.\n\nGain : $10\\log_{10} N = 20\\,\\mathrm{dB}$, donc $N = 100$.\n\nPiège : écrire $20\\log_{10} N$, ce qui donnerait $N = 10$.",
+   "pratique": "Chaque gain de 10 dB coûte 10 fois plus de mesures. Au-delà de quelques centaines d'essais, mieux vaut améliorer le capteur ou l'excitation.",
+   "reference": "Bendat, Piersol, *Random Data*, 4e éd."
+  },
+  {
+   "schema_version": 0,
    "id": "prog-db-001",
    "type": "code",
    "mode": "bug",

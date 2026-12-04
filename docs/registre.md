@@ -170,19 +170,24 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 
 ## maths
 
-### maths / complexes — Nombres complexes et notation harmonique
+### maths / complexes — Nombres complexes et notation harmonique  (fiche : cours-complexes)
 
-- 1. ○ forme algébrique et exponentielle, module, argument
-- 2. ○ notation complexe d'un signal harmonique, convention e^{jωt}
-- 3. ○ dérivation et intégration en notation complexe
-- 4. ○ moyenne d'un produit de grandeurs harmoniques : ½ Re(a b*)
+- 1. · forme algébrique et exponentielle, module, argument — mat-cplx-001
+- 2. · notation complexe d'un signal harmonique, convention e^{jωt} — mat-cplx-002
+- 3. · dérivation et intégration en notation complexe — mat-cplx-003
+- 4. · moyenne d'un produit de grandeurs harmoniques : ½ Re(a b*) — mat-cplx-004
+  - `mat-cplx-001` numerique n1 [1] : [argument, quadrant, atan2] Quel est son argument, en degrés, entre $-180{}^\circ$ et $180{}^\cir…
+  - `mat-cplx-002` qcm n1 [2] : [notation complexe, convention, phase] Quel est le signal temporel $x(t)$ ?
+  - `mat-cplx-003` qcm n2 [3] : [dérivation, convention des physiciens] Par quoi faut-il multiplier $P$ pour obtenir l'amplitude complexe de …
+  - `mat-cplx-004` numerique n1 [4] : [valeur efficace, notation complexe, somme de sinusoïdes] Quelle est sa valeur efficace ?
 
 ### maths / edo — Équations différentielles linéaires
 
 - 1. ○ équations du premier et du second ordre à coefficients constants
-- 2. ○ équation caractéristique, régimes apériodique, critique, pseudo-périodique
+- 2. · équation caractéristique, régimes apériodique, critique, pseudo-périodique — mat-edo-001
 - 3. ○ solution particulière en régime sinusoïdal, régime transitoire
 - 4. ○ systèmes différentiels linéaires
+  - `mat-edo-001` qcm n1 [2] : [équation caractéristique, régime critique] Quel est le régime de la solution ?
 
 ### maths / analyse — Analyse pour le physicien
 
@@ -191,12 +196,17 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 - 3. ○ intégrales usuelles, valeur moyenne, valeur efficace
 - 4. ○ logarithmes et décibels
 
-### maths / fourier — Séries et transformée de Fourier
+### maths / fourier — Séries et transformée de Fourier  (fiche : cours-fourier)
 
-- 1. ○ série de Fourier d'un signal périodique, spectre de raies
-- 2. ○ transformée de Fourier, propriétés, Parseval
-- 3. ○ échantillonnage, critère de Shannon, repliement
-- 4. ○ résolution fréquentielle et durée d'observation
+- 1. · série de Fourier d'un signal périodique, spectre de raies — mat-four-001
+- 2. · transformée de Fourier, propriétés, Parseval — mat-four-002
+- 3. · échantillonnage, critère de Shannon, repliement — mat-four-003
+- 4. · résolution fréquentielle et durée d'observation — mat-four-004, mat-four-005
+  - `mat-four-001` qcm n1 [1] : [série de Fourier, signal carré, harmoniques] Quel est le rapport entre l'amplitude de la raie à $300\,\mathrm{Hz}$…
+  - `mat-four-002` qcm n2 [2] : [transformée de Fourier, retard, phase linéaire] Comment le spectre de $y$ se déduit-il de celui de $x$ ?
+  - `mat-four-003` numerique n1 [3] : [repliement, Shannon, échantillonnage] À quelle fréquence apparaît-il dans le spectre (entre 0 et $f_s/2$) ?
+  - `mat-four-004` numerique n1 [4] : [résolution fréquentielle, durée d'observation] Combien de points faut-il par bloc ?
+  - `mat-four-005` code n1 [4] : [axe des fréquences, rfftfreq, numpy] Quelle ligne contient l'erreur ?
 
 ### maths / edp — Équation des ondes
 
@@ -216,8 +226,9 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 
 - 1. ○ moyenne, variance, écart-type, loi normale
 - 2. ○ incertitudes de mesure, propagation des incertitudes
-- 3. ○ moyennage et réduction du bruit en racine de N
+- 3. · moyennage et réduction du bruit en racine de N — mat-proba-001
 - 4. ○ corrélation
+  - `mat-proba-001` numerique n2 [3] : [moyennage synchrone, rapport signal sur bruit, racine de N] Combien d'essais faut-il pour gagner $20\,\mathrm{dB}$ de rapport sig…
 
 ## vibroacoustique
 
