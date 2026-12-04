@@ -59,6 +59,8 @@ function md(text) {
     .replace(/(?<!\\)\$(.+?)(?<!\\)\$/g, (_, m) => hold(`$${esc(m)}$`))
     .replace(/`([^`]+)`/g, (_, m) => hold(`<code>${esc(m)}</code>`));
   t = esc(t)
+    // Typographie française : espace insécable avant : ; ? ! » et après «.
+    .replace(/ ([:;?!»])/g, "\u00a0$1").replace(/« /g, "«\u00a0")
     .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
     .replace(/(^|[^*])\*([^*\s][^*]*?)\*/g, "$1<i>$2</i>");
   const blocks = t.split(/\n\s*\n/).map(b => b.trim()).filter(Boolean).map(b => {

@@ -32,7 +32,7 @@ OUT = ROOT / "app" / "data" / "cards.json"
 SCHEMA_VERSION = 0
 TYPES = {"qcm", "numerique", "ordre-grandeur", "code", "cours"}
 STATUTS = {"brouillon", "relu"}
-WIDGETS = {"piston", "masse-ressort", "rayonnement", "impedance"}
+WIDGETS = {"piston", "masse-ressort", "rayonnement", "impedance", "transmissibilite"}
 XP_PAR_NIVEAU = {1: 10, 2: 15, 3: 20}
 
 COMMUNS = {"schema_version", "id", "type", "domaine", "sous_domaine", "niveau", "statut"}

@@ -97,6 +97,49 @@ const WIDGETS = window.WIDGETS = {
 <text x="${(fx(fq) + 8).toFixed(1)}" y="${(zy(Z(fq)) + 4).toFixed(1)}" fill="#FF5C8A" font-family="Inter" font-size="11">${Math.round(Z(fq))}</text>
 </g>
 </svg>`;
+  },
+
+  // Transmissibilité T(r) en dB, r en échelle log. Paramètres : r (point de fonctionnement), zeta, zeta2 (optionnel).
+  transmissibilite: (p = {}) => {
+    const { r: r0 = 3, zeta = 0.05, zeta2 = null } = p;
+    const T = (r, z) => Math.sqrt((1 + (2 * z * r) ** 2) / ((1 - r * r) ** 2 + (2 * z * r) ** 2));
+    const dB = v => 20 * Math.log10(v);
+    const fx = r => 150 * (Math.log10(r) + 1);                 // r de 0,1 à 10
+    const zy = d => 150 * (30 - Math.max(-40, Math.min(30, d))) / 70;   // de +30 à −40 dB
+    const path = z => {
+      const pts = [];
+      for (let i = 0; i <= 300; i++) { const r = Math.pow(10, -1 + 2 * i / 300); pts.push(`${fx(r).toFixed(1)},${zy(dB(T(r, z))).toFixed(1)}`); }
+      return pts.join(" ");
+    };
+    const pt = (z, col) => `<circle cx="${fx(r0).toFixed(1)}" cy="${zy(dB(T(r0, z))).toFixed(1)}" r="4.5" fill="${col}"/>`;
+    const fmt = v => String(v).replace(".", ",");
+    const s2 = fx(Math.SQRT2);
+    return `
+<svg viewBox="0 0 340 200" role="img" aria-label="Transmissibilité en décibels en fonction de r = f/f0, de 0,1 à 10. Résonance à r = 1, transmissibilité égale à 1 à r = racine de 2, isolation au-delà. Point de fonctionnement à r = ${fmt(r0.toFixed(2))}.">
+<g transform="translate(38,8)">
+<rect x="${s2.toFixed(1)}" y="0" width="${(300 - s2).toFixed(1)}" height="150" fill="#123B3A" opacity=".55"/>
+<path d="M0 150H300M0 0V150" stroke="#5D60A8" stroke-width="1"/>
+<path d="M0 ${zy(0).toFixed(1)}H300" stroke="#3D3F8F" stroke-dasharray="3 4"/>
+<path d="M${s2.toFixed(1)} 0V150" stroke="#3D3F8F" stroke-dasharray="3 4"/>
+${zeta2 != null ? `<polyline fill="none" stroke="#7FB7FF" stroke-width="2.5" stroke-dasharray="6 4" points="${path(zeta2)}"/>` : ""}
+<polyline fill="none" stroke="#FFD166" stroke-width="2.5" points="${path(zeta)}"/>
+${zeta2 != null ? pt(zeta2, "#7FB7FF") : ""}${pt(zeta, "#FF5C8A")}
+<g fill="#C9C7F0" font-family="Inter" font-size="10">
+<text x="-6" y="${(zy(20) + 4).toFixed(1)}" text-anchor="end">+20</text>
+<text x="-6" y="${(zy(0) + 4).toFixed(1)}" text-anchor="end">0</text>
+<text x="-6" y="${(zy(-20) + 4).toFixed(1)}" text-anchor="end">−20</text>
+<text x="-6" y="${(zy(-40) + 4).toFixed(1)}" text-anchor="end">−40</text>
+<text x="0" y="164" text-anchor="middle">0,1</text><text x="150" y="164" text-anchor="middle">1</text><text x="300" y="164" text-anchor="end">10</text>
+<text x="${(s2 + 4).toFixed(1)}" y="12">√2</text>
+<text x="296" y="${(zy(0) - 6).toFixed(1)}" text-anchor="end" fill="#2EE6A8">isolation</text>
+</g>
+<text x="150" y="180" fill="#C9C7F0" font-family="STIX Two Text" font-style="italic" font-size="13" text-anchor="middle">r = f / f₀</text>
+<g font-family="Inter" font-size="11">
+<text x="8" y="14" fill="#FFD166">ζ = ${fmt(zeta)}</text>
+${zeta2 != null ? `<text x="8" y="30" fill="#7FB7FF">ζ = ${fmt(zeta2)}</text>` : ""}
+</g>
+</g>
+</svg>`;
   }
 };
 

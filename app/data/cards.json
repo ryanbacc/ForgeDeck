@@ -246,6 +246,46 @@
   },
   {
    "schema_version": 0,
+   "id": "cours-sdof",
+   "type": "cours",
+   "titre": "Oscillateur à un degré de liberté",
+   "domaine": "vibrations",
+   "sous_domaine": "sdof",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/vibrations/cours-sdof.md",
+   "hash": "f22312d7fc",
+   "chapitre": "Oscillateur à un degré de liberté",
+   "sections": [
+    {
+     "titre": "Équation et grandeurs",
+     "texte": "$$m\\ddot x + c\\dot x + kx = F(t)$$\n\n1. Pulsation propre : $\\omega_0 = \\sqrt{k/m}$.\n2. Amortissement réduit : $\\zeta = c / (2\\sqrt{km}) = c/c_c$.\n3. Pseudo-pulsation (réponse libre) : $\\omega_d = \\omega_0\\sqrt{1-\\zeta^2}$.\n4. Facteur de qualité et facteur de perte : $Q = 1/(2\\zeta)$, $\\eta = 2\\zeta$ à la résonance."
+    },
+    {
+     "titre": "Réponse libre",
+     "texte": "L'enveloppe décroît en $e^{-\\zeta\\omega_0 t}$.\n\n1. Décrément logarithmique sur $n$ périodes : $\\delta = \\frac1n \\ln\\frac{x_i}{x_{i+n}}$.\n2. $\\zeta = \\delta/\\sqrt{4\\pi^2+\\delta^2} \\approx \\delta/2\\pi$.\n3. Décroissance de 60 dB : $T_{60} = \\ln(1000)/(\\zeta\\omega_0) \\approx 2{,}2/\\Delta f$."
+    },
+    {
+     "titre": "Réponse forcée",
+     "texte": "Avec $r = \\omega/\\omega_0$, sous force d'amplitude constante :\n\n$$\\frac{X}{F/k} = \\frac{1}{\\sqrt{(1-r^2)^2 + (2\\zeta r)^2}}$$\n\n1. Pic en déplacement : $r = \\sqrt{1-2\\zeta^2}$.\n2. Pic en vitesse : exactement $r = 1$.\n3. Pic en accélération : $r = 1/\\sqrt{1-2\\zeta^2}$.\n4. Amplification au pic : $\\approx Q = 1/(2\\zeta)$. Bande à −3 dB : $\\Delta f \\approx 2\\zeta f_0$."
+    },
+    {
+     "titre": "Transmissibilité",
+     "texte": "$$T = \\sqrt{\\frac{1 + (2\\zeta r)^2}{(1-r^2)^2 + (2\\zeta r)^2}}$$\n\n1. $T = 1$ à $r = \\sqrt2$ pour tout $\\zeta$.\n2. Isolation seulement pour $r > \\sqrt2$. Au-delà, l'amortissement dégrade l'isolation.\n3. Loin au-dessus : $T \\approx 1/r^2$ (−12 dB par octave) si $\\zeta$ est faible."
+    },
+    {
+     "titre": "Ordres de grandeur",
+     "texte": "1. Flèche statique $\\delta_{st}$ : $f_0 = \\frac{1}{2\\pi}\\sqrt{g/\\delta_{st}} \\approx 15{,}8/\\sqrt{\\delta_{st}[\\mathrm{mm}]}$ Hz.\n2. Métal seul : $\\zeta \\approx 0{,}001$ à $0{,}01$. Plots élastomères : $\\zeta \\approx 0{,}05$ à $0{,}15$."
+    },
+    {
+     "titre": "Amortissement structural",
+     "texte": "Modèle $k(1+j\\eta)$ : énergie dissipée par cycle $\\pi\\eta kX^2$, indépendante de la fréquence. Il n'est valable qu'en régime harmonique : en temporel, il n'est pas causal."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
    "id": "vib-impedance-001",
    "type": "numerique",
    "domaine": "vibrations",
@@ -274,6 +314,318 @@
    "explication": "$\\omega = 942{,}5\\,\\mathrm{rad/s}$. Partie masse : $\\omega m = 1885$. Partie raideur : $k/\\omega = 848{,}8$. La masse domine : on est au-dessus de $f_0$. $|Z| = \\sqrt{40^2 + 1036{,}1^2} \\approx 1036{,}9\\,\\mathrm{N{\\cdot}s/m}$.",
    "pratique": "Au-dessus de la résonance, l'amortissement ne pèse presque plus sur $|Z|$.",
    "reference": "Thomson, Dahleh, *Theory of Vibration with Applications*, 5e éd., chap. 3."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-sdof-001",
+   "type": "qcm",
+   "domaine": "vibrations",
+   "sous_domaine": "sdof",
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-sdof",
+   "widget": "masse-ressort",
+   "tags": [
+    "résonance",
+    "pic de réponse",
+    "amortissement"
+   ],
+   "choix": [
+    {
+     "texte": "$\\omega_0$",
+     "pourquoi": "C'est le pic de la réponse en vitesse, exactement à ω₀ quel que soit ζ."
+    },
+    {
+     "texte": "$\\omega_0\\sqrt{1-\\zeta^2}$",
+     "pourquoi": "C'est la pseudo-pulsation de la réponse libre, pas un pic de réponse forcée."
+    },
+    {
+     "texte": "$\\omega_0\\sqrt{1-2\\zeta^2}$",
+     "correct": true
+    },
+    {
+     "texte": "$\\omega_0/\\sqrt{1-2\\zeta^2}$",
+     "pourquoi": "C'est le pic de la réponse en accélération."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/vibrations/vib-sdof-001.md",
+   "hash": "4499cfeaa7",
+   "chapitre": "Oscillateur à un degré de liberté",
+   "enonce": "Un oscillateur $(m, k, c)$ est excité par une force harmonique d'amplitude constante. L'amortissement réduit vaut $\\zeta = 0{,}2$.",
+   "question": "À quelle pulsation l'amplitude du **déplacement** est-elle maximale ?",
+   "formule": "$$|X| = \\frac{F/k}{\\sqrt{(1-r^2)^2 + (2\\zeta r)^2}}$$\n\n$$D(r) = (1-r^2)^2 + (2\\zeta r)^2$$\n\n$$D'(r) = 0 \\;\\Rightarrow\\; r^2 = 1 - 2\\zeta^2$$",
+   "explication": "Le dénominateur est minimal pour $r = \\sqrt{1-2\\zeta^2}$. Avec $\\zeta = 0{,}2$ : $r = 0{,}959$.\n\nLes trois pics se séparent quand $\\zeta$ grandit : déplacement sous $\\omega_0$, vitesse à $\\omega_0$, accélération au-dessus. Les pics en déplacement et en accélération n'existent que si $\\zeta < 1/\\sqrt2$. Celui de la vitesse existe toujours.",
+   "pratique": "Sur une FRF mesurée en accélérance, le pic est légèrement au-dessus de $\\omega_0$. Pour $\\zeta$ de quelques pourcents, l'écart est négligeable.",
+   "reference": "Thomson, Dahleh, *Theory of Vibration with Applications*, 5e éd., chap. 3."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-sdof-002",
+   "type": "numerique",
+   "domaine": "vibrations",
+   "sous_domaine": "sdof",
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-sdof",
+   "tags": [
+    "décrément logarithmique",
+    "réponse libre",
+    "identification"
+   ],
+   "reponse": 4.408,
+   "unite": "\\%",
+   "tolerance": 0.03,
+   "xp": 15,
+   "fichier": "cards/vibrations/vib-sdof-002.md",
+   "hash": "1b2e89718d",
+   "chapitre": "Oscillateur à un degré de liberté",
+   "enonce": "Sur l'enregistrement de la réponse libre d'une structure, deux crêtes séparées de **5 périodes** valent $10\\,\\mathrm{mm}$ puis $2{,}5\\,\\mathrm{mm}$.",
+   "question": "Calculer l'amortissement réduit $\\zeta$, en pourcents.",
+   "formule": "$$\\delta = \\frac{1}{n}\\ln\\frac{x_i}{x_{i+n}}$$\n\n$$\\zeta = \\frac{\\delta}{\\sqrt{4\\pi^2 + \\delta^2}} \\approx \\frac{\\delta}{2\\pi}$$",
+   "explication": "$\\delta = \\ln(4)/5 = 0{,}277$. Formule exacte : $\\zeta = 0{,}277/6{,}289 = 4{,}41\\,\\%$. L'approximation $\\delta/2\\pi$ donne $4{,}41\\,\\%$ aussi : l'écart est de $0{,}1\\,\\%$ relatif.\n\nMesurer sur plusieurs périodes réduit l'effet du bruit sur le rapport d'amplitudes.",
+   "pratique": "Si les crêtes ne décroissent pas selon une exponentielle, l'amortissement n'est pas visqueux (frottement sec : décroissance linéaire) ou plusieurs modes battent.",
+   "reference": "Thomson, Dahleh, *Theory of Vibration with Applications*, 5e éd., chap. 2."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-sdof-003",
+   "type": "numerique",
+   "domaine": "vibrations",
+   "sous_domaine": "sdof",
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-sdof",
+   "tags": [
+    "bande passante",
+    "temps de décroissance",
+    "facteur de qualité"
+   ],
+   "reponse": 0.4398,
+   "unite": "\\mathrm{s}",
+   "tolerance": 0.03,
+   "xp": 15,
+   "fichier": "cards/vibrations/vib-sdof-003.md",
+   "hash": "285d6b2d7b",
+   "chapitre": "Oscillateur à un degré de liberté",
+   "enonce": "Sur une FRF, un mode isolé est à $f_0 = 250\\,\\mathrm{Hz}$. Sa bande à −3 dB mesure $\\Delta f = 5\\,\\mathrm{Hz}$.",
+   "question": "Après un choc, combien de temps faut-il pour que l'amplitude de ce mode baisse de 60 dB ?",
+   "formule": "$$\\Delta f \\approx 2\\zeta f_0 \\quad\\Rightarrow\\quad \\zeta\\omega_0 = \\pi\\,\\Delta f$$\n\n$$T_{60} = \\frac{\\ln 1000}{\\zeta\\omega_0} = \\frac{6{,}91}{\\pi\\,\\Delta f} \\approx \\frac{2{,}2}{\\Delta f}$$",
+   "explication": "$\\zeta = 5/(2 \\times 250) = 0{,}01$. L'enveloppe décroît en $e^{-\\zeta\\omega_0 t}$, avec $\\zeta\\omega_0 = 15{,}7\\,\\mathrm{s^{-1}}$. Pour 60 dB, le rapport d'amplitudes vaut 1000 : $t = 6{,}91/15{,}7 = 0{,}44\\,\\mathrm{s}$.\n\nLe résultat ne dépend que de $\\Delta f$, pas de $f_0$.",
+   "pratique": "C'est le lien entre le temps de réverbération d'une salle et la largeur de ses modes : $T_{60} \\approx 2{,}2/\\Delta f$.",
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd., chap. 1."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-sdof-004",
+   "type": "qcm",
+   "domaine": "vibrations",
+   "sous_domaine": "sdof",
+   "niveau": 3,
+   "statut": "brouillon",
+   "cours": "cours-sdof",
+   "tags": [
+    "amortissement structural",
+    "hystérétique",
+    "causalité"
+   ],
+   "choix": [
+    {
+     "texte": "Il est valable aussi pour une réponse temporelle quelconque",
+     "pourquoi": "Sa transformée inverse n'est pas causale. Il ne convient pas à un calcul temporel direct."
+    },
+    {
+     "texte": "Il dissipe par cycle une énergie proportionnelle à la fréquence",
+     "pourquoi": "C'est le cas de l'amortisseur visqueux (π c ω X²). Ici l'énergie vaut π η k X², indépendante de ω."
+    },
+    {
+     "texte": "Il équivaut exactement à un amortisseur visqueux c = ηk/ω₀",
+     "pourquoi": "L'équivalence n'est vraie qu'à ω₀. Ailleurs, le visqueux dissipe plus (au-dessus) ou moins (au-dessous)."
+    },
+    {
+     "texte": "Il n'a de sens qu'en régime harmonique établi",
+     "correct": true
+    }
+   ],
+   "xp": 20,
+   "fichier": "cards/vibrations/vib-sdof-004.md",
+   "hash": "7de4a0ca4c",
+   "chapitre": "Oscillateur à un degré de liberté",
+   "enonce": "On modélise l'amortissement d'un matériau par une raideur complexe $k(1 + j\\eta)$, avec un facteur de perte $\\eta$ constant en fréquence.",
+   "question": "Quelle affirmation est juste ?",
+   "formule": "$$E_\\text{cycle} = \\pi\\,\\eta\\,k\\,X^2 \\quad\\text{(structural)}$$\n\n$$E_\\text{cycle} = \\pi\\,c\\,\\omega\\,X^2 \\quad\\text{(visqueux)}$$",
+   "explication": "Une raideur $k(1 + j\\eta\\,\\mathrm{sgn}\\,\\omega)$ à $\\eta$ constant viole les relations de Kramers-Kronig : la réponse impulsionnelle associée commence avant l'impulsion. Le modèle reste excellent en fréquentiel, où il décrit bien les métaux et beaucoup de polymères sur une bande limitée.",
+   "pratique": "Pour un calcul temporel, on utilise un modèle causal : amortissement de Rayleigh, modèle de Maxwell généralisé, ou dérivées fractionnaires.",
+   "reference": "Crandall, « The role of damping in vibration theory », *Journal of Sound and Vibration*, 1970."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-sdof-005",
+   "type": "ordre-grandeur",
+   "domaine": "vibrations",
+   "sous_domaine": "sdof",
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-sdof",
+   "tags": [
+    "flèche statique",
+    "fréquence propre",
+    "suspension"
+   ],
+   "reponse": 7.05,
+   "unite": "\\mathrm{Hz}",
+   "facteur": 1.5,
+   "xp": 10,
+   "fichier": "cards/vibrations/vib-sdof-005.md",
+   "hash": "33f8ae9d7a",
+   "chapitre": "Oscillateur à un degré de liberté",
+   "enonce": "On pose une machine sur ses plots élastiques. Elle s'enfonce de $5\\,\\mathrm{mm}$ sous son propre poids. On ne connaît ni sa masse ni la raideur des plots.",
+   "question": "Ordre de grandeur de la fréquence propre verticale de la machine suspendue ?",
+   "formule": "$$k\\,\\delta_{st} = m g \\;\\Rightarrow\\; f_0 = \\frac{1}{2\\pi}\\sqrt{\\frac{g}{\\delta_{st}}}$$\n\n$$f_0 \\approx \\frac{15{,}8}{\\sqrt{\\delta_{st}[\\mathrm{mm}]}}\\ \\mathrm{Hz}$$",
+   "explication": "La masse disparaît : seule la flèche statique compte. $f_0 = \\sqrt{9{,}81/0{,}005}/2\\pi = 7{,}0\\,\\mathrm{Hz}$.\n\nLimite : la raideur dynamique d'un élastomère dépasse sa raideur statique (souvent de 1,2 à 2 fois). La fréquence réelle est donc un peu plus haute.",
+   "pratique": "Pour isoler une machine qui tourne à 1500 tr/min (25 Hz), il faut $f_0 < 25/\\sqrt2 \\approx 18\\,\\mathrm{Hz}$, donc une flèche d'au moins $0{,}8\\,\\mathrm{mm}$. En pratique on vise 3 à 5 fois moins que la fréquence d'excitation.",
+   "reference": "Harris, Piersol, *Harris' Shock and Vibration Handbook*, 5e éd., chapitre sur l'isolation des vibrations."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-sdof-006",
+   "type": "numerique",
+   "domaine": "vibrations",
+   "sous_domaine": "sdof",
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-sdof",
+   "widget_verso": "transmissibilite",
+   "widget_params": {
+    "r": 3.5714,
+    "zeta": 0.05
+   },
+   "tags": [
+    "transmissibilité",
+    "isolation",
+    "suspension"
+   ],
+   "reponse": 9.03,
+   "unite": "\\%",
+   "tolerance": 0.03,
+   "xp": 15,
+   "fichier": "cards/vibrations/vib-sdof-006.md",
+   "hash": "3702989122",
+   "chapitre": "Oscillateur à un degré de liberté",
+   "enonce": "Une machine tourne à $1500\\,\\mathrm{tr/min}$. Sa suspension a une fréquence propre $f_0 = 7\\,\\mathrm{Hz}$ et un amortissement réduit $\\zeta = 0{,}05$.",
+   "question": "Quelle fraction de la force de balourd est transmise au sol ? Réponse en pourcents.",
+   "formule": "$$T = \\sqrt{\\frac{1 + (2\\zeta r)^2}{(1-r^2)^2 + (2\\zeta r)^2}}$$\n\n$$r = f / f_0$$",
+   "explication": "$f = 25\\,\\mathrm{Hz}$, donc $r = 3{,}57$ et $r^2 = 12{,}76$. Numérateur : $\\sqrt{1 + 0{,}128} = 1{,}062$. Dénominateur : $\\sqrt{11{,}76^2 + 0{,}128} = 11{,}76$. $T = 9{,}0\\,\\%$, soit $-20{,}9\\,\\mathrm{dB}$.\n\nL'approximation $1/(r^2 - 1) = 8{,}5\\,\\%$ néglige le terme $2\\zeta r$ du numérateur : elle est optimiste.",
+   "pratique": "Pour gagner 10 dB de plus, il faut baisser $f_0$ d'un facteur $\\sqrt{3{,}2} \\approx 1{,}8$, donc une flèche statique 3,2 fois plus grande.",
+   "reference": "Thomson, Dahleh, *Theory of Vibration with Applications*, 5e éd., chap. 3."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-sdof-007",
+   "type": "qcm",
+   "domaine": "vibrations",
+   "sous_domaine": "sdof",
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-sdof",
+   "widget_verso": "transmissibilite",
+   "widget_params": {
+    "r": 3.5714,
+    "zeta": 0.05,
+    "zeta2": 0.1
+   },
+   "tags": [
+    "transmissibilité",
+    "amortissement",
+    "isolation"
+   ],
+   "choix": [
+    {
+     "texte": "Elle baisse nettement",
+     "pourquoi": "L'amortissement ne réduit la force transmise qu'au voisinage de la résonance, sous r = √2."
+    },
+    {
+     "texte": "Elle augmente un peu",
+     "detail": "≈ +1 dB",
+     "correct": true
+    },
+    {
+     "texte": "Elle ne change pas",
+     "pourquoi": "Le terme 2ζr du numérateur n'est pas négligeable à r = 3,6."
+    },
+    {
+     "texte": "Elle baisse un peu",
+     "pourquoi": "Au-dessus de r = √2, plus d'amortissement transmet plus de force."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/vibrations/vib-sdof-007.md",
+   "hash": "6fe237b220",
+   "chapitre": "Oscillateur à un degré de liberté",
+   "enonce": "Une machine tourne à $r = f/f_0 = 3{,}6$ sur des plots à $\\zeta = 0{,}05$. La force transmise au sol vaut $9\\,\\%$ de la force de balourd. Pour « mieux isoler », on remplace les plots par des plots deux fois plus amortis ($\\zeta = 0{,}10$), de même raideur.",
+   "question": "Comment évolue la force transmise au sol à la vitesse de service ?",
+   "formule": "$$T \\underset{r \\gg 1}{\\approx} \\frac{\\sqrt{1 + (2\\zeta r)^2}}{r^2}$$",
+   "explication": "Au-dessus de $r = \\sqrt2$, l'amortisseur transmet au sol une force $c\\dot x$ qui s'ajoute à celle du ressort. $T$ passe de $9{,}0\\,\\%$ à $10{,}4\\,\\%$ : $+1{,}3\\,\\mathrm{dB}$.\n\nL'amortissement reste utile au passage de la résonance, au démarrage et à l'arrêt.",
+   "pratique": "Le bon compromis : juste assez d'amortissement pour limiter le pic au passage de $f_0$, pas plus. Pour aller plus loin, une suspension double étage gagne $-24\\,\\mathrm{dB}$ par octave au lieu de $-12$.",
+   "reference": "Harris, Piersol, *Harris' Shock and Vibration Handbook*, 5e éd., chapitre sur l'isolation des vibrations."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-sdof-008",
+   "type": "numerique",
+   "domaine": "vibrations",
+   "sous_domaine": "sdof",
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-sdof",
+   "widget": "masse-ressort",
+   "tags": [
+    "identification",
+    "masse ajoutée",
+    "fréquence propre"
+   ],
+   "reponse": 1.1364,
+   "unite": "\\mathrm{kg}",
+   "tolerance": 0.02,
+   "xp": 15,
+   "fichier": "cards/vibrations/vib-sdof-008.md",
+   "hash": "4c630fa66b",
+   "chapitre": "Oscillateur à un degré de liberté",
+   "enonce": "Un sous-ensemble a une fréquence propre de $120\\,\\mathrm{Hz}$. On y fixe une masse de $0{,}5\\,\\mathrm{kg}$ au point où le mode est en translation pure. La fréquence descend à $100\\,\\mathrm{Hz}$.",
+   "question": "Quelle est la masse modale du sous-ensemble ?",
+   "formule": "$$\\left(\\frac{f_1}{f_2}\\right)^2 = \\frac{m + \\Delta m}{m}$$\n\n$$m = \\frac{\\Delta m}{(f_1/f_2)^2 - 1}$$",
+   "explication": "$(120/100)^2 = 1{,}44$. Donc $m = 0{,}5/0{,}44 = 1{,}14\\,\\mathrm{kg}$. La raideur suit : $k = (2\\pi \\cdot 120)^2 \\times 1{,}14 \\approx 6{,}5\\cdot10^5\\,\\mathrm{N/m}$.\n\nLa méthode suppose que la masse ajoutée ne change pas la forme du mode.",
+   "pratique": "Le même effet fausse les mesures : un accéléromètre de 10 g sur une tôle légère baisse les fréquences propres. Vérifier que la masse du capteur est petite devant la masse modale locale.",
+   "reference": "Ewins, *Modal Testing: Theory, Practice and Application*, 2e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-sdof-009",
+   "type": "code",
+   "mode": "bug",
+   "langage": "python",
+   "domaine": "vibrations",
+   "sous_domaine": "sdof",
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-sdof",
+   "tags": [
+    "phase",
+    "FRF",
+    "arctan2"
+   ],
+   "ligne_bug": 7,
+   "xp": 15,
+   "fichier": "cards/vibrations/vib-sdof-009.md",
+   "hash": "b4dd50894e",
+   "chapitre": "Oscillateur à un degré de liberté",
+   "enonce": "Cette fonction doit renvoyer la phase du déplacement d'un oscillateur, de 0° à −180°. Au-dessus de la résonance, elle renvoie de petites valeurs **positives**.",
+   "question": "Touche la ligne qui contient le bug.",
+   "formule": "$$\\varphi = -\\operatorname{atan2}\\!\\left(2\\zeta r,\\; 1 - r^2\\right)$$",
+   "explication": "`arctan` ne voit que le rapport : il renvoie une valeur entre −90° et +90°. Pour $r > 1$, le dénominateur est négatif et l'angle réel est dans le deuxième quadrant. `np.arctan2(num, den)` utilise les signes des deux arguments : la phase passe bien de 0 à −180°, avec −90° à la résonance.\n\nÀ $r = 2$, $\\zeta = 0{,}05$ : le code faux donne $+3{,}8^\\circ$, le bon $-176{,}2^\\circ$.",
+   "pratique": "Même piège pour la phase d'une FRF mesurée : utiliser `np.angle(H)` ou `arctan2`, puis `np.unwrap` pour un tracé continu.",
+   "reference": "Documentation NumPy, `numpy.arctan2`.",
+   "code": "import numpy as np\n\ndef phase_deg(f, f0, zeta):\n    r = f / f0\n    num = 2 * zeta * r\n    den = 1 - r**2\n    phi = np.arctan(num / den)\n    return -np.degrees(phi)"
   },
   {
    "schema_version": 0,

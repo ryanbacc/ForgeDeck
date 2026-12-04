@@ -24,7 +24,7 @@ Statut : testé sur 7 cartes (dossier `cards/`). Ce document décrit exactement 
 | `statut` | oui | `brouillon` ou `relu` |
 | `tags` | non | liste : `[FFT, normalisation]` |
 | `cours` | non | `id` d'une fiche de cours. Un bouton « Voir la fiche » apparaît au verso |
-| `widget` | non | figure du recto : `piston`, `masse-ressort`, `rayonnement`, `impedance` |
+| `widget` | non | figure du recto : `piston`, `masse-ressort`, `rayonnement`, `impedance`, `transmissibilite` |
 | `widget_verso` | non | figure du verso (mêmes noms) |
 | `widget_params` | non | paramètres des widgets : `{m: 2.0, k: 8.0e5, c: 40, f: 150}` |
 
