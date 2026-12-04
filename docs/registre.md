@@ -400,12 +400,16 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 
 ## helices
 
-### helices / geometrie — Géométrie et performances
+### helices / geometrie — Géométrie et performances  (fiche : cours-helice)
 
 - 1. ○ pas, rapport pas/diamètre, rapport de surface, dévers, inclinaison
-- 2. ○ rapport d'avance J, coefficients KT, KQ, rendement en eau libre
+- 2. · rapport d'avance J, coefficients KT, KQ, rendement en eau libre — hel-geo-001, hel-geo-002, hel-geo-003
 - 3. ○ théorie de la quantité de mouvement, de l'élément de pale, de la ligne portante
-- 4. ○ interaction hélice-coque : coefficient de sillage, de succion, rendement de carène
+- 4. · interaction hélice-coque : coefficient de sillage, de succion, rendement de carène — hel-geo-004
+  - `hel-geo-001` code n1 [2] : [rapport d'avance, unités, tours par seconde] Quelle ligne contient l'erreur ?
+  - `hel-geo-002` numerique n1 [2] : [coefficient de poussée, KT, poussée] Quelle poussée développe-t-elle ?
+  - `hel-geo-003` numerique n1 [2] : [rendement en eau libre, KQ] Quel est le rendement en eau libre ?
+  - `hel-geo-004` qcm n2 [4] : [rendement de carène, sillage, succion] Le rendement de carène $\eta_H = (1 - t)/(1 - w)$ peut-il dépasser 1 ?
 
 ### helices / sillage — Sillage
 
@@ -422,19 +426,25 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 - 4. ○ transmission vers la structure par la ligne d'arbres
   - `hel-efforts-paliers-001` qcm n3 [1] : [sillage, harmoniques, efforts aux paliers, fréquence de pale] Quelles harmoniques du sillage créent la fluctuation de poussée sur l…
 
-### helices / cavitation — Cavitation
+### helices / cavitation — Cavitation  (fiche : cours-cavitation)
 
-- 1. ○ nombre de cavitation, indice de cavitation local, pression de vapeur
-- 2. ○ formes : poche, bulle, tourbillon de bout de pale, tourbillon de moyeu
+- 1. · nombre de cavitation, indice de cavitation local, pression de vapeur — hel-cav-001
+- 2. · formes : poche, bulle, tourbillon de bout de pale, tourbillon de moyeu — hel-cav-002
 - 3. ○ inception, effets d'échelle, teneur en gaz
-- 4. ○ bruit de cavitation : spectre, vitesse critique
+- 4. · bruit de cavitation : spectre, vitesse critique — hel-cav-003
+  - `hel-cav-001` numerique n1 [1] : [nombre de cavitation, immersion, pression de vapeur] Quel est le nombre de cavitation basé sur la vitesse d'avance ?
+  - `hel-cav-002` qcm n1 [2] : [tourbillon de bout de pale, inception] Quelle forme de cavitation apparaît en général la première ?
+  - `hel-cav-003` qcm n2 [4] : [bruit de cavitation, vitesse critique, large bande] Comment évolue le spectre rayonné au passage de cette vitesse ?
 
-### helices / bruit — Bruit d'hélice
+### helices / bruit — Bruit d'hélice  (fiche : cours-bruit-helice)
 
-- 1. ○ raies à la fréquence de passage de pale et ses harmoniques
+- 1. · raies à la fréquence de passage de pale et ses harmoniques — hel-bruit-001
 - 2. ○ bruit large bande : turbulence incidente, bord de fuite
-- 3. ○ chant d'hélice (singing), lâchers tourbillonnaires, Strouhal
-- 4. ○ hélices à pas variable et à faible bruit : leviers de conception
+- 3. · chant d'hélice (singing), lâchers tourbillonnaires, Strouhal — hel-bruit-002
+- 4. · hélices à pas variable et à faible bruit : leviers de conception — hel-bruit-003
+  - `hel-bruit-001` numerique n1 [1] : [fréquence de passage de pale, raies] Quelle est la fréquence de passage de pale ?
+  - `hel-bruit-002` ordre-grandeur n2 [3] : [chant d'hélice, Strouhal, bord de fuite] Ordre de grandeur de la fréquence des lâchers tourbillonnaires ?
+  - `hel-bruit-003` qcm n2 [4] : [dévers, skew, efforts instationnaires] Qu'est-ce que le dévers réduit surtout ?
 
 ### helices / similitude — Essais et similitude
 

@@ -1822,6 +1822,323 @@
   },
   {
    "schema_version": 0,
+   "id": "cours-bruit-helice",
+   "type": "cours",
+   "titre": "Bruit d'hélice",
+   "domaine": "helices",
+   "sous_domaine": "bruit",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/helices/cours-bruit-helice.md",
+   "hash": "372ef205d4",
+   "chapitre": "Bruit d'hélice",
+   "sections": [
+    {
+     "titre": "Raies",
+     "texte": "1. Fréquence de passage de pale : $f_\\mathrm{BPF} = Z n$.\n2. Les harmoniques $m Z n$ viennent des harmoniques du sillage qui sont des multiples de $Z$.\n3. Raies d'arbre ($n$, $2n$...) : balourd, défaut de pas d'une pale."
+    },
+    {
+     "titre": "Large bande",
+     "texte": "1. Turbulence incidente : couche limite de la coque, sillage des appendices.\n2. Bruit de bord de fuite : la couche limite de la pale passe le bord de fuite."
+    },
+    {
+     "titre": "Chant d'hélice",
+     "texte": "1. Lâchers tourbillonnaires au bord de fuite : $f \\approx St\\, V/t$, avec $St \\approx 0{,}2$ et $t$ l'épaisseur.\n2. Si $f$ croise un mode de la pale, il y a verrouillage : une raie pure et forte.\n3. Remède : biseau anti-chant au bord de fuite."
+    },
+    {
+     "titre": "Leviers de conception",
+     "texte": "1. Dévers : déphase les efforts des sections, réduit les efforts instationnaires.\n2. Nombre de pales choisi selon les harmoniques du sillage.\n3. Bout de pale déchargé : retarde le tourbillon cavitant."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
+   "id": "cours-cavitation",
+   "type": "cours",
+   "titre": "Cavitation d'hélice",
+   "domaine": "helices",
+   "sous_domaine": "cavitation",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/helices/cours-cavitation.md",
+   "hash": "5de4cfa594",
+   "chapitre": "Cavitation",
+   "sections": [
+    {
+     "titre": "Nombre de cavitation",
+     "texte": "$$\\sigma = \\frac{p_0 + \\rho g h - p_v}{\\tfrac12 \\rho V^2}$$\n\n1. $p_0$ : pression atmosphérique. $h$ : immersion. $p_v$ : pression de vapeur (environ 2,3 kPa à 20 °C).\n2. La vitesse de référence varie selon les auteurs : vitesse d'avance, vitesse de rotation $nD$, ou vitesse en bout de pale.\n3. La cavitation apparaît quand $-C_p > \\sigma$ local."
+    },
+    {
+     "titre": "Formes",
+     "texte": "1. Tourbillon de bout de pale : souvent la première à apparaître.\n2. Poche (sheet) : sur le dos de la pale, près du bord d'attaque.\n3. Bulles : isolées, érosives.\n4. Tourbillon de moyeu."
+    },
+    {
+     "titre": "Bruit",
+     "texte": "1. À l'inception, le bruit large bande monte brusquement, de 10 à 20 dB.\n2. Le spectre s'étend de quelques centaines de Hz à plus de 100 kHz.\n3. La vitesse critique de cavitation est le paramètre clé de discrétion d'un sous-marin."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
+   "id": "cours-helice",
+   "type": "cours",
+   "titre": "Géométrie et performances d'une hélice",
+   "domaine": "helices",
+   "sous_domaine": "geometrie",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/helices/cours-helice.md",
+   "hash": "e10a7166c3",
+   "chapitre": "Géométrie et performances",
+   "sections": [
+    {
+     "titre": "Géométrie",
+     "texte": "1. $D$ : diamètre. $Z$ : nombre de pales. $P/D$ : rapport pas/diamètre.\n2. $A_E/A_0$ : rapport de surface développée. Plus grand, il réduit la charge par pale et la cavitation.\n3. Dévers (skew) : les pales sont incurvées vers l'arrière. Les sections d'une même pale traversent le sillage à des instants différents.\n4. Inclinaison (rake) : pale penchée vers l'avant ou l'arrière."
+    },
+    {
+     "titre": "Coefficients en eau libre",
+     "texte": "$$J = \\frac{V_a}{nD}$$\n\n$$K_T = \\frac{T}{\\rho n^2 D^4} \\qquad K_Q = \\frac{Q}{\\rho n^2 D^5}$$\n\n$$\\eta_0 = \\frac{J}{2\\pi}\\frac{K_T}{K_Q}$$\n\n1. $n$ en tours par seconde, jamais en tours par minute.\n2. $\\eta_0$ est maximal près de la valeur de $J$ où $K_T$ commence à chuter."
+    },
+    {
+     "titre": "Interaction avec la coque",
+     "texte": "1. Sillage : $V_a = V(1 - w)$. Succion : $T(1 - t)$ = résistance de la coque.\n2. Rendement de carène : $\\eta_H = (1 - t)/(1 - w)$. Il dépasse souvent 1.\n3. Rendement propulsif : $\\eta_D = \\eta_0\\, \\eta_H\\, \\eta_R$."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
+   "id": "hel-bruit-001",
+   "type": "numerique",
+   "domaine": "helices",
+   "sous_domaine": "bruit",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-bruit-helice",
+   "tags": [
+    "fréquence de passage de pale",
+    "raies"
+   ],
+   "reponse": 10,
+   "unite": "\\mathrm{Hz}",
+   "tolerance": 0.01,
+   "xp": 10,
+   "fichier": "cards/helices/hel-bruit-001.md",
+   "hash": "f01f211b06",
+   "chapitre": "Bruit d'hélice",
+   "enonce": "Une hélice à 5 pales tourne à $120\\,\\mathrm{tr/min}$.",
+   "question": "Quelle est la fréquence de passage de pale ?",
+   "formule": "$$f_\\mathrm{BPF} = Z\\,n$$",
+   "explication": "$n = 120/60 = 2\\,\\mathrm{tr/s}$. $f_\\mathrm{BPF} = 5 \\times 2 = 10\\,\\mathrm{Hz}$. Ses harmoniques tombent à 20, 30, 40 Hz.\n\nLa raie d'arbre est à 2 Hz.",
+   "pratique": "Sur un spectre de bruit rayonné, des raies espacées de $Z n$ signent l'hélice. Le rapport avec les raies d'arbre donne le nombre de pales : c'est une information de classification.",
+   "reference": "Ross, *Mechanics of Underwater Noise*."
+  },
+  {
+   "schema_version": 0,
+   "id": "hel-bruit-002",
+   "type": "ordre-grandeur",
+   "domaine": "helices",
+   "sous_domaine": "bruit",
+   "notions": [
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-bruit-helice",
+   "tags": [
+    "chant d'hélice",
+    "Strouhal",
+    "bord de fuite"
+   ],
+   "reponse": 800,
+   "unite": "\\mathrm{Hz}",
+   "facteur": 2,
+   "xp": 15,
+   "fichier": "cards/helices/hel-bruit-002.md",
+   "hash": "b364321f90",
+   "chapitre": "Bruit d'hélice",
+   "enonce": "Le bord de fuite d'une pale a une épaisseur de $5\\,\\mathrm{mm}$. Sur la section étudiée, l'eau passe à $20\\,\\mathrm{m/s}$. On prend un nombre de Strouhal de 0,2 basé sur l'épaisseur.",
+   "question": "Ordre de grandeur de la fréquence des lâchers tourbillonnaires ?",
+   "formule": "$$f = \\frac{St\\, V}{t}$$",
+   "explication": "$f = 0{,}2 \\times 20/0{,}005 = 800\\,\\mathrm{Hz}$.\n\nLe Strouhal exact dépend de la forme du bord de fuite. D'où l'ordre de grandeur, pas une valeur précise.\n\nSi un mode de flexion ou de torsion de la pale est proche, la pale se met à « chanter » : une raie pure et forte apparaît.",
+   "pratique": "Le biseau anti-chant (bord de fuite dissymétrique) désorganise les lâchers et supprime le verrouillage.",
+   "reference": "Blake, *Mechanics of Flow-Induced Sound and Vibration*."
+  },
+  {
+   "schema_version": 0,
+   "id": "hel-bruit-003",
+   "type": "qcm",
+   "domaine": "helices",
+   "sous_domaine": "bruit",
+   "notions": [
+    4
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-bruit-helice",
+   "tags": [
+    "dévers",
+    "skew",
+    "efforts instationnaires"
+   ],
+   "choix": [
+    {
+     "texte": "Les efforts instationnaires dus au sillage",
+     "correct": true
+    },
+    {
+     "texte": "Le rendement en eau libre",
+     "pourquoi": "Le dévers a peu d'effet sur le rendement. Il peut même le réduire un peu."
+    },
+    {
+     "texte": "La fréquence de passage de pale",
+     "pourquoi": "Elle ne dépend que de Z et de n, pas de la forme des pales."
+    },
+    {
+     "texte": "La poussée moyenne",
+     "pourquoi": "La poussée moyenne est fixée par le besoin propulsif, pas par le dévers."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/helices/hel-bruit-003.md",
+   "hash": "9d540d5567",
+   "chapitre": "Bruit d'hélice",
+   "enonce": "Pour réduire le bruit, on augmente fortement le dévers (skew) des pales d'une hélice. Les autres paramètres ne changent pas.",
+   "question": "Qu'est-ce que le dévers réduit surtout ?",
+   "formule": "$$F_m \\propto \\int_\\mathrm{pale} \\tilde w_m(r)\\, e^{-j m Z \\theta_s(r)}\\, \\mathrm{d}r$$",
+   "explication": "Avec du dévers, chaque section de la pale atteint un pic de sillage avec un décalage angulaire $\\theta_s(r)$. Les efforts locaux ne sont plus en phase. Leur somme sur la pale diminue.\n\nLes raies de passage de pale (efforts aux paliers et pression sur la coque) baissent donc.",
+   "pratique": "Les hélices de sous-marins ont un fort dévers. La contrepartie : contraintes plus fortes et pales plus difficiles à fabriquer.",
+   "reference": "Carlton, *Marine Propellers and Propulsion*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "hel-cav-001",
+   "type": "numerique",
+   "domaine": "helices",
+   "sous_domaine": "cavitation",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-cavitation",
+   "tags": [
+    "nombre de cavitation",
+    "immersion",
+    "pression de vapeur"
+   ],
+   "reponse": 8.09,
+   "unite": "",
+   "tolerance": 0.02,
+   "xp": 10,
+   "fichier": "cards/helices/hel-cav-001.md",
+   "hash": "8e7dcce016",
+   "chapitre": "Cavitation",
+   "enonce": "L'axe d'une hélice est immergé à $5\\,\\mathrm{m}$. La vitesse d'avance vaut $6\\,\\mathrm{m/s}$. Données : $p_0 = 101\\,325\\,\\mathrm{Pa}$, $p_v = 2340\\,\\mathrm{Pa}$, $\\rho = 1025\\,\\mathrm{kg/m^3}$, $g = 9{,}81\\,\\mathrm{m/s^2}$.",
+   "question": "Quel est le nombre de cavitation basé sur la vitesse d'avance ?",
+   "formule": "$$\\sigma = \\frac{p_0 + \\rho g h - p_v}{\\tfrac12 \\rho V^2}$$",
+   "explication": "Numérateur : $101\\,325 + 50\\,276 - 2340 = 149\\,261\\,\\mathrm{Pa}$. Dénominateur : $0{,}5 \\times 1025 \\times 36 = 18\\,450\\,\\mathrm{Pa}$.\n\n$\\sigma = 8{,}09$.\n\nCe nombre semble grand. Mais une section en bout de pale voit une vitesse bien plus forte, de l'ordre de $\\pi n D$ : le $\\sigma$ local y est bien plus petit.",
+   "pratique": "Toujours préciser la vitesse de référence d'un $\\sigma$. Le même point de fonctionnement donne des valeurs qui diffèrent d'un facteur 20.",
+   "reference": "Carlton, *Marine Propellers and Propulsion*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "hel-cav-002",
+   "type": "qcm",
+   "domaine": "helices",
+   "sous_domaine": "cavitation",
+   "notions": [
+    2
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-cavitation",
+   "tags": [
+    "tourbillon de bout de pale",
+    "inception"
+   ],
+   "choix": [
+    {
+     "texte": "Le tourbillon de bout de pale",
+     "correct": true
+    },
+    {
+     "texte": "La cavitation par bulles au milieu de la pale",
+     "pourquoi": "Elle demande une forte dépression sur une grande zone : elle vient plus tard."
+    },
+    {
+     "texte": "La poche sur le dos, au bord de fuite",
+     "pourquoi": "Une poche naît près du bord d'attaque, où la dépression est la plus forte."
+    },
+    {
+     "texte": "La cavitation de face (côté refoulement)",
+     "pourquoi": "Elle apparaît surtout à faible charge ou en incidence négative, pas dans un cas courant."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/helices/hel-cav-002.md",
+   "hash": "0010d1da58",
+   "chapitre": "Cavitation",
+   "enonce": "Un sous-marin accélère lentement. On observe son hélice bien conçue, en charge normale, dans un sillage peu perturbé.",
+   "question": "Quelle forme de cavitation apparaît en général la première ?",
+   "formule": "$$-C_{p,\\min} > \\sigma_\\mathrm{local}$$",
+   "explication": "Au cœur du tourbillon de bout de pale, la pression est la plus basse de tout l'écoulement. C'est là que $-C_p$ dépasse d'abord $\\sigma$.\n\nLes hélices discrètes déchargent le bout de pale pour retarder ce tourbillon.",
+   "pratique": "En essai au tunnel, l'inception du tourbillon dépend beaucoup de la teneur en gaz et de l'échelle. Les effets d'échelle sont forts sur ce point.",
+   "reference": "Carlton, *Marine Propellers and Propulsion*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "hel-cav-003",
+   "type": "qcm",
+   "domaine": "helices",
+   "sous_domaine": "cavitation",
+   "notions": [
+    4
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-cavitation",
+   "tags": [
+    "bruit de cavitation",
+    "vitesse critique",
+    "large bande"
+   ],
+   "choix": [
+    {
+     "texte": "Le bruit large bande monte brusquement, surtout en haute fréquence",
+     "correct": true
+    },
+    {
+     "texte": "Seules les raies de passage de pale augmentent",
+     "pourquoi": "La cavitation agit d'abord sur le large bande. Les raies changent peu à l'inception."
+    },
+    {
+     "texte": "Le spectre baisse, car les bulles absorbent le son",
+     "pourquoi": "L'implosion des bulles est une source très efficace : le bruit augmente."
+    },
+    {
+     "texte": "Rien ne change avant l'érosion des pales",
+     "pourquoi": "L'effet acoustique précède largement l'érosion."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/helices/hel-cav-003.md",
+   "hash": "457de33077",
+   "chapitre": "Cavitation",
+   "enonce": "On mesure le bruit rayonné d'un sous-marin en augmentant sa vitesse. À une certaine vitesse, la cavitation apparaît sur l'hélice.",
+   "question": "Comment évolue le spectre rayonné au passage de cette vitesse ?",
+   "formule": "$$\\Delta L \\approx 10 \\text{ à } 20\\,\\mathrm{dB}$$",
+   "explication": "L'implosion des bulles crée des impulsions brèves et violentes. Leur spectre est large, de quelques centaines de Hz à plus de 100 kHz.\n\nLe niveau large bande saute de 10 à 20 dB en quelques nœuds. La cavitation domine alors toutes les autres sources.",
+   "pratique": "On parle de vitesse critique de cavitation. Elle croît avec l'immersion : plonger plus profond permet d'aller plus vite sans être entendu.",
+   "reference": "Ross, *Mechanics of Underwater Noise*."
+  },
+  {
+   "schema_version": 0,
    "id": "hel-efforts-paliers-001",
    "type": "qcm",
    "domaine": "helices",
@@ -1865,6 +2182,145 @@
    "explication": "Chaque pale voit la même harmonique $q$ avec un déphasage $2\\pi k q / Z$. La poussée totale est la somme sur les pales : seules les harmoniques $q = mZ$ survivent. Pour les efforts transverses, la projection sur les axes ajoute un facteur $e^{\\pm j\\theta}$ : ce sont alors les harmoniques $q = mZ \\pm 1$ qui comptent.",
    "pratique": "Pour réduire la poussée fluctuante, on travaille l'harmonique $Z$ du sillage. Pour les efforts transverses, on regarde les harmoniques $Z \\pm 1$.",
    "reference": "Breslin, Andersen, *Hydrodynamics of Ship Propellers*, Cambridge University Press, 1994."
+  },
+  {
+   "schema_version": 0,
+   "id": "hel-geo-001",
+   "type": "code",
+   "mode": "bug",
+   "langage": "python",
+   "domaine": "helices",
+   "sous_domaine": "geometrie",
+   "notions": [
+    2
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-helice",
+   "tags": [
+    "rapport d'avance",
+    "unités",
+    "tours par seconde"
+   ],
+   "ligne_bug": 3,
+   "xp": 10,
+   "fichier": "cards/helices/hel-geo-001.md",
+   "hash": "44208d6ca5",
+   "chapitre": "Géométrie et performances",
+   "enonce": "Une hélice de $4\\,\\mathrm{m}$ tourne à $120\\,\\mathrm{tr/min}$. La vitesse d'avance vaut $6\\,\\mathrm{m/s}$. Le code affiche $J = 0{,}01$, une valeur absurde.",
+   "question": "Quelle ligne contient l'erreur ?",
+   "formule": "$$J = \\frac{V_a}{nD}$$",
+   "explication": "$n$ doit être en tours par seconde. La ligne 3 utilise `rpm` au lieu de `n`. Corrigé : $J = 6/(2 \\times 4) = 0{,}75$.\n\nLa valeur fausse est 60 fois trop petite. Un $J$ réaliste est entre 0,4 et 1,2.",
+   "pratique": "La même erreur d'unité fausse $K_T$ et $K_Q$ d'un facteur 3600. Range les vitesses de rotation en tr/s dès la lecture des données.",
+   "reference": "Carlton, *Marine Propellers and Propulsion*, 4e éd.",
+   "code": "V, rpm, D = 6.0, 120.0, 4.0\nn = rpm / 60\nJ = V / (rpm * D)\nprint(round(J, 2))"
+  },
+  {
+   "schema_version": 0,
+   "id": "hel-geo-002",
+   "type": "numerique",
+   "domaine": "helices",
+   "sous_domaine": "geometrie",
+   "notions": [
+    2
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-helice",
+   "tags": [
+    "coefficient de poussée",
+    "KT",
+    "poussée"
+   ],
+   "reponse": 210,
+   "unite": "\\mathrm{kN}",
+   "tolerance": 0.02,
+   "xp": 10,
+   "fichier": "cards/helices/hel-geo-002.md",
+   "hash": "55d4e43798",
+   "chapitre": "Géométrie et performances",
+   "enonce": "Une hélice de $4\\,\\mathrm{m}$ tourne à $2\\,\\mathrm{tr/s}$ dans l'eau de mer ($\\rho = 1025\\,\\mathrm{kg/m^3}$). Au point de fonctionnement, $K_T = 0{,}20$.",
+   "question": "Quelle poussée développe-t-elle ?",
+   "formule": "$$T = K_T\\, \\rho\\, n^2 D^4$$",
+   "explication": "$T = 0{,}20 \\times 1025 \\times 2^2 \\times 4^4 = 0{,}20 \\times 1025 \\times 4 \\times 256 = 2{,}10\\cdot10^5\\,\\mathrm{N}$, soit $210\\,\\mathrm{kN}$.\n\nLa poussée varie en $D^4$ : à $K_T$ et $n$ égaux, 10 % de diamètre en plus donne 46 % de poussée en plus.",
+   "pratique": "Contrôle de cohérence : la poussée doit valoir la résistance de la coque divisée par $(1 - t)$.",
+   "reference": "Carlton, *Marine Propellers and Propulsion*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "hel-geo-003",
+   "type": "numerique",
+   "domaine": "helices",
+   "sous_domaine": "geometrie",
+   "notions": [
+    2
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-helice",
+   "tags": [
+    "rendement en eau libre",
+    "KQ"
+   ],
+   "reponse": 0.796,
+   "unite": "",
+   "tolerance": 0.02,
+   "xp": 10,
+   "fichier": "cards/helices/hel-geo-003.md",
+   "hash": "f4557fb937",
+   "chapitre": "Géométrie et performances",
+   "enonce": "Un essai en eau libre donne, pour $J = 0{,}75$ : $K_T = 0{,}20$ et $K_Q = 0{,}030$.",
+   "question": "Quel est le rendement en eau libre ?",
+   "formule": "$$\\eta_0 = \\frac{J}{2\\pi}\\,\\frac{K_T}{K_Q}$$",
+   "explication": "$\\eta_0 = (0{,}75/2\\pi) \\times (0{,}20/0{,}030) = 0{,}119 \\times 6{,}67 = 0{,}80$.\n\nC'est le rapport entre la puissance utile $T V_a$ et la puissance absorbée $2\\pi n Q$.",
+   "pratique": "Une hélice de navire marchand atteint 0,55 à 0,75. Une valeur de 0,80 suppose une hélice peu chargée. Vérifie $K_Q$ avant de croire un rendement élevé.",
+   "reference": "Carlton, *Marine Propellers and Propulsion*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "hel-geo-004",
+   "type": "qcm",
+   "domaine": "helices",
+   "sous_domaine": "geometrie",
+   "notions": [
+    4
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-helice",
+   "tags": [
+    "rendement de carène",
+    "sillage",
+    "succion"
+   ],
+   "choix": [
+    {
+     "texte": "Oui, car l'hélice récupère une partie de l'énergie du sillage",
+     "correct": true
+    },
+    {
+     "texte": "Non, aucun rendement ne dépasse 1",
+     "pourquoi": "ηH n'est pas un rendement de conversion d'énergie. C'est un rapport de puissances définies différemment."
+    },
+    {
+     "texte": "Oui, mais seulement en marche arrière",
+     "pourquoi": "C'est en marche avant, avec un sillage marqué, que ηH dépasse 1."
+    },
+    {
+     "texte": "Non, car la succion t augmente toujours la résistance",
+     "pourquoi": "La succion pèse, mais un sillage w > t l'emporte."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/helices/hel-geo-004.md",
+   "hash": "a9f0a196a0",
+   "chapitre": "Géométrie et performances",
+   "enonce": "Un navire a un coefficient de sillage $w = 0{,}25$ et un coefficient de succion $t = 0{,}18$.",
+   "question": "Le rendement de carène $\\eta_H = (1 - t)/(1 - w)$ peut-il dépasser 1 ?",
+   "formule": "$$\\eta_H = \\frac{1 - t}{1 - w} = \\frac{0{,}82}{0{,}75}$$",
+   "explication": "Ici $\\eta_H = 1{,}09$. L'hélice travaille dans l'eau ralentie par la coque. Elle produit sa poussée avec une vitesse d'avance plus faible, donc moins de puissance.\n\nLa succion (l'hélice aspire l'eau le long de la coque) retire une partie de ce gain.",
+   "pratique": "Les navires pleins (pétroliers) ont un fort sillage et un $\\eta_H$ souvent supérieur à 1,1. Mais leur sillage est aussi plus non uniforme : plus d'efforts instationnaires.",
+   "reference": "Carlton, *Marine Propellers and Propulsion*, 4e éd."
   },
   {
    "schema_version": 0,
