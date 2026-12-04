@@ -24,6 +24,7 @@ const I = {
   flame: svg(`<path d="M12 3c1 3 4 5 4 9a4 4 0 0 1-8 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 0-8z"/>`, `width="18" height="18"`),
   book: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" aria-hidden="true"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></svg>`,
   chevron: svg(`<path d="M9 5l7 7-7 7"/>`, `width="20" height="20"`),
+  download: svg(`<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>`, `width="20" height="20" style="color:var(--gold)"`),
   star: `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 7h7l-6 5 2 8-6-4-6 4 2-8-6-5h7z"/></svg>`,
   ok: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--mint)" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12l3 3 7-7"/></svg>`,
   ko: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--pink)" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 8l8 8M16 8l-8 8"/></svg>`
@@ -132,6 +133,7 @@ function route(h) {
   if (h === "#/cours") return renderCoursList();
   if (m) return COURS[decodeURIComponent(m[1])] ? renderCours(COURS[decodeURIComponent(m[1])]) : up("#/cours");
   if (h === "#/reglages") return renderSettings();
+  if (reloadPending) return location.reload();
   renderHome();
 }
 
@@ -180,7 +182,9 @@ function renderHome() {
   <p class="section-title">DOMAINES</p>
   <div class="tiles">${tiles}</div>
   <p class="section-title">RESSOURCES</p>
-  <button class="link-row" id="cours">${I.book}<span>Fiches de cours</span><small>${Object.keys(COURS).length}</small>${I.chevron}</button>`;
+  <button class="link-row" id="cours">${I.book}<span>Fiches de cours</span><small>${Object.keys(COURS).length}</small>${I.chevron}</button>
+  ${installRow()}`;
+  bindInstall();
 
   app.querySelector("#settings").addEventListener("click", () => go("#/reglages"));
   app.querySelector("#cours").addEventListener("click", () => go("#/cours"));
@@ -444,11 +448,13 @@ function renderSettings() {
       <button class="btn-small btn-danger" data-reset="${esc(d)}">Effacer</button></div>`).join("")}
     <div class="row"><span><b>Tout effacer</b><small>Cartes, XP, série de jours</small></span><button class="btn-small btn-danger" id="reset-all">Tout effacer</button></div>
   </section>
+  ${installPrompt && !standalone() ? `<section class="group"><h2>APPLICATION</h2>${installRow()}</section>` : ""}
   <section class="group">
     <h2>À PROPOS</h2>
     <p class="hint">${plural(DECK.length, "carte", "cartes")} · ${plural(Object.keys(COURS).length, "fiche", "fiches")} · format v0.<br>La progression est enregistrée sur ce téléphone uniquement.</p>
   </section>`;
   bindUp("#/");
+  bindInstall();
 
   app.querySelectorAll("[data-size]").forEach(b => b.addEventListener("click", () => {
     st.settings.size = +b.dataset.size; Store.save(); renderSettings();
@@ -477,8 +483,44 @@ function renderSettings() {
   });
 }
 
+/* ============================================ hors ligne et installation */
+let installPrompt = null;          // proposé par Chrome quand l'appli est installable
+let reloadPending = false;         // nouvelle version prête : recharger à l'accueil
+const standalone = () => matchMedia("(display-mode: standalone)").matches;
+
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault(); installPrompt = e;
+  if (DECK.length && ((location.hash || "#/") === "#/" || location.hash === "#/reglages")) route(location.hash || "#/");
+});
+window.addEventListener("appinstalled", () => { installPrompt = null; toast("ForgeDeck est installé."); });
+
+async function install() {
+  if (!installPrompt) return;
+  installPrompt.prompt();
+  await installPrompt.userChoice;
+  installPrompt = null;
+  route(location.hash || "#/");
+}
+
+function registerServiceWorker() {
+  if (!("serviceWorker" in navigator)) return;
+  let hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!hadController) { hadController = true; return; }   // première installation : rien à recharger
+    // Nouvelle version : on recharge à l'accueil, jamais au milieu d'une session.
+    if ((location.hash || "#/") === "#/") location.reload();
+    else { reloadPending = true; toast("Nouvelle version prête : elle s'ouvrira au retour à l'accueil."); }
+  });
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+
+const installRow = () => installPrompt && !standalone()
+  ? `<button class="link-row" id="install">${I.download}<span>Installer sur l'écran d'accueil<br><small>Icône, plein écran, hors ligne</small></span>${I.chevron}</button>` : "";
+function bindInstall() { const b = app.querySelector("#install"); if (b) b.addEventListener("click", install); }
+
 /* ============================================================= démarrage */
 async function start() {
+  registerServiceWorker();
   Store.load();
   try {
     const r = await fetch("data/cards.json", { cache: "no-cache" });

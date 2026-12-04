@@ -89,3 +89,15 @@ Sessions : « session du jour » sur les domaines actifs (interrupteur sur chaqu
 ## D12 – Navigation par l'adresse — 2026-12-04
 
 Chaque écran a son adresse (`#/`, `#/session`, `#/cours/<id>`, `#/reglages`). Le bouton retour d'Android fonctionne sans code spécial. Une session en cours ne survit pas à un rechargement ; les réponses déjà données sont enregistrées une par une.
+
+## D13 – Hors ligne et installation (PWA) — 2026-12-04
+
+1. Tout est dans le dépôt : KaTeX et les polices (sous-ensemble latin, SIL OFL 1.1). Plus aucun appel à un site tiers.
+2. Service worker `app/sw.js` :
+   - fichiers de l'appli : cache d'abord ;
+   - `cards.json` : réseau d'abord (4 s), cache sinon. Les nouvelles cartes arrivent dès qu'il y a du réseau.
+3. `tools/build.py` écrit la liste des fichiers et une version (hachage du contenu) dans `sw.js`. Un fichier modifié = une nouvelle version = mise à jour automatique sur le téléphone.
+4. La nouvelle version s'applique au retour à l'accueil, jamais au milieu d'une session.
+5. Bouton « Installer sur l'écran d'accueil » quand Chrome le propose.
+
+Règle : toujours lancer `python tools/build.py` avant un push, même sans nouvelle carte.

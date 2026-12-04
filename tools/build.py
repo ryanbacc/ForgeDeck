@@ -1,8 +1,11 @@
 """ForgeDeck : valide les cartes et produit app/data/cards.json.
 
 Usage :
-    python tools/build.py            # valide et écrit cards.json
+    python tools/build.py            # valide, écrit cards.json et met à jour app/sw.js
     python tools/build.py --check    # valide seulement
+
+À lancer avant chaque push, même si seul le code de l'appli a changé :
+la version du service worker en dépend.
 
 Dépendances : PyYAML (fourni avec Anaconda). Les scripts de vérification
 des cartes peuvent utiliser numpy et scipy.
@@ -302,6 +305,43 @@ def export(h: dict, s: dict[str, str], order: list[str], path: Path) -> dict:
     return out
 
 
+APP = ROOT / "app"
+SW = APP / "sw.js"
+# Fichiers jamais mis en cache hors ligne.
+SW_EXCLUDE = {"sw.js", "prototype.html"}
+SW_EXCLUDE_SUFFIX = {".txt", ".md", ".map"}
+
+
+def update_service_worker() -> str:
+    """Réécrit la liste des fichiers et la version dans app/sw.js.
+
+    La version est un hachage du contenu de tous les fichiers listés : elle change
+    dès qu'un fichier change, et le téléphone télécharge alors la nouvelle version.
+    """
+    import hashlib
+
+    files = sorted(
+        p for p in APP.rglob("*")
+        if p.is_file() and p.name not in SW_EXCLUDE and p.suffix not in SW_EXCLUDE_SUFFIX
+        and not p.name.startswith(".") and "LICENSE" not in p.name
+    )
+    h = hashlib.sha256()
+    for p in files:
+        h.update(p.relative_to(APP).as_posix().encode())
+        h.update(p.read_bytes())
+    version = h.hexdigest()[:12]
+    paths = ["./"] + [p.relative_to(APP).as_posix() for p in files]
+    block = ("// <build>\n"
+             f'const VERSION = "{version}";\n'
+             "const PRECACHE = [\n" + ",\n".join(f'  "{u}"' for u in paths) + "\n];\n"
+             "// </build>")
+    text = SW.read_text(encoding="utf-8")
+    new = re.sub(r"// <build>.*?// </build>", lambda _: block, text, flags=re.S)
+    if new != text:
+        SW.write_text(new, encoding="utf-8")
+    return f"{version} ({len(paths)} fichiers)"
+
+
 def build(check_only: bool) -> int:
     files = sorted(CARDS_DIR.rglob("*.md"))
     cards, errors, ids = [], [], {}
@@ -346,6 +386,7 @@ def build(check_only: bool) -> int:
         OUT.write_text(json.dumps({"schema_version": SCHEMA_VERSION, "cards": cards},
                                   ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"Écrit : {OUT.relative_to(ROOT).as_posix()}")
+        print(f"Service worker : version {update_service_worker()}")
     return 0
 
 
