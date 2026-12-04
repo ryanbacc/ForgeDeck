@@ -296,8 +296,10 @@ function renderFront() {
     <div class="question">${md(c.question)}</div>
   </article></div>
   ${answerZone(c)}
-  <div class="actions"><button class="btn-main" id="play" disabled>JOUER LA CARTE · +${c.xp} XP</button></div>`;
+  <div class="actions">${S.preview ? "" : `<button class="btn-ghost" id="skip">PASSER</button>`}<button class="btn-main" id="play" disabled>JOUER LA CARTE · +${c.xp} XP</button></div>`;
   bindQuit();
+  const sk = app.querySelector("#skip");
+  if (sk) sk.addEventListener("click", skipCard);
   const play = app.querySelector("#play");
   app.querySelectorAll("[data-k]").forEach(b => b.addEventListener("click", () => {
     S.sel = +b.dataset.k;
@@ -403,6 +405,14 @@ function bindReview(c) {
     }
     if (a === "edit") { clearReview(c.id); Store.save(); redraw(); }
   }));
+}
+
+/** Passer : la carte sort de la session sans rien enregistrer. Son échéance ne change pas : elle reviendra. */
+function skipCard() {
+  S.cards.splice(S.i, 1);
+  if (!S.cards.length) { S = null; toast("Session vide : toutes les cartes ont été passées."); return up("#/"); }
+  if (S.i >= S.cards.length) { S.done = true; stack[stack.length - 1] = "#/fin"; location.replace("#/fin"); return; }
+  renderFront(); window.scrollTo({ top: 0 });
 }
 
 function renderBack(animate) {
