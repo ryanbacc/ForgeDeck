@@ -2964,6 +2964,52 @@
   },
   {
    "schema_version": 0,
+   "id": "hel-bruit-004",
+   "type": "qcm",
+   "domaine": "helices",
+   "sous_domaine": "bruit",
+   "notions": [
+    2
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-bruit-helice",
+   "tags": [
+    "bruit large bande",
+    "turbulence incidente",
+    "bord d'attaque"
+   ],
+   "choix": [
+    {
+     "texte": "Le bruit de bord de fuite",
+     "pourquoi": "Il existe, mais il domine plutôt en haute fréquence et en écoulement incident peu turbulent."
+    },
+    {
+     "texte": "L'ingestion de turbulence par le bord d'attaque",
+     "correct": true
+    },
+    {
+     "texte": "Le chant d'hélice",
+     "pourquoi": "C'est une raie étroite due aux lâchers tourbillonnaires, pas un bruit large bande."
+    },
+    {
+     "texte": "Le bruit de cavitation",
+     "pourquoi": "L'énoncé exclut la cavitation."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/helices/hel-bruit-004.md",
+   "hash": "c708c9de70",
+   "chapitre": "Bruit d'hélice",
+   "enonce": "Un sous-marin navigue sans cavitation. Son hélice tourne dans l'épaisse couche limite turbulente de la coque. Le spectre rayonné montre des bosses larges autour des multiples de la fréquence de pale.",
+   "question": "Quel mécanisme domine ce bruit large bande en basse fréquence ?",
+   "formule": "$$S_{FF}(f) \\propto \\Phi_{ww}(k)\\,|S(k)|^2$$",
+   "explication": "Les tourbillons de la couche limite heurtent les bords d'attaque. Chaque pale reçoit une incidence aléatoire et crée une force fluctuante. Un même tourbillon est coupé par plusieurs pales successives. D'où des bosses (haystacks) autour des multiples de la fréquence de pale. $S$ est la fonction de réponse instationnaire du profil (Sears).",
+   "pratique": "On réduit ce bruit en amincissant la couche limite ingérée ou en augmentant le nombre de pales. La forme de l'arrière de la coque joue beaucoup.",
+   "reference": "Blake, *Mechanics of Flow-Induced Sound and Vibration*, 2e éd."
+  },
+  {
+   "schema_version": 0,
    "id": "hel-cav-001",
    "type": "numerique",
    "domaine": "helices",
@@ -3083,6 +3129,53 @@
    "explication": "L'implosion des bulles crée des impulsions brèves et violentes. Leur spectre est large, de quelques centaines de Hz à plus de 100 kHz.\n\nLe niveau large bande saute de 10 à 20 dB en quelques nœuds. La cavitation domine alors toutes les autres sources.",
    "pratique": "On parle de vitesse critique de cavitation. Elle croît avec l'immersion : plonger plus profond permet d'aller plus vite sans être entendu.",
    "reference": "Ross, *Mechanics of Underwater Noise*."
+  },
+  {
+   "schema_version": 0,
+   "id": "hel-cav-004",
+   "type": "qcm",
+   "domaine": "helices",
+   "sous_domaine": "cavitation",
+   "notions": [
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-cavitation",
+   "tags": [
+    "inception",
+    "effets d'échelle",
+    "teneur en gaz",
+    "Reynolds"
+   ],
+   "choix": [
+    {
+     "texte": "Le modèle cavite au même nombre de cavitation que le réel",
+     "pourquoi": "Ce serait vrai si $\\sigma$ seul pilotait l'inception. Le Reynolds et les germes comptent aussi."
+    },
+    {
+     "texte": "Le modèle cavite plus tôt, car il est plus petit",
+     "pourquoi": "Le Reynolds plus faible et l'eau pauvre en germes retardent l'inception sur le modèle."
+    },
+    {
+     "texte": "Le modèle cavite plus tard, il faut corriger ou ensemencer l'eau",
+     "correct": true
+    },
+    {
+     "texte": "L'échelle ne joue que sur le bruit, pas sur l'inception",
+     "pourquoi": "L'inception du tourbillon de bout de pale dépend nettement du Reynolds."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/helices/hel-cav-004.md",
+   "hash": "b9041ef401",
+   "chapitre": "Cavitation",
+   "enonce": "On essaie une maquette d'hélice au tunnel de cavitation, à même $J$ et même $\\sigma$ que le réel. Le Reynolds du modèle est 30 fois plus faible. L'eau du tunnel est désaérée.",
+   "question": "Comment se compare l'inception de la cavitation de tourbillon sur le modèle ?",
+   "formule": "$$\\frac{\\sigma_{i,\\mathrm{reel}}}{\\sigma_{i,\\mathrm{mod}}} \\approx \\left(\\frac{Re_\\mathrm{reel}}{Re_\\mathrm{mod}}\\right)^{0{,}4}$$",
+   "explication": "À Reynolds plus faible, le cœur du tourbillon est plus gros et sa pression moins basse. Une eau pauvre en germes demande aussi une tension plus forte pour caviter. Le modèle cavite donc à un $\\sigma$ plus bas que le réel. Avec la loi de McCormick, le rapport vaut environ $30^{0{,}4} \\approx 3{,}9$.",
+   "pratique": "On contrôle la teneur en gaz, on ensemence l'eau ou on déclenche la couche limite. Puis on extrapole l'inception avec une loi d'échelle.",
+   "reference": "Carlton, *Marine Propellers and Propulsion*, 4e éd."
   },
   {
    "schema_version": 0,
@@ -3271,6 +3364,68 @@
   },
   {
    "schema_version": 0,
+   "id": "hel-geo-005",
+   "type": "numerique",
+   "domaine": "helices",
+   "sous_domaine": "geometrie",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-helice",
+   "tags": [
+    "pas",
+    "rapport pas/diamètre",
+    "angle de pas"
+   ],
+   "reponse": 24.45,
+   "unite": "{}^\\circ",
+   "tolerance": 0.01,
+   "xp": 10,
+   "fichier": "cards/helices/hel-geo-005.md",
+   "hash": "7c4c682087",
+   "chapitre": "Géométrie et performances",
+   "enonce": "Une hélice a un rapport pas sur diamètre $P/D = 1{,}0$, constant sur le rayon. On regarde la section à $r = 0{,}7R$.",
+   "question": "Quel est l'angle de pas géométrique de cette section ?",
+   "formule": "$$\\tan\\phi = \\frac{P}{2\\pi r} = \\frac{P/D}{0{,}7\\pi}$$",
+   "explication": "En un tour, la section avance de $P$ et parcourt $2\\pi r = 0{,}7\\pi D$. On obtient $\\tan\\phi = 1/(0{,}7\\pi) = 0{,}455$, donc $\\phi \\approx 24{,}5{}^\\circ$. À pas constant, l'angle décroît vers le bout de pale. On cite souvent le pas à $0{,}7R$ comme pas de référence.",
+   "pratique": "Le rapport de surface, le dévers et l'inclinaison complètent la description de la pale. Ils se lisent sur le plan de l'hélice.",
+   "reference": "Carlton, *Marine Propellers and Propulsion*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "hel-geo-006",
+   "type": "numerique",
+   "domaine": "helices",
+   "sous_domaine": "geometrie",
+   "notions": [
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-helice",
+   "tags": [
+    "disque actif",
+    "quantité de mouvement",
+    "rendement idéal"
+   ],
+   "reponse": 0.8457,
+   "unite": "",
+   "tolerance": 0.01,
+   "xp": 15,
+   "fichier": "cards/helices/hel-geo-006.md",
+   "hash": "6a9829e84f",
+   "chapitre": "Géométrie et performances",
+   "enonce": "Une hélice de $4\\,\\mathrm{m}$ de diamètre fournit $200\\,\\mathrm{kN}$ de poussée. Vitesse d'avance $V_a = 6\\,\\mathrm{m/s}$, $\\rho = 1025\\,\\mathrm{kg/m^3}$. On la modélise par un disque actif (théorie de la quantité de mouvement).",
+   "question": "Quel est le rendement idéal ?",
+   "formule": "$$C_T = \\frac{T}{\\tfrac12\\rho A V_a^2}$$\n\n$$\\eta_i = \\frac{2}{1 + \\sqrt{1 + C_T}}$$",
+   "explication": "$A = 12{,}57\\,\\mathrm{m^2}$ et $\\tfrac12\\rho A V_a^2 = 231{,}8\\,\\mathrm{kN}$. Donc $C_T = 0{,}863$ et $\\eta_i \\approx 0{,}846$. Ce rendement est une borne haute : il ignore la rotation du sillage et le frottement des pales. La théorie de l'élément de pale, puis la ligne portante, ajoutent ces pertes.",
+   "pratique": "Une hélice plus grande réduit $C_T$ et augmente le rendement idéal. Le tirant d'eau et le jeu avec la coque limitent ce gain.",
+   "reference": "Carlton, *Marine Propellers and Propulsion*, 4e éd."
+  },
+  {
+   "schema_version": 0,
    "id": "cours-antennes",
    "type": "cours",
    "titre": "Antennes",
@@ -3414,6 +3569,38 @@
     {
      "titre": "Portée",
      "texte": "1. Figure de mérite (passif) : $FOM = SL - NL + DI - DT$.\n2. La portée est la distance où $TL = FOM$.\n3. Excès de signal : $SE$ = premier membre moins $DT$. Détection si $SE \\ge 0$."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
+   "id": "cours-transducteurs",
+   "type": "cours",
+   "titre": "Transducteurs",
+   "domaine": "hydroacoustique",
+   "sous_domaine": "transducteurs",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/hydroacoustique/cours-transducteurs.md",
+   "hash": "b75949947f",
+   "chapitre": "Transducteurs",
+   "sections": [
+    {
+     "titre": "Piézoélectricité",
+     "texte": "1. $d_{33}$ (m/V ou C/N) : déformation par volt, ou charge par newton. Sert à l'émission.\n2. $g_{33}$ (V·m/N) : tension par contrainte. Sert à la réception.\n3. $k$ : coefficient de couplage. $k^2$ est la part d'énergie convertie d'une forme à l'autre.\n4. Céramiques courantes : PZT-4 en émission, PZT-5 en réception."
+    },
+    {
+     "titre": "Tonpilz",
+     "texte": "1. Pile de céramiques serrée entre une masse de tête (pavillon) et une contre-masse lourde.\n2. Résonance d'un système masse-ressort :\n\n$$f_0 = \\frac{1}{2\\pi}\\sqrt{\\frac{K}{M}}$$\n\n3. Bande passante à −3 dB : $\\Delta f \\approx f_0/Q_m$."
+    },
+    {
+     "titre": "Schéma de Van Dyke",
+     "texte": "1. Capacité bloquée $C_0$ en parallèle avec une branche motionnelle $R$, $L$, $C$.\n2. Résonance $f_s$ (série) et antirésonance $f_p$ (parallèle).\n\n$$k_\\mathrm{eff}^2 = \\frac{f_p^2 - f_s^2}{f_p^2}$$"
+    },
+    {
+     "titre": "Sensibilités",
+     "texte": "1. Émission : niveau d'émission par volt, dB re 1 µPa·m/V.\n2. Réception (hydrophone) : $M$ en dB re 1 V/µPa. Ordre courant : −190 à −210.\n3. Un hydrophone travaille sous sa résonance, où sa sensibilité est plate."
     }
    ]
   },
@@ -3918,6 +4105,52 @@
   },
   {
    "schema_version": 0,
+   "id": "hyd-prop-005",
+   "type": "qcm",
+   "domaine": "hydroacoustique",
+   "sous_domaine": "propagation",
+   "notions": [
+    4
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-propagation",
+   "tags": [
+    "théorie des rayons",
+    "modes normaux",
+    "eau peu profonde"
+   ],
+   "choix": [
+    {
+     "texte": "La théorie des rayons",
+     "pourquoi": "Elle suppose une longueur d'onde petite devant la hauteur d'eau et les échelles du profil. Ici, la hauteur d'eau vaut 3 longueurs d'onde."
+    },
+    {
+     "texte": "Les modes normaux",
+     "correct": true
+    },
+    {
+     "texte": "La divergence sphérique seule",
+     "pourquoi": "À 20 km dans 100 m d'eau, le guide d'onde impose une décroissance proche du cylindrique."
+    },
+    {
+     "texte": "L'approximation de Kirchhoff",
+     "pourquoi": "C'est une méthode de diffusion par une surface, pas de propagation dans un guide."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/hydroacoustique/hyd-prop-005.md",
+   "hash": "d3788a4bb8",
+   "chapitre": "Propagation dans l'océan",
+   "enonce": "On veut prédire la perte de propagation à $50\\,\\mathrm{Hz}$, jusqu'à $20\\,\\mathrm{km}$. Le fond est plat, à $100\\,\\mathrm{m}$ de profondeur. Le milieu varie peu avec la distance. $c \\approx 1500\\,\\mathrm{m/s}$.",
+   "question": "Quelle méthode convient le mieux ?",
+   "formule": "$$\\lambda = 30\\,\\mathrm{m}, \\quad H \\approx 3\\lambda$$",
+   "explication": "Le guide d'onde ne porte que quelques modes à cette fréquence. Les modes normaux décrivent alors le champ de façon exacte et peu coûteuse. Les rayons demandent $\\lambda \\ll H$ : ils prédisent mal les interférences et les caustiques en basse fréquence. Ils restent l'outil naturel en haute fréquence et en eau profonde.",
+   "pratique": "En eau peu profonde, les modes ou l'équation parabolique dominent sous quelques centaines de hertz. Au-delà de quelques kilohertz, on passe aux rayons.",
+   "reference": "Jensen, Kuperman, Porter, Schmidt, *Computational Ocean Acoustics*, 2e éd."
+  },
+  {
+   "schema_version": 0,
    "id": "hyd-ray-001",
    "type": "numerique",
    "domaine": "hydroacoustique",
@@ -4136,6 +4369,37 @@
   },
   {
    "schema_version": 0,
+   "id": "hyd-sonar-004",
+   "type": "numerique",
+   "domaine": "hydroacoustique",
+   "sous_domaine": "sonar",
+   "notions": [
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-sonar",
+   "tags": [
+    "indice de détection",
+    "ROC",
+    "probabilité de fausse alarme"
+   ],
+   "reponse": 11.41,
+   "unite": "\\mathrm{dB}",
+   "tolerance": 0.01,
+   "xp": 15,
+   "fichier": "cards/hydroacoustique/hyd-sonar-004.md",
+   "hash": "8a0828e966",
+   "chapitre": "Équation du sonar",
+   "enonce": "Le signal et le bruit en sortie de détecteur sont gaussiens, de même variance. On vise une probabilité de détection $P_d = 0{,}5$ et une probabilité de fausse alarme $P_{fa} = 10^{-4}$.",
+   "question": "Quel indice de détection $d$ faut-il, en dB ?",
+   "formule": "$$\\sqrt{d} = z_{1-P_{fa}} - z_{1-P_d}$$",
+   "explication": "$z_{1-10^{-4}} \\approx 3{,}72$ et $z_{0{,}5} = 0$. On obtient $d \\approx 13{,}8$, soit $10\\log_{10} d \\approx 11{,}4\\,\\mathrm{dB}$. Ce point se lit sur les courbes ROC. Le seuil de détection $DT$ s'en déduit selon le traitement. Pour un détecteur d'énergie avec $BT \\gg 1$, $DT$ baisse de $5\\log_{10}$ du gain en $BT$ : intégrer 4 fois plus longtemps fait gagner 3 dB.",
+   "pratique": "Exiger moins de fausses alarmes coûte du rapport signal sur bruit. Le temps d'intégration est limité par le mouvement de la cible.",
+   "reference": "Urick, *Principles of Underwater Sound*, 3e éd."
+  },
+  {
+   "schema_version": 0,
    "id": "hyd-tl-001",
    "type": "numerique",
    "domaine": "hydroacoustique",
@@ -4240,6 +4504,161 @@
    "formule": "$$R = \\frac{Z_2 - Z_1}{Z_2 + Z_1} \\approx -1$$",
    "explication": "$Z_\\mathrm{air} \\ll Z_\\mathrm{eau}$ : la surface est une paroi molle. La pression s'y annule. L'onde réfléchie a la même amplitude, en opposition de phase.\n\nIl n'y a pas de perte d'énergie, mais l'inversion de signe crée des interférences : c'est le dipôle de Lloyd.",
    "pratique": "Une source proche de la surface rayonne mal vers l'horizontale en basse fréquence. Son image, en opposition, l'annule.",
+   "reference": "Urick, *Principles of Underwater Sound*, 3e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "hyd-tl-004",
+   "type": "numerique",
+   "domaine": "hydroacoustique",
+   "sous_domaine": "pertes",
+   "notions": [
+    4
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "tags": [
+    "réverbération de volume",
+    "indice de rétrodiffusion",
+    "sonar actif"
+   ],
+   "reponse": 88.75,
+   "unite": "\\mathrm{dB}",
+   "tolerance": 0.01,
+   "xp": 15,
+   "fichier": "cards/hydroacoustique/hyd-tl-004.md",
+   "hash": "913dd7b633",
+   "chapitre": "Pertes de propagation",
+   "enonce": "Un sonar actif émet $SL = 220\\,\\mathrm{dB}$ re 1 µPa à 1 m. Impulsion $\\tau = 0{,}1\\,\\mathrm{s}$, $c = 1500\\,\\mathrm{m/s}$. L'angle solide équivalent du faisceau aller-retour vaut $\\psi = 0{,}1\\,\\mathrm{sr}$. Indice de rétrodiffusion de volume $S_v = -80\\,\\mathrm{dB}$. Divergence sphérique, sans absorption.",
+   "question": "Quel est le niveau de réverbération de volume à $1\\,\\mathrm{km}$ ?",
+   "formule": "$$V = \\frac{c\\tau}{2}\\,\\psi\\,r^2$$\n\n$$RL = SL - 40\\log_{10} r$$\n\n$$\\quad + S_v + 10\\log_{10} V$$",
+   "explication": "$V = 75 \\times 0{,}1 \\times 10^{6} = 7{,}5 \\times 10^{6}\\,\\mathrm{m^3}$, soit $68{,}75\\,\\mathrm{dB}$. On obtient $RL = 220 - 120 - 80 + 68{,}75 = 88{,}75\\,\\mathrm{dB}$. Le volume insonifié croît en $r^2$ : la réverbération de volume ne décroît qu'en $20\\log_{10} r$. La réverbération de surface décroît en $30\\log_{10} r$.",
+   "pratique": "Raccourcir l'impulsion ou affiner le faisceau réduit la réverbération. Monter $SL$ ne sert à rien quand elle domine.",
+   "reference": "Urick, *Principles of Underwater Sound*, 3e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "hyd-trans-001",
+   "type": "numerique",
+   "domaine": "hydroacoustique",
+   "sous_domaine": "transducteurs",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-transducteurs",
+   "tags": [
+    "piézoélectricité",
+    "coefficient d33",
+    "PZT-4"
+   ],
+   "reponse": 0.289,
+   "unite": "\\mu\\mathrm{m}",
+   "tolerance": 0.02,
+   "xp": 10,
+   "fichier": "cards/hydroacoustique/hyd-trans-001.md",
+   "hash": "76640c8c6a",
+   "chapitre": "Transducteurs",
+   "enonce": "Une pastille de PZT-4 libre a un coefficient $d_{33} = 289\\,\\mathrm{pm/V}$. On applique $1000\\,\\mathrm{V}$ dans son épaisseur, dans l'axe de polarisation.",
+   "question": "De combien varie son épaisseur ?",
+   "formule": "$$\\Delta e = d_{33}\\,V$$",
+   "explication": "$\\Delta e = 289 \\times 10^{-12} \\times 1000 = 2{,}89 \\times 10^{-7}\\,\\mathrm{m}$, soit $0{,}29\\,\\mu\\mathrm{m}$. Le résultat ne dépend pas de l'épaisseur : le champ croît quand elle diminue, mais la déformation relative se rapporte à une épaisseur plus faible. Pour gagner du déplacement, on empile des pastilles en parallèle électrique.",
+   "pratique": "Ce déplacement est minuscule. Un Tonpilz l'amplifie en travaillant à la résonance et grâce au pavillon.",
+   "reference": "Sherman, Butler, *Transducers and Arrays for Underwater Sound*, Springer."
+  },
+  {
+   "schema_version": 0,
+   "id": "hyd-trans-002",
+   "type": "numerique",
+   "domaine": "hydroacoustique",
+   "sous_domaine": "transducteurs",
+   "notions": [
+    2
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-transducteurs",
+   "tags": [
+    "Tonpilz",
+    "résonance",
+    "bande passante"
+   ],
+   "reponse": 2516,
+   "unite": "\\mathrm{Hz}",
+   "tolerance": 0.02,
+   "xp": 10,
+   "fichier": "cards/hydroacoustique/hyd-trans-002.md",
+   "hash": "b6ad179ebc",
+   "chapitre": "Transducteurs",
+   "enonce": "Un Tonpilz a une pile de céramiques de raideur $K = 4 \\times 10^{8}\\,\\mathrm{N/m}$. La masse de tête, masse ajoutée d'eau comprise, vaut $0{,}1\\,\\mathrm{kg}$. La contre-masse est très lourde. Le facteur de qualité mécanique en charge vaut $Q_m = 4$.",
+   "question": "Quelle est la bande passante à −3 dB ?",
+   "formule": "$$f_0 = \\frac{1}{2\\pi}\\sqrt{\\frac{K}{M}}$$\n\n$$\\Delta f = \\frac{f_0}{Q_m}$$",
+   "explication": "$f_0 = \\sqrt{4 \\times 10^{9}}/(2\\pi) \\approx 10{,}07\\,\\mathrm{kHz}$. La bande vaut $10\\,066/4 \\approx 2{,}5\\,\\mathrm{kHz}$. La contre-masse lourde reste presque immobile : seule la tête bouge. La charge de l'eau (résistance de rayonnement) fixe en grande partie $Q_m$.",
+   "pratique": "Un $Q_m$ bas élargit la bande mais réduit le niveau à la résonance. On choisit selon le besoin : sonar large bande ou émission puissante à fréquence fixe.",
+   "reference": "Sherman, Butler, *Transducers and Arrays for Underwater Sound*, Springer."
+  },
+  {
+   "schema_version": 0,
+   "id": "hyd-trans-003",
+   "type": "numerique",
+   "domaine": "hydroacoustique",
+   "sous_domaine": "transducteurs",
+   "notions": [
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-transducteurs",
+   "tags": [
+    "Van Dyke",
+    "coefficient de couplage",
+    "résonance",
+    "antirésonance"
+   ],
+   "reponse": 0.4166,
+   "unite": "",
+   "tolerance": 0.01,
+   "xp": 15,
+   "fichier": "cards/hydroacoustique/hyd-trans-003.md",
+   "hash": "383e137e35",
+   "chapitre": "Transducteurs",
+   "enonce": "On mesure l'admittance électrique d'un transducteur dans l'air. Le module passe par un maximum à $f_s = 10{,}0\\,\\mathrm{kHz}$ et par un minimum à $f_p = 11{,}0\\,\\mathrm{kHz}$.",
+   "question": "Quel est le coefficient de couplage effectif $k_\\mathrm{eff}$ ?",
+   "formule": "$$k_\\mathrm{eff}^2 = \\frac{f_p^2 - f_s^2}{f_p^2}$$",
+   "explication": "$k_\\mathrm{eff}^2 = (121 - 100)/121 = 0{,}174$, donc $k_\\mathrm{eff} \\approx 0{,}42$. Dans le schéma de Van Dyke, $f_s$ est la résonance de la branche motionnelle $LC$. $f_p$ vient de l'ajout de la capacité bloquée $C_0$. Plus l'écart entre $f_s$ et $f_p$ est grand, plus le couplage est fort.",
+   "pratique": "Un $k_\\mathrm{eff}$ élevé permet une large bande après adaptation électrique. La mesure à l'analyseur d'impédance est le contrôle de base d'un transducteur.",
+   "reference": "Sherman, Butler, *Transducers and Arrays for Underwater Sound*, Springer."
+  },
+  {
+   "schema_version": 0,
+   "id": "hyd-trans-004",
+   "type": "numerique",
+   "domaine": "hydroacoustique",
+   "sous_domaine": "transducteurs",
+   "notions": [
+    4
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-transducteurs",
+   "tags": [
+    "hydrophone",
+    "sensibilité en réception",
+    "dB re 1 V/µPa"
+   ],
+   "reponse": 0.1,
+   "unite": "\\mathrm{mV}",
+   "tolerance": 0.02,
+   "xp": 10,
+   "fichier": "cards/hydroacoustique/hyd-trans-004.md",
+   "hash": "5a52ca2792",
+   "chapitre": "Transducteurs",
+   "enonce": "Un hydrophone a une sensibilité $M = -200\\,\\mathrm{dB}$ re 1 V/µPa. Il reçoit une onde de pression efficace $1\\,\\mathrm{Pa}$.",
+   "question": "Quelle tension efficace délivre-t-il ?",
+   "formule": "$$20\\log_{10} V = M + L_p$$",
+   "explication": "$1\\,\\mathrm{Pa}$ vaut $10^{6}\\,\\mu\\mathrm{Pa}$, soit $L_p = 120\\,\\mathrm{dB}$ re 1 µPa. On obtient $20\\log_{10} V = -80$, donc $V = 10^{-4}\\,\\mathrm{V} = 0{,}1\\,\\mathrm{mV}$. Pour un bruit de mer calme, de l'ordre de 60 dB re 1 µPa en bande étroite, la tension tombe à 0,1 µV. Le préamplificateur doit donc avoir un bruit propre très faible.",
+   "pratique": "On vérifie toujours que le bruit du préamplificateur, ramené en pression, reste sous le bruit ambiant le plus faible attendu.",
    "reference": "Urick, *Principles of Underwater Sound*, 3e éd."
   },
   {

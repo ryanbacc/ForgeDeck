@@ -581,21 +581,23 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 - 1. · célérité : formules empiriques (Mackenzie, Medwin), dépendance en T, S, z — hyd-prop-001, hyd-prop-002
 - 2. · profils de célérité, réfraction, loi de Snell-Descartes — hyd-prop-003
 - 3. · chenal SOFAR, zones d'ombre, zones de convergence, chenal de surface — hyd-prop-004
-- 4. ○ théorie des rayons, modes normaux : domaines de validité
+- 4. · théorie des rayons, modes normaux : domaines de validité — hyd-prop-005
   - `hyd-prop-001` numerique n2 [1] : [célérité, Mackenzie] Quelle est la célérité du son ?
   - `hyd-prop-002` qcm n1 [1] : [célérité, sensibilité, température] Laquelle change le plus la célérité du son ?
   - `hyd-prop-003` qcm n1 [2] : [réfraction, gradient de célérité, zone d'ombre] Comment se courbent les rayons émis presque horizontalement ?
   - `hyd-prop-004` numerique n2 [3] : [chenal SOFAR, angle limite, Snell-Descartes] Quel est l'angle maximal, par rapport à l'horizontale, d'un rayon qui…
+  - `hyd-prop-005` qcm n2 [4] : [théorie des rayons, modes normaux, eau peu profonde] Quelle méthode convient le mieux ?
 
 ### hydroacoustique / pertes — Pertes de propagation
 
 - 1. · divergence sphérique et cylindrique, transition — hyd-tl-001
 - 2. · absorption : relaxations de l'acide borique et du sulfate de magnésium (Thorp, Francois-Garrison) — hyd-tl-002
 - 3. · réflexion sur la surface et le fond, coefficient de Rayleigh, perte au fond — hyd-tl-003
-- 4. ○ diffusion, réverbération de volume et de surface
+- 4. · diffusion, réverbération de volume et de surface — hyd-tl-004
   - `hyd-tl-001` numerique n1 [1] : [divergence cylindrique, transition, guide d'onde] Quelle est la perte de propagation à $10\,\mathrm{km}$ ?
   - `hyd-tl-002` ordre-grandeur n2 [2] : [absorption, Thorp, sulfate de magnésium] Ordre de grandeur de la perte due à la seule absorption, sur ce traje…
   - `hyd-tl-003` qcm n1 [3] : [surface libre, coefficient de réflexion, paroi molle] Que vaut le coefficient de réflexion en pression ?
+  - `hyd-tl-004` numerique n2 [4] : [réverbération de volume, indice de rétrodiffusion, sonar actif] Quel est le niveau de réverbération de volume à $1\,\mathrm{km}$ ?
 
 ### hydroacoustique / bruit — Bruit ambiant et bruit propre  (fiche : cours-bruit-ambiant)
 
@@ -634,31 +636,38 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 
 - 1. · sonar passif : SL − TL − (NL − DI) ≥ DT — hyd-sonar-001
 - 2. · sonar actif : index de cible, réverbération ou bruit limitant — hyd-sonar-002, hyd-sonar-003
-- 3. ○ seuil de détection, ROC, temps d'intégration
+- 3. · seuil de détection, ROC, temps d'intégration — hyd-sonar-004
 - 4. · portée de détection, figure de mérite — hyd-sonar-001
   - `hyd-sonar-001` numerique n1 [1, 4] : [sonar passif, figure de mérite, portée] Quelle est la portée de détection ?
   - `hyd-sonar-002` qcm n2 [2] : [sonar actif, réverbération, niveau d'émission] Comment évolue le rapport signal sur bruit de l'écho ?
   - `hyd-sonar-003` code n1 [2] : [sonar actif, aller-retour, excès de signal] Quelle ligne contient l'erreur ?
+  - `hyd-sonar-004` numerique n2 [3] : [indice de détection, ROC, probabilité de fausse alarme] Quel indice de détection $d$ faut-il, en dB ?
 
-### hydroacoustique / transducteurs — Transducteurs
+### hydroacoustique / transducteurs — Transducteurs  (fiche : cours-transducteurs)
 
-- 1. ○ piézoélectricité, coefficients d, g, k
-- 2. ○ transducteur Tonpilz, résonance, bande passante
-- 3. ○ schéma électrique équivalent (Van Dyke), coefficient de couplage
-- 4. ○ sensibilité en émission et en réception, hydrophones
+- 1. · piézoélectricité, coefficients d, g, k — hyd-trans-001
+- 2. · transducteur Tonpilz, résonance, bande passante — hyd-trans-002
+- 3. · schéma électrique équivalent (Van Dyke), coefficient de couplage — hyd-trans-003
+- 4. · sensibilité en émission et en réception, hydrophones — hyd-trans-004
+  - `hyd-trans-001` numerique n1 [1] : [piézoélectricité, coefficient d33, PZT-4] De combien varie son épaisseur ?
+  - `hyd-trans-002` numerique n1 [2] : [Tonpilz, résonance, bande passante] Quelle est la bande passante à −3 dB ?
+  - `hyd-trans-003` numerique n2 [3] : [Van Dyke, coefficient de couplage, résonance, antirésonance] Quel est le coefficient de couplage effectif $k_\mathrm{eff}$ ?
+  - `hyd-trans-004` numerique n1 [4] : [hydrophone, sensibilité en réception, dB re 1 V/µPa] Quelle tension efficace délivre-t-il ?
 
 ## helices
 
 ### helices / geometrie — Géométrie et performances  (fiche : cours-helice)
 
-- 1. ○ pas, rapport pas/diamètre, rapport de surface, dévers, inclinaison
+- 1. · pas, rapport pas/diamètre, rapport de surface, dévers, inclinaison — hel-geo-005
 - 2. · rapport d'avance J, coefficients KT, KQ, rendement en eau libre — hel-geo-001, hel-geo-002, hel-geo-003
-- 3. ○ théorie de la quantité de mouvement, de l'élément de pale, de la ligne portante
+- 3. · théorie de la quantité de mouvement, de l'élément de pale, de la ligne portante — hel-geo-006
 - 4. · interaction hélice-coque : coefficient de sillage, de succion, rendement de carène — hel-geo-004
   - `hel-geo-001` code n1 [2] : [rapport d'avance, unités, tours par seconde] Quelle ligne contient l'erreur ?
   - `hel-geo-002` numerique n1 [2] : [coefficient de poussée, KT, poussée] Quelle poussée développe-t-elle ?
   - `hel-geo-003` numerique n1 [2] : [rendement en eau libre, KQ] Quel est le rendement en eau libre ?
   - `hel-geo-004` qcm n2 [4] : [rendement de carène, sillage, succion] Le rendement de carène $\eta_H = (1 - t)/(1 - w)$ peut-il dépasser 1 ?
+  - `hel-geo-005` numerique n1 [1] : [pas, rapport pas/diamètre, angle de pas] Quel est l'angle de pas géométrique de cette section ?
+  - `hel-geo-006` numerique n2 [3] : [disque actif, quantité de mouvement, rendement idéal] Quel est le rendement idéal ?
 
 ### helices / sillage — Sillage
 
@@ -679,21 +688,23 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 
 - 1. · nombre de cavitation, indice de cavitation local, pression de vapeur — hel-cav-001
 - 2. · formes : poche, bulle, tourbillon de bout de pale, tourbillon de moyeu — hel-cav-002
-- 3. ○ inception, effets d'échelle, teneur en gaz
+- 3. · inception, effets d'échelle, teneur en gaz — hel-cav-004
 - 4. · bruit de cavitation : spectre, vitesse critique — hel-cav-003
   - `hel-cav-001` numerique n1 [1] : [nombre de cavitation, immersion, pression de vapeur] Quel est le nombre de cavitation basé sur la vitesse d'avance ?
   - `hel-cav-002` qcm n1 [2] : [tourbillon de bout de pale, inception] Quelle forme de cavitation apparaît en général la première ?
   - `hel-cav-003` qcm n2 [4] : [bruit de cavitation, vitesse critique, large bande] Comment évolue le spectre rayonné au passage de cette vitesse ?
+  - `hel-cav-004` qcm n2 [3] : [inception, effets d'échelle, teneur en gaz, Reynolds] Comment se compare l'inception de la cavitation de tourbillon sur le …
 
 ### helices / bruit — Bruit d'hélice  (fiche : cours-bruit-helice)
 
 - 1. · raies à la fréquence de passage de pale et ses harmoniques — hel-bruit-001
-- 2. ○ bruit large bande : turbulence incidente, bord de fuite
+- 2. · bruit large bande : turbulence incidente, bord de fuite — hel-bruit-004
 - 3. · chant d'hélice (singing), lâchers tourbillonnaires, Strouhal — hel-bruit-002
 - 4. · hélices à pas variable et à faible bruit : leviers de conception — hel-bruit-003
   - `hel-bruit-001` numerique n1 [1] : [fréquence de passage de pale, raies] Quelle est la fréquence de passage de pale ?
   - `hel-bruit-002` ordre-grandeur n2 [3] : [chant d'hélice, Strouhal, bord de fuite] Ordre de grandeur de la fréquence des lâchers tourbillonnaires ?
   - `hel-bruit-003` qcm n2 [4] : [dévers, skew, efforts instationnaires] Qu'est-ce que le dévers réduit surtout ?
+  - `hel-bruit-004` qcm n2 [2] : [bruit large bande, turbulence incidente, bord d'attaque] Quel mécanisme domine ce bruit large bande en basse fréquence ?
 
 ### helices / similitude — Essais et similitude
 
