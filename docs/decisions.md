@@ -63,3 +63,29 @@ Règle : aucun contenu professionnel dans le dépôt.
 4. Ajouter la répétition espacée, les domaines, les scores, la réinitialisation.
 
 Raison : un moteur conçu sans vraies cartes produit de mauvaises abstractions.
+
+## D9 – Stockage : localStorage derrière `Store` — 2026-12-04
+
+Précise D3. La progression tient en quelques dizaines de Ko : `localStorage` suffit et reste simple. Tout passe par l'objet `Store` de `app/js/progress.js`. Passer à IndexedDB ou à une synchro ne touchera que ce fichier.
+
+L'appli demande au navigateur un stockage persistant (`navigator.storage.persist`). L'export JSON reste la vraie sauvegarde.
+
+## D10 – Répétition espacée : boîtes de Leitner — 2026-12-04
+
+1. Intervalles : 1, 3, 7, 16, 35, 90, 180 jours.
+2. Bonne réponse : boîte suivante. Première réponse juste : revue dans 3 jours.
+3. Erreur : retour en boîte 0, revue le lendemain.
+4. Carte « maîtrisée » : revue espacée de 16 jours ou plus.
+5. Session du jour : cartes dues (les plus en retard d'abord), puis nouvelles cartes, jusqu'à la taille choisie. Domaines alternés.
+
+Évolution possible : FSRS, sans changer le format des données (une boîte et une date par carte suffisent pour migrer).
+
+## D11 – Niveau par domaine — 2026-12-04
+
+Choix de Ryan. Chaque domaine a ses XP et son niveau. Seuil du niveau n : 25·n·(n−1) XP (0, 50, 150, 300, 500…).
+
+Sessions : « session du jour » sur les domaines actifs (interrupteur sur chaque tuile), ou session d'un seul domaine (bouton JOUER de la tuile).
+
+## D12 – Navigation par l'adresse — 2026-12-04
+
+Chaque écran a son adresse (`#/`, `#/session`, `#/cours/<id>`, `#/reglages`). Le bouton retour d'Android fonctionne sans code spécial. Une session en cours ne survit pas à un rechargement ; les réponses déjà données sont enregistrées une par une.

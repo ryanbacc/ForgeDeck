@@ -1,0 +1,502 @@
+/* ForgeDeck — application.
+   Écrans : accueil, session, fin de session, fiches de cours, réglages.
+   Navigation par l'adresse (#/...) : le bouton retour d'Android fonctionne.
+   Données : data/cards.json (tools/build.py). Progression : js/progress.js. */
+(() => {
+"use strict";
+const { Store, review, streak, level, addXp, stats, buildSession } = window.Progress;
+
+/* ============================================================ constantes */
+const DOM_COLORS = {
+  hydroacoustique: "var(--dom-hydroacoustique)",
+  vibrations: "var(--dom-vibrations)",
+  vibroacoustique: "var(--dom-vibroacoustique)",
+  helices: "var(--dom-helices)",
+  programmation: "var(--dom-programmation)"
+};
+const DOM_LABEL = { helices: "hélices" };
+const TYPE_LABEL = { qcm: "QCM", numerique: "Calcul", "ordre-grandeur": "Ordre de grandeur", code: "Code", cours: "Cours" };
+
+const svg = (d, extra = "") => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${d}</svg>`;
+const I = {
+  back: svg(`<path d="M15 5l-7 7 7 7"/>`),
+  gear: svg(`<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>`),
+  flame: svg(`<path d="M12 3c1 3 4 5 4 9a4 4 0 0 1-8 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 0-8z"/>`, `width="18" height="18"`),
+  book: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" aria-hidden="true"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></svg>`,
+  chevron: svg(`<path d="M9 5l7 7-7 7"/>`, `width="20" height="20"`),
+  star: `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 7h7l-6 5 2 8-6-4-6 4 2-8-6-5h7z"/></svg>`,
+  ok: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--mint)" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12l3 3 7-7"/></svg>`,
+  ko: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--pink)" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 8l8 8M16 8l-8 8"/></svg>`
+};
+
+const app = document.getElementById("app");
+let DECK = [], COURS = {}, DOMAINS = [];
+let S = null;            // session en cours
+
+/* ================================================================ outils */
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const domName = d => DOM_LABEL[d] || d;
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const domStyle = d => `--dom:${DOM_COLORS[d] || "var(--blue)"}`;
+const fmt = v => String(+Number(v).toPrecision(4)).replace(".", ",");
+const texNum = v => {
+  const [i, d] = String(+Number(v).toPrecision(5)).split(".");
+  const ig = i.replace(/\B(?=(\d{3})+(?!\d))/g, "\\,");
+  return d ? `${ig}{,}${d}` : ig;
+};
+const parseNum = s => parseFloat(String(s).replace(/\s/g, "").replace(",", "."));
+const plural = (n, one, many) => `${n} ${n > 1 ? many : one}`;
+
+/** Markdown minimal : paragraphes, listes, **gras**, *italique*, `code`, formules $ et $$. */
+function md(text) {
+  const keep = [];
+  const hold = html => `\u0000${keep.push(html) - 1}\u0000`;
+  let t = String(text ?? "")
+    .replace(/\$\$([\s\S]+?)\$\$/g, (_, m) => hold(`$$${esc(m)}$$`))
+    .replace(/(?<!\\)\$(.+?)(?<!\\)\$/g, (_, m) => hold(`$${esc(m)}$`))
+    .replace(/`([^`]+)`/g, (_, m) => hold(`<code>${esc(m)}</code>`));
+  t = esc(t)
+    .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+    .replace(/(^|[^*])\*([^*\s][^*]*?)\*/g, "$1<i>$2</i>");
+  const blocks = t.split(/\n\s*\n/).map(b => b.trim()).filter(Boolean).map(b => {
+    const lines = b.split("\n");
+    if (lines.every(l => /^\d+\.\s/.test(l))) return `<ol>${lines.map(l => `<li>${l.replace(/^\d+\.\s/, "")}</li>`).join("")}</ol>`;
+    if (lines.every(l => /^[-*]\s/.test(l))) return `<ul>${lines.map(l => `<li>${l.replace(/^[-*]\s/, "")}</li>`).join("")}</ul>`;
+    return `<p>${lines.join(" ")}</p>`;
+  });
+  return blocks.join("").replace(/\u0000(\d+)\u0000/g, (_, k) => keep[+k]);
+}
+const mdInline = t => md(t).replace(/^<p>|<\/p>$/g, "");
+
+/** Coloration Python simple. */
+function hl(line) {
+  const re = /(#.*$)|("[^"]*"|'[^']*')|\b(import|from|as|def|return|for|in|if|elif|else|while|lambda|None|True|False|and|or|not|print)\b|\b(\d+\.?\d*(?:e-?\d+)?)\b|(\w+)(?=\()/g;
+  let out = "", last = 0;
+  for (const m of line.matchAll(re)) {
+    out += esc(line.slice(last, m.index));
+    const [tok, cm, str, kw, num] = m;
+    out += `<span class="${cm ? "cm" : str || num ? "num" : kw ? "kw" : "fn"}">${esc(tok)}</span>`;
+    last = m.index + tok.length;
+  }
+  return out + esc(line.slice(last));
+}
+
+function math(el = app) {
+  if (window.renderMathInElement) renderMathInElement(el, {
+    delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }],
+    throwOnError: false
+  });
+}
+
+const widget = (name, params) => name && window.WIDGETS[name] ? `<div class="figure">${window.WIDGETS[name](params || {})}</div>` : "";
+
+function toast(msg) {
+  document.querySelectorAll(".toast").forEach(t => t.remove());
+  const t = document.createElement("div");
+  t.className = "toast"; t.setAttribute("role", "status"); t.textContent = msg;
+  document.body.append(t);
+  setTimeout(() => t.remove(), 2600);
+}
+
+/** Bouton à double appui pour les actions destructrices. */
+function armed(btn, label, action) {
+  let timer = null;
+  btn.addEventListener("click", () => {
+    if (!btn.classList.contains("armed")) {
+      btn.classList.add("armed"); btn.textContent = "Confirmer ?";
+      timer = setTimeout(() => { btn.classList.remove("armed"); btn.textContent = label; }, 4000);
+    } else { clearTimeout(timer); action(); }
+  });
+}
+
+/* ============================================================ navigation */
+// Pile des adresses visitées : « retour » revient en arrière dans l'historique
+// quand l'écran parent est juste derrière, sinon remplace l'adresse.
+const stack = [];
+function go(hash) { location.hash = hash; }
+function up(parent) {
+  if (stack.length > 1 && stack[stack.length - 2] === parent) history.back();
+  else { stack[stack.length - 1] = parent; location.replace(parent); }
+}
+function onRoute() {
+  const h = location.hash || "#/";
+  if (stack.length > 1 && stack[stack.length - 2] === h) stack.pop();
+  else if (stack[stack.length - 1] !== h) stack.push(h);
+  route(h);
+}
+function route(h) {
+  window.scrollTo({ top: 0 });
+  const m = h.match(/^#\/cours\/(.+)$/);
+  if (h === "#/session") return S && !S.done ? renderSession() : up("#/");
+  if (h === "#/fin") return S && S.done ? renderEnd() : up("#/");
+  if (h === "#/cours") return renderCoursList();
+  if (m) return COURS[decodeURIComponent(m[1])] ? renderCours(COURS[decodeURIComponent(m[1])]) : up("#/cours");
+  if (h === "#/reglages") return renderSettings();
+  renderHome();
+}
+
+/* ================================================================ accueil */
+function renderHome() {
+  const st = Store.get();
+  const active = DECK.filter(c => !st.settings.off[c.domaine] && (st.settings.drafts || c.statut === "relu"));
+  const s = stats(active);
+  const daily = buildSession(DECK);
+  const sk = streak();
+
+  const tiles = DOMAINS.map(d => {
+    const cards = DECK.filter(c => c.domaine === d && (st.settings.drafts || c.statut === "relu"));
+    const ds = stats(cards), lv = level(st.xp[d]), on = !st.settings.off[d];
+    return `<div class="tile ${on ? "" : "off"}" style="${domStyle(d)}">
+      <div class="tile-head">
+        <span class="tile-name">${esc(domName(d))}</span>
+        <span class="lvl">NIV. ${lv.n}</span>
+        <span class="switch-hit"><button class="switch" role="switch" aria-checked="${on}" aria-label="Inclure ${esc(domName(d))} dans la session du jour" data-dom="${esc(d)}"></button></span>
+      </div>
+      <div class="bar" role="progressbar" aria-label="XP vers le niveau ${lv.n + 1}" aria-valuenow="${lv.pct}" aria-valuemin="0" aria-valuemax="100"><div style="width:${lv.pct}%"></div></div>
+      <div class="tile-foot">
+        <span class="tile-info"><b>${ds.mastered} / ${ds.total}</b> maîtrisées · ${ds.due} à revoir · ${plural(ds.fresh, "nouvelle", "nouvelles")}<br>${lv.into} / ${lv.need} XP</span>
+        <button class="btn-play" data-play="${esc(d)}" ${cards.length ? "" : "disabled"}>JOUER</button>
+      </div>
+    </div>`;
+  }).join("");
+
+  const n = daily.cards.length;
+  app.innerHTML = `
+  <div class="topbar">
+    <h1 class="logo">FORGE<span>DECK</span></h1>
+    <span class="streak ${sk ? "" : "off"}" aria-label="Série de ${sk} jours">${I.flame} ${sk}</span>
+    <button class="icon-btn" id="settings" aria-label="Réglages">${I.gear}</button>
+  </div>
+  <section class="hero">
+    <h2>SESSION DU JOUR</h2>
+    <div class="hero-stats">
+      <div><b>${s.due}</b><span>à revoir</span></div>
+      <div><b>${s.fresh}</b><span>${s.fresh > 1 ? "nouvelles" : "nouvelle"}</span></div>
+      <div><b>${s.mastered}</b><span>${s.mastered > 1 ? "maîtrisées" : "maîtrisée"}</span></div>
+    </div>
+    ${daily.libre && n ? `<p class="hint">Rien à revoir aujourd'hui. Session libre : les prochaines revues, en avance.</p>` : ""}
+    <button class="btn-main" id="daily" ${n ? "" : "disabled"}>${n ? `JOUER · ${plural(n, "CARTE", "CARTES")}` : "AUCUN DOMAINE ACTIF"}</button>
+  </section>
+  <p class="section-title">DOMAINES</p>
+  <div class="tiles">${tiles}</div>
+  <p class="section-title">RESSOURCES</p>
+  <button class="link-row" id="cours">${I.book}<span>Fiches de cours</span><small>${Object.keys(COURS).length}</small>${I.chevron}</button>`;
+
+  app.querySelector("#settings").addEventListener("click", () => go("#/reglages"));
+  app.querySelector("#cours").addEventListener("click", () => go("#/cours"));
+  app.querySelector("#daily").addEventListener("click", () => startSession(daily));
+  app.querySelectorAll("[data-play]").forEach(b => b.addEventListener("click", () =>
+    startSession(buildSession(DECK, { domaine: b.dataset.play }), b.dataset.play)));
+  app.querySelectorAll(".switch[data-dom]").forEach(b => b.addEventListener("click", () => {
+    const off = Store.get().settings.off;
+    if (off[b.dataset.dom]) delete off[b.dataset.dom]; else off[b.dataset.dom] = true;
+    Store.save(); renderHome();
+  }));
+}
+
+/* ================================================================ session */
+function startSession(built, domaine = null) {
+  if (!built.cards.length) return toast("Aucune carte disponible.");
+  S = { cards: built.cards, i: 0, answered: false, correct: false, sel: null,
+        gains: {}, won: 0, levelups: [], domaine, done: false };
+  go("#/session");
+}
+
+function hud() {
+  const done = S.i + (S.answered ? 1 : 0);
+  const pct = Math.round(100 * done / S.cards.length);
+  return `<div class="hud">
+    <button class="icon-btn" id="quit" aria-label="Retour à l'accueil">${I.back}</button>
+    <div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><div style="width:${pct}%"></div></div>
+    <span class="count">${S.i + 1} / ${S.cards.length}</span>
+  </div>`;
+}
+
+function cardHead(c) {
+  const stars = [1, 2, 3].map(n => n <= c.niveau ? I.star : `<span class="off">${I.star}</span>`).join("");
+  const num = (c.id.match(/(\d+)$/) || [])[1];
+  return `<div class="card-top">
+    <span class="card-id">${esc(domName(c.domaine))}${num ? ` · N° ${num}` : ""}</span>
+    <span class="stars" aria-label="Difficulté ${c.niveau} sur 3">${stars}</span>
+  </div>
+  <div class="card-sub">
+    <span class="type">${TYPE_LABEL[c.type]} · +${c.xp} XP</span>
+    <span style="display:flex;gap:6px">${c.statut === "brouillon" ? `<span class="badge">brouillon</span>` : ""}<span class="lvl">NIV. ${level(Store.get().xp[c.domaine]).n}</span></span>
+  </div>`;
+}
+
+function answerZone(c) {
+  if (c.type === "qcm") return `<div class="choices">${c.choix.map((ch, k) => `
+    <button class="choice" data-k="${k}" aria-pressed="false">${"ABCDEF"[k]} · ${mdInline(ch.texte)}${ch.detail ? `<small>${esc(ch.detail)}</small>` : ""}</button>`).join("")}
+  </div>`;
+
+  if (c.type === "numerique" || c.type === "ordre-grandeur") {
+    const hint = c.type === "numerique"
+      ? `Tolérance ±${fmt(c.tolerance * 100)} %. Virgule ou point acceptés.`
+      : `Juste à un facteur ${fmt(c.facteur)} près. Notation 1.2e3 acceptée.`;
+    return `<div class="numeric">
+      <input id="num" inputmode="decimal" autocomplete="off" placeholder="${c.type === "numerique" ? "ta valeur" : "ton estimation"}" aria-label="Ta réponse">
+      <span class="unit">$${esc(c.unite)}$</span>
+    </div><p class="hint">${hint}</p>`;
+  }
+
+  if (c.type === "code") {
+    const lines = c.code.split("\n");
+    if (c.mode === "bug") return `<div class="code" role="group" aria-label="Code ${esc(c.langage)}">${lines.map((l, k) => `
+      <button data-k="${k + 1}" aria-pressed="false"><span class="ln">${k + 1}</span><span>${hl(l) || " "}</span></button>`).join("")}</div>`;
+    return `<pre class="code code-static">${lines.map((l, k) => `<span class="row"><span class="ln">${k + 1}</span><span>${hl(l) || " "}</span></span>`).join("")}</pre>
+      <div class="numeric"><input id="num" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sortie affichée" aria-label="Sortie du programme" class="mono"></div>`;
+  }
+  return "";
+}
+
+function renderSession() { S.answered ? renderBack(false) : renderFront(); }
+
+function bindQuit() { app.querySelector("#quit").addEventListener("click", () => up("#/")); }
+
+function renderFront() {
+  const c = S.cards[S.i];
+  S.sel = null;
+  app.innerHTML = `${hud()}
+  <div class="scene"><article class="card" style="${domStyle(c.domaine)}">
+    ${cardHead(c)}
+    ${widget(c.widget, c.widget_params)}
+    ${c.enonce ? `<div class="statement">${md(c.enonce)}</div>` : ""}
+    <div class="question">${md(c.question)}</div>
+  </article></div>
+  ${answerZone(c)}
+  <div class="actions"><button class="btn-main" id="play" disabled>JOUER LA CARTE · +${c.xp} XP</button></div>`;
+  bindQuit();
+  const play = app.querySelector("#play");
+  app.querySelectorAll("[data-k]").forEach(b => b.addEventListener("click", () => {
+    S.sel = +b.dataset.k;
+    app.querySelectorAll("[data-k]").forEach(x => x.setAttribute("aria-pressed", x === b));
+    play.disabled = false;
+  }));
+  const num = app.querySelector("#num");
+  if (num) {
+    num.addEventListener("input", () => { S.sel = num.value.trim() || null; play.disabled = S.sel === null; });
+    num.addEventListener("keydown", e => { if (e.key === "Enter" && !play.disabled) play.click(); });
+  }
+  play.addEventListener("click", () => answer(c));
+  math();
+}
+
+function check(c, sel) {
+  switch (c.type) {
+    case "qcm": return !!c.choix[sel].correct;
+    case "numerique": { const v = parseNum(sel); return isFinite(v) && Math.abs(v - c.reponse) <= c.tolerance * Math.abs(c.reponse); }
+    case "ordre-grandeur": { const v = parseNum(sel); return v > 0 && Math.abs(Math.log(v / c.reponse)) <= Math.log(c.facteur); }
+    case "code":
+      if (c.mode === "bug") return sel === c.ligne_bug;
+      { const a = String(sel).trim(), b = String(c.sortie).trim(); return a === b || (isFinite(parseNum(a)) && parseNum(a) === parseNum(b)); }
+  }
+}
+
+function answer(c) {
+  S.answered = true;
+  S.correct = check(c, S.sel);
+  // Progression enregistrée tout de suite : quitter la session ne perd rien.
+  review(c.id, S.correct);
+  if (S.correct) {
+    S.won++;
+    S.gains[c.domaine] = (S.gains[c.domaine] || 0) + c.xp;
+    if (addXp(c.domaine, c.xp)) S.levelups.push({ d: c.domaine, n: level(Store.get().xp[c.domaine]).n });
+  }
+  if (!Store.save()) toast("Attention : la progression n'a pas pu être enregistrée.");
+
+  if (c.type === "qcm") app.querySelectorAll(".choice").forEach((b, k) => {
+    if (c.choix[k].correct) b.classList.add("good"); else if (k === S.sel) b.classList.add("bad");
+  });
+  if (c.type === "code" && c.mode === "bug") app.querySelectorAll(".code button").forEach(b => {
+    const k = +b.dataset.k;
+    if (k === c.ligne_bug) b.classList.add("good"); else if (k === S.sel) b.classList.add("bad");
+  });
+  app.querySelectorAll(".choice, .code button, input, #play").forEach(x => x.disabled = true);
+  const card = app.querySelector(".card");
+  setTimeout(() => {
+    if (location.hash !== "#/session") return;   // l'utilisateur a quitté entre-temps
+    card.classList.add("flip-out");
+    setTimeout(() => renderBack(true), 220);
+  }, 650);
+}
+
+function goodAnswer(c) {
+  switch (c.type) {
+    case "qcm": { const k = c.choix.findIndex(x => x.correct); return `${"ABCDEF"[k]} · ${mdInline(c.choix[k].texte)}`; }
+    case "numerique": return `$${texNum(c.reponse)}\\,${esc(c.unite)}$`;
+    case "ordre-grandeur": return `$\\approx ${texNum(c.reponse)}\\,${esc(c.unite)}$`;
+    case "code": return c.mode === "bug" ? `ligne ${c.ligne_bug}` : `<code>${esc(c.sortie)}</code>`;
+  }
+}
+
+function renderBack(animate) {
+  const c = S.cards[S.i];
+  const last = S.i === S.cards.length - 1;
+  const r = Store.get().cards[c.id];
+  const next = r && r.due ? `revient dans ${plural(Progress.INTERVALS[r.box], "jour", "jours")}` : "";
+  const wrongWhy = c.type === "qcm" && !S.correct && c.choix[S.sel] && c.choix[S.sel].pourquoi
+    ? `<div class="panel warn"><p class="label pink">TON CHOIX</p><div class="text">${md(c.choix[S.sel].pourquoi)}</div></div>` : "";
+  app.innerHTML = `${hud()}
+  <div class="scene"><article class="card ${animate ? "flip-in" : ""}" style="${domStyle(c.domaine)}">
+    <div class="verdict ${S.correct ? "" : "lost"}">${S.correct ? I.ok : I.ko}<div>
+      <p class="t">${S.correct ? "CARTE GAGNÉE" : "CARTE PERDUE"}</p>
+      <p class="s">${S.correct ? `+${c.xp} XP · ` : ""}Réponse : ${goodAnswer(c)}${next ? ` · ${next}` : ""}</p>
+    </div></div>
+    ${wrongWhy}
+    ${c.formule ? `<div class="panel"><p class="label">LA FORMULE CLÉ</p><div class="formula">${md(c.formule)}</div></div>` : ""}
+    ${widget(c.widget_verso, c.widget_params)}
+    <div><p class="label gold">POURQUOI ?</p><div class="text">${md(c.explication)}</div></div>
+    ${c.pratique ? `<div class="text"><b>En pratique :</b> ${md(c.pratique).replace(/^<p>/, "")}</div>` : ""}
+    ${c.reference ? `<div class="ref">${I.book}<span>${mdInline(c.reference)}</span></div>` : ""}
+    ${c.cours && COURS[c.cours] ? `<button class="btn-ghost btn-cours" id="fiche">${I.book} Voir la fiche : ${esc(COURS[c.cours].titre)}</button>` : ""}
+  </article></div>
+  <div class="actions">
+    <button class="btn-ghost" id="report">Signaler</button>
+    <button class="btn-main" id="next">${last ? "TERMINER" : "CARTE SUIVANTE"}</button>
+  </div>`;
+  bindQuit();
+  math();
+  if (animate) requestAnimationFrame(() => requestAnimationFrame(() => {
+    const card = app.querySelector(".card");
+    card.style.transition = "transform .22s ease-out";
+    card.classList.remove("flip-in");
+  }));
+  app.querySelector("#report").addEventListener("click", e => { e.currentTarget.textContent = "Signalée ✓"; e.currentTarget.disabled = true; });
+  app.querySelector("#next").addEventListener("click", () => {
+    if (last) { S.done = true; stack[stack.length - 1] = "#/fin"; location.replace("#/fin"); return; }
+    S.i++; S.answered = false; renderFront(); window.scrollTo({ top: 0 });
+  });
+  const f = app.querySelector("#fiche");
+  if (f) f.addEventListener("click", () => go(`#/cours/${encodeURIComponent(c.cours)}`));
+}
+
+function renderEnd() {
+  const total = Object.values(S.gains).reduce((a, b) => a + b, 0);
+  const gains = Object.entries(S.gains).map(([d, x]) =>
+    `<div style="${domStyle(d)}"><span style="color:var(--dom)">${esc(cap(domName(d)))}</span><b>+${x} XP</b></div>`).join("");
+  const ups = S.levelups.map(u =>
+    `<div style="${domStyle(u.d)}">${esc(domName(u.d)).toUpperCase()} · NIVEAU ${u.n} !</div>`).join("");
+  app.innerHTML = `<div class="end">
+    <h1>SESSION TERMINÉE</h1>
+    <p>${S.won} / ${S.cards.length} cartes gagnées</p>
+    <p class="xp" style="font-size:22px">+${total} XP</p>
+    ${ups ? `<div class="levelup">${ups}</div>` : ""}
+    ${gains ? `<div class="gains">${gains}</div>` : ""}
+    <p class="hint">Les cartes perdues reviennent demain.</p>
+    <div class="actions" style="width:100%"><button class="btn-main" id="home">ACCUEIL</button></div>
+  </div>`;
+  app.querySelector("#home").addEventListener("click", () => { S = null; up("#/"); });
+}
+
+/* ========================================================= fiches de cours */
+function pageHead(title, parent) {
+  return `<div class="page-head"><button class="icon-btn" id="up" aria-label="Retour">${I.back}</button><h1>${title}</h1></div>`;
+}
+function bindUp(parent) { app.querySelector("#up").addEventListener("click", () => up(parent)); }
+
+function renderCoursList() {
+  const list = Object.values(COURS).sort((a, b) => a.domaine.localeCompare(b.domaine) || a.titre.localeCompare(b.titre));
+  app.innerHTML = `${pageHead("FICHES DE COURS")}
+  <div class="list">${list.length ? list.map(k => `
+    <button class="link-row" style="${domStyle(k.domaine)}" data-id="${esc(k.id)}"><span>${esc(k.titre)}<br><small>${esc(cap(domName(k.domaine)))}</small></span>${I.chevron}</button>`).join("")
+    : `<p class="empty">Aucune fiche pour l'instant.</p>`}</div>`;
+  bindUp("#/");
+  app.querySelectorAll("[data-id]").forEach(b => b.addEventListener("click", () => go(`#/cours/${encodeURIComponent(b.dataset.id)}`)));
+}
+
+function renderCours(k) {
+  const fromSession = stack.length > 1 && stack[stack.length - 2] === "#/session";
+  app.innerHTML = `${pageHead("FICHE")}
+  <article class="card cours" style="${domStyle(k.domaine)}">
+    <div class="card-top"><span class="card-id">${esc(domName(k.domaine))}</span>${k.statut === "brouillon" ? `<span class="badge">brouillon</span>` : ""}</div>
+    <h1 class="cours-title">${esc(k.titre)}</h1>
+    ${k.sections.map(s => `<section><p class="label">${esc(s.titre.toUpperCase())}</p><div class="text">${md(s.texte)}</div></section>`).join("")}
+  </article>
+  ${fromSession ? `<div class="actions"><button class="btn-main" id="back">RETOUR À LA CARTE</button></div>` : ""}`;
+  bindUp(fromSession ? "#/session" : "#/cours");
+  const b = app.querySelector("#back");
+  if (b) b.addEventListener("click", () => up("#/session"));
+  math();
+}
+
+/* ============================================================== réglages */
+function renderSettings() {
+  const st = Store.get();
+  const sizes = [5, 10, 15, 20];
+  app.innerHTML = `${pageHead("RÉGLAGES")}
+  <section class="group">
+    <h2>SESSION</h2>
+    <div class="row"><span>Cartes par session</span>
+      <div class="seg">${sizes.map(n => `<button data-size="${n}" aria-pressed="${st.settings.size === n}">${n}</button>`).join("")}</div></div>
+    <div class="row" style="--dom:var(--gold)"><span>Inclure les brouillons<small>Cartes pas encore relues</small></span>
+      <button class="switch" role="switch" id="drafts" aria-checked="${st.settings.drafts}" aria-label="Inclure les brouillons"></button></div>
+  </section>
+  <section class="group">
+    <h2>SAUVEGARDE</h2>
+    <div class="row"><span>Exporter la progression<small>Fichier JSON à garder en lieu sûr</small></span><button class="btn-small" id="export">Exporter</button></div>
+    <div class="row"><span>Importer une progression<small>Remplace la progression actuelle</small></span><button class="btn-small" id="import">Importer</button>
+      <input type="file" id="file" accept="application/json,.json" hidden></div>
+  </section>
+  <section class="group">
+    <h2>RÉINITIALISER</h2>
+    ${DOMAINS.map(d => `<div class="row" style="${domStyle(d)}"><span style="color:var(--dom)">${esc(cap(domName(d)))}<small>NIV. ${level(st.xp[d]).n} · ${st.xp[d] || 0} XP</small></span>
+      <button class="btn-small btn-danger" data-reset="${esc(d)}">Effacer</button></div>`).join("")}
+    <div class="row"><span><b>Tout effacer</b><small>Cartes, XP, série de jours</small></span><button class="btn-small btn-danger" id="reset-all">Tout effacer</button></div>
+  </section>
+  <section class="group">
+    <h2>À PROPOS</h2>
+    <p class="hint">${plural(DECK.length, "carte", "cartes")} · ${plural(Object.keys(COURS).length, "fiche", "fiches")} · format v0.<br>La progression est enregistrée sur ce téléphone uniquement.</p>
+  </section>`;
+  bindUp("#/");
+
+  app.querySelectorAll("[data-size]").forEach(b => b.addEventListener("click", () => {
+    st.settings.size = +b.dataset.size; Store.save(); renderSettings();
+  }));
+  app.querySelector("#drafts").addEventListener("click", () => {
+    st.settings.drafts = !st.settings.drafts; Store.save(); renderSettings();
+  });
+  app.querySelector("#export").addEventListener("click", () => {
+    const blob = new Blob([Store.export()], { type: "application/json" });
+    const a = Object.assign(document.createElement("a"), {
+      href: URL.createObjectURL(blob), download: `forgedeck-progression-${Progress.today()}.json` });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+  const file = app.querySelector("#file");
+  app.querySelector("#import").addEventListener("click", () => file.click());
+  file.addEventListener("change", async () => {
+    try { Store.import(await file.files[0].text()); toast("Progression importée."); renderSettings(); }
+    catch (e) { toast(`Import impossible : ${e.message}`); }
+  });
+  app.querySelectorAll("[data-reset]").forEach(b => armed(b, "Effacer", () => {
+    Store.reset(b.dataset.reset, DECK); toast(`${cap(domName(b.dataset.reset))} : progression effacée.`); renderSettings();
+  }));
+  armed(app.querySelector("#reset-all"), "Tout effacer", () => {
+    Store.reset(); toast("Progression effacée."); renderSettings();
+  });
+}
+
+/* ============================================================= démarrage */
+async function start() {
+  Store.load();
+  try {
+    const r = await fetch("data/cards.json", { cache: "no-cache" });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const data = await r.json();
+    for (const c of data.cards) (c.type === "cours" ? (COURS[c.id] = c) : DECK.push(c));
+    DOMAINS = [...new Set(DECK.map(c => c.domaine))].sort((a, b) => domName(a).localeCompare(domName(b)));
+  } catch (e) {
+    app.innerHTML = `<div class="end"><h1>OUPS</h1><p>Impossible de charger les cartes (${esc(e.message)}).</p>
+      <p class="hint">Ouvre la page via un serveur web (GitHub Pages ou <code>python -m http.server</code>), pas en double-cliquant sur le fichier.</p></div>`;
+    return;
+  }
+  // Une session ne survit pas à un rechargement : on repart de l'accueil.
+  if (location.hash && !["#/", "#/cours", "#/reglages"].includes(location.hash) && !location.hash.startsWith("#/cours/"))
+    location.replace("#/");
+  stack.push(location.hash || "#/");
+  window.addEventListener("hashchange", onRoute);
+  route(location.hash || "#/");
+}
+window.addEventListener("DOMContentLoaded", start);
+})();
