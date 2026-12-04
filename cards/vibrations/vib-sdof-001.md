@@ -7,7 +7,6 @@ sous_domaine: sdof
 niveau: 2
 statut: brouillon
 cours: cours-sdof
-widget: masse-ressort
 tags: [résonance, pic de réponse, amortissement]
 choix:
   - texte: '$\omega_0$'

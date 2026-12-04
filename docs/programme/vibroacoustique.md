@@ -1,6 +1,6 @@
 ---
 domaine: vibroacoustique
-poids: 20
+poids: 15
 ---
 
 ## rayonnement-plaques — Rayonnement des structures

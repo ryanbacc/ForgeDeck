@@ -50,6 +50,9 @@ SECTIONS_QUESTION = {"enonce", "question", "code", "formule", "explication",
 SECTIONS_OBLIGATOIRES = {"question", "explication"}
 
 TIMEOUT_VERIF = 60  # secondes par script
+RICHE_MAX = 0.10    # part maximale de cartes riches (avec figure animée ou simulation)
+# Cache des vérifications réussies : une carte inchangée n'est pas revérifiée.
+CACHE = Path(__file__).resolve().parent / ".verif-cache.json"
 
 
 class CardError(Exception):
@@ -268,6 +271,9 @@ def check_latex(label: str, text: str) -> None:
     rest = re.sub(r"\$\$.+?\$\$", "", text, flags=re.S)
     maths += re.findall(r"(?<!\\)\$(.+?)(?<!\\)\$", rest, re.S)
     for f in maths:
+        if re.search(r"\\[,;:! ]\s*[\^_]", f) or re.search(r"(^|[{(\s])[\^_]", f):
+            raise CardError(f"{label} : exposant ou indice sans base dans « {f.strip()[:40]} ». "
+                            r"Écrire par exemple 20\,{}^\circ\mathrm{C}.")
         f_sans_texte = TEXT_RE.sub("", f)
         bad = [ch for ch in f_sans_texte if ch in "·×µ°±≈≤≥→"]
         if bad:
@@ -406,8 +412,17 @@ def update_service_worker() -> str:
     return f"{version} ({len(paths)} fichiers)"
 
 
-def build(check_only: bool, detail: bool = False) -> int:
+def load_cache() -> dict:
+    try:
+        return json.loads(CACHE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def build(check_only: bool, detail: bool = False, no_cache: bool = False) -> int:
     PROGRAMMES.update(load_programmes())
+    cache = {} if no_cache else load_cache()
+    new_cache, cached = {}, 0
     files = sorted(CARDS_DIR.rglob("*.md"))
     cards, errors, ids = [], [], {}
     for path in files:
@@ -428,7 +443,12 @@ def build(check_only: bool, detail: bool = False) -> int:
                 for f in ("texte", "detail", "pourquoi"):
                     if f in c:
                         check_latex(f"choix {i + 1}", str(c[f]))
-            run_verification(h, s)
+            key = f"{h['id']}:{card_hash(path)}:{sys.version_info[:2]}"
+            if cache.get(key):
+                cached += 1
+            else:
+                run_verification(h, s)
+            new_cache[key] = True
             cards.append(export(h, s, order, path))
             print(f"  ok   {rel}")
         except CardError as e:
@@ -444,10 +464,20 @@ def build(check_only: bool, detail: bool = False) -> int:
         if "cours" in c and c["cours"] not in cours:
             print(f"  ATT  {c['fichier']} : fiche de cours « {c['cours']} » introuvable")
 
-    print(f"\n{len(cards)} carte(s) valide(s), {len(errors)} en erreur.")
+    print(f"\n{len(cards)} carte(s) valide(s), {len(errors)} en erreur."
+          + (f" ({cached} vérification(s) reprise(s) du cache)" if cached else ""))
+    try:
+        CACHE.write_text(json.dumps(new_cache), encoding="utf-8")
+    except OSError:
+        pass
     if errors:
         return 1
     coverage(cards, detail)
+    questions = [c for c in cards if c["type"] != "cours"]
+    riches = [c for c in questions if c.get("widget") or c.get("widget_verso")]
+    part = len(riches) / max(1, len(questions))
+    print(f"\nCartes riches (figure animée ou simulation) : {len(riches)} / {len(questions)} = {100 * part:.0f} %"
+          + (f"   ATT : au-dessus de {100 * RICHE_MAX:.0f} %" if part > RICHE_MAX else "   ok"))
     if not check_only:
         OUT.parent.mkdir(parents=True, exist_ok=True)
         OUT.write_text(json.dumps({"schema_version": SCHEMA_VERSION, "programme": PROGRAMMES, "cards": cards},
@@ -461,5 +491,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--check", action="store_true", help="valide sans écrire cards.json")
     p.add_argument("--couverture", action="store_true", help="détaille la couverture chapitre par chapitre")
+    p.add_argument("--sans-cache", action="store_true", help="revérifie toutes les cartes")
     a = p.parse_args()
-    sys.exit(build(a.check, a.couverture))
+    sys.exit(build(a.check, a.couverture, a.sans_cache))

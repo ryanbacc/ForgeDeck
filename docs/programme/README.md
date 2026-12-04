@@ -9,16 +9,25 @@ Le champ `sous_domaine` d'une carte doit être le `slug` d'un chapitre de son do
 
 ## Poids
 
+Priorité aux bases (choix de Ryan, 2026-12-04). Les domaines spécialisés viennent ensuite, au fur et à mesure.
+
 | Domaine | Poids | Raison |
 |---|---|---|
-| vibrations | 20 % | socle de la vibroacoustique |
-| vibroacoustique | 20 % | cœur du métier |
-| hydroacoustique | 20 % | domaine à approfondir |
-| hélices | 15 % | domaine à approfondir |
-| maths | 15 % | outils : complexes, Fourier, EDP, fonctions spéciales |
+| acoustique | 25 % | bases : ondes, décibels, impédance, réflexion, modes |
+| vibrations | 20 % | bases : oscillateurs, modes, milieux continus |
+| vibroacoustique | 15 % | bases : rayonnement, transmission |
+| maths | 15 % | niveau prépa, appliqué à la physique |
 | programmation | 10 % | Python numérique, pièges classiques |
+| hydroacoustique | 10 % | spécialité, plus tard |
+| hélices | 5 % | spécialité, plus tard |
 
 Les poids servent aussi au tirage des **nouvelles** cartes : un domaine en retard sur son poids passe en priorité.
+
+## Cartes de base et cartes riches
+
+1. **Au moins 90 %** de cartes de base : une notion, une réponse validée, une explication claire. Formules permises, pas de figure animée.
+2. **Au plus 10 %** de cartes riches : figure animée ou simulation (`widget`). Réservées aux concepts majeurs qui se montrent bien (résonance, coïncidence, directivité…).
+3. `tools/build.py` affiche la part de cartes riches et alerte au-delà de 10 %.
 
 ## Cible par chapitre
 

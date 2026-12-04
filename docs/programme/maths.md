@@ -3,44 +3,53 @@ domaine: maths
 poids: 15
 ---
 
-## complexes — Analyse complexe
+Niveau visé : mathématiques de classe préparatoire, appliquées à la physique.
 
-- fonctions holomorphes, conditions de Cauchy-Riemann
-- théorème des résidus, intégrales réelles par contour, lemme de Jordan
-- causalité et relations de Kramers-Kronig
-- choix de la convention temporelle e^{jωt} ou e^{−iωt} et ses pièges
+## complexes — Nombres complexes et notation harmonique
 
-## fourier — Fourier et signaux
+- forme algébrique et exponentielle, module, argument
+- notation complexe d'un signal harmonique, convention e^{jωt}
+- dérivation et intégration en notation complexe
+- moyenne d'un produit de grandeurs harmoniques : ½ Re(a b*)
 
-- transformée de Fourier continue, propriétés, Parseval
-- série de Fourier, phénomène de Gibbs
-- transformée discrète, échantillonnage, repliement, résolution
-- fenêtres, fuite spectrale, gain cohérent, bande équivalente de bruit
+## edo — Équations différentielles linéaires
 
-## edp — Équations aux dérivées partielles
+- équations du premier et du second ordre à coefficients constants
+- équation caractéristique, régimes apériodique, critique, pseudo-périodique
+- solution particulière en régime sinusoïdal, régime transitoire
+- systèmes différentiels linéaires
 
-- équation d'onde, équation de Helmholtz, conditions aux limites
-- séparation de variables en coordonnées cartésiennes, cylindriques, sphériques
-- fonctions de Green en espace libre, condition de Sommerfeld
-- représentation intégrale de Kirchhoff-Helmholtz
+## analyse — Analyse pour le physicien
 
-## fonctions-speciales — Fonctions spéciales
+- développements limités usuels, approximations au premier ordre
+- ordres de grandeur, analyse dimensionnelle
+- intégrales usuelles, valeur moyenne, valeur efficace
+- logarithmes et décibels
 
-- fonctions de Bessel J, Y, de Hankel, de Bessel modifiées
-- comportements asymptotiques petit et grand argument
-- polynômes de Legendre, harmoniques sphériques
-- fonctions de Struve, intégrales usuelles en acoustique
+## fourier — Séries et transformée de Fourier
+
+- série de Fourier d'un signal périodique, spectre de raies
+- transformée de Fourier, propriétés, Parseval
+- échantillonnage, critère de Shannon, repliement
+- résolution fréquentielle et durée d'observation
+
+## edp — Équation des ondes
+
+- équation de d'Alembert, solutions progressives
+- séparation de variables, ondes stationnaires, modes
+- équation de Helmholtz
+- conditions aux limites usuelles
 
 ## algebre-lineaire — Algèbre linéaire
 
-- valeurs et vecteurs propres, problème généralisé K x = λ M x
-- décomposition en valeurs singulières, pseudo-inverse
-- conditionnement, régularisation de Tikhonov
-- matrices creuses, méthodes itératives
+- valeurs et vecteurs propres, diagonalisation
+- matrices symétriques, base orthonormée de vecteurs propres
+- problème aux valeurs propres généralisé K x = ω² M x
+- produit scalaire, projection, moindres carrés
 
-## probabilites — Probabilités et estimation
+## probabilites — Probabilités et statistiques
 
-- variables aléatoires, lois usuelles, théorème central limite
-- processus stationnaires, autocorrélation, Wiener-Khintchine
-- estimation : biais, variance, intervalles de confiance
-- moindres carrés, maximum de vraisemblance
+- moyenne, variance, écart-type, loi normale
+- incertitudes de mesure, propagation des incertitudes
+- moyennage et réduction du bruit en racine de N
+- corrélation

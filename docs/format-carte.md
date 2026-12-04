@@ -43,6 +43,8 @@ choix:
 
 2 à 6 choix.
 
+YAML : mettre entre guillemets doubles tout texte qui contient « : » (deux-points suivi d'une espace) ou qui commence par un caractère spécial. Les formules LaTeX vont entre apostrophes : `'$\omega_0$'`.
+
 ### `numerique`
 
 ```yaml

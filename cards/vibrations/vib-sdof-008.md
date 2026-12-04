@@ -7,7 +7,6 @@ sous_domaine: sdof
 niveau: 2
 statut: brouillon
 cours: cours-sdof
-widget: masse-ressort
 tags: [identification, masse ajoutée, fréquence propre]
 reponse: 1.1364
 unite: '\mathrm{kg}'

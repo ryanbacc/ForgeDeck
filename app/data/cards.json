@@ -1,8 +1,21 @@
 {
  "schema_version": 0,
  "programme": {
+  "acoustique": {
+   "poids": 25.0,
+   "chapitres": {
+    "ondes": "Équation des ondes et célérité",
+    "grandeurs": "Grandeurs acoustiques",
+    "decibels": "Niveaux en décibels",
+    "impedance": "Ondes planes et impédance",
+    "ondes-spheriques": "Ondes sphériques et divergence",
+    "reflexion": "Réflexion et transmission",
+    "modes": "Tuyaux, cavités et résonateurs",
+    "salles": "Acoustique des salles"
+   }
+  },
   "helices": {
-   "poids": 15.0,
+   "poids": 5.0,
    "chapitres": {
     "geometrie": "Géométrie et performances",
     "sillage": "Sillage",
@@ -13,7 +26,7 @@
    }
   },
   "hydroacoustique": {
-   "poids": 20.0,
+   "poids": 10.0,
    "chapitres": {
     "propagation": "Propagation dans l'océan",
     "pertes": "Pertes de propagation",
@@ -27,12 +40,13 @@
   "maths": {
    "poids": 15.0,
    "chapitres": {
-    "complexes": "Analyse complexe",
-    "fourier": "Fourier et signaux",
-    "edp": "Équations aux dérivées partielles",
-    "fonctions-speciales": "Fonctions spéciales",
+    "complexes": "Nombres complexes et notation harmonique",
+    "edo": "Équations différentielles linéaires",
+    "analyse": "Analyse pour le physicien",
+    "fourier": "Séries et transformée de Fourier",
+    "edp": "Équation des ondes",
     "algebre-lineaire": "Algèbre linéaire",
-    "probabilites": "Probabilités et estimation"
+    "probabilites": "Probabilités et statistiques"
    }
   },
   "programmation": {
@@ -58,7 +72,7 @@
    }
   },
   "vibroacoustique": {
-   "poids": 20.0,
+   "poids": 15.0,
    "chapitres": {
     "rayonnement-plaques": "Rayonnement des structures",
     "transmission": "Transmission sonore",
@@ -70,6 +84,508 @@
   }
  },
  "cards": [
+  {
+   "schema_version": 0,
+   "id": "aco-db-001",
+   "type": "numerique",
+   "domaine": "acoustique",
+   "sous_domaine": "decibels",
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-decibels",
+   "tags": [
+    "addition de niveaux",
+    "sources incohérentes"
+   ],
+   "reponse": 92.9,
+   "unite": "\\mathrm{dB}",
+   "tolerance": 0.01,
+   "xp": 10,
+   "fichier": "cards/acoustique/aco-db-001.md",
+   "hash": "77f8b1d3ab",
+   "chapitre": "Niveaux en décibels",
+   "enonce": "Dans un atelier, trois machines indépendantes produisent chacune, seules, $85$, $88$ et $90\\,\\mathrm{dB}$ au poste de travail.",
+   "question": "Quel est le niveau total quand elles tournent ensemble ?",
+   "formule": "$$L = 10\\log_{10}\\left(\\sum_i 10^{L_i/10}\\right)$$",
+   "explication": "Les sources sont incohérentes : les énergies s'additionnent. $10^{8{,}5} + 10^{8{,}8} + 10^{9} = 1{,}95\\cdot10^{9}$. Donc $L = 92{,}9\\,\\mathrm{dB}$.\n\nMéthode rapide : $88 \\oplus 90 = 92{,}1$, puis $92{,}1 \\oplus 85 = 92{,}9$.",
+   "pratique": "Arrêter la machine à 85 dB ne gagne que 0,8 dB. Il faut traiter d'abord la source la plus forte.",
+   "reference": "Bies, Hansen, *Engineering Noise Control*, 5e éd., chap. 1."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-db-002",
+   "type": "qcm",
+   "domaine": "acoustique",
+   "sous_domaine": "decibels",
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-decibels",
+   "tags": [
+    "cohérence",
+    "interférences",
+    "addition de niveaux"
+   ],
+   "choix": [
+    {
+     "texte": "80 dB",
+     "pourquoi": "Les deux contributions ne s'ignorent pas : elles s'ajoutent."
+    },
+    {
+     "texte": "83 dB",
+     "pourquoi": "C'est le résultat pour des sources incohérentes (énergies additionnées)."
+    },
+    {
+     "texte": "86 dB",
+     "correct": true
+    },
+    {
+     "texte": "160 dB",
+     "pourquoi": "On n'additionne jamais des décibels directement."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/acoustique/aco-db-002.md",
+   "hash": "c7fb04424f",
+   "chapitre": "Niveaux en décibels",
+   "enonce": "Deux haut-parleurs reçoivent le même signal sinusoïdal. Au point d'écoute, chacun seul donne $80\\,\\mathrm{dB}$, et leurs ondes y arrivent **en phase**.",
+   "question": "Quel niveau mesure-t-on avec les deux haut-parleurs ?",
+   "formule": "$$p = p_1 + p_2 = 2p_1$$\n\n$$L = L_1 + 20\\log_{10} 2$$",
+   "explication": "Les sources sont cohérentes : les **pressions** s'additionnent. La pression double, donc le niveau gagne $20\\log_{10}2 = 6\\,\\mathrm{dB}$.\n\nEn opposition de phase, la pression s'annule. En moyenne sur l'espace (phases aléatoires), on retrouve +3 dB.",
+   "pratique": "C'est le principe du contrôle actif du bruit, et la cause des creux et des bosses dans une pièce où deux enceintes jouent la même note.",
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd., chap. 5."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-db-003",
+   "type": "numerique",
+   "domaine": "acoustique",
+   "sous_domaine": "decibels",
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-decibels",
+   "tags": [
+    "air",
+    "eau",
+    "référence",
+    "intensité"
+   ],
+   "reponse": 61.6,
+   "unite": "\\mathrm{dB}",
+   "tolerance": 0.02,
+   "xp": 15,
+   "fichier": "cards/acoustique/aco-db-003.md",
+   "hash": "05cc15253c",
+   "chapitre": "Niveaux en décibels",
+   "enonce": "Une onde plane a la **même intensité** dans l'air ($\\rho c = 413\\,\\mathrm{Pa{\\cdot}s/m}$) et dans l'eau ($\\rho c = 1{,}5\\cdot10^6\\,\\mathrm{Pa{\\cdot}s/m}$).",
+   "question": "De combien le niveau de pression dans l'eau (dB re 1 µPa) dépasse-t-il celui dans l'air (dB re 20 µPa) ?",
+   "formule": "$$p^2 = I\\,\\rho c$$\n\n$$\\Delta L_1 = 10\\log_{10}\\frac{(\\rho c)_\\text{eau}}{(\\rho c)_\\text{air}}$$\n\n$$\\Delta L_2 = 20\\log_{10}\\frac{20\\,\\mu\\mathrm{Pa}}{1\\,\\mu\\mathrm{Pa}}$$",
+   "explication": "Deux effets s'ajoutent. À intensité égale, la pression dans l'eau est plus forte : $10\\log_{10}(1{,}5\\cdot10^6/413) = 35{,}6\\,\\mathrm{dB}$. La référence est 20 fois plus petite : $+26\\,\\mathrm{dB}$. Total : $61{,}6\\,\\mathrm{dB}$.",
+   "pratique": "Comparer un « 120 dB » sous l'eau à un « 120 dB » dans l'air n'a pas de sens. À intensité égale, il faut retrancher environ 62 dB au chiffre sous-marin.",
+   "reference": "Urick, *Principles of Underwater Sound*, 3e éd., chap. 1."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-db-004",
+   "type": "qcm",
+   "domaine": "acoustique",
+   "sous_domaine": "decibels",
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-decibels",
+   "tags": [
+    "bande d'octave",
+    "tiers d'octave",
+    "bruit blanc"
+   ],
+   "choix": [
+    {
+     "texte": "60 dB",
+     "pourquoi": "L'octave contient plus d'énergie que le seul tiers central."
+    },
+    {
+     "texte": "63 dB",
+     "pourquoi": "Ce serait le cas pour une bande deux fois plus large. L'octave est environ trois fois plus large que le tiers."
+    },
+    {
+     "texte": "Environ 65 dB",
+     "correct": true
+    },
+    {
+     "texte": "69 dB",
+     "pourquoi": "Le niveau croît en 10 log de la largeur de bande, pas en 20 log."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/acoustique/aco-db-004.md",
+   "hash": "92af730d4e",
+   "chapitre": "Niveaux en décibels",
+   "enonce": "Un bruit blanc donne $60\\,\\mathrm{dB}$ dans la bande de tiers d'octave centrée sur $1\\,\\mathrm{kHz}$.",
+   "question": "Quel niveau donne-t-il dans la bande d'octave centrée sur $1\\,\\mathrm{kHz}$ ?",
+   "formule": "$$L_2 = L_1 + 10\\log_{10}\\frac{\\Delta f_2}{\\Delta f_1}$$",
+   "explication": "Bruit blanc : la densité spectrale est constante, l'énergie est proportionnelle à la largeur de bande. Octave à 1 kHz : $707\\,\\mathrm{Hz}$. Tiers d'octave : $232\\,\\mathrm{Hz}$. Rapport 3,05, soit $+4{,}8\\,\\mathrm{dB}$.\n\nPour un bruit rose (énergie constante par bande relative), les trois tiers ont le même niveau et l'octave vaut exactement $+4{,}8\\,\\mathrm{dB}$ aussi.",
+   "pratique": "Avant de comparer deux spectres, vérifier qu'ils ont la même largeur de bande ou ramener les deux en niveau spectral (dB/Hz).",
+   "reference": "IEC 61260-1, filtres de bande d'octave et de fractions d'octave."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-imp-001",
+   "type": "numerique",
+   "domaine": "acoustique",
+   "sous_domaine": "impedance",
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-ondes-planes",
+   "tags": [
+    "vitesse particulaire",
+    "impédance caractéristique"
+   ],
+   "reponse": 2.42,
+   "unite": "\\mathrm{mm/s}",
+   "tolerance": 0.02,
+   "xp": 10,
+   "fichier": "cards/acoustique/aco-imp-001.md",
+   "hash": "19e7336fa5",
+   "chapitre": "Ondes planes et impédance",
+   "enonce": "Une onde plane progressive a une pression efficace de $1\\,\\mathrm{Pa}$ (94 dB) dans l'air à 20 °C : $\\rho = 1{,}204\\,\\mathrm{kg/m^3}$, $c = 343{,}2\\,\\mathrm{m/s}$.",
+   "question": "Calculer la vitesse particulaire efficace.",
+   "formule": "$$u = \\frac{p}{\\rho c}$$",
+   "explication": "$\\rho c = 413\\,\\mathrm{Pa{\\cdot}s/m}$. $u = 1/413 = 2{,}42\\cdot10^{-3}\\,\\mathrm{m/s}$.\n\nÀ 1 kHz, le déplacement vaut $u/\\omega = 0{,}39\\,\\mathrm{\\mu m}$. Même un son fort déplace très peu l'air.",
+   "pratique": "Pour la même pression dans l'eau, la vitesse est 3600 fois plus faible : les hydrophones mesurent la pression, pas la vitesse.",
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd., chap. 5."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-imp-002",
+   "type": "numerique",
+   "domaine": "acoustique",
+   "sous_domaine": "impedance",
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-ondes-planes",
+   "tags": [
+    "intensité",
+    "onde plane"
+   ],
+   "reponse": 9.68,
+   "unite": "\\mathrm{mW/m^2}",
+   "tolerance": 0.02,
+   "xp": 10,
+   "fichier": "cards/acoustique/aco-imp-002.md",
+   "hash": "ca7ac753cc",
+   "chapitre": "Ondes planes et impédance",
+   "enonce": "Une onde plane progressive a un niveau de pression de $100\\,\\mathrm{dB}$ re 20 µPa, dans l'air ($\\rho c = 413\\,\\mathrm{Pa{\\cdot}s/m}$).",
+   "question": "Calculer son intensité.",
+   "formule": "$$p_\\mathrm{eff} = p_\\mathrm{ref}\\,10^{L_p/20}, \\qquad I = \\frac{p_\\mathrm{eff}^2}{\\rho c}$$",
+   "explication": "$p_\\mathrm{eff} = 20\\cdot10^{-6} \\times 10^{5} = 2\\,\\mathrm{Pa}$. $I = 4/413 = 9{,}68\\cdot10^{-3}\\,\\mathrm{W/m^2}$.\n\nSon niveau d'intensité vaut $L_I = 99{,}9\\,\\mathrm{dB}$ : dans l'air, $L_I \\approx L_p$ car $\\rho c \\approx 400$.",
+   "pratique": "Cette égalité ne vaut que pour une onde plane progressive. En champ proche ou dans une onde stationnaire, $L_I$ et $L_p$ diffèrent. C'est la base de la mesure d'intensimétrie.",
+   "reference": "Fahy, *Sound Intensity*, 2e éd., chap. 2."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-ondes-001",
+   "type": "numerique",
+   "domaine": "acoustique",
+   "sous_domaine": "ondes",
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-ondes-planes",
+   "tags": [
+    "célérité",
+    "gaz parfait"
+   ],
+   "reponse": 343.2,
+   "unite": "\\mathrm{m/s}",
+   "tolerance": 0.01,
+   "xp": 10,
+   "fichier": "cards/acoustique/aco-ondes-001.md",
+   "hash": "5bb8e8c498",
+   "chapitre": "Équation des ondes et célérité",
+   "enonce": "Air sec assimilé à un gaz parfait : $\\gamma = 1{,}4$, $M = 28{,}97\\,\\mathrm{g/mol}$, $R = 8{,}314\\,\\mathrm{J/(mol{\\cdot}K)}$.",
+   "question": "Calculer la célérité du son à $20\\,{}^\\circ\\mathrm{C}$.",
+   "formule": "$$c = \\sqrt{\\frac{\\gamma R T}{M}}$$",
+   "explication": "$T = 293{,}15\\,\\mathrm{K}$. $c = \\sqrt{1{,}4 \\times 8{,}314 \\times 293{,}15 / 0{,}02897} = 343{,}2\\,\\mathrm{m/s}$.\n\nLa célérité ne dépend que de la température, pas de la pression : $P/\\rho$ reste constant à $T$ fixé.",
+   "pratique": "Règle rapide : $c \\approx 331{,}3 + 0{,}6\\,\\theta$ (θ en °C). L'humidité augmente $c$ de moins de 1 %.",
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd., chap. 5."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-ondes-002",
+   "type": "qcm",
+   "domaine": "acoustique",
+   "sous_domaine": "ondes",
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-ondes-planes",
+   "tags": [
+    "célérité",
+    "Laplace",
+    "Newton",
+    "adiabatique"
+   ],
+   "choix": [
+    {
+     "texte": "Il a supposé les compressions isothermes",
+     "correct": true
+    },
+    {
+     "texte": "Il a négligé la viscosité de l'air",
+     "pourquoi": "La viscosité cause une absorption, pas un écart de 15 % sur la célérité."
+    },
+    {
+     "texte": "Il a négligé l'humidité de l'air",
+     "pourquoi": "L'humidité change la célérité de moins de 1 %."
+    },
+    {
+     "texte": "Il a pris une onde sphérique au lieu d'une onde plane",
+     "pourquoi": "La géométrie de l'onde ne change pas sa célérité en champ lointain."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/acoustique/aco-ondes-002.md",
+   "hash": "7cefd918e6",
+   "chapitre": "Équation des ondes et célérité",
+   "enonce": "Newton a calculé la célérité du son avec $c = \\sqrt{P_0/\\rho_0}$. Il a trouvé environ $290\\,\\mathrm{m/s}$, soit 15 % de moins que la mesure.",
+   "question": "D'où vient son erreur ?",
+   "formule": "$$c_\\text{Newton} = \\sqrt{P_0/\\rho_0}$$\n\n$$c_\\text{Laplace} = \\sqrt{\\gamma P_0/\\rho_0}$$",
+   "explication": "Une onde sonore est trop rapide pour que la chaleur diffuse sur une demi-longueur d'onde. Les compressions sont donc adiabatiques, pas isothermes. La raideur du gaz est multipliée par $\\gamma = 1{,}4$, et la célérité par $\\sqrt{1{,}4} = 1{,}18$.\n\nLaplace a corrigé la formule en 1816.",
+   "pratique": "Aux très basses fréquences dans un petit volume (cavité poreuse, isolant fibreux), les échanges thermiques deviennent possibles. Le comportement tend alors vers l'isotherme.",
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd., chap. 5."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-ondes-003",
+   "type": "ordre-grandeur",
+   "domaine": "acoustique",
+   "sous_domaine": "ondes",
+   "niveau": 1,
+   "statut": "brouillon",
+   "tags": [
+    "longueur d'onde",
+    "eau"
+   ],
+   "reponse": 1.5,
+   "unite": "\\mathrm{m}",
+   "facteur": 1.5,
+   "xp": 10,
+   "fichier": "cards/acoustique/aco-ondes-003.md",
+   "hash": "2ddcbaa87d",
+   "chapitre": "Équation des ondes et célérité",
+   "enonce": "Un sonar émet à $1\\,\\mathrm{kHz}$ dans l'eau de mer.",
+   "question": "Ordre de grandeur de la longueur d'onde ?",
+   "formule": "$$\\lambda = \\frac{c}{f}$$",
+   "explication": "$c \\approx 1500\\,\\mathrm{m/s}$ dans l'eau, donc $\\lambda \\approx 1{,}5\\,\\mathrm{m}$. Dans l'air, à la même fréquence : $34\\,\\mathrm{cm}$, soit 4,4 fois moins.",
+   "pratique": "Une antenne n'est directive que si sa taille dépasse quelques longueurs d'onde. À 1 kHz dans l'eau, il faut donc plusieurs mètres.",
+   "reference": "Urick, *Principles of Underwater Sound*, 3e éd., chap. 1."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-refl-001",
+   "type": "numerique",
+   "domaine": "acoustique",
+   "sous_domaine": "reflexion",
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-ondes-planes",
+   "tags": [
+    "transmission",
+    "interface air-eau",
+    "impédance"
+   ],
+   "reponse": 29.5,
+   "unite": "\\mathrm{dB}",
+   "tolerance": 0.02,
+   "xp": 15,
+   "fichier": "cards/acoustique/aco-refl-001.md",
+   "hash": "2e7d4d807b",
+   "chapitre": "Réflexion et transmission",
+   "enonce": "Une onde plane arrive en incidence normale sur la surface de l'eau, depuis l'air. Air : $Z_1 = 413\\,\\mathrm{Pa{\\cdot}s/m}$. Eau : $Z_2 = 1{,}48\\cdot10^6\\,\\mathrm{Pa{\\cdot}s/m}$.",
+   "question": "De combien de décibels l'intensité transmise est-elle inférieure à l'intensité incidente ?",
+   "formule": "$$\\tau = \\frac{4 Z_1 Z_2}{(Z_1 + Z_2)^2} \\underset{Z_2 \\gg Z_1}{\\approx} \\frac{4 Z_1}{Z_2}$$",
+   "explication": "$\\tau \\approx 4 \\times 413 / 1{,}48\\cdot10^6 = 1{,}12\\cdot10^{-3}$. Perte : $-10\\log_{10}\\tau = 29{,}5\\,\\mathrm{dB}$.\n\nLa formule est symétrique en $Z_1$ et $Z_2$ : de l'eau vers l'air, la perte est la même.",
+   "pratique": "Pourtant, la **pression** transmise dans l'eau est presque doublée ($1 + R \\approx 2$). C'est la vitesse qui chute : l'intensité transmise reste faible.",
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd., chap. 6."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-refl-002",
+   "type": "qcm",
+   "domaine": "acoustique",
+   "sous_domaine": "reflexion",
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-ondes-planes",
+   "tags": [
+    "paroi rigide",
+    "réflexion",
+    "onde stationnaire"
+   ],
+   "choix": [
+    {
+     "texte": "Elle est nulle",
+     "pourquoi": "C'est le cas d'une surface libre (paroi molle), où R = −1."
+    },
+    {
+     "texte": "Elle est égale à la pression incidente",
+     "pourquoi": "L'onde réfléchie s'ajoute à l'onde incidente au niveau de la paroi."
+    },
+    {
+     "texte": "Elle vaut le double de la pression incidente",
+     "correct": true
+    },
+    {
+     "texte": "Elle dépend de la fréquence",
+     "pourquoi": "Pour une paroi parfaitement rigide, R = +1 à toutes les fréquences."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/acoustique/aco-refl-002.md",
+   "hash": "869b8a095c",
+   "chapitre": "Réflexion et transmission",
+   "enonce": "Une onde plane arrive en incidence normale sur une paroi parfaitement rigide.",
+   "question": "Que vaut l'amplitude de la pression **sur la paroi** ?",
+   "formule": "$$R = \\frac{Z_2 - Z_1}{Z_2 + Z_1} \\xrightarrow[Z_2 \\to \\infty]{} +1$$\n\n$$p_\\text{paroi} = (1 + R)\\,p_i = 2\\,p_i$$",
+   "explication": "La paroi impose une vitesse nulle. L'onde réfléchie a la même amplitude et la même phase en pression : les pressions s'ajoutent, $+6\\,\\mathrm{dB}$. Les vitesses, elles, s'annulent.\n\nDevant la paroi se forme une onde stationnaire : ventre de pression sur la paroi, nœud de pression à $\\lambda/4$.",
+   "pratique": "Un microphone plaqué contre une paroi lit 6 dB de plus qu'en champ libre. Un absorbant poreux est efficace là où la vitesse est grande : à $\\lambda/4$ de la paroi, pas collé contre elle.",
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd., chap. 6."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-sph-001",
+   "type": "qcm",
+   "domaine": "acoustique",
+   "sous_domaine": "ondes-spheriques",
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-ondes-planes",
+   "tags": [
+    "divergence sphérique",
+    "champ libre"
+   ],
+   "choix": [
+    {
+     "texte": "−6 dB",
+     "pourquoi": "C'est l'effet d'un seul doublement de distance. Ici la distance est multipliée par 4."
+    },
+    {
+     "texte": "−12 dB",
+     "correct": true
+    },
+    {
+     "texte": "−24 dB",
+     "pourquoi": "Ce serait une décroissance en 1/r⁴ de l'intensité."
+    },
+    {
+     "texte": "−3 dB",
+     "pourquoi": "C'est la divergence cylindrique (source linéaire), et pour un seul doublement."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/acoustique/aco-sph-001.md",
+   "hash": "249519067e",
+   "chapitre": "Ondes sphériques et divergence",
+   "enonce": "Une petite source rayonne en champ libre. On s'éloigne de $2\\,\\mathrm{m}$ à $8\\,\\mathrm{m}$, toujours en champ lointain.",
+   "question": "Comment varie le niveau de pression ?",
+   "formule": "$$\\Delta L = -20\\log_{10}\\frac{r_2}{r_1}$$",
+   "explication": "En onde sphérique, la pression décroît en $1/r$. Distance multipliée par 4 : $-20\\log_{10}4 = -12\\,\\mathrm{dB}$, soit deux fois −6 dB.",
+   "pratique": "Une route chargée se comporte comme une source linéaire : −3 dB seulement par doublement de distance. Un écran ou le sol modifient aussi ces lois.",
+   "reference": "Bies, Hansen, *Engineering Noise Control*, 5e éd., chap. 5."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-sph-002",
+   "type": "numerique",
+   "domaine": "acoustique",
+   "sous_domaine": "ondes-spheriques",
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-ondes-planes",
+   "tags": [
+    "puissance acoustique",
+    "champ libre",
+    "Lw"
+   ],
+   "reponse": 69.1,
+   "unite": "\\mathrm{dB}",
+   "tolerance": 0.01,
+   "xp": 15,
+   "fichier": "cards/acoustique/aco-sph-002.md",
+   "hash": "3ff1ea0da2",
+   "chapitre": "Ondes sphériques et divergence",
+   "enonce": "Une source omnidirectionnelle a un niveau de puissance $L_W = 100\\,\\mathrm{dB}$ re 1 pW. Elle rayonne dans l'air en champ libre ($\\rho c = 413\\,\\mathrm{Pa{\\cdot}s/m}$).",
+   "question": "Quel niveau de pression mesure-t-on à $10\\,\\mathrm{m}$ ?",
+   "formule": "$$I = \\frac{W}{4\\pi r^2}, \\qquad p_\\mathrm{eff}^2 = I\\,\\rho c$$\n\n$$L_p \\approx L_W - 20\\log_{10} r - 11$$",
+   "explication": "$W = 10^{-2}\\,\\mathrm{W}$. $I = 10^{-2}/(4\\pi \\cdot 100) = 7{,}96\\cdot10^{-6}\\,\\mathrm{W/m^2}$. $p^2 = 3{,}29\\cdot10^{-3}\\,\\mathrm{Pa^2}$, d'où $L_p = 69{,}1\\,\\mathrm{dB}$.\n\nLa formule rapide donne $100 - 20 - 11 = 69\\,\\mathrm{dB}$. Le terme $-11$ vient de $10\\log_{10}(4\\pi)$.",
+   "pratique": "Source posée sur un sol réfléchissant : elle rayonne dans un demi-espace, $+3\\,\\mathrm{dB}$. Dans un coin de pièce : jusqu'à $+9\\,\\mathrm{dB}$.",
+   "reference": "Bies, Hansen, *Engineering Noise Control*, 5e éd., chap. 5."
+  },
+  {
+   "schema_version": 0,
+   "id": "cours-decibels",
+   "type": "cours",
+   "titre": "Niveaux en décibels",
+   "domaine": "acoustique",
+   "sous_domaine": "decibels",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/acoustique/cours-decibels.md",
+   "hash": "36994b3648",
+   "chapitre": "Niveaux en décibels",
+   "sections": [
+    {
+     "titre": "Définitions",
+     "texte": "Le décibel compare des **puissances** (ou des grandeurs proportionnelles à une puissance).\n\n1. Niveau de pression : $L_p = 20\\log_{10}(p_\\mathrm{eff}/p_\\mathrm{ref})$.\n2. Niveau d'intensité : $L_I = 10\\log_{10}(I/I_\\mathrm{ref})$, avec $I_\\mathrm{ref} = 10^{-12}\\,\\mathrm{W/m^2}$.\n3. Niveau de puissance : $L_W = 10\\log_{10}(W/W_\\mathrm{ref})$, avec $W_\\mathrm{ref} = 10^{-12}\\,\\mathrm{W}$."
+    },
+    {
+     "titre": "Références",
+     "texte": "1. Air : $p_\\mathrm{ref} = 20\\,\\mathrm{\\mu Pa}$. 1 Pa efficace donne 94 dB.\n2. Eau : $p_\\mathrm{ref} = 1\\,\\mathrm{\\mu Pa}$. 1 Pa efficace donne 120 dB.\n3. Toujours écrire la référence : « 120 dB re 1 µPa ».\n4. Dans l'air, $\\rho c \\approx 400$ : $L_I \\approx L_p$ pour une onde plane."
+    },
+    {
+     "titre": "Additionner des niveaux",
+     "texte": "1. Sources **incohérentes** : on additionne les énergies. $L = 10\\log_{10}\\sum 10^{L_i/10}$.\n2. Deux niveaux égaux : +3 dB. Écart de 10 dB : le plus faible ajoute 0,4 dB.\n3. Sources **cohérentes en phase** : on additionne les pressions. Deux niveaux égaux : +6 dB.\n4. Cohérentes en opposition de phase : annulation."
+    },
+    {
+     "titre": "Bandes de fréquence",
+     "texte": "1. Octave : $f_\\mathrm{sup} = 2 f_\\mathrm{inf}$, largeur $\\approx 0{,}71\\,f_c$.\n2. Tiers d'octave : $f_\\mathrm{sup} = 2^{1/3} f_\\mathrm{inf}$, largeur $\\approx 0{,}23\\,f_c$.\n3. Bruit blanc : niveau proportionnel à la largeur de bande. Une octave dépasse le tiers central d'environ 4,8 dB.\n4. Niveau spectral (bande de 1 Hz) : $L_\\mathrm{1\\,Hz} = L_\\mathrm{bande} - 10\\log_{10}\\Delta f$."
+    },
+    {
+     "titre": "Pondération A",
+     "texte": "Elle imite la sensibilité de l'oreille à niveau modéré. Elle atténue fortement les basses fréquences : environ −26 dB à 63 Hz, −9 dB à 250 Hz, 0 dB à 1 kHz."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
+   "id": "cours-ondes-planes",
+   "type": "cours",
+   "titre": "Ondes planes, impédance et réflexion",
+   "domaine": "acoustique",
+   "sous_domaine": "impedance",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/acoustique/cours-ondes-planes.md",
+   "hash": "48f972af9d",
+   "chapitre": "Ondes planes et impédance",
+   "sections": [
+    {
+     "titre": "Équation des ondes",
+     "texte": "$$\\nabla^2 p - \\frac{1}{c^2}\\frac{\\partial^2 p}{\\partial t^2} = 0$$\n\n1. Gaz parfait, compression adiabatique : $c = \\sqrt{\\gamma P_0/\\rho_0} = \\sqrt{\\gamma R T/M}$.\n2. Air à 20 °C : $c \\approx 343\\,\\mathrm{m/s}$, environ $+0{,}6\\,\\mathrm{m/s}$ par degré.\n3. Eau : $c \\approx 1480$ à $1540\\,\\mathrm{m/s}$.\n4. $\\lambda = c/f$, $k = \\omega/c = 2\\pi/\\lambda$."
+    },
+    {
+     "titre": "Onde plane progressive",
+     "texte": "1. Pression et vitesse en phase : $p = \\rho c\\, u$.\n2. Impédance caractéristique $\\rho c$ : air $\\approx 413\\,\\mathrm{Pa{\\cdot}s/m}$, eau $\\approx 1{,}5\\cdot10^6\\,\\mathrm{Pa{\\cdot}s/m}$.\n3. Intensité : $I = p_\\mathrm{eff}^2/(\\rho c)$."
+    },
+    {
+     "titre": "Onde sphérique",
+     "texte": "1. Amplitude en $1/r$, intensité en $1/r^2$ : −6 dB par doublement de distance.\n2. Champ libre, source omnidirectionnelle : $I = W/(4\\pi r^2)$.\n3. Dans l'air : $L_p \\approx L_W - 20\\log_{10} r - 11$ (r en mètres).\n4. Champ proche si $kr \\ll 1$ : pression et vitesse ne sont plus en phase."
+    },
+    {
+     "titre": "Réflexion en incidence normale",
+     "texte": "$$R = \\frac{Z_2 - Z_1}{Z_2 + Z_1}, \\qquad \\tau = \\frac{4 Z_1 Z_2}{(Z_1 + Z_2)^2}$$\n\n1. $R$ : rapport des pressions. $\\tau$ : rapport des intensités transmise et incidente.\n2. Paroi rigide ($Z_2 \\to \\infty$) : $R = +1$, pression doublée, vitesse nulle.\n3. Surface libre ($Z_2 \\to 0$) : $R = -1$, pression nulle.\n4. Air-eau : $\\tau \\approx 1{,}1\\cdot10^{-3}$, soit environ −30 dB dans les deux sens."
+    }
+   ]
+  },
   {
    "schema_version": 0,
    "id": "hel-efforts-paliers-001",
@@ -324,7 +840,6 @@
    "niveau": 2,
    "statut": "brouillon",
    "cours": "cours-sdof",
-   "widget": "masse-ressort",
    "tags": [
     "résonance",
     "pic de réponse",
@@ -350,7 +865,7 @@
    ],
    "xp": 15,
    "fichier": "cards/vibrations/vib-sdof-001.md",
-   "hash": "4499cfeaa7",
+   "hash": "fea13c3cb3",
    "chapitre": "Oscillateur à un degré de liberté",
    "enonce": "Un oscillateur $(m, k, c)$ est excité par une force harmonique d'amplitude constante. L'amortissement réduit vaut $\\zeta = 0{,}2$.",
    "question": "À quelle pulsation l'amplitude du **déplacement** est-elle maximale ?",
@@ -578,7 +1093,6 @@
    "niveau": 2,
    "statut": "brouillon",
    "cours": "cours-sdof",
-   "widget": "masse-ressort",
    "tags": [
     "identification",
     "masse ajoutée",
@@ -589,7 +1103,7 @@
    "tolerance": 0.02,
    "xp": 15,
    "fichier": "cards/vibrations/vib-sdof-008.md",
-   "hash": "4c630fa66b",
+   "hash": "26a9865668",
    "chapitre": "Oscillateur à un degré de liberté",
    "enonce": "Un sous-ensemble a une fréquence propre de $120\\,\\mathrm{Hz}$. On y fixe une masse de $0{,}5\\,\\mathrm{kg}$ au point où le mode est en translation pure. La fréquence descend à $100\\,\\mathrm{Hz}$.",
    "question": "Quelle est la masse modale du sous-ensemble ?",
