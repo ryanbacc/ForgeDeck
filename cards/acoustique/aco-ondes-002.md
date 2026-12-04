@@ -4,6 +4,7 @@ id: aco-ondes-002
 type: qcm
 domaine: acoustique
 sous_domaine: ondes
+notions: [2]
 niveau: 1
 statut: brouillon
 cours: cours-ondes-planes

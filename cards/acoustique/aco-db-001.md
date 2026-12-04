@@ -4,6 +4,7 @@ id: aco-db-001
 type: numerique
 domaine: acoustique
 sous_domaine: decibels
+notions: [2]
 niveau: 1
 statut: brouillon
 cours: cours-decibels

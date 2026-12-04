@@ -4,6 +4,7 @@ id: aco-sph-001
 type: qcm
 domaine: acoustique
 sous_domaine: ondes-spheriques
+notions: [1]
 niveau: 1
 statut: brouillon
 cours: cours-ondes-planes

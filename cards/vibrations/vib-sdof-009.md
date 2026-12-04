@@ -6,6 +6,7 @@ mode: bug
 langage: python
 domaine: vibrations
 sous_domaine: sdof
+notions: [2]
 niveau: 2
 statut: brouillon
 cours: cours-sdof

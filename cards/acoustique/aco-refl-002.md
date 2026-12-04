@@ -4,6 +4,7 @@ id: aco-refl-002
 type: qcm
 domaine: acoustique
 sous_domaine: reflexion
+notions: [2]
 niveau: 1
 statut: brouillon
 cours: cours-ondes-planes

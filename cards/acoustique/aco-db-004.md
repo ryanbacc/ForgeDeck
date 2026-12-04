@@ -4,6 +4,7 @@ id: aco-db-004
 type: qcm
 domaine: acoustique
 sous_domaine: decibels
+notions: [3]
 niveau: 2
 statut: brouillon
 cours: cours-decibels

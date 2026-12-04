@@ -4,6 +4,7 @@ id: hel-efforts-paliers-001
 type: qcm
 domaine: helices
 sous_domaine: efforts-instationnaires
+notions: [1]
 niveau: 3
 statut: brouillon
 tags: [sillage, harmoniques, efforts aux paliers, fréquence de pale]

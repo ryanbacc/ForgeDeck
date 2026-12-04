@@ -4,6 +4,7 @@ id: vib-sdof-008
 type: numerique
 domaine: vibrations
 sous_domaine: sdof
+notions: [1]
 niveau: 2
 statut: brouillon
 cours: cours-sdof

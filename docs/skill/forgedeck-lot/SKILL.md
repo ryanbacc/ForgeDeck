@@ -17,12 +17,13 @@ Ryan compte sur Claude pour produire les cartes. Objectif : des cartes justes, b
 
 - Si Ryan nomme un domaine ou un chapitre : le prendre.
 - Sinon : **les bases d'abord**. Ordre : acoustique, vibrations, maths, vibroacoustique, programmation, puis hydroacoustique et hélices. Dans le domaine, prendre le chapitre de base le moins couvert.
-- Lire **seulement** la section du chapitre dans `docs/programme/<domaine>.md`. Ne pas relire `docs/format-carte.md` en entier : ce skill contient les règles.
-- `ls cards/<domaine>/` pour voir les identifiants déjà pris.
+- Lire **seulement** la section du chapitre dans `docs/registre.md` (par exemple `sed -n '/^### acoustique \/ modes/,/^### /p' docs/registre.md`). Elle donne les notions numérotées (`·` couverte, `○` non couverte) et les cartes existantes. Ne pas relire `docs/programme/` ni `docs/format-carte.md` : le registre et ce skill suffisent.
+- Les identifiants pris sont dans le registre.
 
 ## 3. Planifier le lot
 
 - 10 à 12 cartes, sur 1 à 3 chapitres voisins. Une fiche de cours par chapitre s'il n'y en a pas.
+- **Couvrir d'abord les notions `○`.** Puis approfondir les notions `·` avec un autre angle (autre type, autre régime, autre piège). Ne jamais reposer une question proche d'une carte du registre.
 - Mélange : 4 à 5 QCM, 3 à 4 calculs (`numerique`), 1 à 2 `ordre-grandeur`, 1 carte `code` si le chapitre s'y prête.
 - Niveaux 1 et 2 surtout ; niveau 3 pour quelques pièges.
 - **Au moins 90 % de cartes de base** : pas de `widget`. Un widget seulement pour un concept majeur qui se montre bien. `build.py` signale si la part de cartes riches dépasse 10 %.
@@ -47,6 +48,7 @@ Calculer **toutes** les valeurs de référence du lot dans **un seul** appel Pyt
 7. Références : ouvrages réels. Ne pas inventer de numéro de chapitre ; en cas de doute, citer l'ouvrage sans chapitre.
 8. Chaque `numerique` et `ordre-grandeur` a une section `## Verification` qui définit `reponse`. Un QCM calculable définit `correct` (indice à partir de 0) et des `assert`.
 9. Tout nouveau statut : `brouillon`. Ryan relit sur son téléphone.
+10. Chaque carte déclare `notions: [n]` : numéros des puces du chapitre qu'elle couvre (voir le registre).
 
 ### Gabarit commun
 
@@ -57,6 +59,7 @@ id: aco-db-001
 type: numerique            # qcm | numerique | ordre-grandeur | code | cours
 domaine: acoustique
 sous_domaine: decibels     # slug d'un chapitre du programme
+notions: [2]               # puces du chapitre couvertes (registre)
 niveau: 1                  # 1, 2 ou 3
 statut: brouillon
 cours: cours-decibels      # optionnel
@@ -120,7 +123,7 @@ titre: Niveaux en décibels
 
 ## 6. Contrôler
 
-1. `python3 tools/build.py | grep -E "ERR|^       [^ ]|valide|riches"`. Corriger toute erreur, relancer.
+1. `python3 tools/build.py | grep -E "ERR|^       [^ ]|valide|Notions|riches"`. Corriger toute erreur, relancer.
 2. `python3 tools/check_render.py <ids du lot>`. Il rend chaque carte (recto, verso) et chaque fiche à 360 et 412 px. Corriger : couper les formules trop larges, raccourcir le code, réparer le LaTeX resté brut.
 3. Relire une fois chaque carte pour la physique : hypothèses dites, régime précisé, chiffres cohérents avec le script.
 
@@ -138,7 +141,7 @@ Court :
 
 1. Un tableau : N°, type, sujet en quelques mots.
 2. Ce que les contrôles ont attrapé (une ligne par point).
-3. Part de cartes riches et couverture du domaine.
+3. Notions couvertes avant et après le lot, part de cartes riches.
 4. Rappel : relire sur le téléphone (Accueil → « Relire les brouillons »).
 5. Proposer le lot suivant selon l'ordre des bases.
 

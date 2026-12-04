@@ -7,6 +7,14 @@ Un fichier par domaine. Chaque fichier fixe :
 
 Le champ `sous_domaine` d'une carte doit être le `slug` d'un chapitre de son domaine. `tools/build.py` refuse une carte hors programme et affiche la couverture.
 
+## Notions
+
+Chaque puce d'un chapitre est une **notion**, numérotée à partir de 1 dans l'ordre du fichier. Une carte déclare les notions qu'elle couvre : `notions: [2]`.
+
+1. Ajouter une nouvelle notion **à la fin** de la liste du chapitre. Ne jamais réordonner ni supprimer une puce : les numéros des cartes existantes changeraient.
+2. `python tools/build.py --couverture` montre chaque notion : `·` couverte, `○` non couverte.
+3. `docs/registre.md` (généré) liste notions et cartes par chapitre. Le lire avant d'écrire un lot : viser les `○`, ne pas reposer une question existante.
+
 ## Poids
 
 Priorité aux bases (choix de Ryan, 2026-12-04). Les domaines spécialisés viennent ensuite, au fur et à mesure.

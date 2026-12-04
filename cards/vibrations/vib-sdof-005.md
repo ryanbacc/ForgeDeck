@@ -4,6 +4,7 @@ id: vib-sdof-005
 type: ordre-grandeur
 domaine: vibrations
 sous_domaine: sdof
+notions: [1]
 niveau: 1
 statut: brouillon
 cours: cours-sdof

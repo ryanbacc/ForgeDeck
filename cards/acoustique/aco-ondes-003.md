@@ -4,6 +4,7 @@ id: aco-ondes-003
 type: ordre-grandeur
 domaine: acoustique
 sous_domaine: ondes
+notions: [4]
 niveau: 1
 statut: brouillon
 tags: [longueur d'onde, eau]

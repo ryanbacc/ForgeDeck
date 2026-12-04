@@ -4,6 +4,7 @@ id: aco-ondes-001
 type: numerique
 domaine: acoustique
 sous_domaine: ondes
+notions: [3]
 niveau: 1
 statut: brouillon
 cours: cours-ondes-planes

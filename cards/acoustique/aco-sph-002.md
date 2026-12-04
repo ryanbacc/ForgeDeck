@@ -4,6 +4,7 @@ id: aco-sph-002
 type: numerique
 domaine: acoustique
 sous_domaine: ondes-spheriques
+notions: [3]
 niveau: 2
 statut: brouillon
 cours: cours-ondes-planes

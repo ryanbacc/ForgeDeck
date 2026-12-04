@@ -4,6 +4,7 @@ id: vib-impedance-001
 type: numerique
 domaine: vibrations
 sous_domaine: impedance
+notions: [2]
 niveau: 2
 statut: brouillon
 cours: cours-impedance-mecanique

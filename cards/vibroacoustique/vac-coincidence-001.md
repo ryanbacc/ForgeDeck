@@ -4,6 +4,7 @@ id: vac-coincidence-001
 type: ordre-grandeur
 domaine: vibroacoustique
 sous_domaine: rayonnement-plaques
+notions: [1]
 niveau: 2
 statut: brouillon
 tags: [fréquence critique, ondes de flexion, coïncidence]

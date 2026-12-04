@@ -4,6 +4,7 @@ id: vib-sdof-004
 type: qcm
 domaine: vibrations
 sous_domaine: sdof
+notions: [3]
 niveau: 3
 statut: brouillon
 cours: cours-sdof

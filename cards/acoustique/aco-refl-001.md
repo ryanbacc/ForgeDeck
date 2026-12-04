@@ -4,6 +4,7 @@ id: aco-refl-001
 type: numerique
 domaine: acoustique
 sous_domaine: reflexion
+notions: [1, 3]
 niveau: 2
 statut: brouillon
 cours: cours-ondes-planes

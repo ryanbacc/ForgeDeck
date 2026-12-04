@@ -27,6 +27,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 CARDS_DIR = ROOT / "cards"
 PROG_DIR = ROOT / "docs" / "programme"
+REGISTRE = ROOT / "docs" / "registre.md"
 OUT = ROOT / "app" / "data" / "cards.json"
 
 SCHEMA_VERSION = 0
@@ -36,7 +37,7 @@ WIDGETS = {"piston", "masse-ressort", "rayonnement", "impedance", "transmissibil
 XP_PAR_NIVEAU = {1: 10, 2: 15, 3: 20}
 
 COMMUNS = {"schema_version", "id", "type", "domaine", "sous_domaine", "niveau", "statut"}
-OPTIONNELS = {"tags", "cours", "widget", "widget_verso", "widget_params"}
+OPTIONNELS = {"tags", "cours", "widget", "widget_verso", "widget_params", "notions"}
 PAR_TYPE = {
     "qcm": ({"choix"}, set()),
     "numerique": ({"reponse", "unite", "tolerance"}, set()),
@@ -126,10 +127,17 @@ def load_programmes() -> dict:
         if not m:
             sys.exit(f"Programme {path.name} : en-tête YAML absent.")
         head = yaml.safe_load(m.group(1)) or {}
-        chapitres = dict(re.findall(r"^## ([a-z0-9]+(?:-[a-z0-9]+)*) — (.+?)\s*$", m.group(2), re.M))
+        chapitres, notions, cur = {}, {}, None
+        for line in m.group(2).split("\n"):
+            h2 = re.match(r"^## ([a-z0-9]+(?:-[a-z0-9]+)*) — (.+?)\s*$", line)
+            if h2:
+                cur = h2.group(1)
+                chapitres[cur], notions[cur] = h2.group(2), []
+            elif cur and line.startswith("- "):
+                notions[cur].append(line[2:].strip())
         if not chapitres:
             sys.exit(f"Programme {path.name} : aucun chapitre « ## slug — Titre ».")
-        progs[head["domaine"]] = {"poids": float(head.get("poids", 0)), "chapitres": chapitres}
+        progs[head["domaine"]] = {"poids": float(head.get("poids", 0)), "chapitres": chapitres, "notions": notions}
     return progs
 
 
@@ -144,6 +152,11 @@ def check_programme(h: dict) -> None:
     if h["sous_domaine"] not in p["chapitres"]:
         raise CardError(f"sous_domaine « {h['sous_domaine']} » absent du programme {h['domaine']}. "
                         f"Chapitres : {', '.join(p['chapitres'])}")
+    if "notions" in h:
+        n = len(p["notions"][h["sous_domaine"]])
+        ns = h["notions"]
+        if not isinstance(ns, list) or not ns or not all(isinstance(i, int) and 1 <= i <= n for i in ns):
+            raise CardError(f"notions : liste de numéros de 1 à {n} (puces du chapitre {h['sous_domaine']})")
 
 
 def coverage(cards: list[dict], detail: bool) -> None:
@@ -162,6 +175,43 @@ def coverage(cards: list[dict], detail: bool) -> None:
                 n = [c for c in qs if c["sous_domaine"] == slug]
                 r = sum(c["statut"] == "relu" for c in n)
                 print(f"      {slug:<24} {len(n):>3} ({r:>2})  {titre}")
+                if n:
+                    for i, txt in enumerate(p["notions"][slug], 1):
+                        k = sum(i in c.get("notions", []) for c in n)
+                        print(f"          {i}. {'·' if k else '○'} {k:>2}  {txt[:70]}")
+    alln = sum(len(v) for p in PROGRAMMES.values() for v in p["notions"].values())
+    cov = {(c["domaine"], c["sous_domaine"], i) for c in questions for i in c.get("notions", [])}
+    sans = [c["id"] for c in questions if not c.get("notions")]
+    print(f"\nNotions couvertes : {len(cov)} / {alln}   cartes sans notion : {len(sans)}"
+          + (f" ({', '.join(sans[:6])}{'…' if len(sans) > 6 else ''})" if sans else ""))
+
+
+def gist(text: str, n: int = 90) -> str:
+    t = " ".join(str(text or "").split())
+    return t if len(t) <= n else t[: n - 1] + "…"
+
+
+def write_registre(cards: list[dict]) -> None:
+    """docs/registre.md : notions du programme et cartes qui les couvrent. Lu avant chaque lot."""
+    out = ["# Registre des cartes", "",
+           "Fichier généré par `tools/build.py`. Ne pas modifier à la main.",
+           "Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », éviter de reposer une question existante.", ""]
+    for dom, p in sorted(PROGRAMMES.items(), key=lambda kv: -kv[1]["poids"]):
+        out.append(f"## {dom}")
+        for slug, titre in p["chapitres"].items():
+            cs = [c for c in cards if c["domaine"] == dom and c["sous_domaine"] == slug]
+            fiches = [c["id"] for c in cs if c["type"] == "cours"]
+            qs = [c for c in cs if c["type"] != "cours"]
+            out += ["", f"### {dom} / {slug} — {titre}" + (f"  (fiche : {', '.join(fiches)})" if fiches else ""), ""]
+            for i, txt in enumerate(p["notions"][slug], 1):
+                ids = [c["id"] for c in qs if i in c.get("notions", [])]
+                out.append(f"- {i}. {'·' if ids else '○'} {txt}" + (f" — {', '.join(ids)}" if ids else ""))
+            for c in qs:
+                tags = ", ".join(c.get("tags", [])[:4])
+                out.append(f"  - `{c['id']}` {c['type']} n{c['niveau']} {c.get('notions', [])} : "
+                           + (f"[{tags}] " if tags else "") + gist(c.get("question"), 70))
+        out.append("")
+    REGISTRE.write_text("\n".join(out) + "\n", encoding="utf-8")
 
 
 # ---------------------------------------------------------------- validations
@@ -346,11 +396,12 @@ def run_verification(h: dict, s: dict[str, str]) -> None:
 def card_hash(path: Path) -> str:
     """Empreinte du contenu : une relecture ne vaut que pour cette version de la carte.
 
-    La ligne « statut: » est exclue : passer une carte en relu ne change pas son contenu.
+    Les lignes « statut: » et « notions: » sont exclues : ce ne sont pas des changements de contenu.
     """
     import hashlib
     text = path.read_text(encoding="utf-8").replace("\r\n", "\n")
     text = re.sub(r"^statut:.*$", "", text, count=1, flags=re.M)
+    text = re.sub(r"^notions:.*\n", "", text, count=1, flags=re.M)   # métadonnée de couverture, pas de contenu
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:10]
 
 
@@ -483,6 +534,8 @@ def build(check_only: bool, detail: bool = False, no_cache: bool = False) -> int
         OUT.write_text(json.dumps({"schema_version": SCHEMA_VERSION, "programme": PROGRAMMES, "cards": cards},
                                   ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"Écrit : {OUT.relative_to(ROOT).as_posix()}")
+        write_registre(cards)
+        print(f"Écrit : {REGISTRE.relative_to(ROOT).as_posix()}")
         print(f"Service worker : version {update_service_worker()}")
     return 0
 

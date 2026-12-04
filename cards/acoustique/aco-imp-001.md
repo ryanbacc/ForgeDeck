@@ -4,6 +4,7 @@ id: aco-imp-001
 type: numerique
 domaine: acoustique
 sous_domaine: impedance
+notions: [1]
 niveau: 1
 statut: brouillon
 cours: cours-ondes-planes

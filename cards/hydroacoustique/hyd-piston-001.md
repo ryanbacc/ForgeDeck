@@ -4,6 +4,7 @@ id: hyd-piston-001
 type: qcm
 domaine: hydroacoustique
 sous_domaine: rayonnement
+notions: [2]
 niveau: 3
 statut: brouillon
 tags: [piston bafflé, impédance de rayonnement, basses fréquences]

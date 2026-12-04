@@ -6,6 +6,7 @@ mode: sortie
 langage: python
 domaine: programmation
 sous_domaine: traitement-signal
+notions: [1]
 niveau: 1
 statut: brouillon
 tags: [FFT, normalisation, numpy]

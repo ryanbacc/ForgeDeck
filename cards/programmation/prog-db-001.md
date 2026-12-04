@@ -6,6 +6,7 @@ mode: bug
 langage: python
 domaine: programmation
 sous_domaine: traitement-signal
+notions: [4]
 niveau: 1
 statut: brouillon
 tags: [décibels, niveau de pression]

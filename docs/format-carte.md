@@ -23,6 +23,7 @@ Statut : testé sur 7 cartes (dossier `cards/`). Ce document décrit exactement 
 | `niveau` | oui | `1`, `2` ou `3` (étoiles). XP : 10, 15, 20 |
 | `statut` | oui | `brouillon` ou `relu` |
 | `tags` | non | liste : `[FFT, normalisation]` |
+| `notions` | oui pour les nouvelles cartes | numéros des puces du chapitre couvertes par la carte, dans `docs/programme/<domaine>.md` : `[2]` ou `[1, 3]` |
 | `cours` | non | `id` d'une fiche de cours. Un bouton « Voir la fiche » apparaît au verso |
 | `widget` | non | figure du recto : `piston`, `masse-ressort`, `rayonnement`, `impedance`, `transmissibilite` |
 | `widget_verso` | non | figure du verso (mêmes noms) |

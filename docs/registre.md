@@ -1,0 +1,369 @@
+# Registre des cartes
+
+Fichier généré par `tools/build.py`. Ne pas modifier à la main.
+Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », éviter de reposer une question existante.
+
+## acoustique
+
+### acoustique / ondes — Équation des ondes et célérité
+
+- 1. ○ linéarisation : petites perturbations, équations d'Euler et de continuité
+- 2. · équation des ondes, célérité adiabatique (Laplace) contre isotherme (Newton) — aco-ondes-002
+- 3. · célérité dans l'air selon la température, dans l'eau, dans les solides — aco-ondes-001
+- 4. · longueur d'onde, nombre d'onde, période, pulsation — aco-ondes-003
+  - `aco-ondes-001` numerique n1 [3] : [célérité, gaz parfait] Calculer la célérité du son à $20\,{}^\circ\mathrm{C}$.
+  - `aco-ondes-002` qcm n1 [2] : [célérité, Laplace, Newton, adiabatique] D'où vient son erreur ?
+  - `aco-ondes-003` ordre-grandeur n1 [4] : [longueur d'onde, eau] Ordre de grandeur de la longueur d'onde ?
+
+### acoustique / grandeurs — Grandeurs acoustiques
+
+- 1. ○ pression acoustique, valeur efficace, valeur crête
+- 2. ○ vitesse particulaire, déplacement particulaire
+- 3. ○ intensité, puissance, densité d'énergie
+- 4. ○ moyennes temporelles, notation complexe
+
+### acoustique / decibels — Niveaux en décibels  (fiche : cours-decibels)
+
+- 1. · niveaux de pression, d'intensité, de puissance ; références dans l'air et dans l'eau — aco-db-003
+- 2. · addition de sources incohérentes et cohérentes — aco-db-001, aco-db-002
+- 3. · bandes d'octave et de tiers d'octave, niveau spectral — aco-db-004
+- 4. ○ pondération A, niveau équivalent
+  - `aco-db-001` numerique n1 [2] : [addition de niveaux, sources incohérentes] Quel est le niveau total quand elles tournent ensemble ?
+  - `aco-db-002` qcm n1 [2] : [cohérence, interférences, addition de niveaux] Quel niveau mesure-t-on avec les deux haut-parleurs ?
+  - `aco-db-003` numerique n2 [1] : [air, eau, référence, intensité] De combien le niveau de pression dans l'eau (dB re 1 µPa) dépasse-t-i…
+  - `aco-db-004` qcm n2 [3] : [bande d'octave, tiers d'octave, bruit blanc] Quel niveau donne-t-il dans la bande d'octave centrée sur $1\,\mathrm…
+
+### acoustique / impedance — Ondes planes et impédance  (fiche : cours-ondes-planes)
+
+- 1. · onde plane progressive : p = ρc u — aco-imp-001
+- 2. ○ impédance caractéristique, impédance spécifique, impédance acoustique
+- 3. · intensité d'une onde plane — aco-imp-002
+- 4. ○ valeurs de ρc dans l'air et dans l'eau
+  - `aco-imp-001` numerique n1 [1] : [vitesse particulaire, impédance caractéristique] Calculer la vitesse particulaire efficace.
+  - `aco-imp-002` numerique n1 [3] : [intensité, onde plane] Calculer son intensité.
+
+### acoustique / ondes-spheriques — Ondes sphériques et divergence
+
+- 1. · onde sphérique : décroissance en 1/r, −6 dB par doublement de distance — aco-sph-001
+- 2. ○ champ proche (kr ≪ 1) et champ lointain
+- 3. · lien entre puissance et pression en champ libre, facteur de directivité — aco-sph-002
+- 4. ○ divergence cylindrique, −3 dB par doublement de distance
+  - `aco-sph-001` qcm n1 [1] : [divergence sphérique, champ libre] Comment varie le niveau de pression ?
+  - `aco-sph-002` numerique n2 [3] : [puissance acoustique, champ libre, Lw] Quel niveau de pression mesure-t-on à $10\,\mathrm{m}$ ?
+
+### acoustique / reflexion — Réflexion et transmission
+
+- 1. · coefficients de réflexion et de transmission en incidence normale — aco-refl-001
+- 2. · paroi rigide, surface libre (paroi molle) — aco-refl-002
+- 3. · interface air-eau — aco-refl-001
+- 4. ○ incidence oblique : loi de Snell-Descartes, angle critique
+- 5. ○ ondes stationnaires, taux d'onde stationnaire
+  - `aco-refl-001` numerique n2 [1, 3] : [transmission, interface air-eau, impédance] De combien de décibels l'intensité transmise est-elle inférieure à l'…
+  - `aco-refl-002` qcm n1 [2] : [paroi rigide, réflexion, onde stationnaire] Que vaut l'amplitude de la pression **sur la paroi** ?
+
+### acoustique / modes — Tuyaux, cavités et résonateurs
+
+- 1. ○ modes d'un tuyau ouvert ou fermé, correction de bout
+- 2. ○ modes d'une cavité rectangulaire
+- 3. ○ résonateur de Helmholtz
+- 4. ○ densité modale, fréquence de Schroeder
+
+### acoustique / salles — Acoustique des salles
+
+- 1. ○ absorption, coefficient d'absorption, aire d'absorption équivalente
+- 2. ○ formule de Sabine, temps de réverbération
+- 3. ○ champ direct et champ diffus, distance critique
+
+## vibrations
+
+### vibrations / sdof — Oscillateur à un degré de liberté  (fiche : cours-sdof)
+
+- 1. · réponse libre : pulsation propre, amortissement réduit, décrément logarithmique — vib-sdof-002, vib-sdof-003, vib-sdof-005, vib-sdof-008
+- 2. · réponse forcée harmonique : amplification, phase, bande passante, facteur de qualité — vib-sdof-001, vib-sdof-003, vib-sdof-009
+- 3. · amortissement visqueux et structural (hystérétique), facteur de perte — vib-sdof-004
+- 4. · transmissibilité en force et en déplacement, isolation au-dessus de √2·f₀ — vib-sdof-006, vib-sdof-007
+  - `vib-sdof-001` qcm n2 [2] : [résonance, pic de réponse, amortissement] À quelle pulsation l'amplitude du **déplacement** est-elle maximale ?
+  - `vib-sdof-002` numerique n2 [1] : [décrément logarithmique, réponse libre, identification] Calculer l'amortissement réduit $\zeta$, en pourcents.
+  - `vib-sdof-003` numerique n2 [1, 2] : [bande passante, temps de décroissance, facteur de qualité] Après un choc, combien de temps faut-il pour que l'amplitude de ce mo…
+  - `vib-sdof-004` qcm n3 [3] : [amortissement structural, hystérétique, causalité] Quelle affirmation est juste ?
+  - `vib-sdof-005` ordre-grandeur n1 [1] : [flèche statique, fréquence propre, suspension] Ordre de grandeur de la fréquence propre verticale de la machine susp…
+  - `vib-sdof-006` numerique n2 [4] : [transmissibilité, isolation, suspension] Quelle fraction de la force de balourd est transmise au sol ? Réponse…
+  - `vib-sdof-007` qcm n2 [4] : [transmissibilité, amortissement, isolation] Comment évolue la force transmise au sol à la vitesse de service ?
+  - `vib-sdof-008` numerique n2 [1] : [identification, masse ajoutée, fréquence propre] Quelle est la masse modale du sous-ensemble ?
+  - `vib-sdof-009` code n2 [2] : [phase, FRF, arctan2] Touche la ligne qui contient le bug.
+
+### vibrations / impedance — Impédance et mobilité  (fiche : cours-impedance-mecanique)
+
+- 1. ○ impédance mécanique, mobilité, accélérance, réceptance
+- 2. · régimes raideur / amortissement / masse — vib-impedance-001
+- 3. ○ puissance injectée, mobilité ponctuelle d'une plaque et d'une poutre infinies
+- 4. ○ analogies électriques, couplage de sous-systèmes par les mobilités
+  - `vib-impedance-001` numerique n2 [2] : Calculer le module de l'impédance mécanique $|Z|$ à $f = 150\,\mathrm…
+
+### vibrations / mdof — Systèmes à plusieurs degrés de liberté
+
+- 1. ○ matrices de masse et de raideur, problème aux valeurs propres généralisé
+- 2. ○ orthogonalité, masses et raideurs modales, normalisation
+- 3. ○ amortissement de Rayleigh, amortissement modal, hypothèse de Basile
+- 4. ○ superposition modale, troncature, correction statique
+
+### vibrations / continus — Milieux continus
+
+- 1. ○ corde, barre, poutre d'Euler-Bernoulli et de Timoshenko
+- 2. ○ relations de dispersion, vitesse de phase et de groupe des ondes de flexion
+- 3. ○ conditions aux limites, fréquences propres de poutres et de plaques simples
+- 4. ○ densité modale
+
+### vibrations / aleatoire — Vibrations aléatoires
+
+- 1. ○ densité spectrale de puissance, valeur efficace, bruit blanc à bande limitée
+- 2. ○ réponse d'un système linéaire : |H|² · DSP
+- 3. ○ formule de Miles, facteurs de crête
+- 4. ○ stationnarité, ergodicité, fenêtrage et moyennage
+
+### vibrations / isolation — Isolation et contrôle des vibrations
+
+- 1. ○ suspension simple et double étage, plots élastomères
+- 2. ○ absorbeur dynamique accordé (Den Hartog), réglage optimal
+- 3. ○ traitements amortissants : couche libre, couche contrainte
+- 4. ○ effet des masses de fondation non infinies
+
+### vibrations / experimental — Mesure et identification
+
+- 1. ○ fonctions de réponse en fréquence, estimateurs H1 et H2, cohérence
+- 2. ○ excitation au marteau et au pot, fenêtres, résolution
+- 3. ○ analyse modale expérimentale : identification, MAC
+- 4. ○ capteurs : accéléromètres, chaîne de mesure, effets de masse ajoutée
+
+## maths
+
+### maths / complexes — Nombres complexes et notation harmonique
+
+- 1. ○ forme algébrique et exponentielle, module, argument
+- 2. ○ notation complexe d'un signal harmonique, convention e^{jωt}
+- 3. ○ dérivation et intégration en notation complexe
+- 4. ○ moyenne d'un produit de grandeurs harmoniques : ½ Re(a b*)
+
+### maths / edo — Équations différentielles linéaires
+
+- 1. ○ équations du premier et du second ordre à coefficients constants
+- 2. ○ équation caractéristique, régimes apériodique, critique, pseudo-périodique
+- 3. ○ solution particulière en régime sinusoïdal, régime transitoire
+- 4. ○ systèmes différentiels linéaires
+
+### maths / analyse — Analyse pour le physicien
+
+- 1. ○ développements limités usuels, approximations au premier ordre
+- 2. ○ ordres de grandeur, analyse dimensionnelle
+- 3. ○ intégrales usuelles, valeur moyenne, valeur efficace
+- 4. ○ logarithmes et décibels
+
+### maths / fourier — Séries et transformée de Fourier
+
+- 1. ○ série de Fourier d'un signal périodique, spectre de raies
+- 2. ○ transformée de Fourier, propriétés, Parseval
+- 3. ○ échantillonnage, critère de Shannon, repliement
+- 4. ○ résolution fréquentielle et durée d'observation
+
+### maths / edp — Équation des ondes
+
+- 1. ○ équation de d'Alembert, solutions progressives
+- 2. ○ séparation de variables, ondes stationnaires, modes
+- 3. ○ équation de Helmholtz
+- 4. ○ conditions aux limites usuelles
+
+### maths / algebre-lineaire — Algèbre linéaire
+
+- 1. ○ valeurs et vecteurs propres, diagonalisation
+- 2. ○ matrices symétriques, base orthonormée de vecteurs propres
+- 3. ○ problème aux valeurs propres généralisé K x = ω² M x
+- 4. ○ produit scalaire, projection, moindres carrés
+
+### maths / probabilites — Probabilités et statistiques
+
+- 1. ○ moyenne, variance, écart-type, loi normale
+- 2. ○ incertitudes de mesure, propagation des incertitudes
+- 3. ○ moyennage et réduction du bruit en racine de N
+- 4. ○ corrélation
+
+## vibroacoustique
+
+### vibroacoustique / rayonnement-plaques — Rayonnement des structures
+
+- 1. · nombre d'onde de flexion, fréquence critique (coïncidence) — vac-coincidence-001
+- 2. ○ facteur de rayonnement : sous et au-dessus de la fréquence critique, effets de bord et de coin
+- 3. ○ court-circuit acoustique, modes de bord et de coin
+- 4. ○ puissance rayonnée par une plaque excitée ponctuellement
+  - `vac-coincidence-001` ordre-grandeur n2 [1] : [fréquence critique, ondes de flexion, coïncidence] Donne l'ordre de grandeur de sa fréquence critique (coïncidence).
+
+### vibroacoustique / transmission — Transmission sonore
+
+- 1. ○ loi de masse, incidence normale et champ diffus
+- 2. ○ creux de coïncidence, rôle de l'amortissement
+- 3. ○ paroi double : fréquence masse-air-masse, ponts phoniques
+- 4. ○ indice d'affaiblissement, isolement, transmissions latérales
+
+### vibroacoustique / sea — Analyse statistique de l'énergie
+
+- 1. ○ hypothèses de la SEA, sous-systèmes, énergie modale
+- 2. ○ facteurs de perte interne et de couplage, réciprocité
+- 3. ○ densités modales de plaques, poutres et cavités
+- 4. ○ bilan de puissance, limites basse fréquence
+
+### vibroacoustique / fluide-lourd — Couplage avec un fluide lourd
+
+- 1. ○ masse ajoutée, chargement fluide d'une plaque dans l'eau
+- 2. ○ baisse des fréquences propres en immersion
+- 3. ○ rayonnement dans l'eau : fréquence critique haute, efficacité faible en basse fréquence
+- 4. ○ impédance de rayonnement d'une structure immergée
+
+### vibroacoustique / coques — Coques cylindriques
+
+- 1. ○ fréquence d'anneau, modes circonférentiels et axiaux
+- 2. ○ effet de la courbure sur la raideur et le rayonnement
+- 3. ○ coques raidies, modes de panneau
+- 4. ○ coques immergées : couplage avec le fluide
+
+### vibroacoustique / numerique — Méthodes numériques
+
+- 1. ○ éléments finis : critère de maillage (éléments par longueur d'onde), erreur de dispersion
+- 2. ○ éléments de frontière, problème de l'unicité (fréquences irrégulières)
+- 3. ○ conditions de non-réflexion, PML, éléments infinis
+- 4. ○ couplage fluide-structure en formulation déplacement-pression
+
+## hydroacoustique
+
+### hydroacoustique / propagation — Propagation dans l'océan
+
+- 1. ○ célérité : formules empiriques (Mackenzie, Medwin), dépendance en T, S, z
+- 2. ○ profils de célérité, réfraction, loi de Snell-Descartes
+- 3. ○ chenal SOFAR, zones d'ombre, zones de convergence, chenal de surface
+- 4. ○ théorie des rayons, modes normaux : domaines de validité
+
+### hydroacoustique / pertes — Pertes de propagation
+
+- 1. ○ divergence sphérique et cylindrique, transition
+- 2. ○ absorption : relaxations de l'acide borique et du sulfate de magnésium (Thorp, Francois-Garrison)
+- 3. ○ réflexion sur la surface et le fond, coefficient de Rayleigh, perte au fond
+- 4. ○ diffusion, réverbération de volume et de surface
+
+### hydroacoustique / bruit — Bruit ambiant et bruit propre
+
+- 1. ○ courbes de Wenz : trafic, vent, agitation thermique
+- 2. ○ niveau spectral, bande de 1 Hz, conversions de bandes
+- 3. ○ bruit rayonné et bruit propre d'un porteur
+- 4. ○ signature : raies et large bande
+
+### hydroacoustique / rayonnement — Sources et rayonnement
+
+- 1. ○ monopôle, dipôle, quadripôle : directivité et puissance
+- 2. · piston bafflé : directivité, impédance de rayonnement, masse ajoutée — hyd-piston-001
+- 3. ○ champ proche, distance de Rayleigh
+- 4. ○ sources image, effet de la surface libre (dipôle de Lloyd)
+  - `hyd-piston-001` qcm n3 [2] : [piston bafflé, impédance de rayonnement, basses fréquences] Comment varie la puissance rayonnée ?
+
+### hydroacoustique / antennes — Antennes
+
+- 1. ○ antenne linéaire continue et discrète, lobe principal, lobes secondaires
+- 2. ○ indice de directivité, gain d'antenne
+- 3. ○ formation de voies, pondérations, dépointage
+- 4. ○ lobes de réseau, critère d'échantillonnage spatial (λ/2)
+
+### hydroacoustique / sonar — Équation du sonar
+
+- 1. ○ sonar passif : SL − TL − (NL − DI) ≥ DT
+- 2. ○ sonar actif : index de cible, réverbération ou bruit limitant
+- 3. ○ seuil de détection, ROC, temps d'intégration
+- 4. ○ portée de détection, figure de mérite
+
+### hydroacoustique / transducteurs — Transducteurs
+
+- 1. ○ piézoélectricité, coefficients d, g, k
+- 2. ○ transducteur Tonpilz, résonance, bande passante
+- 3. ○ schéma électrique équivalent (Van Dyke), coefficient de couplage
+- 4. ○ sensibilité en émission et en réception, hydrophones
+
+## programmation
+
+### programmation / numpy — NumPy
+
+- 1. ○ broadcasting, formes, axes
+- 2. ○ vues et copies, indexation avancée
+- 3. ○ types : entiers qui débordent, float32 contre float64
+- 4. ○ vectorisation contre boucles
+
+### programmation / traitement-signal — Traitement du signal
+
+- 1. · normalisation de la FFT, spectre d'amplitude et de puissance — prog-fft-001
+- 2. ○ Welch, fenêtres, recouvrement
+- 3. ○ filtres numériques : conception, filtfilt, stabilité
+- 4. · décibels : grandeurs de champ et de puissance, références — prog-db-001
+  - `prog-db-001` code n1 [4] : [décibels, niveau de pression] Touche la ligne qui contient le bug.
+  - `prog-fft-001` code n1 [1] : [FFT, normalisation, numpy] Qu'affiche ce code ?
+
+### programmation / numerique — Calcul numérique
+
+- 1. ○ précision des flottants, epsilon machine, annulation catastrophique
+- 2. ○ conditionnement d'un problème
+- 3. ○ intégration et dérivation numériques
+- 4. ○ résolution d'ODE : pas, stabilité, raideur
+
+### programmation / python — Python avancé
+
+- 1. ○ mutabilité, arguments par défaut mutables
+- 2. ○ portée des variables, fermetures
+- 3. ○ générateurs, itérateurs, décorateurs
+- 4. ○ pièges classiques : égalité et identité, copie superficielle
+
+### programmation / algorithmes — Algorithmes
+
+- 1. ○ complexité, notation grand O
+- 2. ○ structures de données : listes, dictionnaires, ensembles, tas
+- 3. ○ tri, recherche, récursivité
+- 4. ○ programmation dynamique
+
+## helices
+
+### helices / geometrie — Géométrie et performances
+
+- 1. ○ pas, rapport pas/diamètre, rapport de surface, dévers, inclinaison
+- 2. ○ rapport d'avance J, coefficients KT, KQ, rendement en eau libre
+- 3. ○ théorie de la quantité de mouvement, de l'élément de pale, de la ligne portante
+- 4. ○ interaction hélice-coque : coefficient de sillage, de succion, rendement de carène
+
+### helices / sillage — Sillage
+
+- 1. ○ sillage nominal et effectif
+- 2. ○ décomposition en harmoniques circonférentielles
+- 3. ○ influence des appendices et des lignes d'arbres
+- 4. ○ sillage et fluctuations d'angle d'incidence
+
+### helices / efforts-instationnaires — Efforts instationnaires
+
+- 1. · efforts aux paliers : poussée et couple (harmoniques mZ), efforts transverses (mZ ± 1) — hel-efforts-paliers-001
+- 2. ○ pression rayonnée vers la coque (hull pressure)
+- 3. ○ fonction de Sears, réponse instationnaire d'un profil
+- 4. ○ transmission vers la structure par la ligne d'arbres
+  - `hel-efforts-paliers-001` qcm n3 [1] : [sillage, harmoniques, efforts aux paliers, fréquence de pale] Quelles harmoniques du sillage créent la fluctuation de poussée sur l…
+
+### helices / cavitation — Cavitation
+
+- 1. ○ nombre de cavitation, indice de cavitation local, pression de vapeur
+- 2. ○ formes : poche, bulle, tourbillon de bout de pale, tourbillon de moyeu
+- 3. ○ inception, effets d'échelle, teneur en gaz
+- 4. ○ bruit de cavitation : spectre, vitesse critique
+
+### helices / bruit — Bruit d'hélice
+
+- 1. ○ raies à la fréquence de passage de pale et ses harmoniques
+- 2. ○ bruit large bande : turbulence incidente, bord de fuite
+- 3. ○ chant d'hélice (singing), lâchers tourbillonnaires, Strouhal
+- 4. ○ hélices à pas variable et à faible bruit : leviers de conception
+
+### helices / similitude — Essais et similitude
+
+- 1. ○ nombres de Froude, de Reynolds, de cavitation, d'avance
+- 2. ○ impossibilité de les respecter tous : choix et corrections
+- 3. ○ tunnel de cavitation, bassin des carènes, essais en mer
+- 4. ○ extrapolation modèle-réel (ITTC)
+
