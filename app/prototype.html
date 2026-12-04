@@ -7,9 +7,9 @@
 <title>ForgeDeck – prototype</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=STIX+Two+Text:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
 <link rel="stylesheet" href="theme.css">
 <style>
 * { box-sizing: border-box; }
@@ -148,12 +148,12 @@ const CARDS = [
   {
     id: "vib-impedance-001", numero: 1, type: "numerique", domaine: "vibrations", niveau: 2, xp: 15,
     figure: "masse-ressort",
-    enonce: String.raw`Un système masse-ressort-amortisseur a $m = 2\,\text{kg}$, $k = 8\cdot10^5\,\text{N/m}$, $c = 40\,\text{N·s/m}$.`,
+    enonce: String.raw`Un système masse-ressort-amortisseur a $m = 2\,\text{kg}$, $k = 8\cdot10^5\,\text{N/m}$, $c = 40\,\mathrm{N{\cdot}s/m}$.`,
     question: String.raw`Calculer le module de l'impédance mécanique $|Z|$ à $f = 150\,\text{Hz}$.`,
-    reponse: 1036.9, tolerance: 0.02, unite: String.raw`\text{N·s/m}`,
+    reponse: 1036.9, tolerance: 0.02, unite: String.raw`\mathrm{N{\cdot}s/m}`,
     formule: String.raw`Z(\omega) = c + j\left(\omega m - \frac{k}{\omega}\right), \quad f_0 = \frac{1}{2\pi}\sqrt{\frac{k}{m}} \approx 100{,}7\,\text{Hz}`,
     figureVerso: "impedance",
-    explication: String.raw`$\omega = 942{,}5\,\text{rad/s}$. Partie masse : $\omega m = 1885$. Partie raideur : $k/\omega = 848{,}8$. La masse domine : on est au-dessus de $f_0$. $|Z| = \sqrt{40^2 + 1036{,}1^2} \approx 1036{,}9\,\text{N·s/m}$.`,
+    explication: String.raw`$\omega = 942{,}5\,\text{rad/s}$. Partie masse : $\omega m = 1885$. Partie raideur : $k/\omega = 848{,}8$. La masse domine : on est au-dessus de $f_0$. $|Z| = \sqrt{40^2 + 1036{,}1^2} \approx 1036{,}9\,\mathrm{N{\cdot}s/m}$.`,
     pratique: "Au-dessus de la résonance, l'amortissement ne pèse presque plus sur |Z|.",
     ref: "Thomson, Dahleh, <i>Theory of Vibration with Applications</i>, 5<sup>e</sup> éd., chap. 3"
   },
@@ -207,25 +207,30 @@ const WIDGETS = {
 </svg>`,
 
   "masse-ressort": () => {
-    // Ressort en zigzag animé : la masse oscille.
-    const zig = (top, bot) => {
-      const n = 8, pts = [`160,${top}`];
-      for (let i = 1; i < n; i++) pts.push(`${160 + (i % 2 ? 12 : -12)},${top + (bot - top) * i / n}`);
-      pts.push(`160,${bot}`);
+    // Ressort et amortisseur en parallèle, fixés au bâti et à la masse.
+    // Le ressort s'étire (points animés), la tige de l'amortisseur coulisse dans le cylindre fixe.
+    const X_K = 135, X_C = 190, TOP = 16, Y0 = 86, A = 12, T = "1.2s";
+    const zig = bot => {
+      const n = 10, pts = [`${X_K},${TOP}`, `${X_K},${TOP + 6}`];
+      for (let i = 1; i < n; i++) pts.push(`${X_K + (i % 2 ? 11 : -11)},${TOP + 6 + (bot - 6 - TOP - 6) * i / n}`);
+      pts.push(`${X_K},${bot - 6}`, `${X_K},${bot}`);
       return pts.join(" ");
     };
     return `
-<svg viewBox="0 0 320 150" role="img" aria-label="Masse m suspendue à un ressort k et un amortisseur c, qui oscille">
+<svg viewBox="0 0 320 150" role="img" aria-label="Masse m reliée au bâti par un ressort k et un amortisseur c en parallèle, qui oscille">
 <rect x="100" y="8" width="120" height="8" fill="#5D60A8"/>
+<polyline fill="none" stroke="#7FB7FF" stroke-width="2.5" stroke-linejoin="round" points="${zig(Y0)}">
+<animate attributeName="points" values="${zig(Y0)};${zig(Y0 + A)};${zig(Y0)}" dur="${T}" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>
+</polyline>
+<path d="M${X_C} ${TOP}V30M${X_C - 12} 70V30H${X_C + 12}V70" stroke="#C9C7F0" stroke-width="2" fill="none"/>
 <g>
-<animateTransform attributeName="transform" type="translate" values="0 0;0 10;0 0" dur="1.2s" repeatCount="indefinite"/>
-<polyline points="${zig(16, 86)}" fill="none" stroke="#7FB7FF" stroke-width="2.5"/>
-<rect x="130" y="86" width="60" height="44" rx="6" fill="#FFB86B"/>
-<text x="160" y="114" fill="#0F1030" font-family="STIX Two Text" font-style="italic" font-size="18" text-anchor="middle">m</text>
+<animateTransform attributeName="transform" type="translate" values="0 0;0 ${A};0 0" dur="${T}" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>
+<path d="M${X_C - 9} 50H${X_C + 9}M${X_C} 50V${Y0}" stroke="#C9C7F0" stroke-width="2.5" fill="none"/>
+<rect x="112" y="${Y0}" width="96" height="40" rx="6" fill="#FFB86B"/>
+<text x="160" y="${Y0 + 27}" fill="#0F1030" font-family="STIX Two Text" font-style="italic" font-size="18" text-anchor="middle">m</text>
 </g>
-<text x="184" y="54" fill="#C9C7F0" font-family="STIX Two Text" font-style="italic" font-size="16">k</text>
-<path d="M240 16v30M230 46h20M232 46v24M248 46v24M240 58v40" stroke="#C9C7F0" stroke-width="2" fill="none"/>
-<text x="258" y="66" fill="#C9C7F0" font-family="STIX Two Text" font-style="italic" font-size="16">c</text>
+<text x="${X_K - 30}" y="54" fill="#C9C7F0" font-family="STIX Two Text" font-style="italic" font-size="16">k</text>
+<text x="${X_C + 20}" y="54" fill="#C9C7F0" font-family="STIX Two Text" font-style="italic" font-size="16">c</text>
 </svg>`;
   },
 

@@ -118,3 +118,10 @@ Note : le script de vérification recalcule la réponse (1036,9 N·s/m). Une err
 3. `onde-1d`
 
 À compléter : `diagramme-bode`, `directivite`.
+
+## Règles LaTeX (rendu KaTeX)
+
+1. Pas de caractère spécial Unicode dans `\text{...}` : `·`, `×`, `µ`, `°` cassent le rendu. Écrire `\mathrm{N{\cdot}s/m}`, `\times`, `\mu`, `^\circ`.
+2. Unités en romain : `\,\mathrm{Hz}` ou `\,\text{Hz}` (lettres simples seulement).
+3. Décimale française : `0{,}42`.
+4. `tools/build.py` rendra chaque formule avec KaTeX en mode strict et bloquera la carte en cas d'erreur.
