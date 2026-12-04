@@ -49,6 +49,8 @@ Raison : les questions doivent être vérifiées.
 2. Champ `statut: brouillon | relu`. Seules les cartes `relu` entrent dans les sessions normales.
 3. Limite : le validateur ne détecte pas une erreur de physique dans l'énoncé. La relecture humaine reste nécessaire.
 
+Note du 2026-12-04 : tant que toutes les cartes sont en brouillon, le réglage « Inclure les brouillons » est actif par défaut. La règle 2 s'appliquera quand assez de cartes seront relues.
+
 ## D7 – Dépôt public, GitHub Pages — 2026-12-04
 
 Raison : hébergement gratuit. Le site publié est public de toute façon, même avec un dépôt privé.
@@ -74,7 +76,7 @@ L'appli demande au navigateur un stockage persistant (`navigator.storage.persist
 
 1. Intervalles : 1, 3, 7, 16, 35, 90, 180 jours.
 2. Bonne réponse : boîte suivante. Première réponse juste : revue dans 3 jours.
-3. Erreur : retour en boîte 0, revue le lendemain.
+3. Erreur : retour en boîte 0, revue le lendemain. **Remplacée par D16.**
 4. Carte « maîtrisée » : revue espacée de 16 jours ou plus.
 5. Session du jour : cartes dues (les plus en retard d'abord), puis nouvelles cartes, jusqu'à la taille choisie. Domaines alternés.
 
@@ -111,3 +113,23 @@ Les poids servent au tirage des nouvelles cartes : le domaine le moins découver
 ## D15 – Relecture sur le téléphone — 2026-12-04
 
 La relecture se fait en jouant. Les avis sont stockés sur le téléphone avec l'empreinte de la carte, exportés en JSON, puis appliqués par `tools/review.py`. Une carte modifiée perd son avis et repasse en relecture.
+
+## D16 – Notation et rythme des revues — 2026-12-04
+
+Remplace la règle 3 de D10.
+
+1. Erreur : la carte recule de 2 boîtes, sans dépasser la boîte 2 (revue dans 7 jours au plus). Une carte mûre ratée une fois ne repart pas à zéro.
+2. « J'ai hésité » (verso, après une bonne réponse) : la boîte ne change pas. Une nouvelle carte reste en boîte 0. Raison : un QCM à 4 choix se devine 1 fois sur 4.
+3. Rejeu : une carte ratée revient une fois en fin de session. Ce rejeu ne compte ni pour la boîte ni pour l'XP.
+4. Limite de nouvelles cartes par jour (défaut 10, réglable, ∞ possible). Elle s'applique à la session du jour seulement. Les sessions de domaine, de chapitre et de fiche sont des choix explicites.
+5. Reprise : la session en cours est sauvegardée à chaque réponse (clé `forgedeck.session`). Elle se reprend depuis l'accueil le jour même. Raison : Android ferme souvent une PWA en arrière-plan.
+
+## D17 – Sessions ciblées — 2026-12-04
+
+Complète D11.
+
+1. Page domaine (`#/domaine/<id>`) : niveau, chapitres du programme avec leurs statistiques, une session par chapitre, fiches du domaine.
+2. Fiche de cours : bouton « S'entraîner » sur les cartes liées à la fiche (champ `cours`).
+3. Points faibles : cartes ratées au moins une fois, triées par taux d'erreur.
+4. Accueil : prévision des revues sur 7 jours.
+5. Clavier sur PC : 1-4 ou A-D pour choisir, Entrée pour valider et passer, H pour « J'ai hésité ».

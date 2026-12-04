@@ -27,6 +27,7 @@
   --on-accent: #0F1030;   /* texte posé sur or ou menthe */
 
   /* Couleur de domaine (bordure et titre de la carte) */
+  --dom-acoustique: #EDE86A;
   --dom-hydroacoustique: #7FB7FF;
   --dom-vibrations: #FFB86B;
   --dom-programmation: #C9A2FF;

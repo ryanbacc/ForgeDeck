@@ -13,7 +13,8 @@ const blank = () => ({
   cards: {},                 // id -> { box, due, seen, wins, last }
   xp: {},                    // domaine -> XP
   streak: { count: 0, last: null },
-  settings: { size: 10, off: {}, drafts: true },
+  settings: { size: 10, off: {}, drafts: true, newPerDay: 10 },   // newPerDay 0 = sans limite
+  daily: { day: null, fresh: 0 },   // nouvelles cartes découvertes aujourd'hui
   review: {}                 // id -> { hash, avis: "ok" | "corriger", note, date }
 });
 
@@ -59,6 +60,7 @@ function merge(raw) {
   return {
     ...b, ...raw,
     streak: { ...b.streak, ...(raw.streak || {}) },
+    daily: { ...b.daily, ...(raw.daily || {}) },
     review: { ...(raw.review || {}) },
     settings: { ...b.settings, ...(raw.settings || {}), off: { ...((raw.settings || {}).off || {}) } }
   };
@@ -71,20 +73,42 @@ const today = () => isoDay(new Date());
 const addDays = (day, n) => { const d = new Date(day + "T12:00:00"); d.setDate(d.getDate() + n); return isoDay(d); };
 
 /* ------------------------------------------------- répétition espacée */
-// Boîtes de Leitner. Bonne réponse : boîte suivante. Erreur : retour en boîte 0 (revient demain).
+// Boîtes de Leitner (D10, D16).
+//   "ok"     : boîte suivante (nouvelle carte : boîte 1, revue dans 3 jours).
+//   "hesite" : bonne réponse incertaine. La boîte ne change pas (nouvelle carte : boîte 0).
+//   "ko"     : recul de 2 boîtes, sans dépasser la boîte 2 (revue dans 7 jours au plus).
 const INTERVALS = [1, 3, 7, 16, 35, 90, 180];
 const MASTERED_BOX = 3;   // revue espacée de 16 jours ou plus
+const KO_MAX_BOX = 2;
 
-function review(id, ok) {
+function freshToday() {
   const t = today();
+  if (data.daily.day !== t) data.daily = { day: t, fresh: 0 };
+  return data.daily.fresh;
+}
+
+function review(id, grade) {
+  if (grade === true) grade = "ok";
+  if (grade === false) grade = "ko";
+  const t = today();
+  if (!data.cards[id]) { freshToday(); data.daily.fresh++; }
   const r = data.cards[id] || { box: -1, seen: 0, wins: 0 };
   r.seen++;
-  if (ok) { r.wins++; r.box = r.box < 0 ? 1 : Math.min(r.box + 1, INTERVALS.length - 1); }
-  else r.box = 0;
+  if (grade === "ok") { r.wins++; r.box = r.box < 0 ? 1 : Math.min(r.box + 1, INTERVALS.length - 1); }
+  else if (grade === "hesite") { r.wins++; r.box = Math.max(r.box, 0); }
+  else r.box = Math.max(0, Math.min(r.box - 2, KO_MAX_BOX));
   r.due = addDays(t, INTERVALS[r.box]);
   r.last = t;
   data.cards[id] = r;
   bumpStreak(t);
+}
+
+/** État d'une carte avant une réponse, pour pouvoir corriger la note ensuite (« J'ai hésité »). */
+const snapshot = id => ({ card: data.cards[id] ? { ...data.cards[id] } : null, daily: { ...data.daily } });
+function regrade(id, snap, grade) {
+  if (snap.card) data.cards[id] = { ...snap.card }; else delete data.cards[id];
+  data.daily = { ...snap.daily };
+  review(id, grade);
 }
 
 function bumpStreak(t) {
@@ -144,6 +168,30 @@ function exportReviews(deck) {
 // Cartes à relire : brouillons sans avis pour leur version actuelle.
 const toReview = deck => deck.filter(c => c.statut === "brouillon" && !reviewOf(c));
 
+/* ------------------------------------------------------ points faibles */
+// Cartes ratées au moins une fois, triées par taux d'erreur puis par nombre d'erreurs.
+function weak(deck) {
+  const err = c => { const r = data.cards[c.id]; return r ? r.seen - r.wins : 0; };
+  return deck.filter(c => err(c) > 0).sort((a, b) => {
+    const ra = data.cards[a.id], rb = data.cards[b.id];
+    return err(b) / rb.seen - err(a) / ra.seen || err(b) - err(a);
+  });
+}
+
+/* ------------------------------------------------- prévision des revues */
+// Nombre de cartes dues pour chacun des n prochains jours. Les cartes en retard comptent aujourd'hui.
+function forecast(deck, n = 7) {
+  const days = Array.from({ length: n }, (_, k) => addDays(today(), k));
+  const out = days.map(day => ({ day, n: 0 }));
+  for (const c of deck) {
+    const r = data.cards[c.id];
+    if (!r) continue;
+    const k = r.due <= days[0] ? 0 : days.indexOf(r.due);
+    if (k >= 0) out[k].n++;
+  }
+  return out;
+}
+
 /* -------------------------------------------------- construire une session */
 // Nouvelles cartes : le domaine le plus en retard sur son poids passe d'abord.
 // « Retard » = cartes déjà découvertes dans ce domaine, rapportées à son poids.
@@ -167,22 +215,35 @@ function pickFresh(fresh, weights, n, deck) {
   return out;
 }
 
-function buildSession(deck, { domaine = null, size = data.settings.size, weights = null } = {}) {
+// Options :
+//   domaine, chapitre : limitent le tirage (chapitre = sous_domaine de la carte) ;
+//   ids               : liste fermée de cartes (fiche de cours) ;
+//   limit             : applique la limite de nouvelles cartes par jour (session du jour seulement).
+// Si rien n'est dû et qu'aucune nouvelle carte n'est permise : session libre avec les revues les plus proches.
+function buildSession(deck, { domaine = null, chapitre = null, ids = null, size = data.settings.size, weights = null, limit = false } = {}) {
   const t = today();
+  const set = ids && new Set(ids);
   const pool = deck.filter(c =>
-    (domaine ? c.domaine === domaine : !data.settings.off[c.domaine]) &&
-    (data.settings.drafts || c.statut === "relu"));
+    (set ? set.has(c.id) : domaine ? c.domaine === domaine && (!chapitre || c.sous_domaine === chapitre) : !data.settings.off[c.domaine]) &&
+    (set || data.settings.drafts || c.statut === "relu"));
   const due = pool.filter(c => data.cards[c.id] && data.cards[c.id].due <= t)
     .sort((a, b) => data.cards[a.id].due.localeCompare(data.cards[b.id].due));
   const fresh = pool.filter(c => !data.cards[c.id]);
-  let pick = [...due.slice(0, size), ...pickFresh(fresh, weights, Math.max(0, size - due.length), deck)];
+  const max = data.settings.newPerDay;
+  const allowed = limit && max ? Math.max(0, max - freshToday()) : Infinity;
+  const nFresh = Math.min(Math.max(0, size - due.length), allowed);
+  let pick = [...due.slice(0, size), ...pickFresh(fresh, weights, nFresh, deck)];
   let libre = false;
-  if (!pick.length && pool.length) {
-    // Rien à revoir : session libre avec les cartes dont la revue est la plus proche.
+  const capped = limit && fresh.length > 0 && allowed < Math.max(0, size - due.length);
+  const seen = pool.filter(c => data.cards[c.id] && data.cards[c.id].due > t);
+  if (set && pick.length < size) {
+    // Fiche de cours : on complète avec ses autres cartes, même si leur revue n'est pas due.
+    pick.push(...seen.sort((a, b) => data.cards[a.id].due.localeCompare(data.cards[b.id].due)).slice(0, size - pick.length));
+  } else if (!pick.length && seen.length) {
     libre = true;
-    pick = [...pool].sort((a, b) => data.cards[a.id].due.localeCompare(data.cards[b.id].due)).slice(0, size);
+    pick = seen.sort((a, b) => data.cards[a.id].due.localeCompare(data.cards[b.id].due)).slice(0, size);
   }
-  return { cards: interleave(pick), libre };
+  return { cards: interleave(pick), libre, capped };
 }
 
 // Alterne les domaines pour ne pas enchaîner deux cartes du même thème.
@@ -194,6 +255,18 @@ function interleave(cards) {
   return out;
 }
 
-window.Progress = { Store, review, streak, level, addXp, stats, buildSession, interleave, today, MASTERED_BOX, INTERVALS,
-  reviewOf, setReview, clearReview, exportReviews, toReview };
+/* ------------------------------------------------- session en cours */
+// Sauvegarde de la session : Android peut fermer l'appli en arrière-plan. Valable le jour même.
+const SKEY = "forgedeck.session";
+const Session = {
+  save(s) { try { localStorage.setItem(SKEY, JSON.stringify({ ...s, day: today() })); } catch {} },
+  load() {
+    try { const s = JSON.parse(localStorage.getItem(SKEY)); return s && s.day === today() ? s : null; }
+    catch { return null; }
+  },
+  clear() { try { localStorage.removeItem(SKEY); } catch {} }
+};
+
+window.Progress = { Store, Session, review, regrade, snapshot, streak, level, addXp, stats, buildSession, interleave, weak, forecast,
+  freshToday, today, MASTERED_BOX, INTERVALS, reviewOf, setReview, clearReview, exportReviews, toReview };
 })();

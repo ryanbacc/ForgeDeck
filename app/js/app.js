@@ -4,10 +4,12 @@
    Données : data/cards.json (tools/build.py). Progression : js/progress.js. */
 (() => {
 "use strict";
-const { Store, review, streak, level, addXp, stats, buildSession, interleave, reviewOf, setReview, clearReview, exportReviews, toReview } = window.Progress;
+const { Store, Session, review, regrade, snapshot, streak, level, addXp, stats, buildSession, interleave, weak, forecast,
+  reviewOf, setReview, clearReview, exportReviews, toReview } = window.Progress;
 
 /* ============================================================ constantes */
 const DOM_COLORS = {
+  acoustique: "var(--dom-acoustique)",
   hydroacoustique: "var(--dom-hydroacoustique)",
   vibrations: "var(--dom-vibrations)",
   vibroacoustique: "var(--dom-vibroacoustique)",
@@ -34,7 +36,7 @@ const I = {
 };
 
 const app = document.getElementById("app");
-let DECK = [], COURS = {}, DOMAINS = [], WEIGHTS = {};
+let DECK = [], COURS = {}, DOMAINS = [], WEIGHTS = {}, PROG = {};
 let S = null;            // session en cours
 
 /* ================================================================ outils */
@@ -147,6 +149,8 @@ function route(h) {
   if (h === "#/cours") return renderCoursList();
   if (m) return COURS[decodeURIComponent(m[1])] ? renderCours(COURS[decodeURIComponent(m[1])]) : up("#/cours");
   if (h === "#/reglages") return renderSettings();
+  const dm = h.match(/^#\/domaine\/(.+)$/);
+  if (dm) return DOMAINS.includes(decodeURIComponent(dm[1])) ? renderDomain(decodeURIComponent(dm[1])) : up("#/");
   if (reloadPending) return location.reload();
   renderHome();
 }
@@ -156,16 +160,18 @@ function renderHome() {
   const st = Store.get();
   const active = DECK.filter(c => !st.settings.off[c.domaine] && (st.settings.drafts || c.statut === "relu"));
   const s = stats(active);
-  const daily = buildSession(DECK, { weights: WEIGHTS });
+  const daily = buildSession(DECK, { weights: WEIGHTS, limit: true });
   const pending = toReview(DECK);
   const sk = streak();
+  const resume = resumable();
+  const faibles = weak(active);
 
   const tiles = DOMAINS.map(d => {
     const cards = DECK.filter(c => c.domaine === d && (st.settings.drafts || c.statut === "relu"));
     const ds = stats(cards), lv = level(st.xp[d]), on = !st.settings.off[d];
     return `<div class="tile ${on ? "" : "off"}" style="${domStyle(d)}">
       <div class="tile-head">
-        <span class="tile-name">${esc(domName(d))}</span>
+        <button class="tile-name" data-dom-page="${esc(d)}" aria-label="Détail du domaine ${esc(domName(d))}">${esc(domName(d))} ${I.chevron}</button>
         <span class="lvl">NIV. ${lv.n}</span>
         <span class="switch-hit"><button class="switch" role="switch" aria-checked="${on}" aria-label="Inclure ${esc(domName(d))} dans la session du jour" data-dom="${esc(d)}"></button></span>
       </div>
@@ -191,13 +197,17 @@ function renderHome() {
       <div><b>${s.fresh}</b><span>${s.fresh > 1 ? "nouvelles" : "nouvelle"}</span></div>
       <div><b>${s.mastered}</b><span>${s.mastered > 1 ? "maîtrisées" : "maîtrisée"}</span></div>
     </div>
+    ${forecastBlock(active)}
     ${daily.libre && n ? `<p class="hint">Rien à revoir aujourd'hui. Session libre : les prochaines revues, en avance.</p>` : ""}
-    <button class="btn-main" id="daily" ${n ? "" : "disabled"}>${n ? `JOUER · ${plural(n, "CARTE", "CARTES")}` : "AUCUN DOMAINE ACTIF"}</button>
+    ${daily.capped ? `<p class="hint">Limite de nouvelles cartes du jour atteinte (réglages).</p>` : ""}
+    ${resume ? `<button class="btn-main" id="resume">REPRENDRE · ${resume.i + 1} / ${resume.cards.length}</button>` : ""}
+    <button class="${resume ? "btn-ghost" : "btn-main"}" id="daily" ${n ? "" : "disabled"}>${n ? `${resume ? "NOUVELLE SESSION" : "JOUER"} · ${plural(n, "CARTE", "CARTES")}` : "AUCUNE CARTE DISPONIBLE"}</button>
   </section>
   <p class="section-title">DOMAINES</p>
   <div class="tiles">${tiles}</div>
   <p class="section-title">RESSOURCES</p>
   <button class="link-row" id="cours">${I.book}<span>Fiches de cours</span><small>${Object.keys(COURS).length}</small>${I.chevron}</button>
+  ${faibles.length ? `<button class="link-row" id="faibles">${I.ko.replace(/26/g, "20")}<span>Points faibles<br><small>Cartes le plus souvent ratées</small></span><small>${faibles.length}</small>${I.chevron}</button>` : ""}
   ${pending.length ? `<button class="link-row" id="relire">${I.check}<span>Relire les brouillons<br><small>Valide ou signale chaque carte</small></span><small>${pending.length}</small>${I.chevron}</button>` : ""}
   ${installRow()}`;
   bindInstall();
@@ -205,6 +215,11 @@ function renderHome() {
   app.querySelector("#settings").addEventListener("click", () => go("#/reglages"));
   app.querySelector("#cours").addEventListener("click", () => go("#/cours"));
   app.querySelector("#daily").addEventListener("click", () => startSession(daily));
+  const rs = app.querySelector("#resume");
+  if (rs) rs.addEventListener("click", () => { S = resume; go("#/session"); });
+  const fb = app.querySelector("#faibles");
+  if (fb) fb.addEventListener("click", () => startSession({ cards: interleave(faibles.slice(0, st.settings.size)) }));
+  app.querySelectorAll("[data-dom-page]").forEach(b => b.addEventListener("click", () => go(`#/domaine/${encodeURIComponent(b.dataset.domPage)}`)));
   const rl = app.querySelector("#relire");
   if (rl) rl.addEventListener("click", () => startSession({ cards: interleave(toReview(DECK)) }, null, true));
   app.querySelectorAll("[data-play]").forEach(b => b.addEventListener("click", () =>
@@ -215,6 +230,71 @@ function renderHome() {
     Store.save(); renderHome();
   }));
 }
+
+const DAY = ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."];
+function forecastBlock(cards) {
+  const f = forecast(cards, 7), max = Math.max(1, ...f.map(x => x.n));
+  if (!f.some(x => x.n)) return "";
+  return `<div class="forecast" aria-label="Revues prévues sur 7 jours">${f.map((x, k) => `
+    <div><b>${x.n}</b><span class="fc-bar"><span style="height:${Math.round(100 * x.n / max)}%"></span></span>
+    <small>${k ? DAY[new Date(x.day + "T12:00:00").getDay()] : "auj."}</small></div>`).join("")}</div>`;
+}
+
+/* ============================================================ domaine */
+function renderDomain(d) {
+  const st = Store.get();
+  const cards = DECK.filter(c => c.domaine === d && (st.settings.drafts || c.statut === "relu"));
+  const lv = level(st.xp[d]), ds = stats(cards);
+  const chap = { ...((PROG[d] || {}).chapitres || {}) };
+  for (const c of cards) if (c.sous_domaine && !chap[c.sous_domaine]) chap[c.sous_domaine] = c.chapitre || c.sous_domaine;
+  const rows = Object.entries(chap).map(([id, titre]) => {
+    const cc = cards.filter(c => c.sous_domaine === id), cs = stats(cc);
+    return `<div class="row chap"><span>${esc(titre)}<small>${cc.length ? `${cs.mastered} / ${cs.total} maîtrisées · ${cs.due} à revoir · ${plural(cs.fresh, "nouvelle", "nouvelles")}` : "Pas encore de carte"}</small></span>
+      <button class="btn-play" data-ch="${esc(id)}" ${cc.length ? "" : "disabled"}>JOUER</button></div>`;
+  }).join("");
+  const fiches = Object.values(COURS).filter(k => k.domaine === d).sort((a, b) => a.titre.localeCompare(b.titre));
+  app.innerHTML = `${pageHead(esc(domName(d).toUpperCase()))}
+  <section class="tile" style="${domStyle(d)}">
+    <div class="tile-head"><span class="tile-name">NIVEAU ${lv.n}</span><span class="xp">${lv.into} / ${lv.need} XP</span></div>
+    <div class="bar"><div style="width:${lv.pct}%"></div></div>
+    <span class="tile-info"><b>${ds.mastered} / ${ds.total}</b> maîtrisées · ${ds.due} à revoir · ${plural(ds.fresh, "nouvelle", "nouvelles")}</span>
+    <button class="btn-play" id="play-dom" ${cards.length ? "" : "disabled"}>JOUER TOUT LE DOMAINE</button>
+  </section>
+  <section class="group" style="${domStyle(d)}"><h2>CHAPITRES</h2>${rows || `<p class="empty">Aucun chapitre.</p>`}</section>
+  ${fiches.length ? `<p class="section-title">FICHES DE COURS</p><div class="list">${fiches.map(k => `
+    <button class="link-row" style="${domStyle(d)}" data-id="${esc(k.id)}"><span>${esc(k.titre)}</span>${I.chevron}</button>`).join("")}</div>` : ""}`;
+  bindUp("#/");
+  app.querySelector("#play-dom").addEventListener("click", () => startSession(buildSession(DECK, { domaine: d }), d));
+  app.querySelectorAll("[data-ch]").forEach(b => b.addEventListener("click", () =>
+    startSession(buildSession(DECK, { domaine: d, chapitre: b.dataset.ch }), d)));
+  app.querySelectorAll("[data-id]").forEach(b => b.addEventListener("click", () => go(`#/cours/${encodeURIComponent(b.dataset.id)}`)));
+}
+
+/* ============================================================ reprise */
+/** Session à reprendre : celle en mémoire, sinon celle sauvegardée aujourd'hui. */
+function resumable() {
+  if (S && !S.done && !S.preview) return S;
+  const saved = Session.load();
+  if (!saved) return null;
+  const byId = Object.fromEntries(DECK.map(c => [c.id, c]));
+  let i = saved.i + (saved.answered ? 1 : 0);
+  const cards = [];
+  saved.ids.forEach((id, k) => {
+    if (!byId[id]) { if (k < i) i--; return; }
+    cards.push({ ...shuffleChoices(byId[id]), rejeu: !!saved.rejeu[k] });
+  });
+  if (i >= cards.length) { Session.clear(); return null; }
+  S = { cards, i, answered: false, correct: false, sel: null, gains: saved.gains || {}, won: saved.won || 0,
+        levelups: saved.levelups || [], domaine: saved.domaine, relecture: saved.relecture, total: saved.total || cards.length, done: false };
+  return S;
+}
+function persist() {
+  if (!S || S.preview) return;
+  if (S.done) return Session.clear();
+  Session.save({ ids: S.cards.map(c => c.id), rejeu: S.cards.map(c => !!c.rejeu), i: S.i, answered: S.answered,
+    gains: S.gains, won: S.won, levelups: S.levelups, domaine: S.domaine, relecture: S.relecture, total: S.total });
+}
+function finish() { S.done = true; Session.clear(); stack[stack.length - 1] = "#/fin"; location.replace("#/fin"); }
 
 /* ================================================================ session */
 /** Copie d'un QCM avec ses choix mélangés (Fisher-Yates) : la bonne réponse change de place à chaque session. */
@@ -231,7 +311,8 @@ function shuffleChoices(c) {
 function startSession(built, domaine = null, relecture = false) {
   if (!built.cards.length) return toast("Aucune carte disponible.");
   S = { cards: built.cards.map(shuffleChoices), i: 0, answered: false, correct: false, sel: null,
-        gains: {}, won: 0, levelups: [], domaine, relecture, done: false };
+        gains: {}, won: 0, levelups: [], domaine, relecture, total: built.cards.length, done: false };
+  persist();
   go("#/session");
 }
 
@@ -254,7 +335,7 @@ function cardHead(c) {
   </div>
   <div class="card-sub">
     <span class="type">${TYPE_LABEL[c.type]} · ${esc(c.chapitre || "")}</span>
-    <span style="display:flex;gap:6px">${c.statut === "brouillon" ? `<span class="badge">brouillon</span>` : ""}<span class="lvl">NIV. ${level(Store.get().xp[c.domaine]).n}</span></span>
+    <span style="display:flex;gap:6px">${c.rejeu ? `<span class="badge rejeu">rejeu</span>` : ""}${c.statut === "brouillon" ? `<span class="badge">brouillon</span>` : ""}</span>
   </div>`;
 }
 
@@ -291,7 +372,7 @@ function renderPreview(id, verso) {
   const c = DECK.find(x => x.id === id);
   if (!c) { app.innerHTML = `<div class="end"><h1>INTROUVABLE</h1><p>Aucune carte « ${esc(id)} ».</p></div>`; return; }
   const sel = c.type === "qcm" ? c.choix.findIndex(x => x.correct) : c.type === "code" && c.mode === "bug" ? c.ligne_bug : null;
-  S = { cards: [c], i: 0, answered: verso, correct: true, sel, gains: {}, won: 0, levelups: [], preview: true, done: false };
+  S = { cards: [c], i: 0, answered: verso, correct: true, sel, gains: {}, won: 0, levelups: [], preview: true, total: 1, done: false };
   verso ? renderBack(false) : renderFront();
 }
 
@@ -308,7 +389,7 @@ function renderFront() {
     <div class="question">${md(c.question)}</div>
   </article></div>
   ${answerZone(c)}
-  <div class="actions">${S.preview ? "" : `<button class="btn-ghost" id="skip">PASSER</button>`}<button class="btn-main" id="play" disabled>JOUER LA CARTE · +${c.xp} XP</button></div>`;
+  <div class="actions">${S.preview ? "" : `<button class="btn-ghost" id="skip">PASSER</button>`}<button class="btn-main" id="play" disabled>${c.rejeu ? "REJOUER LA CARTE" : `JOUER LA CARTE · +${c.xp} XP`}</button></div>`;
   bindQuit();
   const sk = app.querySelector("#skip");
   if (sk) sk.addEventListener("click", skipCard);
@@ -342,14 +423,22 @@ function answer(c) {
   S.answered = true;
   S.correct = check(c, S.sel);
   if (S.preview) { S.answered = true; return renderBack(false); }
-  // Progression enregistrée tout de suite : quitter la session ne perd rien.
-  review(c.id, S.correct);
-  if (S.correct) {
-    S.won++;
-    S.gains[c.domaine] = (S.gains[c.domaine] || 0) + c.xp;
-    if (addXp(c.domaine, c.xp)) S.levelups.push({ d: c.domaine, n: level(Store.get().xp[c.domaine]).n });
+  S.hesite = false;
+  if (!c.rejeu) {
+    // Progression enregistrée tout de suite : quitter la session ne perd rien.
+    S.snap = snapshot(c.id);
+    review(c.id, S.correct ? "ok" : "ko");
+    if (S.correct) {
+      S.won++;
+      S.gains[c.domaine] = (S.gains[c.domaine] || 0) + c.xp;
+      if (addXp(c.domaine, c.xp)) S.levelups.push({ d: c.domaine, n: level(Store.get().xp[c.domaine]).n });
+    } else if (!S.relecture) {
+      // Carte ratée : rejouée une fois en fin de session, sans effet sur la progression.
+      S.cards.push({ ...shuffleChoices(DECK.find(x => x.id === c.id) || c), rejeu: true });
+    }
+    if (!Store.save()) toast("Attention : la progression n'a pas pu être enregistrée.");
   }
-  if (!Store.save()) toast("Attention : la progression n'a pas pu être enregistrée.");
+  persist();
 
   if (c.type === "qcm") app.querySelectorAll(".choice").forEach((b, k) => {
     if (c.choix[k].correct) b.classList.add("good"); else if (k === S.sel) b.classList.add("bad");
@@ -422,23 +511,24 @@ function bindReview(c) {
 /** Passer : la carte sort de la session sans rien enregistrer. Son échéance ne change pas : elle reviendra. */
 function skipCard() {
   S.cards.splice(S.i, 1);
-  if (!S.cards.length) { S = null; toast("Session vide : toutes les cartes ont été passées."); return up("#/"); }
-  if (S.i >= S.cards.length) { S.done = true; stack[stack.length - 1] = "#/fin"; location.replace("#/fin"); return; }
-  renderFront(); window.scrollTo({ top: 0 });
+  if (!S.cards.length) { S = null; Session.clear(); toast("Session vide : toutes les cartes ont été passées."); return up("#/"); }
+  if (S.i >= S.cards.length) return finish();
+  persist(); renderFront(); window.scrollTo({ top: 0 });
 }
 
 function renderBack(animate) {
   const c = S.cards[S.i];
   const last = S.i === S.cards.length - 1;
   const r = Store.get().cards[c.id];
-  const next = r && r.due ? `revient dans ${plural(Progress.INTERVALS[r.box], "jour", "jours")}` : "";
+  const next = c.rejeu ? "rejeu non compté" : r && r.due ? `revient dans ${plural(Progress.INTERVALS[r.box], "jour", "jours")}` : "";
+  const canHesitate = S.correct && !S.preview && !c.rejeu && !S.hesite;
   const wrongWhy = c.type === "qcm" && !S.correct && c.choix[S.sel] && c.choix[S.sel].pourquoi
     ? `<div class="panel warn"><p class="label pink">TON CHOIX</p><div class="text">${md(c.choix[S.sel].pourquoi)}</div></div>` : "";
   app.innerHTML = `${hud()}
   <div class="scene"><article class="card ${animate ? "flip-in" : ""}" style="${domStyle(c.domaine)}">
     <div class="verdict ${S.correct ? "" : "lost"}">${S.correct ? I.ok : I.ko}<div>
       <p class="t">${S.correct ? "CARTE GAGNÉE" : "CARTE PERDUE"}</p>
-      <p class="s">${S.correct ? `+${c.xp} XP · ` : ""}Réponse : ${goodAnswer(c)}${next ? ` · ${next}` : ""}</p>
+      <p class="s">${S.correct && !c.rejeu ? `+${c.xp} XP · ` : ""}Réponse : ${goodAnswer(c)}${next ? ` · ${next}` : ""}</p>
     </div></div>
     ${wrongWhy}
     ${c.formule ? `<div class="panel"><p class="label">LA FORMULE CLÉ</p><div class="formula">${md(c.formule)}</div></div>` : ""}
@@ -450,6 +540,7 @@ function renderBack(animate) {
     ${c.cours && COURS[c.cours] ? `<button class="btn-ghost btn-cours" id="fiche">${I.book} Voir la fiche : ${esc(COURS[c.cours].titre)}</button>` : ""}
   </article></div>
   <div class="actions">
+    ${canHesitate ? `<button class="btn-ghost" id="hesite" title="Raccourci : H">J'AI HÉSITÉ</button>` : ""}
     <button class="btn-main" id="next">${last ? "TERMINER" : "CARTE SUIVANTE"}</button>
   </div>`;
   bindQuit();
@@ -462,8 +553,13 @@ function renderBack(animate) {
   bindReview(c);
   app.querySelector("#next").addEventListener("click", () => {
     if (last && S.preview) return up("#/");
-    if (last) { S.done = true; stack[stack.length - 1] = "#/fin"; location.replace("#/fin"); return; }
-    S.i++; S.answered = false; renderFront(); window.scrollTo({ top: 0 });
+    if (last) return finish();
+    S.i++; S.answered = false; persist(); renderFront(); window.scrollTo({ top: 0 });
+  });
+  const hz = app.querySelector("#hesite");
+  if (hz) hz.addEventListener("click", () => {
+    regrade(c.id, S.snap, "hesite"); Store.save();
+    S.hesite = true; toast("Noté : la carte ne monte pas de boîte."); renderBack(false);
   });
   const f = app.querySelector("#fiche");
   if (f) f.addEventListener("click", () => go(`#/cours/${encodeURIComponent(c.cours)}`));
@@ -477,7 +573,7 @@ function renderEnd() {
     `<div style="${domStyle(u.d)}">${esc(domName(u.d)).toUpperCase()} · NIVEAU ${u.n} !</div>`).join("");
   app.innerHTML = `<div class="end">
     <h1>SESSION TERMINÉE</h1>
-    <p>${S.won} / ${S.cards.length} cartes gagnées</p>
+    <p>${S.won} / ${S.total} cartes gagnées</p>
     <p class="xp" style="font-size:22px">+${total} XP</p>
     ${ups ? `<div class="levelup">${ups}</div>` : ""}
     ${gains ? `<div class="gains">${gains}</div>` : ""}
@@ -486,7 +582,7 @@ function renderEnd() {
       const ko = S.cards.filter(c => (reviewOf(c) || {}).avis === "corriger").length;
       return `<div class="gains"><div><span>Validées</span><b>${ok}</b></div><div><span>À corriger</span><b>${ko}</b></div></div>
         <p class="hint">Pense à exporter tes avis depuis les réglages.</p>`;
-    })() : `<p class="hint">Les cartes perdues reviennent demain.</p>`}
+    })() : `<p class="hint">Les cartes perdues reviennent plus tôt : 7 jours au plus.</p>`}
     <div class="actions" style="width:100%"><button class="btn-main" id="home">ACCUEIL</button></div>
   </div>`;
   app.querySelector("#home").addEventListener("click", () => { S = null; up("#/"); });
@@ -499,25 +595,33 @@ function pageHead(title, parent) {
 function bindUp(parent) { app.querySelector("#up").addEventListener("click", () => up(parent)); }
 
 function renderCoursList() {
-  const list = Object.values(COURS).sort((a, b) => a.domaine.localeCompare(b.domaine) || a.titre.localeCompare(b.titre));
+  const list = Object.values(COURS);
+  const doms = [...new Set(list.map(k => k.domaine))].sort((a, b) => domName(a).localeCompare(domName(b)));
   app.innerHTML = `${pageHead("FICHES DE COURS")}
-  <div class="list">${list.length ? list.map(k => `
-    <button class="link-row" style="${domStyle(k.domaine)}" data-id="${esc(k.id)}"><span>${esc(k.titre)}<br><small>${esc(cap(domName(k.domaine)))}</small></span>${I.chevron}</button>`).join("")
-    : `<p class="empty">Aucune fiche pour l'instant.</p>`}</div>`;
+  ${list.length ? doms.map(d => `<p class="section-title" style="${domStyle(d)};color:var(--dom)">${esc(domName(d).toUpperCase())}</p>
+  <div class="list">${list.filter(k => k.domaine === d).sort((a, b) => a.titre.localeCompare(b.titre)).map(k => `
+    <button class="link-row" style="${domStyle(k.domaine)}" data-id="${esc(k.id)}"><span>${esc(k.titre)}</span>${I.chevron}</button>`).join("")}</div>`).join("")
+    : `<p class="empty">Aucune fiche pour l'instant.</p>`}`;
   bindUp("#/");
   app.querySelectorAll("[data-id]").forEach(b => b.addEventListener("click", () => go(`#/cours/${encodeURIComponent(b.dataset.id)}`)));
 }
 
 function renderCours(k) {
-  const fromSession = stack.length > 1 && stack[stack.length - 2] === "#/session";
+  const prev = stack.length > 1 ? stack[stack.length - 2] : "";
+  const fromSession = prev === "#/session";
+  const parent = fromSession ? "#/session" : prev.startsWith("#/domaine/") ? prev : "#/cours";
+  const linked = DECK.filter(c => c.cours === k.id).map(c => c.id);
   app.innerHTML = `${pageHead("FICHE")}
   <article class="card cours" style="${domStyle(k.domaine)}">
     <div class="card-top"><span class="card-id">${esc(domName(k.domaine))}</span>${k.statut === "brouillon" ? `<span class="badge">brouillon</span>` : ""}</div>
     <h1 class="cours-title">${esc(k.titre)}</h1>
     ${k.sections.map(s => `<section><p class="label">${esc(s.titre.toUpperCase())}</p><div class="text">${md(s.texte)}</div></section>`).join("")}
   </article>
-  ${fromSession ? `<div class="actions"><button class="btn-main" id="back">RETOUR À LA CARTE</button></div>` : ""}`;
-  bindUp(fromSession ? "#/session" : "#/cours");
+  ${fromSession ? `<div class="actions"><button class="btn-main" id="back">RETOUR À LA CARTE</button></div>`
+    : linked.length && !S?.preview ? `<div class="actions"><button class="btn-main" id="train">S'ENTRAÎNER · ${plural(linked.length, "CARTE", "CARTES")}</button></div>` : ""}`;
+  bindUp(parent);
+  const tr = app.querySelector("#train");
+  if (tr) tr.addEventListener("click", () => startSession(buildSession(DECK, { ids: linked }), k.domaine));
   const b = app.querySelector("#back");
   if (b) b.addEventListener("click", () => up("#/session"));
   math();
@@ -532,6 +636,8 @@ function renderSettings() {
     <h2>SESSION</h2>
     <div class="row"><span>Cartes par session</span>
       <div class="seg">${sizes.map(n => `<button data-size="${n}" aria-pressed="${st.settings.size === n}">${n}</button>`).join("")}</div></div>
+    <div class="row"><span>Nouvelles cartes par jour<small>Session du jour seulement</small></span>
+      <div class="seg">${[5, 10, 20, 0].map(n => `<button data-new="${n}" aria-pressed="${st.settings.newPerDay === n}">${n || "∞"}</button>`).join("")}</div></div>
     <div class="row" style="--dom:var(--gold)"><span>Inclure les brouillons<small>Cartes pas encore relues</small></span>
       <button class="switch" role="switch" id="drafts" aria-checked="${st.settings.drafts}" aria-label="Inclure les brouillons"></button></div>
   </section>
@@ -570,6 +676,9 @@ function renderSettings() {
   app.querySelectorAll("[data-size]").forEach(b => b.addEventListener("click", () => {
     st.settings.size = +b.dataset.size; Store.save(); renderSettings();
   }));
+  app.querySelectorAll("[data-new]").forEach(b => b.addEventListener("click", () => {
+    st.settings.newPerDay = +b.dataset.new; Store.save(); renderSettings();
+  }));
   app.querySelector("#drafts").addEventListener("click", () => {
     st.settings.drafts = !st.settings.drafts; Store.save(); renderSettings();
   });
@@ -590,7 +699,7 @@ function renderSettings() {
     Store.reset(b.dataset.reset, DECK); toast(`${cap(domName(b.dataset.reset))} : progression effacée.`); renderSettings();
   }));
   armed(app.querySelector("#reset-all"), "Tout effacer", () => {
-    Store.reset(); toast("Progression effacée."); renderSettings();
+    Store.reset(); Session.clear(); S = null; toast("Progression effacée."); renderSettings();
   });
 }
 
@@ -629,6 +738,25 @@ const installRow = () => installPrompt && !standalone()
   ? `<button class="link-row" id="install">${I.download}<span>Installer sur l'écran d'accueil<br><small>Icône, plein écran, hors ligne</small></span>${I.chevron}</button>` : "";
 function bindInstall() { const b = app.querySelector("#install"); if (b) b.addEventListener("click", install); }
 
+/* ========================================================== clavier (PC) */
+// Recto : 1-4 ou A-D choisit, Entrée valide. Verso : Entrée ou Espace passe, H = « J'ai hésité ».
+document.addEventListener("keydown", e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const tag = e.target.tagName, key = e.key.toLowerCase();
+  if (tag === "INPUT" || tag === "TEXTAREA") return;
+  if (tag === "BUTTON" && (key === "enter" || key === " ")) return;   // le bouton ciblé réagit seul
+  const play = app.querySelector("#play"), next = app.querySelector("#next");
+  if (play) {
+    const k = "1234abcd".indexOf(key);
+    const b = k >= 0 && app.querySelectorAll(".choice")[k % 4];
+    if (b && !b.disabled) { b.click(); e.preventDefault(); }
+    else if (key === "enter" && !play.disabled) { play.click(); e.preventDefault(); }
+  } else if (next) {
+    if (key === "enter" || key === " ") { next.click(); e.preventDefault(); }
+    else if (key === "h") app.querySelector("#hesite")?.click();
+  }
+});
+
 /* ============================================================= démarrage */
 async function start() {
   registerServiceWorker();
@@ -638,7 +766,8 @@ async function start() {
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const data = await r.json();
     for (const c of data.cards) (c.type === "cours" ? (COURS[c.id] = c) : DECK.push(c));
-    for (const [d, p] of Object.entries(data.programme || {})) WEIGHTS[d] = p.poids;
+    PROG = data.programme || {};
+    for (const [d, p] of Object.entries(PROG)) WEIGHTS[d] = p.poids;
     DOMAINS = [...new Set([...Object.keys(data.programme || {}), ...DECK.map(c => c.domaine)])].sort((a, b) => domName(a).localeCompare(domName(b)));
   } catch (e) {
     app.innerHTML = `<div class="end"><h1>OUPS</h1><p>Impossible de charger les cartes (${esc(e.message)}).</p>
@@ -646,7 +775,7 @@ async function start() {
     return;
   }
   // Une session ne survit pas à un rechargement : on repart de l'accueil.
-  if (location.hash && !["#/", "#/cours", "#/reglages"].includes(location.hash) && !/^#\/(cours|carte)\//.test(location.hash))
+  if (location.hash && !["#/", "#/cours", "#/reglages"].includes(location.hash) && !/^#\/(cours|carte|domaine)\//.test(location.hash))
     location.replace("#/");
   stack.push(location.hash || "#/");
   window.addEventListener("hashchange", onRoute);
