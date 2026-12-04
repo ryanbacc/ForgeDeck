@@ -101,3 +101,13 @@ Chaque écran a son adresse (`#/`, `#/session`, `#/cours/<id>`, `#/reglages`). L
 5. Bouton « Installer sur l'écran d'accueil » quand Chrome le propose.
 
 Règle : toujours lancer `python tools/build.py` avant un push, même sans nouvelle carte.
+
+## D14 – Programmes et couverture — 2026-12-04
+
+Choix de Claude, délégué par Ryan. Un programme par domaine (`docs/programme/`), avec un poids et des chapitres. `sous_domaine` d'une carte = chapitre du programme, vérifié par `build.py`. Poids : vibrations 20, vibroacoustique 20, hydroacoustique 20, hélices 15, maths 15, programmation 10.
+
+Les poids servent au tirage des nouvelles cartes : le domaine le moins découvert par rapport à son poids passe d'abord.
+
+## D15 – Relecture sur le téléphone — 2026-12-04
+
+La relecture se fait en jouant. Les avis sont stockés sur le téléphone avec l'empreinte de la carte, exportés en JSON, puis appliqués par `tools/review.py`. Une carte modifiée perd son avis et repasse en relecture.

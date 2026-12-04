@@ -218,3 +218,22 @@ button { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparen
   padding: 10px 16px; font-size: 14px; z-index: 10; max-width: calc(100% - 32px);
 }
 .empty { text-align: center; color: var(--muted); font-size: 14px; margin: 0; }
+
+/* Relecture */
+.review { gap: 10px; }
+.review.done { background: var(--mint-bg); border: 1px solid color-mix(in srgb, var(--mint) 50%, transparent); }
+.review.quiet { background: transparent; padding: 0; align-items: flex-start; }
+.label.mint { color: var(--mint); }
+.rv-actions { display: flex; gap: 10px; }
+.rv-actions .btn-small { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.rv-ok { border-color: var(--mint); color: var(--mint); background: transparent; }
+.rv-form { display: flex; flex-direction: column; gap: 8px; }
+.rv-form[hidden] { display: none; }
+.rv-form textarea {
+  font: 14px/1.4 var(--font-ui); color: var(--text); background: var(--surface-3);
+  border: 2px solid var(--line); border-radius: 12px; padding: 10px; resize: vertical; min-height: 80px;
+}
+.rv-form textarea:focus { outline: none; border-color: var(--gold); }
+.btn-small:disabled { opacity: .5; }
+.actions .btn-main:only-child { flex: 1; }
+[hidden] { display: none !important; }

@@ -1,12 +1,81 @@
 {
  "schema_version": 0,
+ "programme": {
+  "helices": {
+   "poids": 15.0,
+   "chapitres": {
+    "geometrie": "Géométrie et performances",
+    "sillage": "Sillage",
+    "efforts-instationnaires": "Efforts instationnaires",
+    "cavitation": "Cavitation",
+    "bruit": "Bruit d'hélice",
+    "similitude": "Essais et similitude"
+   }
+  },
+  "hydroacoustique": {
+   "poids": 20.0,
+   "chapitres": {
+    "propagation": "Propagation dans l'océan",
+    "pertes": "Pertes de propagation",
+    "bruit": "Bruit ambiant et bruit propre",
+    "rayonnement": "Sources et rayonnement",
+    "antennes": "Antennes",
+    "sonar": "Équation du sonar",
+    "transducteurs": "Transducteurs"
+   }
+  },
+  "maths": {
+   "poids": 15.0,
+   "chapitres": {
+    "complexes": "Analyse complexe",
+    "fourier": "Fourier et signaux",
+    "edp": "Équations aux dérivées partielles",
+    "fonctions-speciales": "Fonctions spéciales",
+    "algebre-lineaire": "Algèbre linéaire",
+    "probabilites": "Probabilités et estimation"
+   }
+  },
+  "programmation": {
+   "poids": 10.0,
+   "chapitres": {
+    "numpy": "NumPy",
+    "traitement-signal": "Traitement du signal",
+    "numerique": "Calcul numérique",
+    "python": "Python avancé",
+    "algorithmes": "Algorithmes"
+   }
+  },
+  "vibrations": {
+   "poids": 20.0,
+   "chapitres": {
+    "sdof": "Oscillateur à un degré de liberté",
+    "impedance": "Impédance et mobilité",
+    "mdof": "Systèmes à plusieurs degrés de liberté",
+    "continus": "Milieux continus",
+    "aleatoire": "Vibrations aléatoires",
+    "isolation": "Isolation et contrôle des vibrations",
+    "experimental": "Mesure et identification"
+   }
+  },
+  "vibroacoustique": {
+   "poids": 20.0,
+   "chapitres": {
+    "rayonnement-plaques": "Rayonnement des structures",
+    "transmission": "Transmission sonore",
+    "sea": "Analyse statistique de l'énergie",
+    "fluide-lourd": "Couplage avec un fluide lourd",
+    "coques": "Coques cylindriques",
+    "numerique": "Méthodes numériques"
+   }
+  }
+ },
  "cards": [
   {
    "schema_version": 0,
    "id": "hel-efforts-paliers-001",
    "type": "qcm",
    "domaine": "helices",
-   "sous_domaine": "efforts instationnaires",
+   "sous_domaine": "efforts-instationnaires",
    "niveau": 3,
    "statut": "brouillon",
    "tags": [
@@ -35,6 +104,8 @@
    ],
    "xp": 20,
    "fichier": "cards/helices/hel-efforts-paliers-001.md",
+   "hash": "edd1e61f01",
+   "chapitre": "Efforts instationnaires",
    "enonce": "Une hélice à $Z$ pales tourne dans le sillage non uniforme d'une coque. On décompose la vitesse axiale du sillage en harmoniques circonférentielles d'ordre $q$.",
    "question": "Quelles harmoniques du sillage créent la fluctuation de poussée sur l'arbre, à la fréquence de passage de pale et ses multiples ?",
    "formule": "$$\\sum_{k=0}^{Z-1} e^{\\,j q\\,\\frac{2\\pi k}{Z}} = \\begin{cases} Z & \\text{si } q = mZ \\\\ 0 & \\text{sinon} \\end{cases}$$",
@@ -81,6 +152,8 @@
    ],
    "xp": 20,
    "fichier": "cards/hydroacoustique/hyd-piston-001.md",
+   "hash": "88105ca5bb",
+   "chapitre": "Sources et rayonnement",
    "enonce": "Un émetteur sonar se comporte comme un piston bafflé de rayon $a = 5\\,\\mathrm{cm}$. Il émet à $2\\,\\mathrm{kHz}$ dans l'eau, donc $ka \\approx 0{,}42$. Tu descends à $1\\,\\mathrm{kHz}$, à vitesse de piston constante.",
    "question": "Comment varie la puissance rayonnée ?",
    "formule": "$$R_r = \\rho c S\\left[1 - \\frac{J_1(2ka)}{ka}\\right]$$\n\n$$ka \\ll 1 : \\quad R_r \\approx \\rho c S\\,\\frac{(ka)^2}{2}$$\n\n$$W = \\tfrac12 R_r |u|^2 \\propto f^2$$",
@@ -95,7 +168,7 @@
    "mode": "bug",
    "langage": "python",
    "domaine": "programmation",
-   "sous_domaine": "acoustique numérique",
+   "sous_domaine": "traitement-signal",
    "niveau": 1,
    "statut": "brouillon",
    "tags": [
@@ -105,6 +178,8 @@
    "ligne_bug": 5,
    "xp": 10,
    "fichier": "cards/programmation/prog-db-001.md",
+   "hash": "8c71eb2a6d",
+   "chapitre": "Traitement du signal",
    "enonce": "Cette fonction doit renvoyer le niveau de pression acoustique en dB (réf. 20 µPa). Pour 1 Pa efficace, elle renvoie 47 dB au lieu de 94 dB.",
    "question": "Touche la ligne qui contient le bug.",
    "formule": "$$L_p = 20\\log_{10}\\frac{p_\\mathrm{rms}}{p_\\mathrm{ref}}$$\n\n$$\\phantom{L_p} = 10\\log_{10}\\frac{p_\\mathrm{rms}^2}{p_\\mathrm{ref}^2}$$",
@@ -120,7 +195,7 @@
    "mode": "sortie",
    "langage": "python",
    "domaine": "programmation",
-   "sous_domaine": "traitement du signal",
+   "sous_domaine": "traitement-signal",
    "niveau": 1,
    "statut": "brouillon",
    "tags": [
@@ -131,6 +206,8 @@
    "sortie": "1000.0",
    "xp": 10,
    "fichier": "cards/programmation/prog-fft-001.md",
+   "hash": "a5c058b3fa",
+   "chapitre": "Traitement du signal",
    "enonce": "Un sinus d'amplitude 2 à 50 Hz est échantillonné sur exactement 50 périodes.",
    "question": "Qu'affiche ce code ?",
    "formule": "$$|X_k| = \\frac{A N}{2}$$\n\n$$A = \\frac{2|X_k|}{N}$$",
@@ -150,6 +227,8 @@
    "statut": "brouillon",
    "xp": 10,
    "fichier": "cards/vibrations/cours-impedance-mecanique.md",
+   "hash": "307d6d125e",
+   "chapitre": "Impédance et mobilité",
    "sections": [
     {
      "titre": "Définition",
@@ -187,6 +266,8 @@
    "tolerance": 0.02,
    "xp": 15,
    "fichier": "cards/vibrations/vib-impedance-001.md",
+   "hash": "70c6f0c715",
+   "chapitre": "Impédance et mobilité",
    "enonce": "Un système masse-ressort-amortisseur a $m = 2\\,\\mathrm{kg}$, $k = 8\\cdot10^5\\,\\mathrm{N/m}$, $c = 40\\,\\mathrm{N{\\cdot}s/m}$.",
    "question": "Calculer le module de l'impédance mécanique $|Z|$ à $f = 150\\,\\mathrm{Hz}$.",
    "formule": "$$Z(\\omega) = c + j\\left(\\omega m - \\frac{k}{\\omega}\\right)$$\n\n$$f_0 = \\frac{1}{2\\pi}\\sqrt{\\frac{k}{m}} \\approx 100{,}7\\,\\mathrm{Hz}$$",
@@ -199,7 +280,7 @@
    "id": "vac-coincidence-001",
    "type": "ordre-grandeur",
    "domaine": "vibroacoustique",
-   "sous_domaine": "rayonnement des plaques",
+   "sous_domaine": "rayonnement-plaques",
    "niveau": 2,
    "statut": "brouillon",
    "tags": [
@@ -212,6 +293,8 @@
    "facteur": 2,
    "xp": 15,
    "fichier": "cards/vibroacoustique/vac-coincidence-001.md",
+   "hash": "c220c0329e",
+   "chapitre": "Rayonnement des structures",
    "enonce": "Une plaque d'acier de $10\\,\\mathrm{mm}$ rayonne dans l'air ($c_0 = 343\\,\\mathrm{m/s}$). Acier : $E = 210\\,\\mathrm{GPa}$, $\\rho = 7800\\,\\mathrm{kg/m^3}$, $\\nu = 0{,}3$.",
    "question": "Donne l'ordre de grandeur de sa fréquence critique (coïncidence).",
    "formule": "$$f_c = \\frac{c_0^2}{2\\pi}\\sqrt{\\frac{\\rho h}{D}} = \\frac{\\sqrt{12}\\,c_0^2}{2\\pi\\,c_L\\,h}$$\n\n$$f_c \\approx \\frac{c_0^2}{1{,}8\\,c_L h}$$\n\n$$c_L = \\sqrt{\\frac{E}{\\rho(1-\\nu^2)}}$$",

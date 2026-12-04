@@ -18,8 +18,8 @@ Statut : testé sur 7 cartes (dossier `cards/`). Ce document décrit exactement 
 | `schema_version` | oui | `0` |
 | `id` | oui | minuscules, chiffres, tirets. Ne change jamais (les scores y sont liés) |
 | `type` | oui | `qcm`, `numerique`, `ordre-grandeur`, `code`, `cours` |
-| `domaine` | oui | `hydroacoustique`, `vibrations`, `vibroacoustique`, `helices`, `programmation`… |
-| `sous_domaine` | oui | texte libre : `impedance`, `rayonnement`… |
+| `domaine` | oui | un domaine qui a un programme : `vibrations`, `vibroacoustique`, `hydroacoustique`, `helices`, `maths`, `programmation` |
+| `sous_domaine` | oui | `slug` d'un chapitre du programme du domaine (`docs/programme/<domaine>.md`) : `impedance`, `rayonnement`… |
 | `niveau` | oui | `1`, `2` ou `3` (étoiles). XP : 10, 15, 20 |
 | `statut` | oui | `brouillon` ou `relu` |
 | `tags` | non | liste : `[FFT, normalisation]` |
@@ -114,17 +114,22 @@ Pour `code` en mode `sortie`, `build.py` exécute aussi le code de la carte et c
 4. **Largeur d'écran** : une formule en bloc doit tenir sur un téléphone (environ 30 caractères affichés). Couper une longue formule en plusieurs blocs `$$...$$`, un par idée.
 5. Hors formule (texte normal), les caractères Unicode sont permis : « 20 µPa », « ≈ −3 dB ».
 
-## 7. Qualité
+## 7. Qualité et relecture
 
 1. Une carte écrite par une IA part en `statut: brouillon`.
 2. Elle passe en `relu` seulement après relecture humaine.
 3. `build.py` vérifie le format, le LaTeX, les calculs et le code. Il ne vérifie pas la physique de l'énoncé.
+4. Relecture sur le téléphone : au verso d'une carte en brouillon, « Correcte » ou « À corriger » avec une note. Accueil → « Relire les brouillons » enchaîne les cartes sans avis.
+5. Réglages → Relecture → Exporter. Sur PC : `python tools/review.py forgedeck-relecture-<date>.json`. Les cartes validées passent en `relu`, les signalements vont dans `docs/relecture/a-corriger.md`.
+6. Un avis vaut pour une version précise de la carte (empreinte du fichier, hors ligne `statut:`). Modifier la carte annule l'avis : elle repasse en relecture.
 
 ## 8. Commandes
 
 ```bash
 python tools/build.py --check   # valide seulement
-python tools/build.py           # valide et écrit app/data/cards.json
+python tools/build.py           # valide, écrit app/data/cards.json et met à jour app/sw.js
+python tools/build.py --couverture   # couverture chapitre par chapitre
+python tools/review.py avis.json     # applique les avis de relecture du téléphone
 ```
 
 ## 9. Exemples complets

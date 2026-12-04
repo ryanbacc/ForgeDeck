@@ -33,7 +33,8 @@ Détails : [docs/decisions.md](docs/decisions.md) et [docs/format-carte.md](docs
 | `app/vendor/` | KaTeX 0.16.9 et polices (tout marche hors ligne) |
 | `app/sw.js`, `app/manifest.webmanifest`, `app/icons/` | Mode hors ligne et installation |
 | `cards/` | Cartes en Markdown, un sous-dossier par domaine |
-| `tools/` | `build.py` : validation des cartes et génération de `cards.json` |
+| `tools/` | `build.py` : validation, couverture, `cards.json`, version hors ligne. `review.py` : avis de relecture |
+| `docs/programme/` | Programme de chaque domaine : poids et chapitres |
 | `docs/` | Format des cartes, décisions techniques |
 
 ## Ajouter une carte
@@ -52,19 +53,28 @@ En ligne : https://ryanbacc.github.io/ForgeDeck/
 2. Accueil → « Installer sur l'écran d'accueil ». Sinon : menu ⋮ → « Installer l'application ».
 3. L'appli s'ouvre en plein écran et marche sans réseau.
 
+## Relire les cartes
+
+1. Sur le téléphone : Accueil → « Relire les brouillons ». Pour chaque carte : « Correcte » ou « À corriger » (avec une note).
+2. Réglages → Relecture → Exporter. Copier le fichier sur le PC.
+3. `python tools/review.py forgedeck-relecture-<date>.json`
+4. `python tools/build.py`, commit, push. Puis, sur le téléphone : Réglages → Relecture → Effacer.
+
 ## Règle de contenu
 
 Le dépôt est public. Il contient uniquement du contenu scientifique général. Aucune donnée professionnelle.
 
 ## État
 
-Version 0.3 :
+Version 0.4 :
 
 1. Accueil : session du jour, série de jours, une tuile par domaine (niveau, XP, cartes maîtrisées, interrupteur, session dédiée).
 2. Session avec bouton retour. Chaque réponse est enregistrée tout de suite.
 3. Répétition espacée (boîtes de Leitner).
 4. Fiches de cours, réglages (taille de session, brouillons, export/import, réinitialisation par domaine ou totale).
 5. Installable sur Android, fonctionne hors ligne, mise à jour automatique.
-6. 7 cartes de test, toutes en `brouillon`.
+6. Programmes de 6 domaines (37 chapitres), rapport de couverture, tirage des nouvelles cartes selon le poids des domaines.
+7. Relecture sur le téléphone, appliquée sur PC par `review.py`.
+8. 7 cartes de test, toutes en `brouillon`.
 
 Prochaine phase : contenu (rédaction et relecture des cartes).

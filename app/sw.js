@@ -3,7 +3,7 @@
    La version change dès qu'un fichier de l'appli change, ce qui déclenche la mise à jour sur le téléphone. */
 
 // <build>
-const VERSION = "ba6c94652f98";
+const VERSION = "992025a4aa90";
 const PRECACHE = [
   "./",
   "data/cards.json",

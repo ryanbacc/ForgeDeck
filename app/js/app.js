@@ -4,7 +4,7 @@
    Données : data/cards.json (tools/build.py). Progression : js/progress.js. */
 (() => {
 "use strict";
-const { Store, review, streak, level, addXp, stats, buildSession } = window.Progress;
+const { Store, review, streak, level, addXp, stats, buildSession, interleave, reviewOf, setReview, clearReview, exportReviews, toReview } = window.Progress;
 
 /* ============================================================ constantes */
 const DOM_COLORS = {
@@ -12,7 +12,8 @@ const DOM_COLORS = {
   vibrations: "var(--dom-vibrations)",
   vibroacoustique: "var(--dom-vibroacoustique)",
   helices: "var(--dom-helices)",
-  programmation: "var(--dom-programmation)"
+  programmation: "var(--dom-programmation)",
+  maths: "var(--dom-maths)"
 };
 const DOM_LABEL = { helices: "hélices" };
 const TYPE_LABEL = { qcm: "QCM", numerique: "Calcul", "ordre-grandeur": "Ordre de grandeur", code: "Code", cours: "Cours" };
@@ -24,6 +25,7 @@ const I = {
   flame: svg(`<path d="M12 3c1 3 4 5 4 9a4 4 0 0 1-8 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 0-8z"/>`, `width="18" height="18"`),
   book: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" aria-hidden="true"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></svg>`,
   chevron: svg(`<path d="M9 5l7 7-7 7"/>`, `width="20" height="20"`),
+  check: svg(`<path d="M5 12.5l4.5 4.5L19 7.5"/>`, `width="20" height="20" style="color:var(--mint)"`),
   download: svg(`<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>`, `width="20" height="20" style="color:var(--gold)"`),
   star: `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 7h7l-6 5 2 8-6-4-6 4 2-8-6-5h7z"/></svg>`,
   ok: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--mint)" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12l3 3 7-7"/></svg>`,
@@ -31,7 +33,7 @@ const I = {
 };
 
 const app = document.getElementById("app");
-let DECK = [], COURS = {}, DOMAINS = [];
+let DECK = [], COURS = {}, DOMAINS = [], WEIGHTS = {};
 let S = null;            // session en cours
 
 /* ================================================================ outils */
@@ -99,6 +101,13 @@ function toast(msg) {
   setTimeout(() => t.remove(), 2600);
 }
 
+function download(name, text) {
+  const blob = new Blob([text], { type: "application/json" });
+  const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: name });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
 /** Bouton à double appui pour les actions destructrices. */
 function armed(btn, label, action) {
   let timer = null;
@@ -142,7 +151,8 @@ function renderHome() {
   const st = Store.get();
   const active = DECK.filter(c => !st.settings.off[c.domaine] && (st.settings.drafts || c.statut === "relu"));
   const s = stats(active);
-  const daily = buildSession(DECK);
+  const daily = buildSession(DECK, { weights: WEIGHTS });
+  const pending = toReview(DECK);
   const sk = streak();
 
   const tiles = DOMAINS.map(d => {
@@ -183,12 +193,15 @@ function renderHome() {
   <div class="tiles">${tiles}</div>
   <p class="section-title">RESSOURCES</p>
   <button class="link-row" id="cours">${I.book}<span>Fiches de cours</span><small>${Object.keys(COURS).length}</small>${I.chevron}</button>
+  ${pending.length ? `<button class="link-row" id="relire">${I.check}<span>Relire les brouillons<br><small>Valide ou signale chaque carte</small></span><small>${pending.length}</small>${I.chevron}</button>` : ""}
   ${installRow()}`;
   bindInstall();
 
   app.querySelector("#settings").addEventListener("click", () => go("#/reglages"));
   app.querySelector("#cours").addEventListener("click", () => go("#/cours"));
   app.querySelector("#daily").addEventListener("click", () => startSession(daily));
+  const rl = app.querySelector("#relire");
+  if (rl) rl.addEventListener("click", () => startSession({ cards: interleave(toReview(DECK)) }, null, true));
   app.querySelectorAll("[data-play]").forEach(b => b.addEventListener("click", () =>
     startSession(buildSession(DECK, { domaine: b.dataset.play }), b.dataset.play)));
   app.querySelectorAll(".switch[data-dom]").forEach(b => b.addEventListener("click", () => {
@@ -199,10 +212,10 @@ function renderHome() {
 }
 
 /* ================================================================ session */
-function startSession(built, domaine = null) {
+function startSession(built, domaine = null, relecture = false) {
   if (!built.cards.length) return toast("Aucune carte disponible.");
   S = { cards: built.cards, i: 0, answered: false, correct: false, sel: null,
-        gains: {}, won: 0, levelups: [], domaine, done: false };
+        gains: {}, won: 0, levelups: [], domaine, relecture, done: false };
   go("#/session");
 }
 
@@ -224,7 +237,7 @@ function cardHead(c) {
     <span class="stars" aria-label="Difficulté ${c.niveau} sur 3">${stars}</span>
   </div>
   <div class="card-sub">
-    <span class="type">${TYPE_LABEL[c.type]} · +${c.xp} XP</span>
+    <span class="type">${TYPE_LABEL[c.type]} · ${esc(c.chapitre || "")}</span>
     <span style="display:flex;gap:6px">${c.statut === "brouillon" ? `<span class="badge">brouillon</span>` : ""}<span class="lvl">NIV. ${level(Store.get().xp[c.domaine]).n}</span></span>
   </div>`;
 }
@@ -334,6 +347,49 @@ function goodAnswer(c) {
   }
 }
 
+/* ------------------------------------------------------------- relecture */
+function reviewPanel(c) {
+  const r = reviewOf(c);
+  if (r) return `<div class="panel review ${r.avis === "ok" ? "done" : "warn"}" id="review">
+    <p class="label ${r.avis === "ok" ? "mint" : "pink"}">${r.avis === "ok" ? "RELUE : CORRECTE" : "À CORRIGER"}</p>
+    ${r.note ? `<p class="text">${esc(r.note)}</p>` : ""}
+    <button class="btn-small" data-rv="edit">Modifier mon avis</button>
+  </div>`;
+  const form = `<div class="rv-form" hidden>
+    <label class="hint" for="rv-note">Qu'est-ce qui ne va pas ?</label>
+    <textarea id="rv-note" rows="3" placeholder="Ex. : la réponse B est aussi défendable si…"></textarea>
+    <button class="btn-small btn-danger" data-rv="send">Enregistrer</button>
+  </div>`;
+  if (c.statut === "brouillon") return `<div class="panel review" id="review">
+    <p class="label gold">RELECTURE</p>
+    <p class="hint">Carte en brouillon. Ton avis la fera passer en « relue » ou la renverra en correction.</p>
+    <div class="rv-actions">
+      <button class="btn-small rv-ok" data-rv="ok">${I.check} Correcte</button>
+      <button class="btn-small btn-danger" data-rv="ko">À corriger</button>
+    </div>${form}
+  </div>`;
+  return `<div class="panel review quiet" id="review">
+    <button class="btn-small" data-rv="ko">Signaler une erreur</button>${form}
+  </div>`;
+}
+
+function bindReview(c) {
+  const box = app.querySelector("#review");
+  if (!box) return;
+  const redraw = () => { box.outerHTML = reviewPanel(c); bindReview(c); };
+  box.querySelectorAll("[data-rv]").forEach(b => b.addEventListener("click", () => {
+    const a = b.dataset.rv;
+    if (a === "ok") { setReview(c, "ok"); Store.save(); toast("Carte validée."); redraw(); }
+    if (a === "ko") { box.querySelector(".rv-form").hidden = false; box.querySelector("#rv-note").focus(); b.hidden = true; }
+    if (a === "send") {
+      const note = box.querySelector("#rv-note").value;
+      if (!note.trim()) return toast("Écris une courte note : elle servira à corriger la carte.");
+      setReview(c, "corriger", note); Store.save(); toast("Signalement enregistré."); redraw();
+    }
+    if (a === "edit") { clearReview(c.id); Store.save(); redraw(); }
+  }));
+}
+
 function renderBack(animate) {
   const c = S.cards[S.i];
   const last = S.i === S.cards.length - 1;
@@ -353,10 +409,10 @@ function renderBack(animate) {
     <div><p class="label gold">POURQUOI ?</p><div class="text">${md(c.explication)}</div></div>
     ${c.pratique ? `<div class="text"><b>En pratique :</b> ${md(c.pratique).replace(/^<p>/, "")}</div>` : ""}
     ${c.reference ? `<div class="ref">${I.book}<span>${mdInline(c.reference)}</span></div>` : ""}
+    ${reviewPanel(c)}
     ${c.cours && COURS[c.cours] ? `<button class="btn-ghost btn-cours" id="fiche">${I.book} Voir la fiche : ${esc(COURS[c.cours].titre)}</button>` : ""}
   </article></div>
   <div class="actions">
-    <button class="btn-ghost" id="report">Signaler</button>
     <button class="btn-main" id="next">${last ? "TERMINER" : "CARTE SUIVANTE"}</button>
   </div>`;
   bindQuit();
@@ -366,7 +422,7 @@ function renderBack(animate) {
     card.style.transition = "transform .22s ease-out";
     card.classList.remove("flip-in");
   }));
-  app.querySelector("#report").addEventListener("click", e => { e.currentTarget.textContent = "Signalée ✓"; e.currentTarget.disabled = true; });
+  bindReview(c);
   app.querySelector("#next").addEventListener("click", () => {
     if (last) { S.done = true; stack[stack.length - 1] = "#/fin"; location.replace("#/fin"); return; }
     S.i++; S.answered = false; renderFront(); window.scrollTo({ top: 0 });
@@ -387,7 +443,12 @@ function renderEnd() {
     <p class="xp" style="font-size:22px">+${total} XP</p>
     ${ups ? `<div class="levelup">${ups}</div>` : ""}
     ${gains ? `<div class="gains">${gains}</div>` : ""}
-    <p class="hint">Les cartes perdues reviennent demain.</p>
+    ${S.relecture ? (() => {
+      const ok = S.cards.filter(c => (reviewOf(c) || {}).avis === "ok").length;
+      const ko = S.cards.filter(c => (reviewOf(c) || {}).avis === "corriger").length;
+      return `<div class="gains"><div><span>Validées</span><b>${ok}</b></div><div><span>À corriger</span><b>${ko}</b></div></div>
+        <p class="hint">Pense à exporter tes avis depuis les réglages.</p>`;
+    })() : `<p class="hint">Les cartes perdues reviennent demain.</p>`}
     <div class="actions" style="width:100%"><button class="btn-main" id="home">ACCUEIL</button></div>
   </div>`;
   app.querySelector("#home").addEventListener("click", () => { S = null; up("#/"); });
@@ -436,6 +497,18 @@ function renderSettings() {
     <div class="row" style="--dom:var(--gold)"><span>Inclure les brouillons<small>Cartes pas encore relues</small></span>
       <button class="switch" role="switch" id="drafts" aria-checked="${st.settings.drafts}" aria-label="Inclure les brouillons"></button></div>
   </section>
+  ${(() => {
+    const av = exportReviews(DECK).avis;
+    const ok = av.filter(a => a.avis === "ok").length, ko = av.length - ok;
+    return `<section class="group">
+    <h2>RELECTURE</h2>
+    <div class="row"><span>${plural(ok, "carte validée", "cartes validées")}, ${ko} à corriger<small>${plural(toReview(DECK).length, "brouillon", "brouillons")} sans avis</small></span>
+      <button class="btn-small" id="rv-export" ${av.length ? "" : "disabled"}>Exporter</button></div>
+    <p class="hint">Le fichier exporté se traite sur PC : <code>python tools/review.py fichier.json</code>, puis <code>build.py</code> et push.</p>
+    <div class="row"><span>Effacer mes avis<small>Après traitement sur PC</small></span>
+      <button class="btn-small btn-danger" id="rv-clear" ${av.length ? "" : "disabled"}>Effacer</button></div>
+  </section>`;
+  })()}
   <section class="group">
     <h2>SAUVEGARDE</h2>
     <div class="row"><span>Exporter la progression<small>Fichier JSON à garder en lieu sûr</small></span><button class="btn-small" id="export">Exporter</button></div>
@@ -462,12 +535,12 @@ function renderSettings() {
   app.querySelector("#drafts").addEventListener("click", () => {
     st.settings.drafts = !st.settings.drafts; Store.save(); renderSettings();
   });
-  app.querySelector("#export").addEventListener("click", () => {
-    const blob = new Blob([Store.export()], { type: "application/json" });
-    const a = Object.assign(document.createElement("a"), {
-      href: URL.createObjectURL(blob), download: `forgedeck-progression-${Progress.today()}.json` });
-    document.body.append(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  app.querySelector("#export").addEventListener("click", () =>
+    download(`forgedeck-progression-${Progress.today()}.json`, Store.export()));
+  app.querySelector("#rv-export").addEventListener("click", () =>
+    download(`forgedeck-relecture-${Progress.today()}.json`, JSON.stringify(exportReviews(DECK), null, 1)));
+  armed(app.querySelector("#rv-clear"), "Effacer", () => {
+    Store.get().review = {}; Store.save(); toast("Avis effacés."); renderSettings();
   });
   const file = app.querySelector("#file");
   app.querySelector("#import").addEventListener("click", () => file.click());
@@ -527,6 +600,7 @@ async function start() {
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const data = await r.json();
     for (const c of data.cards) (c.type === "cours" ? (COURS[c.id] = c) : DECK.push(c));
+    for (const [d, p] of Object.entries(data.programme || {})) WEIGHTS[d] = p.poids;
     DOMAINS = [...new Set(DECK.map(c => c.domaine))].sort((a, b) => domName(a).localeCompare(domName(b)));
   } catch (e) {
     app.innerHTML = `<div class="end"><h1>OUPS</h1><p>Impossible de charger les cartes (${esc(e.message)}).</p>

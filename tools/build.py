@@ -26,6 +26,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 CARDS_DIR = ROOT / "cards"
+PROG_DIR = ROOT / "docs" / "programme"
 OUT = ROOT / "app" / "data" / "cards.json"
 
 SCHEMA_VERSION = 0
@@ -108,6 +109,56 @@ def code_block(section: str, what: str) -> str:
     if not m:
         raise CardError(f"section {what} : bloc de code ``` absent")
     return m.group(1)
+
+
+# ----------------------------------------------------------------- programmes
+def load_programmes() -> dict:
+    """Lit docs/programme/<domaine>.md : poids et chapitres (## slug — Titre)."""
+    progs = {}
+    for path in sorted(PROG_DIR.glob("*.md")):
+        if path.name.lower() == "readme.md":
+            continue
+        text = path.read_text(encoding="utf-8").replace("\r\n", "\n")
+        m = re.match(r"^---\n(.*?)\n---\n(.*)$", text, re.S)
+        if not m:
+            sys.exit(f"Programme {path.name} : en-tête YAML absent.")
+        head = yaml.safe_load(m.group(1)) or {}
+        chapitres = dict(re.findall(r"^## ([a-z0-9]+(?:-[a-z0-9]+)*) — (.+?)\s*$", m.group(2), re.M))
+        if not chapitres:
+            sys.exit(f"Programme {path.name} : aucun chapitre « ## slug — Titre ».")
+        progs[head["domaine"]] = {"poids": float(head.get("poids", 0)), "chapitres": chapitres}
+    return progs
+
+
+PROGRAMMES: dict = {}
+
+
+def check_programme(h: dict) -> None:
+    p = PROGRAMMES.get(h["domaine"])
+    if p is None:
+        raise CardError(f"domaine « {h['domaine']} » sans programme "
+                        f"(docs/programme/{h['domaine']}.md). Connus : {', '.join(sorted(PROGRAMMES))}")
+    if h["sous_domaine"] not in p["chapitres"]:
+        raise CardError(f"sous_domaine « {h['sous_domaine']} » absent du programme {h['domaine']}. "
+                        f"Chapitres : {', '.join(p['chapitres'])}")
+
+
+def coverage(cards: list[dict], detail: bool) -> None:
+    questions = [c for c in cards if c["type"] != "cours"]
+    total = len(questions) or 1
+    print("\nCouverture (cartes relues entre parenthèses) :")
+    for dom, p in sorted(PROGRAMMES.items(), key=lambda kv: -kv[1]["poids"]):
+        qs = [c for c in questions if c["domaine"] == dom]
+        rel = sum(c["statut"] == "relu" for c in qs)
+        fiches = sum(1 for c in cards if c["type"] == "cours" and c["domaine"] == dom)
+        vides = [s for s in p["chapitres"] if not any(c["sous_domaine"] == s for c in qs)]
+        print(f"  {dom:<16} {len(qs):>3} ({rel:>3})   part {100 * len(qs) / total:4.0f} % / visé {p['poids']:.0f} %"
+              f"   fiches {fiches}   chapitres vides {len(vides)}/{len(p['chapitres'])}")
+        if detail:
+            for slug, titre in p["chapitres"].items():
+                n = [c for c in qs if c["sous_domaine"] == slug]
+                r = sum(c["statut"] == "relu" for c in n)
+                print(f"      {slug:<24} {len(n):>3} ({r:>2})  {titre}")
 
 
 # ---------------------------------------------------------------- validations
@@ -286,10 +337,23 @@ def run_verification(h: dict, s: dict[str, str]) -> None:
 
 
 # ------------------------------------------------------------------- export
+def card_hash(path: Path) -> str:
+    """Empreinte du contenu : une relecture ne vaut que pour cette version de la carte.
+
+    La ligne « statut: » est exclue : passer une carte en relu ne change pas son contenu.
+    """
+    import hashlib
+    text = path.read_text(encoding="utf-8").replace("\r\n", "\n")
+    text = re.sub(r"^statut:.*$", "", text, count=1, flags=re.M)
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:10]
+
+
 def export(h: dict, s: dict[str, str], order: list[str], path: Path) -> dict:
     out = {k: v for k, v in h.items() if not k.startswith("_")}
     out["xp"] = XP_PAR_NIVEAU[h["niveau"]]
     out["fichier"] = path.relative_to(ROOT).as_posix()
+    out["hash"] = card_hash(path)
+    out["chapitre"] = PROGRAMMES[h["domaine"]]["chapitres"][h["sous_domaine"]]
     if h["type"] == "cours":
         out["sections"] = [{"titre": h["_titres"][k], "texte": s[k]} for k in order]
         return out
@@ -342,7 +406,8 @@ def update_service_worker() -> str:
     return f"{version} ({len(paths)} fichiers)"
 
 
-def build(check_only: bool) -> int:
+def build(check_only: bool, detail: bool = False) -> int:
+    PROGRAMMES.update(load_programmes())
     files = sorted(CARDS_DIR.rglob("*.md"))
     cards, errors, ids = [], [], {}
     for path in files:
@@ -350,6 +415,7 @@ def build(check_only: bool) -> int:
         try:
             h, s, order = parse(path)
             check_fields(h)
+            check_programme(h)
             if path.stem != h["id"]:
                 raise CardError(f"le nom du fichier doit être {h['id']}.md")
             if h["id"] in ids:
@@ -381,9 +447,10 @@ def build(check_only: bool) -> int:
     print(f"\n{len(cards)} carte(s) valide(s), {len(errors)} en erreur.")
     if errors:
         return 1
+    coverage(cards, detail)
     if not check_only:
         OUT.parent.mkdir(parents=True, exist_ok=True)
-        OUT.write_text(json.dumps({"schema_version": SCHEMA_VERSION, "cards": cards},
+        OUT.write_text(json.dumps({"schema_version": SCHEMA_VERSION, "programme": PROGRAMMES, "cards": cards},
                                   ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"Écrit : {OUT.relative_to(ROOT).as_posix()}")
         print(f"Service worker : version {update_service_worker()}")
@@ -393,4 +460,6 @@ def build(check_only: bool) -> int:
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--check", action="store_true", help="valide sans écrire cards.json")
-    sys.exit(build(p.parse_args().check))
+    p.add_argument("--couverture", action="store_true", help="détaille la couverture chapitre par chapitre")
+    a = p.parse_args()
+    sys.exit(build(a.check, a.couverture))

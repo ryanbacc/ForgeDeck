@@ -5,7 +5,7 @@ type: code
 mode: bug
 langage: python
 domaine: programmation
-sous_domaine: acoustique numérique
+sous_domaine: traitement-signal
 niveau: 1
 statut: brouillon
 tags: [décibels, niveau de pression]

@@ -13,7 +13,8 @@ const blank = () => ({
   cards: {},                 // id -> { box, due, seen, wins, last }
   xp: {},                    // domaine -> XP
   streak: { count: 0, last: null },
-  settings: { size: 10, off: {}, drafts: true }
+  settings: { size: 10, off: {}, drafts: true },
+  review: {}                 // id -> { hash, avis: "ok" | "corriger", note, date }
 });
 
 let data = blank();
@@ -58,6 +59,7 @@ function merge(raw) {
   return {
     ...b, ...raw,
     streak: { ...b.streak, ...(raw.streak || {}) },
+    review: { ...(raw.review || {}) },
     settings: { ...b.settings, ...(raw.settings || {}), off: { ...((raw.settings || {}).off || {}) } }
   };
 }
@@ -125,8 +127,47 @@ function stats(cards) {
   return { total: cards.length, due, fresh, mastered };
 }
 
+/* ------------------------------------------------------------- relecture */
+// Un avis ne vaut que pour la version de la carte relue (empreinte « hash » du fichier).
+const reviewOf = c => { const r = data.review[c.id]; return r && r.hash === c.hash ? r : null; };
+function setReview(c, avis, note = "") {
+  data.review[c.id] = { hash: c.hash, avis, note: note.trim(), date: today() };
+}
+function clearReview(id) { delete data.review[id]; }
+function exportReviews(deck) {
+  const byId = Object.fromEntries(deck.map(c => [c.id, c]));
+  const avis = Object.entries(data.review)
+    .filter(([id, r]) => byId[id] && byId[id].hash === r.hash)
+    .map(([id, r]) => ({ id, ...r }));
+  return { forgedeck_relecture: 1, date: new Date().toISOString(), avis };
+}
+// Cartes à relire : brouillons sans avis pour leur version actuelle.
+const toReview = deck => deck.filter(c => c.statut === "brouillon" && !reviewOf(c));
+
 /* -------------------------------------------------- construire une session */
-function buildSession(deck, { domaine = null, size = data.settings.size } = {}) {
+// Nouvelles cartes : le domaine le plus en retard sur son poids passe d'abord.
+// « Retard » = cartes déjà découvertes dans ce domaine, rapportées à son poids.
+function pickFresh(fresh, weights, n, deck) {
+  const piles = {};
+  for (const c of fresh) (piles[c.domaine] ||= []).push(c);
+  const count = {};
+  for (const c of deck) if (data.cards[c.id]) count[c.domaine] = (count[c.domaine] || 0) + 1;
+  const out = [];
+  while (out.length < n && Object.values(piles).some(p => p.length)) {
+    let best = null, bestScore = Infinity;
+    for (const [d, p] of Object.entries(piles)) {
+      if (!p.length) continue;
+      const w = (weights && weights[d]) || 1;
+      const score = ((count[d] || 0) + 1) / w;
+      if (score < bestScore) { bestScore = score; best = d; }
+    }
+    out.push(piles[best].shift());
+    count[best] = (count[best] || 0) + 1;
+  }
+  return out;
+}
+
+function buildSession(deck, { domaine = null, size = data.settings.size, weights = null } = {}) {
   const t = today();
   const pool = deck.filter(c =>
     (domaine ? c.domaine === domaine : !data.settings.off[c.domaine]) &&
@@ -134,7 +175,7 @@ function buildSession(deck, { domaine = null, size = data.settings.size } = {}) 
   const due = pool.filter(c => data.cards[c.id] && data.cards[c.id].due <= t)
     .sort((a, b) => data.cards[a.id].due.localeCompare(data.cards[b.id].due));
   const fresh = pool.filter(c => !data.cards[c.id]);
-  let pick = [...due, ...fresh].slice(0, size);
+  let pick = [...due.slice(0, size), ...pickFresh(fresh, weights, Math.max(0, size - due.length), deck)];
   let libre = false;
   if (!pick.length && pool.length) {
     // Rien à revoir : session libre avec les cartes dont la revue est la plus proche.
@@ -153,5 +194,6 @@ function interleave(cards) {
   return out;
 }
 
-window.Progress = { Store, review, streak, level, addXp, stats, buildSession, today, MASTERED_BOX, INTERVALS };
+window.Progress = { Store, review, streak, level, addXp, stats, buildSession, interleave, today, MASTERED_BOX, INTERVALS,
+  reviewOf, setReview, clearReview, exportReviews, toReview };
 })();

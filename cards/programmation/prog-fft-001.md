@@ -5,7 +5,7 @@ type: code
 mode: sortie
 langage: python
 domaine: programmation
-sous_domaine: traitement du signal
+sous_domaine: traitement-signal
 niveau: 1
 statut: brouillon
 tags: [FFT, normalisation, numpy]
