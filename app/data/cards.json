@@ -2245,26 +2245,72 @@
     "cavité rectangulaire",
     "mode tangentiel"
    ],
-   "reponse": 54.9,
+   "reponse": 54.907,
    "unite": "\\mathrm{Hz}",
    "tolerance": 0.02,
    "widget_verso": "cavite-modes",
    "widget_params": {
     "l": 1,
     "m": 1,
-    "Lx": 5,
-    "Ly": 4
+    "Lx": 5.0,
+    "Ly": 4.0
    },
    "xp": 10,
    "fichier": "cards/acoustique/aco-mod-003.md",
-   "hash": "55dc1de92e",
+   "hash": "744812a650",
    "chapitre": "Tuyaux, cavités et résonateurs",
    "enonce": "Une salle rectangulaire mesure $5 \\times 4 \\times 3\\,\\mathrm{m}$. Les parois sont rigides. Air : $c = 343\\,\\mathrm{m/s}$.",
    "question": "Quelle est la fréquence du mode tangentiel $(1,1,0)$ ?",
    "formule": "$$f = \\frac{c}{2}\\sqrt{\\frac{1}{L_x^2} + \\frac{1}{L_y^2}}$$",
-   "explication": "$f = 171{,}5 \\times \\sqrt{1/25 + 1/16} = 171{,}5 \\times 0{,}320 = 54{,}9\\,\\mathrm{Hz}$.\n\nLes modes axiaux voisins sont $(1,0,0)$ à $34{,}3\\,\\mathrm{Hz}$ et $(0,1,0)$ à $42{,}9\\,\\mathrm{Hz}$.",
+   "explication": "$f = 171{,}5 \\times \\sqrt{1/25 + 1/16} = 171{,}5 \\times 0{,}32 = 54{,}9\\,\\mathrm{Hz}$.\n\nLes modes axiaux voisins sont $(1,0,0)$ à $34{,}3\\,\\mathrm{Hz}$ et $(0,1,0)$ à $42{,}9\\,\\mathrm{Hz}$.",
    "pratique": "Dans une petite salle, ces premiers modes sont bien séparés. Ils créent des basses très inégales selon la position d'écoute.",
-   "reference": "Kuttruff, *Room Acoustics*, 6e éd."
+   "reference": "Kuttruff, *Room Acoustics*, 6e éd.",
+   "variantes": [
+    {
+     "reponse": 54.907,
+     "enonce": "Une salle rectangulaire mesure $5 \\times 4 \\times 3\\,\\mathrm{m}$. Les parois sont rigides. Air : $c = 343\\,\\mathrm{m/s}$.",
+     "explication": "$f = 171{,}5 \\times \\sqrt{1/25 + 1/16} = 171{,}5 \\times 0{,}32 = 54{,}9\\,\\mathrm{Hz}$.\n\nLes modes axiaux voisins sont $(1,0,0)$ à $34{,}3\\,\\mathrm{Hz}$ et $(0,1,0)$ à $42{,}9\\,\\mathrm{Hz}$.",
+     "widget_params": {
+      "l": 1,
+      "m": 1,
+      "Lx": 5.0,
+      "Ly": 4.0
+     }
+    },
+    {
+     "reponse": 44.649,
+     "enonce": "Une salle rectangulaire mesure $6 \\times 5 \\times 3\\,\\mathrm{m}$. Les parois sont rigides. Air : $c = 343\\,\\mathrm{m/s}$.",
+     "explication": "$f = 171{,}5 \\times \\sqrt{1/36 + 1/25} = 171{,}5 \\times 0{,}26 = 44{,}6\\,\\mathrm{Hz}$.\n\nLes modes axiaux voisins sont $(1,0,0)$ à $28{,}6\\,\\mathrm{Hz}$ et $(0,1,0)$ à $34{,}3\\,\\mathrm{Hz}$.",
+     "widget_params": {
+      "l": 1,
+      "m": 1,
+      "Lx": 6.0,
+      "Ly": 5.0
+     }
+    },
+    {
+     "reponse": 49.381,
+     "enonce": "Une salle rectangulaire mesure $7 \\times 4 \\times 2{,}8\\,\\mathrm{m}$. Les parois sont rigides. Air : $c = 343\\,\\mathrm{m/s}$.",
+     "explication": "$f = 171{,}5 \\times \\sqrt{1/49 + 1/16} = 171{,}5 \\times 0{,}288 = 49{,}4\\,\\mathrm{Hz}$.\n\nLes modes axiaux voisins sont $(1,0,0)$ à $24{,}5\\,\\mathrm{Hz}$ et $(0,1,0)$ à $42{,}9\\,\\mathrm{Hz}$.",
+     "widget_params": {
+      "l": 1,
+      "m": 1,
+      "Lx": 7.0,
+      "Ly": 4.0
+     }
+    },
+    {
+     "reponse": 62.076,
+     "enonce": "Une salle rectangulaire mesure $4{,}5 \\times 3{,}5 \\times 2{,}7\\,\\mathrm{m}$. Les parois sont rigides. Air : $c = 343\\,\\mathrm{m/s}$.",
+     "explication": "$f = 171{,}5 \\times \\sqrt{1/20{,}25 + 1/12{,}25} = 171{,}5 \\times 0{,}362 = 62{,}1\\,\\mathrm{Hz}$.\n\nLes modes axiaux voisins sont $(1,0,0)$ à $38{,}1\\,\\mathrm{Hz}$ et $(0,1,0)$ à $49\\,\\mathrm{Hz}$.",
+     "widget_params": {
+      "l": 1,
+      "m": 1,
+      "Lx": 4.5,
+      "Ly": 3.5
+     }
+    }
+   ]
   },
   {
    "schema_version": 0,
@@ -2282,20 +2328,42 @@
     "résonateur de Helmholtz",
     "correction de bout"
    ],
-   "reponse": 118.2,
+   "reponse": 118.21,
    "unite": "\\mathrm{Hz}",
    "tolerance": 0.02,
    "widget_verso": "helmholtz",
    "xp": 15,
    "fichier": "cards/acoustique/aco-mod-004.md",
-   "hash": "8fce1ae495",
+   "hash": "cfdca9b452",
    "chapitre": "Tuyaux, cavités et résonateurs",
    "enonce": "Un résonateur de Helmholtz a un volume $V = 1\\,\\mathrm{L}$. Son col mesure $5\\,\\mathrm{cm}$ de long et $1\\,\\mathrm{cm}$ de rayon. On prend une correction de bout totale de $1{,}7\\,a$. Air : $c = 343\\,\\mathrm{m/s}$.",
    "question": "Quelle est la fréquence de résonance ?",
    "formule": "$$L' = L + 1{,}7\\,a$$\n\n$$f_0 = \\frac{c}{2\\pi}\\sqrt{\\frac{S}{V L'}}$$",
-   "explication": "$S = \\pi a^2 = 3{,}14\\cdot10^{-4}\\,\\mathrm{m^2}$. $L' = 0{,}05 + 0{,}017 = 0{,}067\\,\\mathrm{m}$.\n\n$f_0 = 54{,}6 \\times \\sqrt{3{,}14\\cdot10^{-4}/(10^{-3} \\times 0{,}067)} = 118\\,\\mathrm{Hz}$.\n\nHypothèse vérifiée : $\\lambda \\approx 2{,}9\\,\\mathrm{m}$, bien plus grand que le résonateur.",
+   "explication": "$S = \\pi a^2 = 0{,}000314\\,\\mathrm{m^2}$. $L' = 0{,}05 + 0{,}017 = 0{,}067\\,\\mathrm{m}$.\n\n$f_0 = 54{,}6 \\times \\sqrt{S/(V L')} = 118\\,\\mathrm{Hz}$.\n\nHypothèse vérifiée : $\\lambda \\approx 2{,}9\\,\\mathrm{m}$, bien plus grand que le résonateur.",
    "pratique": "On accorde ces résonateurs sur un mode gênant de salle ou de conduit. Un matériau poreux dans le col élargit la bande et réduit le pic.",
-   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd.",
+   "variantes": [
+    {
+     "reponse": 118.21,
+     "enonce": "Un résonateur de Helmholtz a un volume $V = 1\\,\\mathrm{L}$. Son col mesure $5\\,\\mathrm{cm}$ de long et $1\\,\\mathrm{cm}$ de rayon. On prend une correction de bout totale de $1{,}7\\,a$. Air : $c = 343\\,\\mathrm{m/s}$.",
+     "explication": "$S = \\pi a^2 = 0{,}000314\\,\\mathrm{m^2}$. $L' = 0{,}05 + 0{,}017 = 0{,}067\\,\\mathrm{m}$.\n\n$f_0 = 54{,}6 \\times \\sqrt{S/(V L')} = 118\\,\\mathrm{Hz}$.\n\nHypothèse vérifiée : $\\lambda \\approx 2{,}9\\,\\mathrm{m}$, bien plus grand que le résonateur."
+    },
+    {
+     "reponse": 126.81,
+     "enonce": "Un résonateur de Helmholtz a un volume $V = 2\\,\\mathrm{L}$. Son col mesure $4\\,\\mathrm{cm}$ de long et $1{,}5\\,\\mathrm{cm}$ de rayon. On prend une correction de bout totale de $1{,}7\\,a$. Air : $c = 343\\,\\mathrm{m/s}$.",
+     "explication": "$S = \\pi a^2 = 0{,}000707\\,\\mathrm{m^2}$. $L' = 0{,}04 + 0{,}0255 = 0{,}0655\\,\\mathrm{m}$.\n\n$f_0 = 54{,}6 \\times \\sqrt{S/(V L')} = 127\\,\\mathrm{Hz}$.\n\nHypothèse vérifiée : $\\lambda \\approx 2{,}7\\,\\mathrm{m}$, bien plus grand que le résonateur."
+    },
+    {
+     "reponse": 165.79,
+     "enonce": "Un résonateur de Helmholtz a un volume $V = 0{,}5\\,\\mathrm{L}$. Son col mesure $3\\,\\mathrm{cm}$ de long et $0{,}8\\,\\mathrm{cm}$ de rayon. On prend une correction de bout totale de $1{,}7\\,a$. Air : $c = 343\\,\\mathrm{m/s}$.",
+     "explication": "$S = \\pi a^2 = 0{,}000201\\,\\mathrm{m^2}$. $L' = 0{,}03 + 0{,}0136 = 0{,}0436\\,\\mathrm{m}$.\n\n$f_0 = 54{,}6 \\times \\sqrt{S/(V L')} = 166\\,\\mathrm{Hz}$.\n\nHypothèse vérifiée : $\\lambda \\approx 2{,}1\\,\\mathrm{m}$, bien plus grand que le résonateur."
+    },
+    {
+     "reponse": 105.73,
+     "enonce": "Un résonateur de Helmholtz a un volume $V = 1{,}5\\,\\mathrm{L}$. Son col mesure $6\\,\\mathrm{cm}$ de long et $1{,}2\\,\\mathrm{cm}$ de rayon. On prend une correction de bout totale de $1{,}7\\,a$. Air : $c = 343\\,\\mathrm{m/s}$.",
+     "explication": "$S = \\pi a^2 = 0{,}000452\\,\\mathrm{m^2}$. $L' = 0{,}06 + 0{,}0204 = 0{,}0804\\,\\mathrm{m}$.\n\n$f_0 = 54{,}6 \\times \\sqrt{S/(V L')} = 106\\,\\mathrm{Hz}$.\n\nHypothèse vérifiée : $\\lambda \\approx 3{,}2\\,\\mathrm{m}$, bien plus grand que le résonateur."
+    }
+   ]
   },
   {
    "schema_version": 0,
@@ -3006,14 +3074,64 @@
    },
    "xp": 15,
    "fichier": "cards/acoustique/aco-refl-004.md",
-   "hash": "ed8d48c275",
+   "hash": "f93c6ea39e",
    "chapitre": "Réflexion et transmission",
    "enonce": "Dans un tube à ondes stationnaires (tube de Kundt), un échantillon ferme le bout du tube. Une sonde mobile mesure la pression. Le rapport entre pression maximale et pression minimale vaut 3.",
    "question": "Quel est le coefficient d'absorption de l'échantillon, en incidence normale ?",
    "formule": "$$\\mathrm{TOS} = \\frac{1 + |R|}{1 - |R|}$$\n\n$$\\alpha = 1 - |R|^2$$",
-   "explication": "$|R| = (\\mathrm{TOS} - 1)/(\\mathrm{TOS} + 1) = 2/4 = 0{,}5$. Donc $\\alpha = 1 - 0{,}25 = 0{,}75$.\n\nLe TOS ne donne que le module de $R$. La position du premier minimum donne sa phase, donc l'impédance de l'échantillon.",
+   "explication": "$|R| = (\\mathrm{TOS} - 1)/(\\mathrm{TOS} + 1) = 0{,}5$. Donc $\\alpha = 1 - 0{,}25 = 0{,}75$.\n\nLe TOS ne donne que le module de $R$. La position du premier minimum donne sa phase, donc l'impédance de l'échantillon.",
    "pratique": "Cette méthode (ISO 10534-1) est lente : un point par fréquence. La méthode à deux microphones (ISO 10534-2) la remplace souvent.",
-   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd.",
+   "variantes": [
+    {
+     "reponse": 0.75,
+     "enonce": "Dans un tube à ondes stationnaires (tube de Kundt), un échantillon ferme le bout du tube. Une sonde mobile mesure la pression. Le rapport entre pression maximale et pression minimale vaut 3.",
+     "explication": "$|R| = (\\mathrm{TOS} - 1)/(\\mathrm{TOS} + 1) = 0{,}5$. Donc $\\alpha = 1 - 0{,}25 = 0{,}75$.\n\nLe TOS ne donne que le module de $R$. La position du premier minimum donne sa phase, donc l'impédance de l'échantillon.",
+     "widget_params": {
+      "R": 0.5
+     }
+    },
+    {
+     "reponse": 0.88889,
+     "enonce": "Dans un tube à ondes stationnaires (tube de Kundt), un échantillon ferme le bout du tube. Une sonde mobile mesure la pression. Le rapport entre pression maximale et pression minimale vaut 2.",
+     "explication": "$|R| = (\\mathrm{TOS} - 1)/(\\mathrm{TOS} + 1) = 0{,}333$. Donc $\\alpha = 1 - 0{,}111 = 0{,}889$.\n\nLe TOS ne donne que le module de $R$. La position du premier minimum donne sa phase, donc l'impédance de l'échantillon.",
+     "widget_params": {
+      "R": 0.3333333333333333
+     }
+    },
+    {
+     "reponse": 0.55556,
+     "enonce": "Dans un tube à ondes stationnaires (tube de Kundt), un échantillon ferme le bout du tube. Une sonde mobile mesure la pression. Le rapport entre pression maximale et pression minimale vaut 5.",
+     "explication": "$|R| = (\\mathrm{TOS} - 1)/(\\mathrm{TOS} + 1) = 0{,}667$. Donc $\\alpha = 1 - 0{,}444 = 0{,}556$.\n\nLe TOS ne donne que le module de $R$. La position du premier minimum donne sa phase, donc l'impédance de l'échantillon.",
+     "widget_params": {
+      "R": 0.6666666666666666
+     }
+    },
+    {
+     "reponse": 0.96,
+     "enonce": "Dans un tube à ondes stationnaires (tube de Kundt), un échantillon ferme le bout du tube. Une sonde mobile mesure la pression. Le rapport entre pression maximale et pression minimale vaut 1,5.",
+     "explication": "$|R| = (\\mathrm{TOS} - 1)/(\\mathrm{TOS} + 1) = 0{,}2$. Donc $\\alpha = 1 - 0{,}04 = 0{,}96$.\n\nLe TOS ne donne que le module de $R$. La position du premier minimum donne sa phase, donc l'impédance de l'échantillon.",
+     "widget_params": {
+      "R": 0.2
+     }
+    },
+    {
+     "reponse": 0.64,
+     "enonce": "Dans un tube à ondes stationnaires (tube de Kundt), un échantillon ferme le bout du tube. Une sonde mobile mesure la pression. Le rapport entre pression maximale et pression minimale vaut 4.",
+     "explication": "$|R| = (\\mathrm{TOS} - 1)/(\\mathrm{TOS} + 1) = 0{,}6$. Donc $\\alpha = 1 - 0{,}36 = 0{,}64$.\n\nLe TOS ne donne que le module de $R$. La position du premier minimum donne sa phase, donc l'impédance de l'échantillon.",
+     "widget_params": {
+      "R": 0.6
+     }
+    },
+    {
+     "reponse": 0.36,
+     "enonce": "Dans un tube à ondes stationnaires (tube de Kundt), un échantillon ferme le bout du tube. Une sonde mobile mesure la pression. Le rapport entre pression maximale et pression minimale vaut 9.",
+     "explication": "$|R| = (\\mathrm{TOS} - 1)/(\\mathrm{TOS} + 1) = 0{,}8$. Donc $\\alpha = 1 - 0{,}64 = 0{,}36$.\n\nLe TOS ne donne que le module de $R$. La position du premier minimum donne sa phase, donc l'impédance de l'échantillon.",
+     "widget_params": {
+      "R": 0.8
+     }
+    }
+   ]
   },
   {
    "schema_version": 0,
@@ -7416,14 +7534,36 @@
    "tolerance": 0.01,
    "xp": 10,
    "fichier": "cards/maths/mat-cplx-005.md",
-   "hash": "39285be2fd",
+   "hash": "589114ba69",
    "chapitre": "Nombres complexes et notation harmonique",
-   "enonce": "Deux diapasons sonnent ensemble avec la même amplitude. Le signal vaut $x(t) = \\cos(2\\pi \\cdot 440\\,t) + \\cos(2\\pi \\cdot 444\\,t)$.",
+   "enonce": "Deux sources sonnent ensemble avec la même amplitude. Le signal vaut $x(t) = \\cos(2\\pi \\cdot 440\\,t) + \\cos(2\\pi \\cdot 444\\,t)$.",
    "question": "Quelle est la période des battements que l'on entend, en secondes ?",
    "formule": "$$x = 2\\cos(\\pi\\Delta f\\,t)\\cos(2\\pi \\bar f\\,t)$$\n\n$$T_b = \\frac{1}{|f_2 - f_1|}$$",
    "explication": "En notation complexe, $x = \\mathrm{Re}\\left[e^{j\\omega_1 t}(1 + e^{j\\Delta\\omega t})\\right]$. Le second phaseur tourne lentement par rapport au premier. La somme passe par $2$ (en phase) puis par $0$ (en opposition).\n\nOn entend un son à $\\bar f = 442\\,\\mathrm{Hz}$ dont l'enveloppe $|2\\cos(\\pi \\Delta f\\, t)|$ a pour période $1/\\Delta f$. Ici $\\Delta f = 4\\,\\mathrm{Hz}$, donc $T_b = 0{,}25\\,\\mathrm{s}$.\n\nPiège : la fonction $\\cos(\\pi\\Delta f\\,t)$ a une période $2/\\Delta f$. Mais l'enveloppe est sa valeur absolue : sa période vaut $1/\\Delta f$.",
    "pratique": "Deux lignes d'arbres qui tournent à des vitesses voisines produisent ces battements. Leur période donne directement l'écart de fréquence de rotation.",
-   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd.",
+   "variantes": [
+    {
+     "reponse": 0.25,
+     "enonce": "Deux sources sonnent ensemble avec la même amplitude. Le signal vaut $x(t) = \\cos(2\\pi \\cdot 440\\,t) + \\cos(2\\pi \\cdot 444\\,t)$.",
+     "explication": "En notation complexe, $x = \\mathrm{Re}\\left[e^{j\\omega_1 t}(1 + e^{j\\Delta\\omega t})\\right]$. Le second phaseur tourne lentement par rapport au premier. La somme passe par $2$ (en phase) puis par $0$ (en opposition).\n\nOn entend un son à $\\bar f = 442\\,\\mathrm{Hz}$ dont l'enveloppe $|2\\cos(\\pi \\Delta f\\, t)|$ a pour période $1/\\Delta f$. Ici $\\Delta f = 4\\,\\mathrm{Hz}$, donc $T_b = 0{,}25\\,\\mathrm{s}$.\n\nPiège : la fonction $\\cos(\\pi\\Delta f\\,t)$ a une période $2/\\Delta f$. Mais l'enveloppe est sa valeur absolue : sa période vaut $1/\\Delta f$."
+    },
+    {
+     "reponse": 0.5,
+     "enonce": "Deux sources sonnent ensemble avec la même amplitude. Le signal vaut $x(t) = \\cos(2\\pi \\cdot 100\\,t) + \\cos(2\\pi \\cdot 102\\,t)$.",
+     "explication": "En notation complexe, $x = \\mathrm{Re}\\left[e^{j\\omega_1 t}(1 + e^{j\\Delta\\omega t})\\right]$. Le second phaseur tourne lentement par rapport au premier. La somme passe par $2$ (en phase) puis par $0$ (en opposition).\n\nOn entend un son à $\\bar f = 101\\,\\mathrm{Hz}$ dont l'enveloppe $|2\\cos(\\pi \\Delta f\\, t)|$ a pour période $1/\\Delta f$. Ici $\\Delta f = 2\\,\\mathrm{Hz}$, donc $T_b = 0{,}5\\,\\mathrm{s}$.\n\nPiège : la fonction $\\cos(\\pi\\Delta f\\,t)$ a une période $2/\\Delta f$. Mais l'enveloppe est sa valeur absolue : sa période vaut $1/\\Delta f$."
+    },
+    {
+     "reponse": 0.2,
+     "enonce": "Deux sources sonnent ensemble avec la même amplitude. Le signal vaut $x(t) = \\cos(2\\pi \\cdot 1000\\,t) + \\cos(2\\pi \\cdot 1005\\,t)$.",
+     "explication": "En notation complexe, $x = \\mathrm{Re}\\left[e^{j\\omega_1 t}(1 + e^{j\\Delta\\omega t})\\right]$. Le second phaseur tourne lentement par rapport au premier. La somme passe par $2$ (en phase) puis par $0$ (en opposition).\n\nOn entend un son à $\\bar f = 1002\\,\\mathrm{Hz}$ dont l'enveloppe $|2\\cos(\\pi \\Delta f\\, t)|$ a pour période $1/\\Delta f$. Ici $\\Delta f = 5\\,\\mathrm{Hz}$, donc $T_b = 0{,}2\\,\\mathrm{s}$.\n\nPiège : la fonction $\\cos(\\pi\\Delta f\\,t)$ a une période $2/\\Delta f$. Mais l'enveloppe est sa valeur absolue : sa période vaut $1/\\Delta f$."
+    },
+    {
+     "reponse": 2.0,
+     "enonce": "Deux sources sonnent ensemble avec la même amplitude. Le signal vaut $x(t) = \\cos(2\\pi \\cdot 50\\,t) + \\cos(2\\pi \\cdot 50{,}5\\,t)$.",
+     "explication": "En notation complexe, $x = \\mathrm{Re}\\left[e^{j\\omega_1 t}(1 + e^{j\\Delta\\omega t})\\right]$. Le second phaseur tourne lentement par rapport au premier. La somme passe par $2$ (en phase) puis par $0$ (en opposition).\n\nOn entend un son à $\\bar f = 50{,}25\\,\\mathrm{Hz}$ dont l'enveloppe $|2\\cos(\\pi \\Delta f\\, t)|$ a pour période $1/\\Delta f$. Ici $\\Delta f = 0{,}5\\,\\mathrm{Hz}$, donc $T_b = 2\\,\\mathrm{s}$.\n\nPiège : la fonction $\\cos(\\pi\\Delta f\\,t)$ a une période $2/\\Delta f$. Mais l'enveloppe est sa valeur absolue : sa période vaut $1/\\Delta f$."
+    }
+   ]
   },
   {
    "schema_version": 0,
@@ -7614,19 +7754,41 @@
     "déphasage",
     "filtre passe-bas"
    ],
-   "reponse": 72.34,
+   "reponse": 72.343,
    "unite": "{}^\\circ",
    "tolerance": 0.01,
    "xp": 10,
    "fichier": "cards/maths/mat-edo-005.md",
-   "hash": "5709759464",
+   "hash": "449d46b571",
    "chapitre": "Équations différentielles linéaires",
    "enonce": "Un système du premier ordre obéit à $\\tau\\dot{y} + y = x(t)$, avec $\\tau = 10\\,\\mathrm{ms}$. L'entrée vaut $x(t) = \\cos(\\omega t)$ à $f = 50\\,\\mathrm{Hz}$. On attend la fin du régime transitoire.",
    "question": "De combien de degrés la sortie est-elle en retard sur l'entrée ?",
    "formule": "$$H(j\\omega) = \\frac{1}{1 + j\\omega\\tau}$$\n\n$$\\varphi = \\arctan(\\omega\\tau)$$",
-   "explication": "En régime permanent, on cherche $y = \\mathrm{Re}(Y e^{j\\omega t})$. L'équation donne $Y = X/(1 + j\\omega\\tau)$.\n\nIci $\\omega\\tau = 2\\pi \\times 50 \\times 0{,}01 = 3{,}14$. Le retard vaut $\\arctan(3{,}14) = 72{,}3{}^\\circ$. Le gain vaut $1/\\sqrt{1 + 3{,}14^2} = 0{,}30$.\n\nLe retard tend vers $90{}^\\circ$ quand $\\omega\\tau \\gg 1$. Il vaut $45{}^\\circ$ à la fréquence de coupure $1/(2\\pi\\tau) = 15{,}9\\,\\mathrm{Hz}$.",
+   "explication": "En régime permanent, on cherche $y = \\mathrm{Re}(Y e^{j\\omega t})$. L'équation donne $Y = X/(1 + j\\omega\\tau)$.\n\nIci $\\omega\\tau = 2\\pi \\times 50 \\times 0{,}01 = 3{,}14$. Le retard vaut $\\arctan(3{,}14) = 72{,}3{}^\\circ$. Le gain vaut $1/\\sqrt{1 + 3{,}14^2} = 0{,}3$.\n\nLe retard tend vers $90{}^\\circ$ quand $\\omega\\tau \\gg 1$. Il vaut $45{}^\\circ$ à la fréquence de coupure $1/(2\\pi\\tau) = 15{,}9\\,\\mathrm{Hz}$.",
    "pratique": "Un capteur ou un filtre anti-repliement du premier ordre décale la phase bien avant de réduire l'amplitude. Corrige-le avant de calculer une fonction de transfert entre deux voies.",
-   "reference": "Kreyszig, *Advanced Engineering Mathematics*."
+   "reference": "Kreyszig, *Advanced Engineering Mathematics*.",
+   "variantes": [
+    {
+     "reponse": 72.343,
+     "enonce": "Un système du premier ordre obéit à $\\tau\\dot{y} + y = x(t)$, avec $\\tau = 10\\,\\mathrm{ms}$. L'entrée vaut $x(t) = \\cos(\\omega t)$ à $f = 50\\,\\mathrm{Hz}$. On attend la fin du régime transitoire.",
+     "explication": "En régime permanent, on cherche $y = \\mathrm{Re}(Y e^{j\\omega t})$. L'équation donne $Y = X/(1 + j\\omega\\tau)$.\n\nIci $\\omega\\tau = 2\\pi \\times 50 \\times 0{,}01 = 3{,}14$. Le retard vaut $\\arctan(3{,}14) = 72{,}3{}^\\circ$. Le gain vaut $1/\\sqrt{1 + 3{,}14^2} = 0{,}3$.\n\nLe retard tend vers $90{}^\\circ$ quand $\\omega\\tau \\gg 1$. Il vaut $45{}^\\circ$ à la fréquence de coupure $1/(2\\pi\\tau) = 15{,}9\\,\\mathrm{Hz}$."
+    },
+    {
+     "reponse": 57.518,
+     "enonce": "Un système du premier ordre obéit à $\\tau\\dot{y} + y = x(t)$, avec $\\tau = 5\\,\\mathrm{ms}$. L'entrée vaut $x(t) = \\cos(\\omega t)$ à $f = 50\\,\\mathrm{Hz}$. On attend la fin du régime transitoire.",
+     "explication": "En régime permanent, on cherche $y = \\mathrm{Re}(Y e^{j\\omega t})$. L'équation donne $Y = X/(1 + j\\omega\\tau)$.\n\nIci $\\omega\\tau = 2\\pi \\times 50 \\times 0{,}005 = 1{,}57$. Le retard vaut $\\arctan(1{,}57) = 57{,}5{}^\\circ$. Le gain vaut $1/\\sqrt{1 + 1{,}57^2} = 0{,}54$.\n\nLe retard tend vers $90{}^\\circ$ quand $\\omega\\tau \\gg 1$. Il vaut $45{}^\\circ$ à la fréquence de coupure $1/(2\\pi\\tau) = 31{,}8\\,\\mathrm{Hz}$."
+    },
+    {
+     "reponse": 51.488,
+     "enonce": "Un système du premier ordre obéit à $\\tau\\dot{y} + y = x(t)$, avec $\\tau = 2\\,\\mathrm{ms}$. L'entrée vaut $x(t) = \\cos(\\omega t)$ à $f = 100\\,\\mathrm{Hz}$. On attend la fin du régime transitoire.",
+     "explication": "En régime permanent, on cherche $y = \\mathrm{Re}(Y e^{j\\omega t})$. L'équation donne $Y = X/(1 + j\\omega\\tau)$.\n\nIci $\\omega\\tau = 2\\pi \\times 100 \\times 0{,}002 = 1{,}26$. Le retard vaut $\\arctan(1{,}26) = 51{,}5{}^\\circ$. Le gain vaut $1/\\sqrt{1 + 1{,}26^2} = 0{,}62$.\n\nLe retard tend vers $90{}^\\circ$ quand $\\omega\\tau \\gg 1$. Il vaut $45{}^\\circ$ à la fréquence de coupure $1/(2\\pi\\tau) = 79{,}6\\,\\mathrm{Hz}$."
+    },
+    {
+     "reponse": 32.142,
+     "enonce": "Un système du premier ordre obéit à $\\tau\\dot{y} + y = x(t)$, avec $\\tau = 20\\,\\mathrm{ms}$. L'entrée vaut $x(t) = \\cos(\\omega t)$ à $f = 5\\,\\mathrm{Hz}$. On attend la fin du régime transitoire.",
+     "explication": "En régime permanent, on cherche $y = \\mathrm{Re}(Y e^{j\\omega t})$. L'équation donne $Y = X/(1 + j\\omega\\tau)$.\n\nIci $\\omega\\tau = 2\\pi \\times 5 \\times 0{,}02 = 0{,}628$. Le retard vaut $\\arctan(0{,}628) = 32{,}1{}^\\circ$. Le gain vaut $1/\\sqrt{1 + 0{,}628^2} = 0{,}85$.\n\nLe retard tend vers $90{}^\\circ$ quand $\\omega\\tau \\gg 1$. Il vaut $45{}^\\circ$ à la fréquence de coupure $1/(2\\pi\\tau) = 7{,}96\\,\\mathrm{Hz}$."
+    }
+   ]
   },
   {
    "schema_version": 0,
@@ -7699,14 +7861,40 @@
    "tolerance": 0.01,
    "xp": 10,
    "fichier": "cards/maths/mat-edo-007.md",
-   "hash": "fe467879cc",
+   "hash": "9e4b409c3a",
    "chapitre": "Équations différentielles linéaires",
    "enonce": "On observe la réponse libre de $\\ddot{x} + 0{,}4\\,\\dot{x} + 16\\,x = 0$. Le régime est pseudo-périodique.",
    "question": "Que vaut le rapport entre deux maxima successifs, $x_n/x_{n+1}$ ?",
    "formule": "$$\\zeta = \\frac{0{,}4}{2\\omega_0}$$\n\n$$\\delta = \\frac{2\\pi\\zeta}{\\sqrt{1 - \\zeta^2}}$$",
-   "explication": "L'équation donne $\\omega_0 = 4\\,\\mathrm{rad/s}$ et $2\\zeta\\omega_0 = 0{,}4$, donc $\\zeta = 0{,}05$.\n\nDeux maxima successifs sont séparés d'une pseudo-période. L'enveloppe $e^{-\\zeta\\omega_0 t}$ baisse alors d'un facteur $e^{\\delta}$. Ici $\\delta = 0{,}3146$, donc le rapport vaut $1{,}370$.\n\nPour $\\zeta$ petit, $\\delta \\approx 2\\pi\\zeta$. L'erreur est ici de 0,1 %.",
+   "explication": "L'équation donne $\\omega_0 = 4\\,\\mathrm{rad/s}$ et $2\\zeta\\omega_0 = 0{,}4$, donc $\\zeta = 0{,}05$.\n\nDeux maxima successifs sont séparés d'une pseudo-période. L'enveloppe $e^{-\\zeta\\omega_0 t}$ baisse alors d'un facteur $e^{\\delta}$. Ici $\\delta = 0{,}3146$, donc le rapport vaut $1{,}37$.\n\nPour $\\zeta$ petit, $\\delta \\approx 2\\pi\\zeta$. L'erreur est ici de 0,13 %.",
    "pratique": "On mesure $\\zeta$ sur un essai au marteau en sens inverse : $\\zeta \\approx \\ln(x_n/x_{n+N})/(2\\pi N)$. Prendre $N$ grand réduit l'erreur de lecture.",
-   "reference": "Rao, *Mechanical Vibrations*."
+   "reference": "Rao, *Mechanical Vibrations*.",
+   "variantes": [
+    {
+     "reponse": 1.3696,
+     "enonce": "On observe la réponse libre de $\\ddot{x} + 0{,}4\\,\\dot{x} + 16\\,x = 0$. Le régime est pseudo-périodique.",
+     "formule": "$$\\zeta = \\frac{0{,}4}{2\\omega_0}$$\n\n$$\\delta = \\frac{2\\pi\\zeta}{\\sqrt{1 - \\zeta^2}}$$",
+     "explication": "L'équation donne $\\omega_0 = 4\\,\\mathrm{rad/s}$ et $2\\zeta\\omega_0 = 0{,}4$, donc $\\zeta = 0{,}05$.\n\nDeux maxima successifs sont séparés d'une pseudo-période. L'enveloppe $e^{-\\zeta\\omega_0 t}$ baisse alors d'un facteur $e^{\\delta}$. Ici $\\delta = 0{,}3146$, donc le rapport vaut $1{,}37$.\n\nPour $\\zeta$ petit, $\\delta \\approx 2\\pi\\zeta$. L'erreur est ici de 0,13 %."
+    },
+    {
+     "reponse": 1.6558,
+     "enonce": "On observe la réponse libre de $\\ddot{x} + 0{,}8\\,\\dot{x} + 25\\,x = 0$. Le régime est pseudo-périodique.",
+     "formule": "$$\\zeta = \\frac{0{,}8}{2\\omega_0}$$\n\n$$\\delta = \\frac{2\\pi\\zeta}{\\sqrt{1 - \\zeta^2}}$$",
+     "explication": "L'équation donne $\\omega_0 = 5\\,\\mathrm{rad/s}$ et $2\\zeta\\omega_0 = 0{,}8$, donc $\\zeta = 0{,}08$.\n\nDeux maxima successifs sont séparés d'une pseudo-période. L'enveloppe $e^{-\\zeta\\omega_0 t}$ baisse alors d'un facteur $e^{\\delta}$. Ici $\\delta = 0{,}5043$, donc le rapport vaut $1{,}656$.\n\nPour $\\zeta$ petit, $\\delta \\approx 2\\pi\\zeta$. L'erreur est ici de 0,32 %."
+    },
+    {
+     "reponse": 1.6041,
+     "enonce": "On observe la réponse libre de $\\ddot{x} + 0{,}3\\,\\dot{x} + 4\\,x = 0$. Le régime est pseudo-périodique.",
+     "formule": "$$\\zeta = \\frac{0{,}3}{2\\omega_0}$$\n\n$$\\delta = \\frac{2\\pi\\zeta}{\\sqrt{1 - \\zeta^2}}$$",
+     "explication": "L'équation donne $\\omega_0 = 2\\,\\mathrm{rad/s}$ et $2\\zeta\\omega_0 = 0{,}3$, donc $\\zeta = 0{,}075$.\n\nDeux maxima successifs sont séparés d'une pseudo-période. L'enveloppe $e^{-\\zeta\\omega_0 t}$ baisse alors d'un facteur $e^{\\delta}$. Ici $\\delta = 0{,}4726$, donc le rapport vaut $1{,}604$.\n\nPour $\\zeta$ petit, $\\delta \\approx 2\\pi\\zeta$. L'erreur est ici de 0,28 %."
+    },
+    {
+     "reponse": 3.6058,
+     "enonce": "On observe la réponse libre de $\\ddot{x} + 1{,}2\\,\\dot{x} + 9\\,x = 0$. Le régime est pseudo-périodique.",
+     "formule": "$$\\zeta = \\frac{1{,}2}{2\\omega_0}$$\n\n$$\\delta = \\frac{2\\pi\\zeta}{\\sqrt{1 - \\zeta^2}}$$",
+     "explication": "L'équation donne $\\omega_0 = 3\\,\\mathrm{rad/s}$ et $2\\zeta\\omega_0 = 1{,}2$, donc $\\zeta = 0{,}2$.\n\nDeux maxima successifs sont séparés d'une pseudo-période. L'enveloppe $e^{-\\zeta\\omega_0 t}$ baisse alors d'un facteur $e^{\\delta}$. Ici $\\delta = 1{,}283$, donc le rapport vaut $3{,}606$.\n\nPour $\\zeta$ petit, $\\delta \\approx 2\\pi\\zeta$. L'erreur est ici de 2,1 %."
+    }
+   ]
   },
   {
    "schema_version": 0,
@@ -8021,7 +8209,7 @@
     "Shannon",
     "échantillonnage"
    ],
-   "reponse": 300,
+   "reponse": 300.0,
    "unite": "\\mathrm{Hz}",
    "tolerance": 0.01,
    "widget_verso": "repliement",
@@ -8030,14 +8218,56 @@
    },
    "xp": 10,
    "fichier": "cards/maths/mat-four-003.md",
-   "hash": "60dd2db3c4",
+   "hash": "83a4f9558e",
    "chapitre": "Séries et transformée de Fourier",
    "enonce": "Un sinus de $1300\\,\\mathrm{Hz}$ est échantillonné à $f_s = 1000\\,\\mathrm{Hz}$, sans filtre anti-repliement.",
    "question": "À quelle fréquence apparaît-il dans le spectre (entre 0 et $f_s/2$) ?",
    "formule": "$$f_a = |f - k f_s|$$",
    "explication": "On retire le multiple de $f_s$ le plus proche : $|1300 - 1000| = 300\\,\\mathrm{Hz}$.\n\nLes échantillons de 1300 Hz et de 300 Hz sont identiques. Rien ne permet de les distinguer après coup.",
    "pratique": "Le repliement se corrige seulement avant l'échantillonnage, par un filtre analogique. Aucun traitement numérique ne le rattrape.",
-   "reference": "Oppenheim, Schafer, *Discrete-Time Signal Processing*, 3e éd."
+   "reference": "Oppenheim, Schafer, *Discrete-Time Signal Processing*, 3e éd.",
+   "variantes": [
+    {
+     "reponse": 300.0,
+     "enonce": "Un sinus de $1300\\,\\mathrm{Hz}$ est échantillonné à $f_s = 1000\\,\\mathrm{Hz}$, sans filtre anti-repliement.",
+     "explication": "On retire le multiple de $f_s$ le plus proche : $|1300 - 1000| = 300\\,\\mathrm{Hz}$.\n\nLes échantillons de 1300 Hz et de 300 Hz sont identiques. Rien ne permet de les distinguer après coup.",
+     "widget_params": {
+      "r": 1.3
+     }
+    },
+    {
+     "reponse": 450.0,
+     "enonce": "Un sinus de $1450\\,\\mathrm{Hz}$ est échantillonné à $f_s = 1000\\,\\mathrm{Hz}$, sans filtre anti-repliement.",
+     "explication": "On retire le multiple de $f_s$ le plus proche : $|1450 - 1000| = 450\\,\\mathrm{Hz}$.\n\nLes échantillons de 1450 Hz et de 450 Hz sont identiques. Rien ne permet de les distinguer après coup.",
+     "widget_params": {
+      "r": 1.45
+     }
+    },
+    {
+     "reponse": 150.0,
+     "enonce": "Un sinus de $1150\\,\\mathrm{Hz}$ est échantillonné à $f_s = 1000\\,\\mathrm{Hz}$, sans filtre anti-repliement.",
+     "explication": "On retire le multiple de $f_s$ le plus proche : $|1150 - 1000| = 150\\,\\mathrm{Hz}$.\n\nLes échantillons de 1150 Hz et de 150 Hz sont identiques. Rien ne permet de les distinguer après coup.",
+     "widget_params": {
+      "r": 1.15
+     }
+    },
+    {
+     "reponse": 360.0,
+     "enonce": "Un sinus de $640\\,\\mathrm{Hz}$ est échantillonné à $f_s = 1000\\,\\mathrm{Hz}$, sans filtre anti-repliement.",
+     "explication": "On retire le multiple de $f_s$ le plus proche : $|640 - 1000| = 360\\,\\mathrm{Hz}$.\n\nLes échantillons de 640 Hz et de 360 Hz sont identiques. Rien ne permet de les distinguer après coup.",
+     "widget_params": {
+      "r": 0.64
+     }
+    },
+    {
+     "reponse": 700.0,
+     "enonce": "Un sinus de $2700\\,\\mathrm{Hz}$ est échantillonné à $f_s = 2000\\,\\mathrm{Hz}$, sans filtre anti-repliement.",
+     "explication": "On retire le multiple de $f_s$ le plus proche : $|2700 - 2000| = 700\\,\\mathrm{Hz}$.\n\nLes échantillons de 2700 Hz et de 700 Hz sont identiques. Rien ne permet de les distinguer après coup.",
+     "widget_params": {
+      "r": 1.35
+     }
+    }
+   ]
   },
   {
    "schema_version": 0,
@@ -8362,19 +8592,41 @@
     "angle à −3 dB",
     "ouverture"
    ],
-   "reponse": 8.457,
+   "reponse": 8.4566,
    "unite": "{}^\\circ",
    "tolerance": 0.02,
    "xp": 15,
    "fichier": "cards/maths/mat-fs-006.md",
-   "hash": "7351fc46db",
+   "hash": "1cab61fba6",
    "chapitre": "Fonctions spéciales",
    "enonce": "Un piston circulaire de rayon $a = 15\\,\\mathrm{cm}$ est monté dans un baffle plan infini. Il rayonne à $f = 4\\,\\mathrm{kHz}$ dans l'air ($c = 343\\,\\mathrm{m/s}$). La directivité en pression vaut $D(\\theta) = 2J_1(x)/x$ avec $x = ka\\sin\\theta$.",
    "question": "À quel angle par rapport à l'axe le niveau baisse-t-il de 3 dB, en degrés ?",
    "formule": "$$\\frac{2J_1(x)}{x} = \\frac{1}{\\sqrt{2}}$$\n\n$$\\sin\\theta_{3} = \\frac{1{,}616}{ka}$$",
    "explication": "On cherche la racine de $2J_1(x)/x = 0{,}707$. Elle vaut $x = 1{,}616$.\n\nIci $ka = 2\\pi \\times 4000 \\times 0{,}15/343 = 10{,}99$. Donc $\\sin\\theta_3 = 0{,}147$ et $\\theta_3 = 8{,}46{}^\\circ$.\n\nL'ouverture totale à −3 dB vaut environ $17{}^\\circ$. Elle se réduit quand $ka$ augmente.",
    "pratique": "Retiens $x_{3\\,\\mathrm{dB}} = 1{,}616$ et $x_{0} = 3{,}832$ (premier zéro). Ces deux nombres donnent vite l'ouverture d'un transducteur plan, en air comme en sonar.",
-   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd.",
+   "variantes": [
+    {
+     "reponse": 8.4566,
+     "enonce": "Un piston circulaire de rayon $a = 15\\,\\mathrm{cm}$ est monté dans un baffle plan infini. Il rayonne à $f = 4\\,\\mathrm{kHz}$ dans l'air ($c = 343\\,\\mathrm{m/s}$). La directivité en pression vaut $D(\\theta) = 2J_1(x)/x$ avec $x = ka\\sin\\theta$.",
+     "explication": "On cherche la racine de $2J_1(x)/x = 0{,}707$. Elle vaut $x = 1{,}616$.\n\nIci $ka = 2\\pi \\times 4000 \\times 0{,}15/343 = 10{,}99$. Donc $\\sin\\theta_3 = 0{,}147$ et $\\theta_3 = 8{,}46{}^\\circ$.\n\nL'ouverture totale à −3 dB vaut environ $17{}^\\circ$. Elle se réduit quand $ka$ augmente."
+    },
+    {
+     "reponse": 6.3323,
+     "enonce": "Un piston circulaire de rayon $a = 10\\,\\mathrm{cm}$ est monté dans un baffle plan infini. Il rayonne à $f = 8\\,\\mathrm{kHz}$ dans l'air ($c = 343\\,\\mathrm{m/s}$). La directivité en pression vaut $D(\\theta) = 2J_1(x)/x$ avec $x = ka\\sin\\theta$.",
+     "explication": "On cherche la racine de $2J_1(x)/x = 0{,}707$. Elle vaut $x = 1{,}616$.\n\nIci $ka = 2\\pi \\times 8000 \\times 0{,}1/343 = 14{,}65$. Donc $\\sin\\theta_3 = 0{,}11$ et $\\theta_3 = 6{,}33{}^\\circ$.\n\nL'ouverture totale à −3 dB vaut environ $13{}^\\circ$. Elle se réduit quand $ka$ augmente."
+    },
+    {
+     "reponse": 5.0621,
+     "enonce": "Un piston circulaire de rayon $a = 5\\,\\mathrm{cm}$ est monté dans un baffle plan infini. Il rayonne à $f = 20\\,\\mathrm{kHz}$ dans l'air ($c = 343\\,\\mathrm{m/s}$). La directivité en pression vaut $D(\\theta) = 2J_1(x)/x$ avec $x = ka\\sin\\theta$.",
+     "explication": "On cherche la racine de $2J_1(x)/x = 0{,}707$. Elle vaut $x = 1{,}616$.\n\nIci $ka = 2\\pi \\times 20000 \\times 0{,}05/343 = 18{,}32$. Donc $\\sin\\theta_3 = 0{,}0882$ et $\\theta_3 = 5{,}06{}^\\circ$.\n\nL'ouverture totale à −3 dB vaut environ $10{}^\\circ$. Elle se réduit quand $ka$ augmente."
+    },
+    {
+     "reponse": 12.744,
+     "enonce": "Un piston circulaire de rayon $a = 20\\,\\mathrm{cm}$ est monté dans un baffle plan infini. Il rayonne à $f = 2\\,\\mathrm{kHz}$ dans l'air ($c = 343\\,\\mathrm{m/s}$). La directivité en pression vaut $D(\\theta) = 2J_1(x)/x$ avec $x = ka\\sin\\theta$.",
+     "explication": "On cherche la racine de $2J_1(x)/x = 0{,}707$. Elle vaut $x = 1{,}616$.\n\nIci $ka = 2\\pi \\times 2000 \\times 0{,}2/343 = 7{,}327$. Donc $\\sin\\theta_3 = 0{,}221$ et $\\theta_3 = 12{,}7{}^\\circ$.\n\nL'ouverture totale à −3 dB vaut environ $25{}^\\circ$. Elle se réduit quand $ka$ augmente."
+    }
+   ]
   },
   {
    "schema_version": 0,
@@ -8439,23 +8691,65 @@
     "rapport signal sur bruit",
     "racine de N"
    ],
-   "reponse": 100,
+   "reponse": 100.0,
    "unite": "",
    "tolerance": 0.01,
    "widget_verso": "moyennage",
    "widget_params": {
-    "N": 100
+    "N": 100.0
    },
    "xp": 15,
    "fichier": "cards/maths/mat-proba-001.md",
-   "hash": "2727af720a",
+   "hash": "0ae4ee7315",
    "chapitre": "Probabilités et statistiques",
    "enonce": "On mesure une réponse répétable noyée dans un bruit aléatoire indépendant d'un essai à l'autre. On fait un moyennage temporel synchrone de $N$ essais.",
    "question": "Combien d'essais faut-il pour gagner $20\\,\\mathrm{dB}$ de rapport signal sur bruit ?",
    "formule": "$$\\sigma_N = \\frac{\\sigma}{\\sqrt N}$$\n\n$$\\Delta \\mathrm{RSB} = 10\\log_{10} N$$",
-   "explication": "Le signal reste identique. L'écart-type du bruit baisse en $1/\\sqrt N$, donc sa puissance en $1/N$.\n\nGain : $10\\log_{10} N = 20\\,\\mathrm{dB}$, donc $N = 100$.\n\nPiège : écrire $20\\log_{10} N$, ce qui donnerait $N = 10$.",
+   "explication": "Le signal reste identique. L'écart-type du bruit baisse en $1/\\sqrt N$, donc sa puissance en $1/N$.\n\nGain : $10\\log_{10} N = 20\\,\\mathrm{dB}$, donc $N = 10^{20/10} = 100$. Il faut 100 essais (entier supérieur).\n\nPiège : écrire $20\\log_{10} N$, ce qui donnerait $N = 10$.",
    "pratique": "Chaque gain de 10 dB coûte 10 fois plus de mesures. Au-delà de quelques centaines d'essais, mieux vaut améliorer le capteur ou l'excitation.",
-   "reference": "Bendat, Piersol, *Random Data*, 4e éd."
+   "reference": "Bendat, Piersol, *Random Data*, 4e éd.",
+   "variantes": [
+    {
+     "reponse": 100.0,
+     "question": "Combien d'essais faut-il pour gagner $20\\,\\mathrm{dB}$ de rapport signal sur bruit ?",
+     "explication": "Le signal reste identique. L'écart-type du bruit baisse en $1/\\sqrt N$, donc sa puissance en $1/N$.\n\nGain : $10\\log_{10} N = 20\\,\\mathrm{dB}$, donc $N = 10^{20/10} = 100$. Il faut 100 essais (entier supérieur).\n\nPiège : écrire $20\\log_{10} N$, ce qui donnerait $N = 10$.",
+     "widget_params": {
+      "N": 100.0
+     }
+    },
+    {
+     "reponse": 10.0,
+     "question": "Combien d'essais faut-il pour gagner $10\\,\\mathrm{dB}$ de rapport signal sur bruit ?",
+     "explication": "Le signal reste identique. L'écart-type du bruit baisse en $1/\\sqrt N$, donc sa puissance en $1/N$.\n\nGain : $10\\log_{10} N = 10\\,\\mathrm{dB}$, donc $N = 10^{10/10} = 10$. Il faut 10 essais (entier supérieur).\n\nPiège : écrire $20\\log_{10} N$, ce qui donnerait $N = 3{,}16$.",
+     "widget_params": {
+      "N": 10.0
+     }
+    },
+    {
+     "reponse": 32.0,
+     "question": "Combien d'essais faut-il pour gagner $15\\,\\mathrm{dB}$ de rapport signal sur bruit ?",
+     "explication": "Le signal reste identique. L'écart-type du bruit baisse en $1/\\sqrt N$, donc sa puissance en $1/N$.\n\nGain : $10\\log_{10} N = 15\\,\\mathrm{dB}$, donc $N = 10^{15/10} = 31{,}62$. Il faut 32 essais (entier supérieur).\n\nPiège : écrire $20\\log_{10} N$, ce qui donnerait $N = 5{,}62$.",
+     "widget_params": {
+      "N": 32.0
+     }
+    },
+    {
+     "reponse": 64.0,
+     "question": "Combien d'essais faut-il pour gagner $18\\,\\mathrm{dB}$ de rapport signal sur bruit ?",
+     "explication": "Le signal reste identique. L'écart-type du bruit baisse en $1/\\sqrt N$, donc sa puissance en $1/N$.\n\nGain : $10\\log_{10} N = 18\\,\\mathrm{dB}$, donc $N = 10^{18/10} = 63{,}1$. Il faut 64 essais (entier supérieur).\n\nPiège : écrire $20\\log_{10} N$, ce qui donnerait $N = 7{,}94$.",
+     "widget_params": {
+      "N": 64.0
+     }
+    },
+    {
+     "reponse": 159.0,
+     "question": "Combien d'essais faut-il pour gagner $22\\,\\mathrm{dB}$ de rapport signal sur bruit ?",
+     "explication": "Le signal reste identique. L'écart-type du bruit baisse en $1/\\sqrt N$, donc sa puissance en $1/N$.\n\nGain : $10\\log_{10} N = 22\\,\\mathrm{dB}$, donc $N = 10^{22/10} = 158{,}5$. Il faut 159 essais (entier supérieur).\n\nPiège : écrire $20\\log_{10} N$, ce qui donnerait $N = 12{,}6$.",
+     "widget_params": {
+      "N": 159.0
+     }
+    }
+   ]
   },
   {
    "schema_version": 0,
@@ -8611,19 +8905,41 @@
     "niveau de pression",
     "décibel"
    ],
-   "reponse": 0.4343,
+   "reponse": 0.43429,
    "unite": "\\mathrm{dB}",
    "tolerance": 0.02,
    "xp": 15,
    "fichier": "cards/maths/mat-proba-006.md",
-   "hash": "6f4fd8af16",
+   "hash": "5f9924d322",
    "chapitre": "Probabilités et statistiques",
    "enonce": "Un microphone mesure une pression efficace $p$ avec une incertitude-type relative de 5 %. On calcule le niveau $L_p = 20\\log_{10}(p/p_0)$.",
    "question": "Quelle est l'incertitude-type sur $L_p$, en décibels ?",
    "formule": "$$\\frac{\\partial L_p}{\\partial p} = \\frac{20}{p\\,\\ln 10}$$\n\n$$u_L = \\frac{20}{\\ln 10}\\,\\frac{u_p}{p}$$",
-   "explication": "On dérive le logarithme : $d(\\log_{10} p) = dp/(p\\ln 10)$. Le facteur $20/\\ln 10$ vaut 8,69.\n\nDonc $u_L = 8{,}69 \\times 0{,}05 = 0{,}43\\,\\mathrm{dB}$. L'incertitude absolue en décibels ne dépend que de l'incertitude relative sur $p$.\n\nSi l'incertitude porte sur une grandeur énergétique (intensité, puissance), le facteur devient $10/\\ln 10 = 4{,}34$.",
+   "explication": "On dérive le logarithme : $d(\\log_{10} p) = dp/(p\\ln 10)$. Le facteur $20/\\ln 10$ vaut 8,69.\n\nDonc $u_L = 8{,}69 \\times 0{,}05 = 0{,}434\\,\\mathrm{dB}$. L'incertitude absolue en décibels ne dépend que de l'incertitude relative sur $p$.\n\nSi l'incertitude porte sur une grandeur énergétique (intensité, puissance), le facteur devient $10/\\ln 10 = 4{,}34$.",
    "pratique": "Retiens : 10 % sur la pression donnent environ 0,9 dB. Une classe 1 de sonomètre ($\\pm 1\\,\\mathrm{dB}$ environ) correspond donc à un peu plus de 10 % sur la pression.",
-   "reference": "JCGM 100, *Guide pour l'expression de l'incertitude de mesure* (GUM)."
+   "reference": "JCGM 100, *Guide pour l'expression de l'incertitude de mesure* (GUM).",
+   "variantes": [
+    {
+     "reponse": 0.43429,
+     "enonce": "Un microphone mesure une pression efficace $p$ avec une incertitude-type relative de 5 %. On calcule le niveau $L_p = 20\\log_{10}(p/p_0)$.",
+     "explication": "On dérive le logarithme : $d(\\log_{10} p) = dp/(p\\ln 10)$. Le facteur $20/\\ln 10$ vaut 8,69.\n\nDonc $u_L = 8{,}69 \\times 0{,}05 = 0{,}434\\,\\mathrm{dB}$. L'incertitude absolue en décibels ne dépend que de l'incertitude relative sur $p$.\n\nSi l'incertitude porte sur une grandeur énergétique (intensité, puissance), le facteur devient $10/\\ln 10 = 4{,}34$."
+    },
+    {
+     "reponse": 0.86859,
+     "enonce": "Un microphone mesure une pression efficace $p$ avec une incertitude-type relative de 10 %. On calcule le niveau $L_p = 20\\log_{10}(p/p_0)$.",
+     "explication": "On dérive le logarithme : $d(\\log_{10} p) = dp/(p\\ln 10)$. Le facteur $20/\\ln 10$ vaut 8,69.\n\nDonc $u_L = 8{,}69 \\times 0{,}1 = 0{,}869\\,\\mathrm{dB}$. L'incertitude absolue en décibels ne dépend que de l'incertitude relative sur $p$.\n\nSi l'incertitude porte sur une grandeur énergétique (intensité, puissance), le facteur devient $10/\\ln 10 = 4{,}34$."
+    },
+    {
+     "reponse": 0.17372,
+     "enonce": "Un microphone mesure une pression efficace $p$ avec une incertitude-type relative de 2 %. On calcule le niveau $L_p = 20\\log_{10}(p/p_0)$.",
+     "explication": "On dérive le logarithme : $d(\\log_{10} p) = dp/(p\\ln 10)$. Le facteur $20/\\ln 10$ vaut 8,69.\n\nDonc $u_L = 8{,}69 \\times 0{,}02 = 0{,}174\\,\\mathrm{dB}$. L'incertitude absolue en décibels ne dépend que de l'incertitude relative sur $p$.\n\nSi l'incertitude porte sur une grandeur énergétique (intensité, puissance), le facteur devient $10/\\ln 10 = 4{,}34$."
+    },
+    {
+     "reponse": 1.7372,
+     "enonce": "Un microphone mesure une pression efficace $p$ avec une incertitude-type relative de 20 %. On calcule le niveau $L_p = 20\\log_{10}(p/p_0)$.",
+     "explication": "On dérive le logarithme : $d(\\log_{10} p) = dp/(p\\ln 10)$. Le facteur $20/\\ln 10$ vaut 8,69.\n\nDonc $u_L = 8{,}69 \\times 0{,}2 = 1{,}74\\,\\mathrm{dB}$. L'incertitude absolue en décibels ne dépend que de l'incertitude relative sur $p$.\n\nSi l'incertitude porte sur une grandeur énergétique (intensité, puissance), le facteur devient $10/\\ln 10 = 4{,}34$."
+    }
+   ]
   },
   {
    "schema_version": 0,
@@ -14444,7 +14760,7 @@
    "cours": "cours-sdof",
    "widget_verso": "transmissibilite",
    "widget_params": {
-    "r": 3.5714,
+    "r": 3.5714285714285716,
     "zeta": 0.05
    },
    "tags": [
@@ -14452,19 +14768,57 @@
     "isolation",
     "suspension"
    ],
-   "reponse": 9.03,
+   "reponse": 9.029,
    "unite": "\\%",
    "tolerance": 0.03,
    "xp": 15,
    "fichier": "cards/vibrations/vib-sdof-006.md",
-   "hash": "3702989122",
+   "hash": "9b9ae8cff8",
    "chapitre": "Oscillateur à un degré de liberté",
    "enonce": "Une machine tourne à $1500\\,\\mathrm{tr/min}$. Sa suspension a une fréquence propre $f_0 = 7\\,\\mathrm{Hz}$ et un amortissement réduit $\\zeta = 0{,}05$.",
    "question": "Quelle fraction de la force de balourd est transmise au sol ? Réponse en pourcents.",
    "formule": "$$T = \\sqrt{\\frac{1 + (2\\zeta r)^2}{(1-r^2)^2 + (2\\zeta r)^2}}$$\n\n$$r = f / f_0$$",
-   "explication": "$f = 25\\,\\mathrm{Hz}$, donc $r = 3{,}57$ et $r^2 = 12{,}76$. Numérateur : $\\sqrt{1 + 0{,}128} = 1{,}062$. Dénominateur : $\\sqrt{11{,}76^2 + 0{,}128} = 11{,}76$. $T = 9{,}0\\,\\%$, soit $-20{,}9\\,\\mathrm{dB}$.\n\nL'approximation $1/(r^2 - 1) = 8{,}5\\,\\%$ néglige le terme $2\\zeta r$ du numérateur : elle est optimiste.",
+   "explication": "$f = 25\\,\\mathrm{Hz}$, donc $r = 3{,}57$ et $r^2 = 12{,}76$. Numérateur : $\\sqrt{1 + 0{,}128} = 1{,}062$. Dénominateur : $\\sqrt{11{,}76^2 + 0{,}128} = 11{,}76$. $T = 9{,}03\\,\\%$, soit $-20{,}9\\,\\mathrm{dB}$.\n\nL'approximation $1/(r^2 - 1) = 8{,}5\\,\\%$ néglige le terme $2\\zeta r$ du numérateur : elle est optimiste.",
    "pratique": "Pour gagner 10 dB de plus, il faut baisser $f_0$ d'un facteur $\\sqrt{3{,}2} \\approx 1{,}8$, donc une flèche statique 3,2 fois plus grande.",
-   "reference": "Thomson, Dahleh, *Theory of Vibration with Applications*, 5e éd., chap. 3."
+   "reference": "Thomson, Dahleh, *Theory of Vibration with Applications*, 5e éd., chap. 3.",
+   "variantes": [
+    {
+     "reponse": 9.029,
+     "enonce": "Une machine tourne à $1500\\,\\mathrm{tr/min}$. Sa suspension a une fréquence propre $f_0 = 7\\,\\mathrm{Hz}$ et un amortissement réduit $\\zeta = 0{,}05$.",
+     "explication": "$f = 25\\,\\mathrm{Hz}$, donc $r = 3{,}57$ et $r^2 = 12{,}76$. Numérateur : $\\sqrt{1 + 0{,}128} = 1{,}062$. Dénominateur : $\\sqrt{11{,}76^2 + 0{,}128} = 11{,}76$. $T = 9{,}03\\,\\%$, soit $-20{,}9\\,\\mathrm{dB}$.\n\nL'approximation $1/(r^2 - 1) = 8{,}5\\,\\%$ néglige le terme $2\\zeta r$ du numérateur : elle est optimiste.",
+     "widget_params": {
+      "r": 3.5714285714285716,
+      "zeta": 0.05
+     }
+    },
+    {
+     "reponse": 5.8874,
+     "enonce": "Une machine tourne à $3000\\,\\mathrm{tr/min}$. Sa suspension a une fréquence propre $f_0 = 10\\,\\mathrm{Hz}$ et un amortissement réduit $\\zeta = 0{,}1$.",
+     "explication": "$f = 50\\,\\mathrm{Hz}$, donc $r = 5$ et $r^2 = 25$. Numérateur : $\\sqrt{1 + 1} = 1{,}414$. Dénominateur : $\\sqrt{24^2 + 1} = 24{,}02$. $T = 5{,}89\\,\\%$, soit $-24{,}6\\,\\mathrm{dB}$.\n\nL'approximation $1/(r^2 - 1) = 4{,}2\\,\\%$ néglige le terme $2\\zeta r$ du numérateur : elle est optimiste.",
+     "widget_params": {
+      "r": 5.0,
+      "zeta": 0.1
+     }
+    },
+    {
+     "reponse": 6.7511,
+     "enonce": "Une machine tourne à $1200\\,\\mathrm{tr/min}$. Sa suspension a une fréquence propre $f_0 = 5\\,\\mathrm{Hz}$ et un amortissement réduit $\\zeta = 0{,}02$.",
+     "explication": "$f = 20\\,\\mathrm{Hz}$, donc $r = 4$ et $r^2 = 16$. Numérateur : $\\sqrt{1 + 0{,}0256} = 1{,}013$. Dénominateur : $\\sqrt{15^2 + 0{,}0256} = 15$. $T = 6{,}75\\,\\%$, soit $-23{,}4\\,\\mathrm{dB}$.\n\nL'approximation $1/(r^2 - 1) = 6{,}7\\,\\%$ néglige le terme $2\\zeta r$ du numérateur : elle est optimiste.",
+     "widget_params": {
+      "r": 4.0,
+      "zeta": 0.02
+     }
+    },
+    {
+     "reponse": 10.419,
+     "enonce": "Une machine tourne à $2400\\,\\mathrm{tr/min}$. Sa suspension a une fréquence propre $f_0 = 12\\,\\mathrm{Hz}$ et un amortissement réduit $\\zeta = 0{,}05$.",
+     "explication": "$f = 40\\,\\mathrm{Hz}$, donc $r = 3{,}33$ et $r^2 = 11{,}11$. Numérateur : $\\sqrt{1 + 0{,}111} = 1{,}054$. Dénominateur : $\\sqrt{10{,}11^2 + 0{,}111} = 10{,}12$. $T = 10{,}4\\,\\%$, soit $-19{,}6\\,\\mathrm{dB}$.\n\nL'approximation $1/(r^2 - 1) = 9{,}9\\,\\%$ néglige le terme $2\\zeta r$ du numérateur : elle est optimiste.",
+     "widget_params": {
+      "r": 3.3333333333333335,
+      "zeta": 0.05
+     }
+    }
+   ]
   },
   {
    "schema_version": 0,

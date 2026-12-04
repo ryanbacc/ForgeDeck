@@ -13,12 +13,15 @@ reponse: 300
 unite: '\mathrm{Hz}'
 tolerance: 1%
 widget_verso: repliement
-widget_params: {r: 1.3}
+widget_params: {r: '[[ratio]]'}
+parametres:
+  f: [1300, 1450, 1150, 640, 2700]
+  fs: [1000, 1000, 1000, 1000, 2000]
 ---
 
 ## Enonce
 
-Un sinus de $1300\,\mathrm{Hz}$ est échantillonné à $f_s = 1000\,\mathrm{Hz}$, sans filtre anti-repliement.
+Un sinus de $[[f]]\,\mathrm{Hz}$ est échantillonné à $f_s = [[fs]]\,\mathrm{Hz}$, sans filtre anti-repliement.
 
 ## Question
 
@@ -30,9 +33,9 @@ $$f_a = |f - k f_s|$$
 
 ## Explication
 
-On retire le multiple de $f_s$ le plus proche : $|1300 - 1000| = 300\,\mathrm{Hz}$.
+On retire le multiple de $f_s$ le plus proche : $|[[f]] - [[kfs]]| = [[fa]]\,\mathrm{Hz}$.
 
-Les échantillons de 1300 Hz et de 300 Hz sont identiques. Rien ne permet de les distinguer après coup.
+Les échantillons de [[f]] Hz et de [[fa]] Hz sont identiques. Rien ne permet de les distinguer après coup.
 
 ## En pratique
 
@@ -45,5 +48,7 @@ Oppenheim, Schafer, *Discrete-Time Signal Processing*, 3e éd.
 ## Verification
 
 ```python
-reponse = abs(1300 - 1000)
+k = round(f/fs)
+reponse = abs(f - k*fs)
+affiche = {"kfs": k*fs, "fa": reponse, "ratio": f/fs}
 ```

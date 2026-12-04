@@ -13,11 +13,15 @@ reponse: 118.2
 unite: '\mathrm{Hz}'
 tolerance: 2%
 widget_verso: helmholtz
+parametres:
+  V: [1, 2, 0.5, 1.5]
+  L: [5, 4, 3, 6]
+  a: [1, 1.5, 0.8, 1.2]
 ---
 
 ## Enonce
 
-Un résonateur de Helmholtz a un volume $V = 1\,\mathrm{L}$. Son col mesure $5\,\mathrm{cm}$ de long et $1\,\mathrm{cm}$ de rayon. On prend une correction de bout totale de $1{,}7\,a$. Air : $c = 343\,\mathrm{m/s}$.
+Un résonateur de Helmholtz a un volume $V = [[V]]\,\mathrm{L}$. Son col mesure $[[L]]\,\mathrm{cm}$ de long et $[[a]]\,\mathrm{cm}$ de rayon. On prend une correction de bout totale de $1{,}7\,a$. Air : $c = 343\,\mathrm{m/s}$.
 
 ## Question
 
@@ -31,11 +35,11 @@ $$f_0 = \frac{c}{2\pi}\sqrt{\frac{S}{V L'}}$$
 
 ## Explication
 
-$S = \pi a^2 = 3{,}14\cdot10^{-4}\,\mathrm{m^2}$. $L' = 0{,}05 + 0{,}017 = 0{,}067\,\mathrm{m}$.
+$S = \pi a^2 = [[S]]\,\mathrm{m^2}$. $L' = [[Lm]] + [[corr]] = [[Lp]]\,\mathrm{m}$.
 
-$f_0 = 54{,}6 \times \sqrt{3{,}14\cdot10^{-4}/(10^{-3} \times 0{,}067)} = 118\,\mathrm{Hz}$.
+$f_0 = 54{,}6 \times \sqrt{S/(V L')} = [[f0]]\,\mathrm{Hz}$.
 
-Hypothèse vérifiée : $\lambda \approx 2{,}9\,\mathrm{m}$, bien plus grand que le résonateur.
+Hypothèse vérifiée : $\lambda \approx [[lam]]\,\mathrm{m}$, bien plus grand que le résonateur.
 
 ## En pratique
 
@@ -49,7 +53,9 @@ Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd.
 
 ```python
 import numpy as np
-S = np.pi * 0.01**2
-Lp = 0.05 + 1.7*0.01
-reponse = 343/(2*np.pi) * np.sqrt(S/(1e-3*Lp))
+S = np.pi * (a/100)**2
+Lp = L/100 + 1.7*a/100
+reponse = 343/(2*np.pi) * np.sqrt(S/(V*1e-3*Lp))
+affiche = {"S": f"{S:.3g}", "Lm": L/100, "corr": f"{1.7*a/100:.3g}",
+           "Lp": f"{Lp:.3g}", "f0": f"{reponse:.3g}", "lam": f"{343/reponse:.2g}"}
 ```

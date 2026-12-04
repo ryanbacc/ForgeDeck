@@ -63,6 +63,22 @@ unite: '\mathrm{Hz}'
 facteur: 2                          # juste si entre reponse/2 et reponse×2
 ```
 
+### Jeux de données (`parametres`, cartes `numerique` et `ordre-grandeur`)
+
+Une carte de calcul peut porter plusieurs jeux de données. L'appli en tire un à chaque passage : la réponse ne s'apprend pas par cœur.
+
+```yaml
+parametres:
+  TOS: [3, 2, 5, 1.5]        # une liste par paramètre, toutes de même longueur (≥ 2)
+widget_params: {R: '[[Rw]]'} # optionnel : une figure peut suivre le jeu
+```
+
+- Dans l'énoncé, la question, la formule, l'explication et « En pratique », `[[TOS]]` est remplacé par la valeur du jeu. Dans une formule, la virgule devient `{,}` toute seule.
+- Le script de vérification reçoit chaque paramètre comme variable. Il définit `reponse` et, si besoin, `affiche = {"R": f"{R:.3g}", ...}` pour les valeurs intermédiaires citées dans l'explication.
+- `reponse` dans l'en-tête = réponse du premier jeu (contrôlée comme d'habitude).
+- `build.py` lance le script sur chaque jeu, remplace les repères et contrôle le LaTeX de chaque jeu.
+- Choisir des plages où toutes les hypothèses de la carte restent vraies (régime, basse fréquence, etc.). Éviter deux jeux qui donnent la même réponse.
+
 ### `code`
 
 ```yaml

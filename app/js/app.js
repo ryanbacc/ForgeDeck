@@ -298,7 +298,15 @@ function finish() { S.done = true; Session.clear(); stack[stack.length - 1] = "#
 
 /* ================================================================ session */
 /** Copie d'un QCM avec ses choix mélangés (Fisher-Yates) : la bonne réponse change de place à chaque session. */
+/** Carte paramétrée : tire un des jeux de données (énoncé, explication et réponse). */
+function withVariant(c) {
+  if (!c.variantes || !c.variantes.length) return c;
+  const k = Math.floor(Math.random() * c.variantes.length);
+  return { ...c, ...c.variantes[k], _v: k };
+}
+
 function shuffleChoices(c) {
+  c = withVariant(c);
   if (c.type !== "qcm") return c;
   const ch = c.choix.slice();
   for (let i = ch.length - 1; i > 0; i--) {
@@ -334,7 +342,7 @@ function cardHead(c) {
     <span class="stars" aria-label="Difficulté ${c.niveau} sur 3">${stars}</span>
   </div>
   <div class="card-sub">
-    <span class="type">${TYPE_LABEL[c.type]} · ${esc(c.chapitre || "")}</span>
+    <span class="type">${TYPE_LABEL[c.type]} · ${esc(c.chapitre || "")}${c.variantes ? ` · jeu ${(c._v || 0) + 1}/${c.variantes.length}` : ""}</span>
     <span style="display:flex;gap:6px">${c.cle ? `<span class="badge cle">★ clé</span>` : ""}${c.rejeu ? `<span class="badge rejeu">rejeu</span>` : ""}${c.statut === "brouillon" ? `<span class="badge">brouillon</span>` : ""}</span>
   </div>`;
 }

@@ -13,12 +13,14 @@ reponse: 0.75
 unite: ''
 tolerance: 2%
 widget_verso: onde-stationnaire
-widget_params: {R: 0.5}
+widget_params: {R: '[[Rw]]'}
+parametres:
+  TOS: [3, 2, 5, 1.5, 4, 9]
 ---
 
 ## Enonce
 
-Dans un tube à ondes stationnaires (tube de Kundt), un échantillon ferme le bout du tube. Une sonde mobile mesure la pression. Le rapport entre pression maximale et pression minimale vaut 3.
+Dans un tube à ondes stationnaires (tube de Kundt), un échantillon ferme le bout du tube. Une sonde mobile mesure la pression. Le rapport entre pression maximale et pression minimale vaut [[TOS]].
 
 ## Question
 
@@ -32,7 +34,7 @@ $$\alpha = 1 - |R|^2$$
 
 ## Explication
 
-$|R| = (\mathrm{TOS} - 1)/(\mathrm{TOS} + 1) = 2/4 = 0{,}5$. Donc $\alpha = 1 - 0{,}25 = 0{,}75$.
+$|R| = (\mathrm{TOS} - 1)/(\mathrm{TOS} + 1) = [[R]]$. Donc $\alpha = 1 - [[R2]] = [[alpha]]$.
 
 Le TOS ne donne que le module de $R$. La position du premier minimum donne sa phase, donc l'impédance de l'échantillon.
 
@@ -47,6 +49,7 @@ Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd.
 ## Verification
 
 ```python
-R = (3 - 1)/(3 + 1)
+R = (TOS - 1)/(TOS + 1)
 reponse = 1 - R**2
+affiche = {"R": f"{R:.3g}", "R2": f"{R**2:.3g}", "alpha": f"{reponse:.3g}", "Rw": R}
 ```

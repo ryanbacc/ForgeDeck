@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 import subprocess
 import sys
@@ -42,7 +43,7 @@ WIDGETS = {"piston", "masse-ressort", "rayonnement", "impedance", "transmissibil
 XP_PAR_NIVEAU = {1: 10, 2: 15, 3: 20}
 
 COMMUNS = {"schema_version", "id", "type", "domaine", "sous_domaine", "niveau", "statut"}
-OPTIONNELS = {"tags", "cours", "widget", "widget_verso", "widget_params", "notions", "cle"}
+OPTIONNELS = {"tags", "cours", "widget", "widget_verso", "widget_params", "notions", "cle", "parametres"}
 PAR_TYPE = {
     "qcm": ({"choix"}, set()),
     "numerique": ({"reponse", "unite", "tolerance"}, set()),
@@ -242,6 +243,21 @@ def check_fields(h: dict) -> None:
     unknown = h.keys() - COMMUNS - OPTIONNELS - req - opt - {"_titres"}
     if unknown:
         raise CardError(f"champs inconnus : {', '.join(sorted(unknown))}")
+    if "parametres" in h:
+        pr = h["parametres"]
+        if h["type"] not in {"numerique", "ordre-grandeur"}:
+            raise CardError("parametres : réservé aux cartes numerique et ordre-grandeur")
+        if not isinstance(pr, dict) or not pr:
+            raise CardError("parametres : dictionnaire nom -> liste de valeurs")
+        tailles = set()
+        for k, v in pr.items():
+            if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", str(k)):
+                raise CardError(f"parametres : nom « {k} » invalide (identifiant Python)")
+            if not isinstance(v, list) or not all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in v):
+                raise CardError(f"parametres : {k} doit être une liste de nombres")
+            tailles.add(len(v))
+        if len(tailles) != 1 or tailles.pop() < 2:
+            raise CardError("parametres : toutes les listes doivent avoir la même longueur (au moins 2)")
 
     if "cle" in h and not isinstance(h["cle"], bool):
         raise CardError("cle : true ou false")
@@ -350,6 +366,9 @@ for k, v in out.items():
         out[k] = float(v) if k == "reponse" else int(v)
     except Exception:
         out[k] = repr(v)
+aff = ns.get("affiche")
+if isinstance(aff, dict):
+    out["affiche"] = {str(k): (v if isinstance(v, str) else float(v)) for k, v in aff.items()}
 print("__FORGEDECK__" + json.dumps(out))
 """
 
@@ -373,12 +392,24 @@ def run_verification(h: dict, s: dict[str, str]) -> None:
             raise CardError(f"sortie annoncée {h['sortie']!r}, sortie réelle {r.stdout.strip()!r}")
 
     if "verification" not in s:
-        return
-    r = run_python(code_block(s["verification"], "Verification"))
-    if r.returncode:
-        raise CardError(f"le script de vérification échoue :\n{r.stderr.strip()}")
-    m = re.search(r"__FORGEDECK__(.*)", r.stdout)
-    res = json.loads(m.group(1)) if m else {}
+        return None
+    code = code_block(s["verification"], "Verification")
+    pr = h.get("parametres")
+    variantes = []
+    for i in range(len(next(iter(pr.values()))) if pr else 1):
+        entete = "".join(f"{k} = {v[i]!r}\n" for k, v in pr.items()) if pr else ""
+        r = run_python(entete + code)
+        if r.returncode:
+            jeu = f" (jeu {i + 1})" if pr else ""
+            raise CardError(f"le script de vérification échoue{jeu} :\n{r.stderr.strip()}")
+        m = re.search(r"__FORGEDECK__(.*)", r.stdout)
+        variantes.append(json.loads(m.group(1)) if m else {})
+    res = variantes[0]
+    if pr:
+        for i, v in enumerate(variantes):
+            rv = v.get("reponse")
+            if not isinstance(rv, float) or not math.isfinite(rv) or (t == "ordre-grandeur" and rv <= 0):
+                raise CardError(f"jeu {i + 1} : reponse absente ou invalide ({rv!r})")
 
     if t == "numerique":
         if "reponse" not in res:
@@ -398,6 +429,68 @@ def run_verification(h: dict, s: dict[str, str]) -> None:
         idx = next(i for i, c in enumerate(h["choix"]) if c.get("correct"))
         if res["correct"] != idx:
             raise CardError(f"le script désigne le choix {res['correct'] + 1}, la carte le choix {idx + 1}")
+    return variantes if pr else None
+
+
+# ------------------------------------------------------------- jeux de données
+REPERE = re.compile(r"\[\[([A-Za-z_][A-Za-z0-9_]*)\]\]")
+CHAMPS_VARIABLES = (("enonce", "enonce"), ("question", "question"), ("formule", "formule"),
+                    ("explication", "explication"), ("en pratique", "pratique"))
+
+
+def fmt_nombre(v, maths: bool) -> str:
+    """Nombre au format français. Dans une formule : virgule {,} et puissances de 10."""
+    if isinstance(v, str):
+        txt = v
+    elif float(v).is_integer() and abs(v) < 1e6:
+        txt = str(int(v))
+    else:
+        txt = f"{float(v):.4g}"
+    m = re.fullmatch(r"(-?[\d.]+)e([+-]?\d+)", txt)
+    if m:
+        a, b = m.group(1).replace(".", "{,}"), int(m.group(2))
+        expo = a + "{\\cdot}10^{" + str(b) + "}"
+        return expo if maths else f"${expo}$"
+    if txt.startswith("-") and not maths:
+        txt = "−" + txt[1:]
+    return txt.replace(".", "{,}" if maths else ",")
+
+
+def substituer(texte: str, valeurs: dict) -> str:
+    def dans(seg: str, maths: bool) -> str:
+        def r(m):
+            if m.group(1) not in valeurs:
+                raise CardError(f"repère [[{m.group(1)}]] inconnu (ni paramètre, ni clé de affiche)")
+            return fmt_nombre(valeurs[m.group(1)], maths)
+        return REPERE.sub(r, seg)
+    morceaux = re.split(r"(\$\$.+?\$\$|(?<!\\)\$.+?(?<!\\)\$)", texte, flags=re.S)
+    return "".join(dans(m, m.startswith("$")) for m in morceaux)
+
+
+def jeux(h: dict, s: dict[str, str], variantes: list[dict]) -> list[dict]:
+    """Un dictionnaire par jeu de données : champs avec repères remplacés, et réponse."""
+    pr = h["parametres"]
+    champs = [(k, n) for k, n in CHAMPS_VARIABLES if k in s and REPERE.search(s[k])]
+    if not champs:
+        raise CardError("parametres sans aucun repère [[nom]] dans le texte")
+    out = []
+    for i, v in enumerate(variantes):
+        valeurs = {k: lst[i] for k, lst in pr.items()}
+        valeurs.update(v.get("affiche", {}))
+        jeu = {"reponse": float(f"{v['reponse']:.5g}")}
+        for k, n in champs:
+            jeu[n] = substituer(s[k], valeurs)
+            check_latex(f"section {h['_titres'][k]} (jeu {i + 1})", jeu[n])
+        wp = h.get("widget_params")
+        if isinstance(wp, dict) and any(isinstance(x, str) and REPERE.fullmatch(x) for x in wp.values()):
+            jeu["widget_params"] = {}
+            for k, x in wp.items():
+                m = REPERE.fullmatch(x) if isinstance(x, str) else None
+                if m and m.group(1) not in valeurs:
+                    raise CardError(f"widget_params : repère [[{m.group(1)}]] inconnu")
+                jeu["widget_params"][k] = float(valeurs[m.group(1)]) if m else x
+        out.append(jeu)
+    return out
 
 
 # ------------------------------------------------------------------- export
@@ -413,7 +506,7 @@ def card_hash(path: Path) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:10]
 
 
-def export(h: dict, s: dict[str, str], order: list[str], path: Path) -> dict:
+def export(h: dict, s: dict[str, str], order: list[str], path: Path, variantes=None) -> dict:
     out = {k: v for k, v in h.items() if not k.startswith("_")}
     out["xp"] = XP_PAR_NIVEAU[h["niveau"]]
     out["fichier"] = path.relative_to(ROOT).as_posix()
@@ -431,6 +524,10 @@ def export(h: dict, s: dict[str, str], order: list[str], path: Path) -> dict:
         out["code"] = code_block(s["code"], "Code")
     if h["type"] == "numerique":
         out["tolerance"] = float(str(h["tolerance"]).rstrip("%")) / 100
+    if variantes:
+        out.pop("parametres", None)
+        out["variantes"] = variantes
+        out.update(variantes[0])
     return out
 
 
@@ -503,12 +600,15 @@ def build(check_only: bool, detail: bool = False, no_cache: bool = False) -> int
                     if f in c:
                         check_latex(f"choix {i + 1}", str(c[f]))
             key = f"{h['id']}:{card_hash(path)}:{sys.version_info[:2]}"
+            vdata = None
             if cache.get(key):
                 cached += 1
-            else:
-                run_verification(h, s)
-            new_cache[key] = True
-            cards.append(export(h, s, order, path))
+                vdata = cache[key] if isinstance(cache[key], list) else None
+            if not cache.get(key) or ("parametres" in h and vdata is None):
+                vdata = run_verification(h, s)
+            new_cache[key] = vdata or True
+            jx = jeux(h, s, vdata) if "parametres" in h else None
+            cards.append(export(h, s, order, path, jx))
             print(f"  ok   {rel}")
         except CardError as e:
             errors.append(rel)

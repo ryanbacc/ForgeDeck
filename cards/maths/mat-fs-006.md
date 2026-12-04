@@ -12,11 +12,14 @@ tags: [piston bafflé, directivité, angle à −3 dB, ouverture]
 reponse: 8.457
 unite: '{}^\circ'
 tolerance: 2%
+parametres:
+  a: [15, 10, 5, 20]
+  f: [4, 8, 20, 2]
 ---
 
 ## Enonce
 
-Un piston circulaire de rayon $a = 15\,\mathrm{cm}$ est monté dans un baffle plan infini. Il rayonne à $f = 4\,\mathrm{kHz}$ dans l'air ($c = 343\,\mathrm{m/s}$). La directivité en pression vaut $D(\theta) = 2J_1(x)/x$ avec $x = ka\sin\theta$.
+Un piston circulaire de rayon $a = [[a]]\,\mathrm{cm}$ est monté dans un baffle plan infini. Il rayonne à $f = [[f]]\,\mathrm{kHz}$ dans l'air ($c = 343\,\mathrm{m/s}$). La directivité en pression vaut $D(\theta) = 2J_1(x)/x$ avec $x = ka\sin\theta$.
 
 ## Question
 
@@ -32,9 +35,9 @@ $$\sin\theta_{3} = \frac{1{,}616}{ka}$$
 
 On cherche la racine de $2J_1(x)/x = 0{,}707$. Elle vaut $x = 1{,}616$.
 
-Ici $ka = 2\pi \times 4000 \times 0{,}15/343 = 10{,}99$. Donc $\sin\theta_3 = 0{,}147$ et $\theta_3 = 8{,}46{}^\circ$.
+Ici $ka = 2\pi \times [[fHz]] \times [[am]]/343 = [[ka]]$. Donc $\sin\theta_3 = [[s]]$ et $\theta_3 = [[th]]{}^\circ$.
 
-L'ouverture totale à −3 dB vaut environ $17{}^\circ$. Elle se réduit quand $ka$ augmente.
+L'ouverture totale à −3 dB vaut environ $[[ouv]]{}^\circ$. Elle se réduit quand $ka$ augmente.
 
 ## En pratique
 
@@ -51,6 +54,8 @@ import numpy as np
 from scipy.special import j1
 from scipy.optimize import brentq
 x3 = brentq(lambda x: 2*j1(x)/x - 2**-0.5, 0.5, 3)
-ka = 2*np.pi*4000*0.15/343
+ka = 2*np.pi*f*1000*a/100/343
 reponse = np.degrees(np.arcsin(x3/ka))
+affiche = {"fHz": f*1000, "am": a/100, "ka": f"{ka:.4g}", "s": f"{x3/ka:.3g}",
+           "th": f"{reponse:.3g}", "ouv": f"{2*reponse:.2g}"}
 ```

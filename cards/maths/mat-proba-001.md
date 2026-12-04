@@ -12,7 +12,9 @@ reponse: 100
 unite: ''
 tolerance: 1%
 widget_verso: moyennage
-widget_params: {N: 100}
+widget_params: {N: '[[N]]'}
+parametres:
+  G: [20, 10, 15, 18, 22]
 ---
 
 ## Enonce
@@ -21,7 +23,7 @@ On mesure une réponse répétable noyée dans un bruit aléatoire indépendant 
 
 ## Question
 
-Combien d'essais faut-il pour gagner $20\,\mathrm{dB}$ de rapport signal sur bruit ?
+Combien d'essais faut-il pour gagner $[[G]]\,\mathrm{dB}$ de rapport signal sur bruit ?
 
 ## Formule
 
@@ -33,9 +35,9 @@ $$\Delta \mathrm{RSB} = 10\log_{10} N$$
 
 Le signal reste identique. L'écart-type du bruit baisse en $1/\sqrt N$, donc sa puissance en $1/N$.
 
-Gain : $10\log_{10} N = 20\,\mathrm{dB}$, donc $N = 100$.
+Gain : $10\log_{10} N = [[G]]\,\mathrm{dB}$, donc $N = 10^{[[G]]/10} = [[Nex]]$. Il faut [[N]] essais (entier supérieur).
 
-Piège : écrire $20\log_{10} N$, ce qui donnerait $N = 10$.
+Piège : écrire $20\log_{10} N$, ce qui donnerait $N = [[Nfaux]]$.
 
 ## En pratique
 
@@ -48,5 +50,8 @@ Bendat, Piersol, *Random Data*, 4e éd.
 ## Verification
 
 ```python
-reponse = 10**(20/10)
+import math
+Nex = 10**(G/10)
+reponse = math.ceil(Nex - 1e-9)
+affiche = {"Nex": f"{Nex:.4g}", "N": reponse, "Nfaux": f"{10**(G/20):.3g}"}
 ```

@@ -12,11 +12,13 @@ tags: [propagation des incertitudes, niveau de pression, décibel]
 reponse: 0.4343
 unite: '\mathrm{dB}'
 tolerance: 2%
+parametres:
+  u: [5, 10, 2, 20]
 ---
 
 ## Enonce
 
-Un microphone mesure une pression efficace $p$ avec une incertitude-type relative de 5 %. On calcule le niveau $L_p = 20\log_{10}(p/p_0)$.
+Un microphone mesure une pression efficace $p$ avec une incertitude-type relative de [[u]] %. On calcule le niveau $L_p = 20\log_{10}(p/p_0)$.
 
 ## Question
 
@@ -32,7 +34,7 @@ $$u_L = \frac{20}{\ln 10}\,\frac{u_p}{p}$$
 
 On dérive le logarithme : $d(\log_{10} p) = dp/(p\ln 10)$. Le facteur $20/\ln 10$ vaut 8,69.
 
-Donc $u_L = 8{,}69 \times 0{,}05 = 0{,}43\,\mathrm{dB}$. L'incertitude absolue en décibels ne dépend que de l'incertitude relative sur $p$.
+Donc $u_L = 8{,}69 \times [[ur]] = [[uL]]\,\mathrm{dB}$. L'incertitude absolue en décibels ne dépend que de l'incertitude relative sur $p$.
 
 Si l'incertitude porte sur une grandeur énergétique (intensité, puissance), le facteur devient $10/\ln 10 = 4{,}34$.
 
@@ -48,5 +50,6 @@ JCGM 100, *Guide pour l'expression de l'incertitude de mesure* (GUM).
 
 ```python
 import numpy as np
-reponse = 20/np.log(10)*0.05
+reponse = 20/np.log(10)*u/100
+affiche = {"ur": u/100, "uL": f"{reponse:.3g}"}
 ```

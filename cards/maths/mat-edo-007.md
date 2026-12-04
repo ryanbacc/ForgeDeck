@@ -12,11 +12,14 @@ tags: [pseudo-périodique, décrément logarithmique, amortissement]
 reponse: 1.3696
 unite: ''
 tolerance: 1%
+parametres:
+  c: [0.4, 0.8, 0.3, 1.2]
+  k: [16, 25, 4, 9]
 ---
 
 ## Enonce
 
-On observe la réponse libre de $\ddot{x} + 0{,}4\,\dot{x} + 16\,x = 0$. Le régime est pseudo-périodique.
+On observe la réponse libre de $\ddot{x} + [[c]]\,\dot{x} + [[k]]\,x = 0$. Le régime est pseudo-périodique.
 
 ## Question
 
@@ -24,17 +27,17 @@ Que vaut le rapport entre deux maxima successifs, $x_n/x_{n+1}$ ?
 
 ## Formule
 
-$$\zeta = \frac{0{,}4}{2\omega_0}$$
+$$\zeta = \frac{[[c]]}{2\omega_0}$$
 
 $$\delta = \frac{2\pi\zeta}{\sqrt{1 - \zeta^2}}$$
 
 ## Explication
 
-L'équation donne $\omega_0 = 4\,\mathrm{rad/s}$ et $2\zeta\omega_0 = 0{,}4$, donc $\zeta = 0{,}05$.
+L'équation donne $\omega_0 = [[w0]]\,\mathrm{rad/s}$ et $2\zeta\omega_0 = [[c]]$, donc $\zeta = [[z]]$.
 
-Deux maxima successifs sont séparés d'une pseudo-période. L'enveloppe $e^{-\zeta\omega_0 t}$ baisse alors d'un facteur $e^{\delta}$. Ici $\delta = 0{,}3146$, donc le rapport vaut $1{,}370$.
+Deux maxima successifs sont séparés d'une pseudo-période. L'enveloppe $e^{-\zeta\omega_0 t}$ baisse alors d'un facteur $e^{\delta}$. Ici $\delta = [[d]]$, donc le rapport vaut $[[rap]]$.
 
-Pour $\zeta$ petit, $\delta \approx 2\pi\zeta$. L'erreur est ici de 0,1 %.
+Pour $\zeta$ petit, $\delta \approx 2\pi\zeta$. L'erreur est ici de [[err]] %.
 
 ## En pratique
 
@@ -48,6 +51,10 @@ Rao, *Mechanical Vibrations*.
 
 ```python
 import numpy as np
-z = 0.4/(2*4)
-reponse = np.exp(2*np.pi*z/np.sqrt(1 - z**2))
+w0 = np.sqrt(k)
+z = c/(2*w0)
+d = 2*np.pi*z/np.sqrt(1 - z**2)
+reponse = np.exp(d)
+affiche = {"w0": f"{w0:.3g}", "z": f"{z:.3g}", "d": f"{d:.4g}", "rap": f"{reponse:.4g}",
+           "err": f"{100*(d/(2*np.pi*z) - 1):.2g}"}
 ```
