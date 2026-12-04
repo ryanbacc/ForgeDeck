@@ -166,7 +166,7 @@ function renderHome() {
       </div>
       <div class="bar" role="progressbar" aria-label="XP vers le niveau ${lv.n + 1}" aria-valuenow="${lv.pct}" aria-valuemin="0" aria-valuemax="100"><div style="width:${lv.pct}%"></div></div>
       <div class="tile-foot">
-        <span class="tile-info"><b>${ds.mastered} / ${ds.total}</b> maîtrisées · ${ds.due} à revoir · ${plural(ds.fresh, "nouvelle", "nouvelles")}<br>${lv.into} / ${lv.need} XP</span>
+        <span class="tile-info">${ds.total ? `<b>${ds.mastered} / ${ds.total}</b> maîtrisées · ${ds.due} à revoir · ${plural(ds.fresh, "nouvelle", "nouvelles")}<br>${lv.into} / ${lv.need} XP` : "Aucune carte pour l'instant.<br>Programme prêt, cartes à venir."}</span>
         <button class="btn-play" data-play="${esc(d)}" ${cards.length ? "" : "disabled"}>JOUER</button>
       </div>
     </div>`;
@@ -601,7 +601,7 @@ async function start() {
     const data = await r.json();
     for (const c of data.cards) (c.type === "cours" ? (COURS[c.id] = c) : DECK.push(c));
     for (const [d, p] of Object.entries(data.programme || {})) WEIGHTS[d] = p.poids;
-    DOMAINS = [...new Set(DECK.map(c => c.domaine))].sort((a, b) => domName(a).localeCompare(domName(b)));
+    DOMAINS = [...new Set([...Object.keys(data.programme || {}), ...DECK.map(c => c.domaine)])].sort((a, b) => domName(a).localeCompare(domName(b)));
   } catch (e) {
     app.innerHTML = `<div class="end"><h1>OUPS</h1><p>Impossible de charger les cartes (${esc(e.message)}).</p>
       <p class="hint">Ouvre la page via un serveur web (GitHub Pages ou <code>python -m http.server</code>), pas en double-cliquant sur le fichier.</p></div>`;
