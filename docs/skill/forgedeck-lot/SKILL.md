@@ -10,7 +10,7 @@ Ryan compte sur Claude pour produire les cartes. Objectif : des cartes justes, b
 ## 1. Mise en place (une fois par conversation)
 
 1. Attacher le dépôt `ryanbacc/ForgeDeck` avec accès en écriture (outil `add_repo`, `access: push`), puis le cloner (`git clone --depth 1`).
-2. Vérifier les dépendances en une commande : `python3 -c "import yaml, numpy, scipy"` et `python3 -c "import playwright"`. Installer ce qui manque (`pip install --break-system-packages …`). Si Chromium pour Playwright ne s'installe pas, le dire et sauter l'étape 6b.
+2. Vérifier les dépendances en une commande : `python3 -c "import yaml, numpy, scipy"` et `python3 -c "import playwright"`. Installer ce qui manque (`pip install --break-system-packages …`). Si Chromium pour Playwright ne s'installe pas, le dire et sauter le point 2 de l'étape 6.
 3. `python3 tools/build.py --couverture | grep -vE "^  ok"` : couverture et chapitres vides.
 
 ## 2. Choisir la cible
