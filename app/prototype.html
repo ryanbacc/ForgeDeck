@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F1030">
+<title>ForgeDeck – prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=STIX+Two+Text:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="theme.css">
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-ui); }
+body { min-height: 100dvh; }
+button { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.app {
+  max-width: 460px; margin: 0 auto; min-height: 100dvh;
+  padding: calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; gap: 14px;
+}
+
+/* En-tête : niveau, progression, compteur */
+.hud { display: flex; align-items: center; gap: 10px; }
+.chip { font-family: var(--font-game); font-weight: 700; font-size: 14px; background: var(--surface-2); padding: 6px 10px; border-radius: 8px; }
+.bar { flex: 1; height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+.bar > div { height: 100%; background: var(--mint); border-radius: 999px; transition: width .4s ease; }
+.count { font-family: var(--font-game); font-weight: 700; font-size: 15px; color: var(--gold); }
+.xp { font-family: var(--font-game); font-weight: 700; font-size: 13px; color: var(--gold); }
+
+/* Carte */
+.scene { perspective: 1200px; }
+.card {
+  --dom: var(--blue);
+  border: 3px solid var(--dom); border-radius: var(--radius-card); background: var(--surface);
+  padding: 14px; display: flex; flex-direction: column; gap: 12px;
+  box-shadow: 0 0 0 6px var(--surface), 0 0 30px color-mix(in srgb, var(--dom) 35%, transparent);
+  transition: transform .22s ease-in;
+  transform-origin: center;
+}
+.card.flip-out { transform: rotateY(90deg); }
+.card.flip-in { transform: rotateY(-90deg); transition: none; }
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.card-id { font-family: var(--font-game); font-weight: 700; font-size: 13px; letter-spacing: 2px; color: var(--dom); text-transform: uppercase; }
+.stars { display: flex; gap: 3px; color: var(--gold); }
+.stars .off { color: var(--line); }
+.type { font-family: var(--font-game); font-size: 11px; letter-spacing: 1.5px; color: var(--muted); text-transform: uppercase; }
+.figure { background: var(--surface-3); border-radius: var(--radius); padding: 6px; }
+.figure svg { display: block; width: 100%; height: auto; }
+.statement { margin: 0; font-size: 15px; line-height: 1.5; color: var(--text-2); }
+.question { margin: 0; font-family: var(--font-game); font-weight: 700; font-size: 18px; line-height: 1.3; }
+
+/* Réponses */
+.choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.choice {
+  text-align: left; font-size: 14px; font-weight: 600; color: var(--text);
+  background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius);
+  padding: 10px; min-height: 64px; transition: border-color .15s, background .15s;
+}
+.choice small { display: block; font-weight: 500; color: var(--muted); margin-top: 2px; }
+.choice[aria-pressed="true"] { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 14%, var(--surface)); }
+.choice.good { background: var(--mint); border-color: var(--mint); color: var(--on-accent); }
+.choice.good small { color: var(--on-accent); }
+.choice.bad { background: var(--pink-bg); border-color: var(--pink); }
+
+.numeric { display: flex; gap: 10px; align-items: stretch; }
+.numeric input {
+  flex: 1; min-width: 0; font: 600 20px var(--font-code); color: var(--text);
+  background: var(--surface-3); border: 2px solid var(--line); border-radius: var(--radius);
+  padding: 12px; min-height: var(--tap);
+}
+.numeric input:focus { outline: none; border-color: var(--gold); }
+.unit { display: flex; align-items: center; padding: 0 12px; border-radius: var(--radius); background: var(--surface-2); font-family: var(--font-math); font-size: 16px; }
+.hint { margin: 0; font-size: 12px; color: var(--muted); }
+
+.code { margin: 0; background: var(--surface-3); border-radius: var(--radius); padding: 8px 0; font: 13px/1.6 var(--font-code); overflow-x: auto; }
+.code button {
+  display: grid; grid-template-columns: 28px 1fr; width: 100%; text-align: left;
+  background: transparent; border: 0; border-left: 3px solid transparent; color: var(--text-2);
+  padding: 2px 10px 2px 4px; font: inherit; white-space: pre; min-height: 30px; align-items: center;
+}
+.code button .ln { color: var(--line-2); text-align: right; padding-right: 10px; }
+.code button[aria-pressed="true"] { border-left-color: var(--gold); background: color-mix(in srgb, var(--gold) 12%, transparent); }
+.code button.good { border-left-color: var(--mint); background: color-mix(in srgb, var(--mint) 18%, transparent); }
+.code button.bad { border-left-color: var(--pink); background: color-mix(in srgb, var(--pink) 18%, transparent); }
+.kw { color: #C9A2FF; } .fn { color: var(--blue); } .num { color: var(--gold); } .cm { color: var(--line-2); font-style: italic; }
+
+/* Verso */
+.verdict { display: flex; align-items: center; gap: 12px; border: 2px solid var(--mint); background: var(--mint-bg); border-radius: 16px; padding: 10px 14px; }
+.verdict.lost { border-color: var(--pink); background: var(--pink-bg); }
+.verdict svg { flex: none; }
+.verdict p { margin: 0; }
+.verdict .t { font-family: var(--font-game); font-weight: 700; font-size: 17px; color: var(--mint); }
+.verdict.lost .t { color: var(--pink); }
+.verdict .s { font-size: 13px; color: var(--text-2); }
+.panel { background: var(--surface-3); border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.label { margin: 0; font-family: var(--font-game); font-weight: 700; font-size: 13px; letter-spacing: 1.5px; color: var(--blue); }
+.label.gold { color: var(--gold); }
+.formula { font-size: 17px; color: #fff; overflow-x: auto; }
+.text { margin: 0; font-size: 14px; line-height: 1.5; color: var(--text-2); }
+.text b { color: #fff; }
+.ref { display: flex; gap: 10px; align-items: center; border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; font-size: 12px; line-height: 1.4; color: var(--label); }
+
+/* Boutons d'action */
+.actions { margin-top: auto; display: flex; gap: 10px; padding-top: 4px; }
+.btn-main {
+  flex: 2; font-family: var(--font-game); font-weight: 700; font-size: 17px; letter-spacing: 1.5px;
+  color: var(--on-accent); background: var(--gold); border: 0; border-radius: var(--radius); padding: 12px; min-height: var(--tap);
+}
+.btn-main:disabled { background: var(--surface-2); color: var(--muted); cursor: not-allowed; }
+.btn-ghost { flex: 1; font-size: 14px; font-weight: 600; color: var(--text); background: transparent; border: 2px solid var(--line); border-radius: var(--radius); padding: 12px; min-height: var(--tap); }
+
+.end { text-align: center; display: flex; flex-direction: column; gap: 14px; align-items: center; padding-top: 40px; }
+.end h1 { margin: 0; font-family: var(--font-game); font-size: 30px; color: var(--gold); letter-spacing: 2px; }
+.end p { margin: 0; color: var(--text-2); }
+
+@media (prefers-reduced-motion: reduce) { .card, .bar > div { transition: none; } }
+</style>
+</head>
+<body>
+<main class="app" id="app" aria-live="polite"></main>
+
+<script>
+/* ------------------------------------------------------------------
+   Cartes de démonstration. Dans l'appli finale, elles viendront de
+   cards.json, généré par tools/build.py à partir des fichiers .md.
+   ------------------------------------------------------------------ */
+const CARDS = [
+  {
+    id: "hyd-piston-117", numero: 117, type: "qcm", domaine: "hydroacoustique", niveau: 3, xp: 20,
+    figure: "piston",
+    enonce: String.raw`Un émetteur sonar se comporte comme un piston bafflé de rayon $a = 5\,\text{cm}$. Il émet à $2\,\text{kHz}$, donc $ka \approx 0{,}42$. Tu descends à $1\,\text{kHz}$, à vitesse de piston constante.`,
+    question: "Comment varie la puissance rayonnée ?",
+    choix: [
+      { t: "Divisée par 2", s: "≈ −3 dB" },
+      { t: "Divisée par 4", s: "≈ −6 dB", ok: true },
+      { t: "Inchangée", s: "0 dB" },
+      { t: "Divisée par 8", s: "≈ −9 dB" }
+    ],
+    formule: String.raw`R_r = \rho c S\left[1 - \frac{J_1(2ka)}{ka}\right] \;\underset{ka\ll1}{\approx}\; \rho c S\,\frac{(ka)^2}{2} \;\Rightarrow\; W \propto f^2`,
+    figureVerso: "rayonnement",
+    explication: String.raw`À $ka \ll 1$, le piston est petit devant $\lambda$. Il déplace le fluide sans le comprimer : la réactance (masse ajoutée $8\rho a^3/3$) domine. Diviser $f$ par 2 divise $R_r$ par 4. Le calcul exact donne $-5{,}9\,\text{dB}$ (points roses).`,
+    pratique: "Un sonar basse fréquence demande une grande antenne.",
+    ref: "Kinsler, Frey, Coppens, Sanders, <i>Fundamentals of Acoustics</i>, 4<sup>e</sup> éd., chap. 7"
+  },
+  {
+    id: "vib-impedance-001", numero: 1, type: "numerique", domaine: "vibrations", niveau: 2, xp: 15,
+    figure: "masse-ressort",
+    enonce: String.raw`Un système masse-ressort-amortisseur a $m = 2\,\text{kg}$, $k = 8\cdot10^5\,\text{N/m}$, $c = 40\,\text{N·s/m}$.`,
+    question: String.raw`Calculer le module de l'impédance mécanique $|Z|$ à $f = 150\,\text{Hz}$.`,
+    reponse: 1036.9, tolerance: 0.02, unite: String.raw`\text{N·s/m}`,
+    formule: String.raw`Z(\omega) = c + j\left(\omega m - \frac{k}{\omega}\right), \quad f_0 = \frac{1}{2\pi}\sqrt{\frac{k}{m}} \approx 100{,}7\,\text{Hz}`,
+    figureVerso: "impedance",
+    explication: String.raw`$\omega = 942{,}5\,\text{rad/s}$. Partie masse : $\omega m = 1885$. Partie raideur : $k/\omega = 848{,}8$. La masse domine : on est au-dessus de $f_0$. $|Z| = \sqrt{40^2 + 1036{,}1^2} \approx 1036{,}9\,\text{N·s/m}$.`,
+    pratique: "Au-dessus de la résonance, l'amortissement ne pèse presque plus sur |Z|.",
+    ref: "Thomson, Dahleh, <i>Theory of Vibration with Applications</i>, 5<sup>e</sup> éd., chap. 3"
+  },
+  {
+    id: "prog-db-001", numero: 1, type: "code", domaine: "programmation", niveau: 1, xp: 10,
+    enonce: "Cette fonction doit renvoyer le niveau de pression acoustique en dB (réf. 20 µPa). Pour 1 Pa efficace, elle renvoie 47 dB au lieu de 94 dB.",
+    question: "Touche la ligne qui contient le bug.",
+    code: [
+      [`<span class="kw">import</span> numpy <span class="kw">as</span> np`],
+      [``],
+      [`<span class="kw">def</span> <span class="fn">spl</span>(p, p_ref=<span class="num">20e-6</span>):`],
+      [`    p_rms = np.<span class="fn">sqrt</span>(np.<span class="fn">mean</span>(p**<span class="num">2</span>))`],
+      [`    <span class="kw">return</span> <span class="num">10</span> * np.<span class="fn">log10</span>(p_rms / p_ref)`, true]
+    ],
+    formule: String.raw`L_p = 20\log_{10}\frac{p_\text{rms}}{p_\text{ref}} = 10\log_{10}\frac{p_\text{rms}^2}{p_\text{ref}^2}`,
+    explication: String.raw`La pression est une grandeur de champ. Le décibel est défini sur une puissance, proportionnelle à $p^2$. Avec un rapport de pressions, il faut donc $20\log_{10}$. Ici le résultat est divisé par 2 : $47$ au lieu de $94\,\text{dB}$.`,
+    pratique: "Pour une puissance ou une intensité : 10 log. Pour une pression, une vitesse, une tension : 20 log.",
+    ref: "IEC 60027-3, grandeurs logarithmiques"
+  }
+];
+
+const DOM_COLORS = {
+  hydroacoustique: "var(--dom-hydroacoustique)",
+  vibrations: "var(--dom-vibrations)",
+  programmation: "var(--dom-programmation)"
+};
+const TYPE_LABEL = { qcm: "QCM", numerique: "Calcul", code: "Débogage" };
+
+/* ------------------------------------------------------------------
+   Widgets (figures). Chaque widget = une fonction qui renvoie du SVG.
+   ------------------------------------------------------------------ */
+const STAR = `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 7h7l-6 5 2 8-6-4-6 4 2-8-6-5h7z"/></svg>`;
+
+const WIDGETS = {
+  piston: () => `
+<svg viewBox="0 0 320 140" role="img" aria-label="Piston de rayon a monté dans un baffle infini, qui rayonne dans l'eau">
+<rect x="40" y="10" width="10" height="120" fill="#5D60A8"/>
+<rect x="50" y="48" width="12" height="44" rx="2" fill="#FFD166"/>
+<path d="M70 70h18" stroke="#FFD166" stroke-width="2.5"/><path d="M84 65l6 5-6 5" fill="none" stroke="#FFD166" stroke-width="2.5"/>
+<g fill="none" stroke="#7FB7FF" stroke-width="2.5" stroke-linecap="round">
+<path d="M100 40a40 40 0 0 1 0 60"><animate attributeName="opacity" values="1;.25;1" dur="1.6s" repeatCount="indefinite"/></path>
+<path d="M130 26a64 64 0 0 1 0 88"><animate attributeName="opacity" values="1;.25;1" dur="1.6s" begin=".2s" repeatCount="indefinite"/></path>
+<path d="M162 14a86 86 0 0 1 0 112"><animate attributeName="opacity" values="1;.25;1" dur="1.6s" begin=".4s" repeatCount="indefinite"/></path>
+<path d="M196 10a100 100 0 0 1 0 120"><animate attributeName="opacity" values="1;.25;1" dur="1.6s" begin=".6s" repeatCount="indefinite"/></path>
+</g>
+<path d="M30 48v44M26 48h8M26 92h8" stroke="#C9C7F0" stroke-width="1.5"/>
+<text x="12" y="74" fill="#C9C7F0" font-family="STIX Two Text" font-style="italic" font-size="16">2a</text>
+<text x="230" y="40" fill="#C9C7F0" font-family="Inter" font-size="12">eau</text>
+<text x="230" y="58" fill="#C9C7F0" font-family="STIX Two Text" font-style="italic" font-size="14">c = 1500 m/s</text>
+<text x="230" y="112" fill="#C9C7F0" font-family="Inter" font-size="12">baffle infini</text>
+</svg>`,
+
+  "masse-ressort": () => {
+    // Ressort en zigzag animé : la masse oscille.
+    const zig = (top, bot) => {
+      const n = 8, pts = [`160,${top}`];
+      for (let i = 1; i < n; i++) pts.push(`${160 + (i % 2 ? 12 : -12)},${top + (bot - top) * i / n}`);
+      pts.push(`160,${bot}`);
+      return pts.join(" ");
+    };
+    return `
+<svg viewBox="0 0 320 150" role="img" aria-label="Masse m suspendue à un ressort k et un amortisseur c, qui oscille">
+<rect x="100" y="8" width="120" height="8" fill="#5D60A8"/>
+<g>
+<animateTransform attributeName="transform" type="translate" values="0 0;0 10;0 0" dur="1.2s" repeatCount="indefinite"/>
+<polyline points="${zig(16, 86)}" fill="none" stroke="#7FB7FF" stroke-width="2.5"/>
+<rect x="130" y="86" width="60" height="44" rx="6" fill="#FFB86B"/>
+<text x="160" y="114" fill="#0F1030" font-family="STIX Two Text" font-style="italic" font-size="18" text-anchor="middle">m</text>
+</g>
+<text x="184" y="54" fill="#C9C7F0" font-family="STIX Two Text" font-style="italic" font-size="16">k</text>
+<path d="M240 16v30M230 46h20M232 46v24M248 46v24M240 58v40" stroke="#C9C7F0" stroke-width="2" fill="none"/>
+<text x="258" y="66" fill="#C9C7F0" font-family="STIX Two Text" font-style="italic" font-size="16">c</text>
+</svg>`;
+  },
+
+  rayonnement: () => `
+<svg viewBox="0 0 340 190" role="img" aria-label="Résistance et réactance de rayonnement normalisées en fonction de ka, de 0 à 6. La résistance croît en ka au carré puis tend vers 1 ; la réactance culmine vers ka égal 1,3 puis décroît.">
+<g transform="translate(32,8)">
+<rect x="0" y="0" width="50" height="150" fill="#2B2D6E"/>
+<text x="25" y="14" fill="#C9C7F0" font-family="Inter" font-size="10" text-anchor="middle">ka &lt; 1</text>
+<path d="M0 150H300M0 0V150" stroke="#5D60A8" stroke-width="1"/>
+<path d="M0 25H300" stroke="#3D3F8F" stroke-width="1" stroke-dasharray="3 4"/>
+<polyline fill="none" stroke="#FFD166" stroke-width="2.5" points="${curve(ka => 1 - besselJ1(2 * ka) / ka, 0.01, 6, v => 150 - 125 * v)}"/>
+<polyline fill="none" stroke="#7FB7FF" stroke-width="2.5" stroke-dasharray="6 4" points="${curve(ka => struveH1(2 * ka) / ka, 0.01, 6, v => 150 - 125 * v)}"/>
+<circle cx="${(0.21 / 6 * 300).toFixed(1)}" cy="${(150 - 125 * (1 - besselJ1(0.42) / 0.21)).toFixed(1)}" r="4" fill="#FF5C8A"/>
+<circle cx="${(0.42 / 6 * 300).toFixed(1)}" cy="${(150 - 125 * (1 - besselJ1(0.84) / 0.42)).toFixed(1)}" r="4" fill="#FF5C8A"/>
+<g fill="#C9C7F0" font-family="Inter" font-size="10">
+<text x="-6" y="154" text-anchor="end">0</text><text x="-6" y="29" text-anchor="end">1</text>
+<text x="0" y="166" text-anchor="middle">0</text><text x="100" y="166" text-anchor="middle">2</text>
+<text x="200" y="166" text-anchor="middle">4</text><text x="300" y="166" text-anchor="middle">6</text>
+</g>
+<text x="150" y="180" fill="#C9C7F0" font-family="STIX Two Text" font-style="italic" font-size="13" text-anchor="middle">ka</text>
+<text x="160" y="48" fill="#FFD166" font-family="Inter" font-size="11">R / ρcS</text>
+<text x="160" y="124" fill="#7FB7FF" font-family="Inter" font-size="11">X / ρcS</text>
+</g>
+</svg>`,
+
+  impedance: () => {
+    // |Z|(f) en échelle log, calculé ici même : exemple du widget « trace-fonction ».
+    const m = 2, k = 8e5, c = 40;
+    const Z = f => { const w = 2 * Math.PI * f; return Math.hypot(c, w * m - k / w); };
+    const fx = f => 300 * Math.log10(f / 20) / Math.log10(400 / 20);
+    const zy = z => 150 - 150 * (Math.log10(z) - 1) / (Math.log10(1e4) - 1);
+    const pts = [];
+    for (let i = 0; i <= 200; i++) { const f = 20 * Math.pow(20, i / 200); pts.push(`${fx(f).toFixed(1)},${zy(Z(f)).toFixed(1)}`); }
+    return `
+<svg viewBox="0 0 340 198" role="img" aria-label="Module de l'impédance en fonction de la fréquence, de 20 à 400 hertz, échelles logarithmiques. Minimum égal à c à la résonance, vers 100 hertz. Point à 150 hertz.">
+<g transform="translate(36,8)">
+<path d="M0 150H300M0 0V150" stroke="#5D60A8" stroke-width="1"/>
+<path d="M${fx(100.7).toFixed(1)} 0V150" stroke="#3D3F8F" stroke-dasharray="3 4"/>
+<polyline fill="none" stroke="#FFB86B" stroke-width="2.5" points="${pts.join(" ")}"/>
+<circle cx="${fx(150).toFixed(1)}" cy="${zy(Z(150)).toFixed(1)}" r="5" fill="#FF5C8A"/>
+<g fill="#C9C7F0" font-family="Inter" font-size="10">
+<text x="-6" y="154" text-anchor="end">10</text><text x="-6" y="104" text-anchor="end">10²</text>
+<text x="-6" y="54" text-anchor="end">10³</text><text x="-6" y="8" text-anchor="end">10⁴</text>
+<text x="0" y="166" text-anchor="middle">20</text><text x="${fx(100).toFixed(1)}" y="166" text-anchor="middle">100</text>
+<text x="300" y="166" text-anchor="end">400</text>
+<text x="${(fx(100.7) + 4).toFixed(1)}" y="12" fill="#C9C7F0">f₀</text>
+</g>
+<text x="150" y="182" fill="#C9C7F0" font-family="Inter" font-size="11" text-anchor="middle">f (Hz)</text>
+<text x="${(fx(150) + 8).toFixed(1)}" y="${(zy(Z(150)) + 4).toFixed(1)}" fill="#FF5C8A" font-family="Inter" font-size="11">1037</text>
+</g>
+</svg>`;
+  }
+};
+
+/* Outils numériques pour les courbes */
+function curve(fn, x0, x1, toY, n = 120) {
+  const pts = [];
+  for (let i = 0; i <= n; i++) {
+    const x = x0 + (x1 - x0) * i / n;
+    pts.push(`${(x / 6 * 300).toFixed(1)},${toY(fn(x)).toFixed(1)}`);
+  }
+  return pts.join(" ");
+}
+function besselJ1(x) { // série entière, suffisante pour x < 12
+  let s = 0, t = x / 2;
+  for (let k = 0; k < 40; k++) { s += t; t *= -(x * x / 4) / ((k + 1) * (k + 2)); }
+  return s;
+}
+function struveH1(x) { // série entière de H1
+  let s = 0, t = (2 / Math.PI) * (x * x / 3); // k = 0 : (x/2)^2 / (Γ(3/2)Γ(5/2))
+  for (let k = 0; k < 40; k++) { s += t; t *= -(x * x / 4) / ((k + 1.5) * (k + 2.5)); }
+  return s;
+}
+
+/* ------------------------------------------------------------------
+   Moteur minimal : état, rendu, réponses.
+   ------------------------------------------------------------------ */
+const state = { i: 0, xp: 0, won: 0, sel: null, answered: false, correct: false };
+const app = document.getElementById("app");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function hud() {
+  const pct = Math.round(100 * (state.i + (state.answered ? 1 : 0)) / CARDS.length);
+  return `<div class="hud">
+    <span class="chip">NIV. 7</span>
+    <div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><div style="width:${pct}%"></div></div>
+    <span class="count">${state.i + 1} / ${CARDS.length}</span>
+  </div>`;
+}
+
+function cardHead(c) {
+  const stars = [1, 2, 3].map(n => n <= c.niveau ? STAR : `<span class="off">${STAR}</span>`).join("");
+  return `<div class="card-top">
+    <span class="card-id">${esc(c.domaine)} · N° ${c.numero}</span>
+    <span class="stars" aria-label="Difficulté ${c.niveau} sur 3">${stars}</span>
+  </div>
+  <span class="type">${TYPE_LABEL[c.type]} · +${c.xp} XP</span>`;
+}
+
+function answerZone(c) {
+  if (c.type === "qcm") {
+    return `<div class="choices">${c.choix.map((ch, k) => `
+      <button class="choice" data-k="${k}" aria-pressed="${state.sel === k}">${"ABCD"[k]} · ${esc(ch.t)}<small>${esc(ch.s)}</small></button>`).join("")}
+    </div>`;
+  }
+  if (c.type === "numerique") {
+    return `<div class="numeric">
+      <input id="num" inputmode="decimal" autocomplete="off" placeholder="ta valeur" aria-label="Ta réponse" value="${state.sel ?? ""}">
+      <span class="unit">$${c.unite}$</span>
+    </div>
+    <p class="hint">Tolérance ±${c.tolerance * 100} %. Virgule ou point acceptés.</p>`;
+  }
+  if (c.type === "code") {
+    return `<div class="code" role="group" aria-label="Code Python">${c.code.map((l, k) => `
+      <button data-k="${k}" aria-pressed="${state.sel === k}"><span class="ln">${k + 1}</span><span>${l[0] || " "}</span></button>`).join("")}
+    </div>`;
+  }
+}
+
+function renderFront() {
+  const c = CARDS[state.i];
+  app.innerHTML = `${hud()}
+  <div class="scene"><article class="card" style="--dom:${DOM_COLORS[c.domaine]}">
+    ${cardHead(c)}
+    ${c.figure ? `<div class="figure">${WIDGETS[c.figure]()}</div>` : ""}
+    <p class="statement">${c.enonce}</p>
+    <p class="question">${c.question}</p>
+  </article></div>
+  ${answerZone(c)}
+  <div class="actions"><button class="btn-main" id="play" ${state.sel === null ? "disabled" : ""}>JOUER LA CARTE · +${c.xp} XP</button></div>`;
+  bindFront(c);
+  math();
+}
+
+function bindFront(c) {
+  app.querySelectorAll("[data-k]").forEach(b => b.addEventListener("click", () => {
+    state.sel = +b.dataset.k;
+    app.querySelectorAll("[data-k]").forEach(x => x.setAttribute("aria-pressed", x === b));
+    app.querySelector("#play").disabled = false;
+  }));
+  const num = app.querySelector("#num");
+  if (num) num.addEventListener("input", () => {
+    state.sel = num.value.trim() === "" ? null : num.value;
+    app.querySelector("#play").disabled = state.sel === null;
+  });
+  app.querySelector("#play").addEventListener("click", () => play(c));
+}
+
+function check(c) {
+  if (c.type === "qcm") return !!c.choix[state.sel].ok;
+  if (c.type === "code") return !!c.code[state.sel][1];
+  if (c.type === "numerique") {
+    const v = parseFloat(String(state.sel).replace(",", ".").replace(/\s/g, ""));
+    return isFinite(v) && Math.abs(v - c.reponse) <= c.tolerance * Math.abs(c.reponse);
+  }
+}
+
+function play(c) {
+  state.answered = true;
+  state.correct = check(c);
+  if (state.correct) { state.xp += c.xp; state.won++; }
+  // Marque bonne et mauvaise réponse, puis retourne la carte.
+  if (c.type === "qcm") app.querySelectorAll(".choice").forEach((b, k) => {
+    if (c.choix[k].ok) b.classList.add("good"); else if (k === state.sel) b.classList.add("bad");
+  });
+  if (c.type === "code") app.querySelectorAll(".code button").forEach((b, k) => {
+    if (c.code[k][1]) b.classList.add("good"); else if (k === state.sel) b.classList.add("bad");
+  });
+  const card = app.querySelector(".card");
+  setTimeout(() => {
+    card.classList.add("flip-out");
+    setTimeout(renderBack, 220);
+  }, 650);
+}
+
+function verdictLine(c) {
+  if (c.type === "qcm") {
+    const k = c.choix.findIndex(x => x.ok);
+    return `Bonne réponse : ${"ABCD"[k]} · ${esc(c.choix[k].t)}`;
+  }
+  if (c.type === "numerique") return `Bonne réponse : ${c.reponse.toLocaleString("fr-FR")} N·s/m`;
+  if (c.type === "code") return `Le bug est ligne ${c.code.findIndex(l => l[1]) + 1}`;
+}
+
+function renderBack() {
+  const c = CARDS[state.i];
+  const icon = state.correct
+    ? `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--mint)" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12l3 3 7-7"/></svg>`
+    : `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--pink)" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 8l8 8M16 8l-8 8"/></svg>`;
+  const last = state.i === CARDS.length - 1;
+  app.innerHTML = `${hud()}
+  <div class="scene"><article class="card flip-in" style="--dom:${DOM_COLORS[c.domaine]}">
+    <div class="verdict ${state.correct ? "" : "lost"}">${icon}<div>
+      <p class="t">${state.correct ? "CARTE GAGNÉE" : "CARTE PERDUE"}</p>
+      <p class="s">${state.correct ? `+${c.xp} XP · ajoutée à ta collection` : `${esc(verdictLine(c))} · elle reviendra demain`}</p>
+    </div></div>
+    <div class="panel"><p class="label">LA FORMULE CLÉ</p><div class="formula">$$${c.formule}$$</div></div>
+    ${c.figureVerso ? `<div class="figure">${WIDGETS[c.figureVerso]()}</div>` : ""}
+    <div><p class="label gold">POURQUOI ?</p><p class="text">${c.explication}</p></div>
+    <p class="text"><b>En pratique :</b> ${esc(c.pratique)}</p>
+    <div class="ref"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" aria-hidden="true"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></svg><span>${c.ref}</span></div>
+  </article></div>
+  <div class="actions">
+    <button class="btn-ghost" id="report">Signaler</button>
+    <button class="btn-main" id="next">${last ? "TERMINER" : "CARTE SUIVANTE"}</button>
+  </div>`;
+  math();
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    const card = app.querySelector(".card");
+    card.style.transition = "transform .22s ease-out";
+    card.classList.remove("flip-in");
+  }));
+  app.querySelector("#report").addEventListener("click", e => { e.target.textContent = "Signalée ✓"; e.target.disabled = true; });
+  app.querySelector("#next").addEventListener("click", () => {
+    if (last) return renderEnd();
+    state.i++; state.sel = null; state.answered = false;
+    renderFront();
+    window.scrollTo({ top: 0 });
+  });
+  window.scrollTo({ top: 0 });
+}
+
+function renderEnd() {
+  app.innerHTML = `<div class="end">
+    <h1>SESSION TERMINÉE</h1>
+    <p>${state.won} / ${CARDS.length} cartes gagnées</p>
+    <p class="xp" style="font-size:22px">+${state.xp} XP</p>
+    <div class="actions" style="width:100%"><button class="btn-main" id="again">REJOUER</button></div>
+  </div>`;
+  app.querySelector("#again").addEventListener("click", () => {
+    Object.assign(state, { i: 0, xp: 0, won: 0, sel: null, answered: false, correct: false });
+    renderFront();
+  });
+}
+
+function math() {
+  if (window.renderMathInElement) {
+    renderMathInElement(app, {
+      delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }],
+      throwOnError: false
+    });
+  }
+}
+
+window.addEventListener("DOMContentLoaded", renderFront);
+</script>
+</body>
+</html>

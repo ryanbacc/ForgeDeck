@@ -1,0 +1,44 @@
+/* ForgeDeck — thème « carte de jeu ».
+   Toutes les couleurs passent par ces variables. Changer le thème = changer ce bloc. */
+:root {
+  /* Fonds */
+  --bg: #0F1030;          /* fond de l'écran */
+  --surface: #1C1E52;     /* carte, panneaux */
+  --surface-2: #2B2D6E;   /* pastilles, barres vides */
+  --surface-3: #12143F;   /* zone de figure dans la carte */
+
+  /* Traits */
+  --line: #3D3F8F;
+  --line-2: #5D60A8;
+
+  /* Texte */
+  --text: #EDEBFF;
+  --text-2: #DAD8F7;
+  --muted: #B8B6E6;
+  --label: #C9C7F0;
+
+  /* Accents */
+  --gold: #FFD166;        /* actions principales, XP, étoiles */
+  --mint: #2EE6A8;        /* bonne réponse, progression */
+  --mint-bg: #123B3A;
+  --blue: #7FB7FF;        /* titres de section, courbes */
+  --pink: #FF5C8A;        /* mauvaise réponse, points de mesure */
+  --pink-bg: #3B1230;
+  --on-accent: #0F1030;   /* texte posé sur or ou menthe */
+
+  /* Couleur de domaine (bordure et titre de la carte) */
+  --dom-hydroacoustique: #7FB7FF;
+  --dom-vibrations: #FFB86B;
+  --dom-programmation: #C9A2FF;
+
+  /* Typographie */
+  --font-ui: "Inter", system-ui, sans-serif;
+  --font-game: "Chakra Petch", "Inter", sans-serif;
+  --font-math: "STIX Two Text", "Times New Roman", serif;
+  --font-code: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Formes */
+  --radius-card: 22px;
+  --radius: 14px;
+  --tap: 52px;            /* hauteur minimale des boutons */
+}
