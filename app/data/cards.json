@@ -4276,6 +4276,38 @@
   },
   {
    "schema_version": 0,
+   "id": "cours-materiaux",
+   "type": "cours",
+   "titre": "Matériaux et thermique",
+   "domaine": "mecanique",
+   "sous_domaine": "materiaux",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/mecanique/cours-materiaux.md",
+   "hash": "14cd102685",
+   "chapitre": "Matériaux et thermique",
+   "sections": [
+    {
+     "titre": "Essai de traction",
+     "texte": "1. $R_e$ : limite élastique. Sans palier net (aluminium, aciers trempés), on prend $R_{p0{,}2}$ : contrainte qui laisse 0,2 % de déformation résiduelle.\n2. $R_m$ : résistance à la traction, contrainte maximale de la courbe.\n3. $A\\,\\%$ : allongement à rupture. Ductile : plusieurs pour cent, avec striction. Fragile : rupture sans striction, $A$ proche de 0.\n4. La déformation élastique reste petite : $R_e/E$ vaut environ 0,1 à 0,5 % pour les métaux."
+    },
+    {
+     "titre": "Ordres de grandeur",
+     "texte": "| Matériau | $E$ (GPa) | $\\rho$ (kg/m³) | $R_e$ (MPa) |\n|---|---|---|---|\n| Acier | 210 | 7850 | 235 à 1000 |\n| Aluminium | 70 | 2700 | 100 à 500 |\n| Titane Ti-6Al-4V | 110 | 4430 | 800 à 900 |\n| Carbone-époxy UD (sens fibres) | 120 à 180 | 1550 | — |\n\n1. Acier, aluminium, titane : $E/\\rho \\approx 25\\,\\mathrm{MJ/kg}$ pour les trois.\n2. Le gain des alliages légers vient de $R_e/\\rho$, pas de la rigidité spécifique."
+    },
+    {
+     "titre": "Dilatation thermique",
+     "texte": "1. Dilatation libre : $\\Delta L = \\alpha\\,L\\,\\Delta T$. Acier : $\\alpha \\approx 12\\cdot10^{-6}\\,\\mathrm{K^{-1}}$. Aluminium : $23\\cdot10^{-6}$.\n2. Dilatation empêchée : $\\sigma = E\\,\\alpha\\,\\Delta T$. Elle ne dépend pas de la longueur."
+    },
+    {
+     "titre": "Assemblages",
+     "texte": "1. Boulon préchargé : les pièces serrées sont plus raides que le boulon. Le boulon ne reprend qu'une fraction $\\Phi = k_b/(k_b+k_p)$ de la charge extérieure.\n2. Couple de serrage : $T \\approx K\\,F_0\\,d$, avec $K \\approx 0{,}2$ pour un filetage sec.\n3. Soudures : zone affectée thermiquement, contraintes résiduelles, concentrations de contrainte au pied du cordon. La fatigue y est souvent dimensionnante."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
    "id": "cours-rdm",
    "type": "cours",
    "titre": "Résistance des matériaux",
@@ -4756,6 +4788,286 @@
    "explication": "L'articulation donne 2 réactions. Chaque rouleau en donne 1. Total : 5 inconnues.\n\nLa statique plane fournit 3 équations. Degré d'hyperstatisme : $5 - 3 = 2$.\n\nIl faut donc 2 équations de compatibilité : flèche nulle à deux appuis intermédiaires.",
    "pratique": "Une ligne d'arbres sur plusieurs paliers est hyperstatique. Les réactions dépendent alors de l'alignement des paliers, pas seulement des charges.",
    "reference": "Timoshenko, Gere, *Mechanics of Materials*."
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-mat-001",
+   "type": "qcm",
+   "domaine": "mecanique",
+   "sous_domaine": "materiaux",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-materiaux",
+   "tags": [
+    "essai de traction",
+    "limite conventionnelle",
+    "aluminium"
+   ],
+   "choix": [
+    {
+     "texte": "La résistance à la traction R_m",
+     "pourquoi": "R_m est la contrainte maximale avant rupture. La pièce serait déjà déformée de façon permanente bien avant."
+    },
+    {
+     "texte": "La limite conventionnelle R_p0,2",
+     "correct": true
+    },
+    {
+     "texte": "La contrainte où la courbe quitte la droite de Hooke, lue à l'œil",
+     "pourquoi": "Ce point est mal défini et dépend de la résolution de la mesure. On ne l'utilise pas."
+    },
+    {
+     "texte": "E fois 0,2 %",
+     "pourquoi": "Ce serait la contrainte d'une droite élastique prolongée. Elle ignore la plasticité réelle."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/mecanique/mec-mat-001.md",
+   "hash": "677cc7f15c",
+   "chapitre": "Matériaux et thermique",
+   "enonce": "Un alliage d'aluminium est testé en traction. La courbe ne présente aucun palier : elle s'incurve progressivement après la partie linéaire.",
+   "question": "Quelle grandeur sert de limite élastique pour le dimensionnement ?",
+   "formule": "$$\\varepsilon_\\mathrm{plastique} = 0{,}2\\,\\%$$",
+   "explication": "Sans palier, on définit une limite conventionnelle. On trace une parallèle à la droite élastique, décalée de 0,2 % en déformation. Son intersection avec la courbe donne $R_{p0{,}2}$.\n\nAprès décharge depuis cette contrainte, il reste 0,2 % de déformation permanente.",
+   "pratique": "Les fiches matière des alliages d'aluminium, de titane et des aciers inoxydables donnent $R_{p0{,}2}$, pas $R_e$.",
+   "reference": "Ashby, Jones, *Engineering Materials 1*."
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-mat-002",
+   "type": "ordre-grandeur",
+   "domaine": "mecanique",
+   "sous_domaine": "materiaux",
+   "notions": [
+    1,
+    2
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-materiaux",
+   "tags": [
+    "déformation élastique",
+    "limite élastique",
+    "acier"
+   ],
+   "reponse": 0.169,
+   "unite": "\\%",
+   "facteur": 2,
+   "xp": 10,
+   "fichier": "cards/mecanique/mec-mat-002.md",
+   "hash": "e242de27a0",
+   "chapitre": "Matériaux et thermique",
+   "enonce": "Un acier S355 a une limite élastique $R_e = 355\\,\\mathrm{MPa}$ et un module $E = 210\\,\\mathrm{GPa}$.",
+   "question": "Quelle est la déformation au moment où il atteint sa limite élastique ?",
+   "formule": "$$\\varepsilon_e = \\frac{R_e}{E}$$",
+   "explication": "$\\varepsilon_e = 355/210\\,000 = 1{,}7\\cdot10^{-3}$, soit environ 0,17 %.\n\nUne barre de 1 m s'allonge donc de moins de 2 mm avant de plastifier. Les déformations élastiques des métaux sont très petites.",
+   "pratique": "C'est pourquoi les jauges de déformation mesurent des microdéformations ($\\mu\\varepsilon$) : $1700\\,\\mu\\varepsilon$ ici. C'est aussi ce qui justifie l'hypothèse des petites perturbations.",
+   "reference": "Ashby, Jones, *Engineering Materials 1*."
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-mat-003",
+   "type": "qcm",
+   "domaine": "mecanique",
+   "sous_domaine": "materiaux",
+   "notions": [
+    2
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-materiaux",
+   "tags": [
+    "module spécifique",
+    "aluminium",
+    "titane"
+   ],
+   "choix": [
+    {
+     "texte": "L'aluminium",
+     "pourquoi": "Il est 3 fois plus léger que l'acier, mais aussi 3 fois moins rigide."
+    },
+    {
+     "texte": "Le titane",
+     "pourquoi": "Son E/ρ vaut environ 25 MJ/kg, comme les deux autres. Son atout est la résistance spécifique."
+    },
+    {
+     "texte": "L'acier",
+     "pourquoi": "Il a le plus grand E, mais aussi la plus grande masse volumique."
+    },
+    {
+     "texte": "Aucun, ils se valent à 10 % près",
+     "detail": "environ 25 MJ/kg",
+     "correct": true
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/mecanique/mec-mat-003.md",
+   "hash": "540266bb99",
+   "chapitre": "Matériaux et thermique",
+   "enonce": "On compare le module spécifique $E/\\rho$ de trois métaux. Acier : $210\\,\\mathrm{GPa}$, $7850\\,\\mathrm{kg/m^3}$. Aluminium : $70\\,\\mathrm{GPa}$, $2700\\,\\mathrm{kg/m^3}$. Titane : $110\\,\\mathrm{GPa}$, $4430\\,\\mathrm{kg/m^3}$.",
+   "question": "Lequel a le module spécifique nettement le plus élevé ?",
+   "formule": "$$\\frac{E}{\\rho}\\ \\text{en}\\ \\mathrm{MJ/kg}$$",
+   "explication": "Acier : 26,8. Aluminium : 25,9. Titane : 24,8. Les trois valeurs sont à moins de 10 % l'une de l'autre.\n\nÀ même masse et même forme de section, une barre en traction a la même raideur dans les trois métaux. La célérité des ondes longitudinales, $\\sqrt{E/\\rho}$, est aussi proche : environ $5000\\,\\mathrm{m/s}$.",
+   "pratique": "Pour gagner en rigidité à masse égale, il faut changer la forme (section creuse, raidisseurs) ou passer aux composites carbone. Changer de métal ne suffit pas.",
+   "reference": "Ashby, *Materials Selection in Mechanical Design*."
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-mat-004",
+   "type": "numerique",
+   "domaine": "mecanique",
+   "sous_domaine": "materiaux",
+   "notions": [
+    3
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-materiaux",
+   "tags": [
+    "contrainte thermique",
+    "dilatation empêchée",
+    "acier"
+   ],
+   "reponse": 126,
+   "unite": "\\mathrm{MPa}",
+   "tolerance": 0.02,
+   "xp": 10,
+   "fichier": "cards/mecanique/mec-mat-004.md",
+   "hash": "d575c4e09e",
+   "chapitre": "Matériaux et thermique",
+   "enonce": "Une barre en acier est bloquée entre deux appuis parfaitement rigides, sans contrainte au départ. Sa température monte de $50\\,\\mathrm{K}$. $E = 210\\,\\mathrm{GPa}$, $\\alpha = 12\\cdot10^{-6}\\,\\mathrm{K^{-1}}$. On néglige le flambement.",
+   "question": "Quelle contrainte de compression apparaît ?",
+   "formule": "$$\\sigma = E\\,\\alpha\\,\\Delta T$$",
+   "explication": "La dilatation libre serait $\\varepsilon_{th} = \\alpha\\,\\Delta T = 6\\cdot10^{-4}$. Les appuis l'empêchent : une déformation mécanique opposée apparaît.\n\n$\\sigma = 210\\cdot10^9 \\times 12\\cdot10^{-6} \\times 50 = 126\\,\\mathrm{MPa}$.\n\nC'est plus de la moitié de la limite élastique d'un acier S235.",
+   "pratique": "Les tuyauteries de vapeur et les rails ont besoin de lyres, de joints de dilatation ou d'une prétension. Sinon la contrainte thermique s'ajoute aux charges de service.",
+   "reference": "Timoshenko, Gere, *Mechanics of Materials*."
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-mat-005",
+   "type": "qcm",
+   "domaine": "mecanique",
+   "sous_domaine": "materiaux",
+   "notions": [
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-materiaux",
+   "tags": [
+    "contrainte thermique",
+    "longueur",
+    "dilatation empêchée"
+   ],
+   "choix": [
+    {
+     "texte": "Elle double",
+     "pourquoi": "L'allongement libre double, mais la déformation α ΔT, elle, ne change pas."
+    },
+    {
+     "texte": "Elle reste la même",
+     "correct": true
+    },
+    {
+     "texte": "Elle est divisée par 2",
+     "pourquoi": "La raideur de la barre est divisée par 2, mais l'allongement à compenser double. Les deux effets se compensent."
+    },
+    {
+     "texte": "Elle est multipliée par 4",
+     "pourquoi": "Aucune grandeur n'intervient ici au carré de la longueur, sauf pour le flambement."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/mecanique/mec-mat-005.md",
+   "hash": "9e5ce78920",
+   "chapitre": "Matériaux et thermique",
+   "enonce": "Une barre est bloquée entre deux appuis rigides et chauffée de $\\Delta T$. On refait l'essai avec une barre identique, mais deux fois plus longue. On néglige le flambement.",
+   "question": "Comment varie la contrainte d'origine thermique ?",
+   "formule": "$$\\sigma = E\\,\\alpha\\,\\Delta T$$",
+   "explication": "La contrainte dépend de la déformation empêchée, $\\alpha\\,\\Delta T$. Celle-ci ne dépend pas de la longueur.\n\nL'allongement libre double, mais la raideur $EA/L$ est divisée par 2. L'effort et la contrainte restent les mêmes.",
+   "pratique": "En revanche, la barre longue flambe plus tôt : la charge d'Euler varie en $1/L^2$. Pour une longue tuyauterie, le flambement thermique devient le vrai risque.",
+   "reference": "Timoshenko, Gere, *Mechanics of Materials*."
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-mat-006",
+   "type": "qcm",
+   "domaine": "mecanique",
+   "sous_domaine": "materiaux",
+   "notions": [
+    4
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-materiaux",
+   "tags": [
+    "boulon",
+    "précharge",
+    "fatigue"
+   ],
+   "choix": [
+    {
+     "texte": "Le boulon ne voit qu'une petite fraction de l'effort variable",
+     "detail": "Φ = k_b/(k_b+k_p)",
+     "correct": true
+    },
+    {
+     "texte": "La précharge augmente la limite d'endurance de l'acier du boulon",
+     "pourquoi": "Le matériau ne change pas. C'est l'amplitude de contrainte dans le boulon qui baisse."
+    },
+    {
+     "texte": "La précharge supprime la concentration de contrainte au fond du filet",
+     "pourquoi": "Le filet reste un fort concentrateur, avec K_t de 3 à 5. Seule l'amplitude baisse."
+    },
+    {
+     "texte": "Le boulon reprend tout l'effort, mais en compression",
+     "pourquoi": "Le boulon reste tendu. Ce sont les pièces serrées qui se décompriment."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/mecanique/mec-mat-006.md",
+   "hash": "dccc9ab773",
+   "chapitre": "Matériaux et thermique",
+   "enonce": "Une bride est assemblée par des boulons fortement préchargés. Elle subit un effort de traction qui varie de façon cyclique, sans jamais décoller les pièces.",
+   "question": "Pourquoi la précharge protège-t-elle le boulon en fatigue ?",
+   "formule": "$$\\Delta F_b = \\frac{k_b}{k_b + k_p}\\,\\Delta F$$",
+   "explication": "Boulon et pièces serrées travaillent en parallèle. Les pièces sont bien plus raides que le boulon : $k_p$ vaut souvent 3 à 10 fois $k_b$.\n\nL'effort extérieur décomprime surtout les pièces. Le boulon ne reprend qu'une fraction $\\Phi$ de 10 à 25 % de l'effort variable. Son amplitude de contrainte reste faible.\n\nSi les pièces décollent, le boulon reprend tout l'effort. La protection disparaît.",
+   "pratique": "Un boulon de bride ou de palier mal serré casse en fatigue. Le couple de serrage spécifié n'est pas une option.",
+   "reference": "Budynas, Nisbett, *Shigley's Mechanical Engineering Design*."
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-mat-007",
+   "type": "numerique",
+   "domaine": "mecanique",
+   "sous_domaine": "materiaux",
+   "notions": [
+    4
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-materiaux",
+   "tags": [
+    "couple de serrage",
+    "précharge",
+    "coefficient K"
+   ],
+   "reponse": 72,
+   "unite": "\\mathrm{N{\\cdot}m}",
+   "tolerance": 0.02,
+   "xp": 10,
+   "fichier": "cards/mecanique/mec-mat-007.md",
+   "hash": "f8345db0ba",
+   "chapitre": "Matériaux et thermique",
+   "enonce": "On veut une précharge $F_0 = 30\\,\\mathrm{kN}$ dans une vis M12 ($d = 12\\,\\mathrm{mm}$). Filetage sec, coefficient de couple $K = 0{,}2$.",
+   "question": "Quel couple de serrage faut-il appliquer ?",
+   "formule": "$$T = K\\,F_0\\,d$$",
+   "explication": "$T = 0{,}2 \\times 30\\,000 \\times 0{,}012 = 72\\,\\mathrm{N{\\cdot}m}$.\n\n$K$ regroupe le frottement dans le filet et sous la tête. Environ 90 % du couple sert à vaincre ces frottements. Seuls 10 % environ produisent la précharge.",
+   "pratique": "Un filet lubrifié a $K \\approx 0{,}15$ : au même couple, la précharge monte d'un tiers. Il faut appliquer le couple prévu pour l'état de surface réel.",
+   "reference": "Budynas, Nisbett, *Shigley's Mechanical Engineering Design*."
   },
   {
    "schema_version": 0,
@@ -5378,6 +5690,38 @@
     {
      "titre": "Vectorisation",
      "texte": "1. Une opération NumPy boucle en C : souvent 10 à 100 fois plus rapide qu'une boucle Python.\n2. `np.vectorize` est une commodité d'écriture. Il boucle en Python : il n'accélère rien."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
+   "id": "cours-outils",
+   "type": "cours",
+   "titre": "Outils du développeur",
+   "domaine": "programmation",
+   "sous_domaine": "outils",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/programmation/cours-outils.md",
+   "hash": "de74e3bc0d",
+   "chapitre": "Outils du développeur",
+   "sections": [
+    {
+     "titre": "Git",
+     "texte": "1. `commit` : instantané du projet, avec un message. Faire des commits petits et ciblés.\n2. `branch` et `merge` : développer à part, puis fusionner.\n3. `revert` : crée un commit qui annule un commit passé. Sûr sur un historique partagé.\n4. `reset` : déplace la branche en arrière. À réserver aux commits pas encore poussés.\n5. `bisect` : recherche dichotomique du commit qui a introduit un bug. $\\lceil\\log_2 N\\rceil$ étapes pour $N$ commits."
+    },
+    {
+     "titre": "Tests",
+     "texte": "1. `pytest` découvre les fonctions `test_*` et exécute les `assert`.\n2. Flottants : jamais `==`. Utiliser `pytest.approx` ou `numpy.testing.assert_allclose`, avec une tolérance justifiée.\n3. Cas de référence : solution analytique ou résultat validé, figé dans le test."
+    },
+    {
+     "titre": "Environnements",
+     "texte": "1. Un environnement virtuel (`python -m venv .venv`) isole les paquets d'un projet.\n2. Figer les versions : `pip freeze > requirements.txt`, ou un fichier de verrouillage.\n3. Un calcul reproductible exige les mêmes versions de NumPy et SciPy."
+    },
+    {
+     "titre": "Profilage",
+     "texte": "1. Mesurer avant d'optimiser : `cProfile`, `line_profiler`, `%timeit`.\n2. Loi d'Amdahl : accélérer une partie qui pèse $p$ du temps d'un facteur $s$ donne un gain global $1/((1-p) + p/s)$.\n3. Le gain est borné par $1/(1-p)$. Optimiser une partie qui pèse 20 % ne donne jamais plus de 25 %."
     }
    ]
   },
@@ -6166,6 +6510,189 @@
    "pratique": "Avec 101 points, l'erreur tombe sous $2\\cdot10^{-4}$. `scipy.integrate.simpson` converge en $h^4$.",
    "reference": "Documentation NumPy, `numpy.trapezoid`.",
    "code": "import numpy as np\nx = np.linspace(0, np.pi, 3)\nI = np.trapezoid(np.sin(x), x)\nprint(round(I, 2))"
+  },
+  {
+   "schema_version": 0,
+   "id": "prog-out-001",
+   "type": "qcm",
+   "domaine": "programmation",
+   "sous_domaine": "outils",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-outils",
+   "tags": [
+    "git",
+    "revert",
+    "historique partagé"
+   ],
+   "choix": [
+    {
+     "texte": "git reset --hard HEAD~1, puis git push --force",
+     "pourquoi": "Réécrire un historique déjà poussé casse les clones des collègues, qui ont ce commit."
+    },
+    {
+     "texte": "Supprimer le fichier fautif et faire un nouveau commit",
+     "pourquoi": "Le commit fautif a pu modifier plusieurs fichiers. On perd aussi le lien avec le commit annulé."
+    },
+    {
+     "texte": "git revert <commit>, puis git push",
+     "correct": true
+    },
+    {
+     "texte": "git checkout <commit précédent>, puis git push",
+     "pourquoi": "checkout déplace HEAD localement (HEAD détachée). Il ne change pas la branche distante."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/programmation/prog-out-001.md",
+   "hash": "8364a59fbe",
+   "chapitre": "Outils du développeur",
+   "enonce": "Un commit qui casse le calcul a été poussé sur la branche principale. Deux collègues ont déjà récupéré cette branche.",
+   "question": "Quelle est la bonne façon d'annuler ce commit ?",
+   "explication": "`git revert` crée un nouveau commit qui applique l'inverse du commit fautif. L'historique reste intact. Les collègues récupèrent l'annulation par un simple `pull`.\n\n`reset` réécrit l'historique. On le garde pour les commits locaux, pas encore poussés.",
+   "pratique": "Règle simple : ce qui est poussé ne se réécrit pas. On corrige par-dessus.",
+   "reference": "Chacon, Straub, *Pro Git*, 2e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "prog-out-002",
+   "type": "numerique",
+   "domaine": "programmation",
+   "sous_domaine": "outils",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-outils",
+   "tags": [
+    "git bisect",
+    "dichotomie",
+    "régression"
+   ],
+   "reponse": 8,
+   "unite": "",
+   "tolerance": 0.02,
+   "xp": 10,
+   "fichier": "cards/programmation/prog-out-002.md",
+   "hash": "335312d533",
+   "chapitre": "Outils du développeur",
+   "enonce": "Un test de non-régression passait il y a 200 commits. Il échoue aujourd'hui. On lance `git bisect` entre ces deux commits.",
+   "question": "Combien de commits faut-il tester au plus pour trouver le fautif ?",
+   "formule": "$$n = \\lceil \\log_2 N \\rceil$$",
+   "explication": "Chaque test coupe l'intervalle en deux. Après $n$ tests, il reste $200/2^n$ candidats.\n\n$2^7 = 128 < 200 \\le 2^8 = 256$. Il faut donc 8 tests au plus.",
+   "pratique": "`git bisect run pytest tests/test_x.py` automatise la recherche. Cela suppose des commits qui compilent et un test rapide.",
+   "reference": "Chacon, Straub, *Pro Git*, 2e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "prog-out-003",
+   "type": "code",
+   "mode": "bug",
+   "langage": "python",
+   "domaine": "programmation",
+   "sous_domaine": "outils",
+   "notions": [
+    2
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-outils",
+   "tags": [
+    "pytest",
+    "flottants",
+    "tolérance"
+   ],
+   "ligne_bug": 7,
+   "xp": 10,
+   "fichier": "cards/programmation/prog-out-003.md",
+   "hash": "cdade5f0b7",
+   "chapitre": "Outils du développeur",
+   "enonce": "Ce test vérifie la somme des énergies de trois bandes. Il échoue alors que le calcul est juste.",
+   "question": "Quelle ligne contient l'erreur ?",
+   "explication": "La ligne 7 compare deux flottants avec `==`. En binaire, $0{,}1$ n'est pas exact : la somme vaut `0.30000000000000004`.\n\nCorrigé : `assert somme([0.1]*3) == pytest.approx(0.3)`. Par défaut, la tolérance relative vaut $10^{-6}$.",
+   "pratique": "Choisir la tolérance selon le calcul : $10^{-12}$ pour une opération exacte, $10^{-3}$ pour un schéma numérique d'ordre 2 sur un maillage grossier.",
+   "reference": "Documentation pytest, `pytest.approx`.",
+   "code": "import pytest\n\ndef somme(e):\n    return sum(e)\n\ndef test_somme():\n    assert somme([0.1]*3) == 0.3"
+  },
+  {
+   "schema_version": 0,
+   "id": "prog-out-004",
+   "type": "qcm",
+   "domaine": "programmation",
+   "sous_domaine": "outils",
+   "notions": [
+    3
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-outils",
+   "tags": [
+    "environnement virtuel",
+    "dépendances",
+    "reproductibilité"
+   ],
+   "choix": [
+    {
+     "texte": "Installer les paquets avec pip dans le Python du système",
+     "pourquoi": "Les projets se partagent alors les mêmes versions. Une mise à jour pour l'un casse l'autre."
+    },
+    {
+     "texte": "Noter « numpy, scipy » dans le README",
+     "pourquoi": "Sans numéro de version, la personne installera les versions du jour, peut-être incompatibles."
+    },
+    {
+     "texte": "Un environnement virtuel par projet et un fichier de versions figées",
+     "correct": true
+    },
+    {
+     "texte": "Copier le dossier site-packages avec le code",
+     "pourquoi": "Ce dossier dépend de l'OS et de la version de Python. Il n'est pas portable."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/programmation/prog-out-004.md",
+   "hash": "70a3e87842",
+   "chapitre": "Outils du développeur",
+   "enonce": "Un script de post-traitement donne des résultats différents sur deux postes. Le code est identique. Les versions de NumPy et SciPy, elles, diffèrent.",
+   "question": "Quelle pratique évite ce problème ?",
+   "explication": "`python -m venv .venv` crée un environnement isolé pour le projet. `pip freeze > requirements.txt` fige les versions exactes.\n\nSur l'autre poste : créer l'environnement, puis `pip install -r requirements.txt`. Les deux postes ont les mêmes versions.",
+   "pratique": "Les outils comme `uv` ou `poetry` font la même chose avec un fichier de verrouillage, plus rapidement.",
+   "reference": "Documentation Python, module `venv`."
+  },
+  {
+   "schema_version": 0,
+   "id": "prog-out-005",
+   "type": "numerique",
+   "domaine": "programmation",
+   "sous_domaine": "outils",
+   "notions": [
+    4
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-outils",
+   "tags": [
+    "profilage",
+    "loi d'Amdahl",
+    "optimisation"
+   ],
+   "reponse": 1.22,
+   "unite": "",
+   "tolerance": 0.02,
+   "xp": 15,
+   "fichier": "cards/programmation/prog-out-005.md",
+   "hash": "54cfd3bd78",
+   "chapitre": "Outils du développeur",
+   "enonce": "Un calcul dure 10 minutes. Le profileur montre que la boucle d'assemblage pèse 20 % du temps. On la vectorise : elle devient 10 fois plus rapide.",
+   "question": "Quel est le gain de vitesse global du calcul ?",
+   "formule": "$$S = \\frac{1}{(1-p) + p/s}$$",
+   "explication": "$p = 0{,}2$, $s = 10$. $S = 1/(0{,}8 + 0{,}02) = 1{,}22$.\n\nLe calcul passe de 10 à 8,2 minutes. Même avec une boucle infiniment rapide, le gain serait borné à $1/0{,}8 = 1{,}25$.",
+   "pratique": "Profiler d'abord (`cProfile`), puis optimiser la partie qui pèse le plus. Optimiser au jugé vise souvent une partie secondaire.",
+   "reference": "Gorelick, Ozsvald, *High Performance Python*, 2e éd."
   },
   {
    "schema_version": 0,

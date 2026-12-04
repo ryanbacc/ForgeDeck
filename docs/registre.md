@@ -438,12 +438,19 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `mec-ener-003` code n2 [3] : [Rayleigh, console, fréquence propre] Qu'affiche ce code ?
   - `mec-ener-004` qcm n1 [2] : [degré d'hyperstatisme, poutre continue, appuis] Quel est son degré d'hyperstatisme ?
 
-### mecanique / materiaux — Matériaux et thermique
+### mecanique / materiaux — Matériaux et thermique  (fiche : cours-materiaux)
 
-- 1. ○ essai de traction : limite élastique, résistance, allongement, ductile et fragile
-- 2. ○ ordres de grandeur : E, ρ, limite élastique de l'acier, de l'aluminium, du titane, des composites
-- 3. ○ dilatation thermique, contraintes d'origine thermique
-- 4. ○ assemblages : boulons, précharge, soudures (principes)
+- 1. · essai de traction : limite élastique, résistance, allongement, ductile et fragile — mec-mat-001, mec-mat-002
+- 2. · ordres de grandeur : E, ρ, limite élastique de l'acier, de l'aluminium, du titane, des composites — mec-mat-002, mec-mat-003
+- 3. · dilatation thermique, contraintes d'origine thermique — mec-mat-004, mec-mat-005
+- 4. · assemblages : boulons, précharge, soudures (principes) — mec-mat-006, mec-mat-007
+  - `mec-mat-001` qcm n1 [1] : [essai de traction, limite conventionnelle, aluminium] Quelle grandeur sert de limite élastique pour le dimensionnement ?
+  - `mec-mat-002` ordre-grandeur n1 [1, 2] : [déformation élastique, limite élastique, acier] Quelle est la déformation au moment où il atteint sa limite élastique…
+  - `mec-mat-003` qcm n2 [2] : [module spécifique, aluminium, titane] Lequel a le module spécifique nettement le plus élevé ?
+  - `mec-mat-004` numerique n1 [3] : [contrainte thermique, dilatation empêchée, acier] Quelle contrainte de compression apparaît ?
+  - `mec-mat-005` qcm n2 [3] : [contrainte thermique, longueur, dilatation empêchée] Comment varie la contrainte d'origine thermique ?
+  - `mec-mat-006` qcm n2 [4] : [boulon, précharge, fatigue] Pourquoi la précharge protège-t-elle le boulon en fatigue ?
+  - `mec-mat-007` numerique n1 [4] : [couple de serrage, précharge, coefficient K] Quel couple de serrage faut-il appliquer ?
 
 ## programmation
 
@@ -519,12 +526,17 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `prog-ia-004` code n1 [4] : [code généré, test sur cas connu, spectre d'amplitude] Quelle ligne contient l'erreur ?
   - `prog-ia-005` qcm n2 [5] : [fuite de données, normalisation, jeu de test] Quel est le défaut de la méthode ?
 
-### programmation / outils — Outils du développeur
+### programmation / outils — Outils du développeur  (fiche : cours-outils)
 
-- 1. ○ versionnage avec git : commit, branche, fusion, historique
-- 2. ○ tests automatiques : pytest, cas de référence, tolérances sur les flottants
-- 3. ○ environnements virtuels et dépendances
-- 4. ○ profilage : trouver la partie lente avant d'optimiser
+- 1. · versionnage avec git : commit, branche, fusion, historique — prog-out-001, prog-out-002
+- 2. · tests automatiques : pytest, cas de référence, tolérances sur les flottants — prog-out-003
+- 3. · environnements virtuels et dépendances — prog-out-004
+- 4. · profilage : trouver la partie lente avant d'optimiser — prog-out-005
+  - `prog-out-001` qcm n1 [1] : [git, revert, historique partagé] Quelle est la bonne façon d'annuler ce commit ?
+  - `prog-out-002` numerique n1 [1] : [git bisect, dichotomie, régression] Combien de commits faut-il tester au plus pour trouver le fautif ?
+  - `prog-out-003` code n1 [2] : [pytest, flottants, tolérance] Quelle ligne contient l'erreur ?
+  - `prog-out-004` qcm n1 [3] : [environnement virtuel, dépendances, reproductibilité] Quelle pratique évite ce problème ?
+  - `prog-out-005` numerique n2 [4] : [profilage, loi d'Amdahl, optimisation] Quel est le gain de vitesse global du calcul ?
 
 ## hydroacoustique
 
