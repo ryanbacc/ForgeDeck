@@ -3018,6 +3018,38 @@
   },
   {
    "schema_version": 0,
+   "id": "cours-edo-analyse",
+   "type": "cours",
+   "titre": "Équations différentielles et analyse",
+   "domaine": "maths",
+   "sous_domaine": "edo",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/maths/cours-edo-analyse.md",
+   "hash": "3cd0370166",
+   "chapitre": "Équations différentielles linéaires",
+   "sections": [
+    {
+     "titre": "Premier ordre",
+     "texte": "1. $\\dot x + x/\\tau = 0$ : $x = x_0\\,e^{-t/\\tau}$.\n2. À $t = \\tau$ : 37 %. À $3\\tau$ : 5 %. À $4{,}6\\tau$ : 1 %."
+    },
+    {
+     "titre": "Régime forcé",
+     "texte": "1. Solution = solution homogène (transitoire) + solution particulière (permanent).\n2. En régime sinusoïdal, la solution particulière se trouve en notation complexe.\n3. Le transitoire décroît en $e^{-\\zeta\\omega_0 t}$ : il dure longtemps si l'amortissement est faible."
+    },
+    {
+     "titre": "Systèmes linéaires",
+     "texte": "1. $\\dot{\\mathbf{x}} = A\\mathbf{x}$ : solution en $e^{\\lambda t}$, $\\lambda$ valeurs propres de $A$.\n2. Stable si toutes les parties réelles sont négatives. Oscillant si les $\\lambda$ sont complexes.\n3. Un oscillateur d'ordre 2 s'écrit comme un système d'ordre 1 de taille 2."
+    },
+    {
+     "titre": "Analyse",
+     "texte": "1. Développements utiles : $(1 + x)^n \\approx 1 + nx$, $\\ln(1 + x) \\approx x$, $\\sin x \\approx x$.\n2. $20\\log_{10}(1 + \\varepsilon) \\approx 8{,}69\\,\\varepsilon$ dB.\n3. Valeur moyenne : $\\frac1T\\int x\\,\\mathrm{d}t$. Valeur efficace : $\\sqrt{\\frac1T\\int x^2\\,\\mathrm{d}t}$.\n4. Analyse dimensionnelle : une loi physique ne combine que des groupes sans dimension.\n5. Logarithmes : $\\log_{10} 2 \\approx 0{,}301$, $\\log_{10} 3 \\approx 0{,}477$, $\\log_{10} 5 \\approx 0{,}699$."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
    "id": "cours-fourier",
    "type": "cours",
    "titre": "Séries et transformée de Fourier",
@@ -3047,6 +3079,131 @@
      "texte": "1. Durée d'observation $T = N/f_s$. Résolution : $\\Delta f = 1/T = f_s/N$.\n2. Augmenter $f_s$ à $N$ fixé dégrade la résolution.\n3. Le zéro-padding interpole le spectre. Il n'améliore pas la résolution."
     }
    ]
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-ana-001",
+   "type": "numerique",
+   "domaine": "maths",
+   "sous_domaine": "analyse",
+   "notions": [
+    1,
+    4
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-edo-analyse",
+   "tags": [
+    "développement limité",
+    "décibels",
+    "petite erreur"
+   ],
+   "reponse": 0.0864,
+   "unite": "\\mathrm{dB}",
+   "tolerance": 0.02,
+   "xp": 10,
+   "fichier": "cards/maths/mat-ana-001.md",
+   "hash": "393b6d2d55",
+   "chapitre": "Analyse pour le physicien",
+   "enonce": "Une chaîne de mesure surestime l'amplitude de pression de 1 %.",
+   "question": "Quelle erreur cela fait-il sur le niveau en dB ?",
+   "formule": "$$20\\log_{10}(1 + \\varepsilon) \\approx \\frac{20}{\\ln 10}\\,\\varepsilon$$",
+   "explication": "$\\ln(1 + \\varepsilon) \\approx \\varepsilon$. Donc $20\\log_{10}(1 + \\varepsilon) \\approx 8{,}69\\,\\varepsilon$.\n\nPour $\\varepsilon = 0{,}01$ : $0{,}087\\,\\mathrm{dB}$.\n\nRetiens : 1 % en amplitude, c'est environ 0,09 dB. 1 dB, c'est environ 12 % en amplitude.",
+   "pratique": "Un calibreur de classe 1 garantit environ ±0,2 dB, soit ±2,3 % en pression.",
+   "reference": "Kreyszig, *Advanced Engineering Mathematics*, 10e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-ana-002",
+   "type": "ordre-grandeur",
+   "domaine": "maths",
+   "sous_domaine": "analyse",
+   "notions": [
+    2
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-edo-analyse",
+   "tags": [
+    "analyse dimensionnelle",
+    "bulle",
+    "Minnaert"
+   ],
+   "reponse": 3280,
+   "unite": "\\mathrm{Hz}",
+   "facteur": 2,
+   "xp": 15,
+   "fichier": "cards/maths/mat-ana-002.md",
+   "hash": "8f07873222",
+   "chapitre": "Analyse pour le physicien",
+   "enonce": "Une bulle d'air de rayon $R = 1\\,\\mathrm{mm}$ oscille dans l'eau ($\\rho = 1000\\,\\mathrm{kg/m^3}$), sous $p_0 = 1\\,\\mathrm{atm}$. Le gaz se comprime de façon adiabatique ($\\gamma = 1{,}4$). On cherche sa fréquence propre par analyse dimensionnelle, puis par la formule de Minnaert.",
+   "question": "Ordre de grandeur de la fréquence de résonance ?",
+   "formule": "$$f \\sim \\frac{1}{R}\\sqrt{\\frac{p_0}{\\rho}}$$\n\n$$f_M = \\frac{1}{2\\pi R}\\sqrt{\\frac{3\\gamma p_0}{\\rho}}$$",
+   "explication": "Seule combinaison de $R$, $p_0$, $\\rho$ ayant la dimension d'une fréquence : $\\sqrt{p_0/\\rho}/R \\approx 10\\,\\mathrm{m/s}/1\\,\\mathrm{mm} = 10^4\\,\\mathrm{s^{-1}}$.\n\nMinnaert précise la constante : $f_M = 3{,}3\\,\\mathrm{kHz}$. Le raisonnement dimensionnel donnait l'ordre de grandeur à un facteur 3 près.",
+   "pratique": "C'est pourquoi un ruisseau « glougloute » dans les kHz. Les bulles de cavitation rayonnent aussi à leur fréquence de Minnaert.",
+   "reference": "Leighton, *The Acoustic Bubble*."
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-ana-003",
+   "type": "numerique",
+   "domaine": "maths",
+   "sous_domaine": "analyse",
+   "notions": [
+    3
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-edo-analyse",
+   "tags": [
+    "valeur moyenne",
+    "sinus redressé",
+    "intégrale"
+   ],
+   "reponse": 0.6366,
+   "unite": "",
+   "tolerance": 0.01,
+   "xp": 10,
+   "fichier": "cards/maths/mat-ana-003.md",
+   "hash": "dc7e06b3ca",
+   "chapitre": "Analyse pour le physicien",
+   "enonce": "On considère le signal $|\\sin t|$ (sinus redressé double alternance), d'amplitude 1.",
+   "question": "Quelle est sa valeur moyenne ?",
+   "formule": "$$\\bar x = \\frac{1}{\\pi}\\int_0^\\pi \\sin t\\,\\mathrm{d}t$$",
+   "explication": "$\\int_0^\\pi \\sin t\\,\\mathrm{d}t = 2$. Donc $\\bar x = 2/\\pi = 0{,}637$.\n\nSa valeur efficace reste $1/\\sqrt2 = 0{,}707$ : redresser ne change pas le carré.\n\nLe rapport efficace/moyenne vaut $\\pi/(2\\sqrt2) = 1{,}11$ : c'est le facteur de forme du sinus.",
+   "pratique": "Un vieux voltmètre « à valeur moyenne » multiplie par 1,11 pour afficher une valeur efficace. Il se trompe sur tout signal non sinusoïdal.",
+   "reference": "Kreyszig, *Advanced Engineering Mathematics*, 10e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-ana-004",
+   "type": "numerique",
+   "domaine": "maths",
+   "sous_domaine": "analyse",
+   "notions": [
+    4
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-edo-analyse",
+   "tags": [
+    "logarithmes",
+    "calcul mental",
+    "décibels"
+   ],
+   "reponse": 17,
+   "unite": "\\mathrm{dB}",
+   "tolerance": 0.01,
+   "xp": 10,
+   "fichier": "cards/maths/mat-ana-004.md",
+   "hash": "e085946aa6",
+   "chapitre": "Analyse pour le physicien",
+   "enonce": "Une puissance est multipliée par 50. On veut le gain en décibels de tête, avec $\\log_{10}2 \\approx 0{,}3$.",
+   "question": "Quel est ce gain ?",
+   "formule": "$$10\\log_{10} 50 = 10\\left(2 - \\log_{10}2\\right)$$",
+   "explication": "$50 = 100/2$. Donc $10\\log_{10}50 = 20 - 3 = 17\\,\\mathrm{dB}$.\n\nAutres repères : ×2 = 3 dB, ×4 = 6 dB, ×5 = 7 dB, ×10 = 10 dB.",
+   "pratique": "En amplitude (pression, tension), le même rapport 50 donne 34 dB, car on prend $20\\log_{10}$.",
+   "reference": "Kreyszig, *Advanced Engineering Mathematics*, 10e éd."
   },
   {
    "schema_version": 0,
@@ -3243,6 +3400,129 @@
    "formule": "$$r^2 + 4r + 4 = 0$$\n\n$$\\Delta = 16 - 16 = 0$$",
    "explication": "Le discriminant est nul : racine double $r = -2$. La solution s'écrit $x = (A + Bt)\\,e^{-2t}$.\n\nEn notation d'oscillateur : $\\omega_0 = 2$ et $2\\zeta\\omega_0 = 4$, donc $\\zeta = 1$.",
    "pratique": "Le régime critique revient le plus vite à l'équilibre sans dépassement. On le vise pour les aiguilles d'appareils et les amortisseurs de portes.",
+   "reference": "Kreyszig, *Advanced Engineering Mathematics*, 10e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-edo-002",
+   "type": "numerique",
+   "domaine": "maths",
+   "sous_domaine": "edo",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-edo-analyse",
+   "tags": [
+    "premier ordre",
+    "constante de temps",
+    "décroissance exponentielle"
+   ],
+   "reponse": 2.303,
+   "unite": "\\mathrm{s}",
+   "tolerance": 0.01,
+   "xp": 10,
+   "fichier": "cards/maths/mat-edo-002.md",
+   "hash": "c36e8bc42d",
+   "chapitre": "Équations différentielles linéaires",
+   "enonce": "Une grandeur suit $\\dot x + x/\\tau = 0$, avec $\\tau = 0{,}5\\,\\mathrm{s}$ et $x(0) = x_0$.",
+   "question": "Au bout de combien de temps $x$ vaut-il 1 % de $x_0$ ?",
+   "formule": "$$x(t) = x_0\\, e^{-t/\\tau}$$\n\n$$t = \\tau \\ln 100$$",
+   "explication": "$e^{-t/\\tau} = 0{,}01$ donne $t = \\tau\\ln 100 = 0{,}5 \\times 4{,}605 = 2{,}30\\,\\mathrm{s}$.\n\nRepère : 5 % au bout de $3\\tau$, 1 % au bout de $4{,}6\\tau$.",
+   "pratique": "Un capteur ou un filtre du premier ordre met environ $5\\tau$ à se stabiliser. Attends ce délai avant de lire une valeur.",
+   "reference": "Kreyszig, *Advanced Engineering Mathematics*, 10e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-edo-003",
+   "type": "qcm",
+   "domaine": "maths",
+   "sous_domaine": "edo",
+   "notions": [
+    3
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-edo-analyse",
+   "tags": [
+    "régime transitoire",
+    "solution particulière",
+    "régime permanent"
+   ],
+   "choix": [
+    {
+     "texte": "Une solution libre amortie, plus la réponse forcée à la fréquence d'excitation",
+     "correct": true
+    },
+    {
+     "texte": "Seulement la réponse forcée, dès t = 0",
+     "pourquoi": "Les conditions initiales imposent une solution homogène qui s'ajoute au début."
+    },
+    {
+     "texte": "Seulement une oscillation à la fréquence propre",
+     "pourquoi": "Celle-ci s'amortit. Il reste à la fin la réponse à la fréquence d'excitation."
+    },
+    {
+     "texte": "Une réponse à la moyenne des deux fréquences",
+     "pourquoi": "Le système est linéaire : les deux composantes s'additionnent sans se mélanger."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/maths/mat-edo-003.md",
+   "hash": "1fe01b2b62",
+   "chapitre": "Équations différentielles linéaires",
+   "enonce": "Un oscillateur amorti, au repos, reçoit à $t = 0$ une force sinusoïdale de pulsation $\\omega$ différente de $\\omega_0$.",
+   "question": "Que contient sa réponse pendant les premières oscillations ?",
+   "formule": "$$x(t) = x_h(t) + x_p(t)$$",
+   "explication": "La solution générale est la somme d'une solution homogène (oscillation libre à $\\omega_d$, amortie en $e^{-\\zeta\\omega_0 t}$) et d'une solution particulière (à $\\omega$).\n\nLes constantes de $x_h$ viennent des conditions initiales. Au début, les deux composantes coexistent : on voit des battements. Puis seule $x_p$ reste.",
+   "pratique": "En mesure par sinus pas à pas, attends la fin du transitoire avant d'acquérir, surtout près d'une résonance peu amortie.",
+   "reference": "Kreyszig, *Advanced Engineering Mathematics*, 10e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-edo-004",
+   "type": "qcm",
+   "domaine": "maths",
+   "sous_domaine": "edo",
+   "notions": [
+    4
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-edo-analyse",
+   "tags": [
+    "système différentiel",
+    "valeurs propres",
+    "stabilité"
+   ],
+   "choix": [
+    {
+     "texte": "Stable, avec des oscillations amorties",
+     "correct": true
+    },
+    {
+     "texte": "Instable, car une valeur propre est complexe",
+     "pourquoi": "C'est le signe de la partie réelle qui décide. Ici elle vaut −0,5."
+    },
+    {
+     "texte": "Stable, sans oscillation",
+     "pourquoi": "Les valeurs propres ont une partie imaginaire non nulle : il y a oscillation."
+    },
+    {
+     "texte": "Marginalement stable, oscillation entretenue",
+     "pourquoi": "Ce serait le cas avec une partie réelle nulle."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/maths/mat-edo-004.md",
+   "hash": "b1425127ef",
+   "chapitre": "Équations différentielles linéaires",
+   "enonce": "On étudie $\\dot{\\mathbf{x}} = A\\mathbf{x}$ avec $A = \\begin{pmatrix} 0 & 1 \\\\ -4 & -1 \\end{pmatrix}$.",
+   "question": "Quel est le comportement des solutions ?",
+   "formule": "$$\\lambda^2 + \\lambda + 4 = 0$$",
+   "explication": "$\\lambda = -0{,}5 \\pm 1{,}94j$. Parties réelles négatives : stable. Parties imaginaires non nulles : oscillations.\n\nC'est l'oscillateur $\\ddot x + \\dot x + 4x = 0$ : $\\omega_0 = 2$, $\\zeta = 0{,}25$.",
+   "pratique": "`scipy.integrate.solve_ivp` attend cette forme d'ordre 1. On pose $\\mathbf{x} = (x, \\dot x)$.",
    "reference": "Kreyszig, *Advanced Engineering Mathematics*, 10e éd."
   },
   {
@@ -3459,6 +3739,96 @@
    "explication": "Le signal reste identique. L'écart-type du bruit baisse en $1/\\sqrt N$, donc sa puissance en $1/N$.\n\nGain : $10\\log_{10} N = 20\\,\\mathrm{dB}$, donc $N = 100$.\n\nPiège : écrire $20\\log_{10} N$, ce qui donnerait $N = 10$.",
    "pratique": "Chaque gain de 10 dB coûte 10 fois plus de mesures. Au-delà de quelques centaines d'essais, mieux vaut améliorer le capteur ou l'excitation.",
    "reference": "Bendat, Piersol, *Random Data*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-proba-002",
+   "type": "numerique",
+   "domaine": "maths",
+   "sous_domaine": "probabilites",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "tags": [
+    "variance",
+    "somme de variables indépendantes",
+    "écart-type"
+   ],
+   "reponse": 5,
+   "unite": "",
+   "tolerance": 0.01,
+   "xp": 10,
+   "fichier": "cards/maths/mat-proba-002.md",
+   "hash": "99bf5a4985",
+   "chapitre": "Probabilités et statistiques",
+   "enonce": "Deux erreurs aléatoires indépendantes s'ajoutent. Leurs écarts-types valent 3 et 4 (même unité).",
+   "question": "Quel est l'écart-type de leur somme ?",
+   "formule": "$$\\sigma^2 = \\sigma_1^2 + \\sigma_2^2$$",
+   "explication": "Pour des variables indépendantes, les **variances** s'ajoutent. $\\sigma = \\sqrt{9 + 16} = 5$.\n\nAdditionner les écarts-types (7) surestime l'erreur. Ce serait vrai seulement pour des erreurs parfaitement corrélées.",
+   "pratique": "C'est la règle d'un budget d'incertitude : la plus grande composante domine. Réduire une petite composante ne sert presque à rien.",
+   "reference": "JCGM 100:2008, *Guide pour l'expression de l'incertitude de mesure* (GUM)."
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-proba-003",
+   "type": "numerique",
+   "domaine": "maths",
+   "sous_domaine": "probabilites",
+   "notions": [
+    2
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "tags": [
+    "propagation des incertitudes",
+    "intensité",
+    "incertitude relative"
+   ],
+   "reponse": 6.08,
+   "unite": "\\%",
+   "tolerance": 0.02,
+   "xp": 15,
+   "fichier": "cards/maths/mat-proba-003.md",
+   "hash": "674342cd15",
+   "chapitre": "Probabilités et statistiques",
+   "enonce": "On calcule une intensité par $I = p^2/(\\rho c)$. L'incertitude relative sur $p$ vaut 3 %, celle sur $\\rho c$ vaut 1 %. Les deux sont indépendantes.",
+   "question": "Quelle est l'incertitude relative sur $I$ ?",
+   "formule": "$$\\frac{u_I}{I} = \\sqrt{\\left(2\\,\\frac{u_p}{p}\\right)^2 + \\left(\\frac{u_{\\rho c}}{\\rho c}\\right)^2}$$",
+   "explication": "Pour un produit de puissances, les incertitudes relatives se combinent pondérées par l'exposant. $p$ est au carré : sa contribution double, 6 %.\n\n$u_I/I = \\sqrt{36 + 1} = 6{,}1\\,\\%$.",
+   "pratique": "En dB : 6,1 % sur une intensité donne environ 0,26 dB. L'incertitude sur la pression domine : c'est elle qu'il faut soigner.",
+   "reference": "JCGM 100:2008, *Guide pour l'expression de l'incertitude de mesure* (GUM)."
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-proba-004",
+   "type": "code",
+   "mode": "sortie",
+   "langage": "python",
+   "domaine": "maths",
+   "sous_domaine": "probabilites",
+   "notions": [
+    4
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "tags": [
+    "intercorrélation",
+    "estimation de retard"
+   ],
+   "sortie": "25",
+   "xp": 15,
+   "fichier": "cards/maths/mat-proba-004.md",
+   "hash": "62f1f9c3bc",
+   "chapitre": "Probabilités et statistiques",
+   "enonce": "On estime le retard entre deux signaux par intercorrélation. `y` est une copie de `x` retardée de 25 échantillons (décalage circulaire).",
+   "question": "Qu'affiche ce code ?",
+   "formule": "$$R_{xy}(\\tau) = \\sum_n y[n]\\, x[n - \\tau]$$",
+   "explication": "L'intercorrélation est maximale quand on décale `x` du retard de `y`. En mode `full`, l'indice central $N - 1$ correspond au décalage nul. Le pic est 25 indices plus loin : le code affiche 25.\n\nUn bruit blanc donne un pic très net. Un signal à bande étroite donnerait un pic large et ambigu.",
+   "pratique": "C'est la base de la localisation de sources (différence de temps d'arrivée) et de l'alignement de voies de mesure. Pour de longs signaux, utilise `scipy.signal.correlate`, qui passe par la FFT.",
+   "reference": "Bendat, Piersol, *Random Data*, 4e éd.",
+   "code": "import numpy as np\nrng = np.random.default_rng(0)\nx = rng.standard_normal(1000)\ny = np.roll(x, 25)\nc = np.correlate(y, x, \"full\")\nprint(np.argmax(c) - (len(x) - 1))"
   },
   {
    "schema_version": 0,

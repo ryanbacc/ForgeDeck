@@ -242,20 +242,27 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `mat-cplx-003` qcm n2 [3] : [dérivation, convention des physiciens] Par quoi faut-il multiplier $P$ pour obtenir l'amplitude complexe de …
   - `mat-cplx-004` numerique n1 [4] : [valeur efficace, notation complexe, somme de sinusoïdes] Quelle est sa valeur efficace ?
 
-### maths / edo — Équations différentielles linéaires
+### maths / edo — Équations différentielles linéaires  (fiche : cours-edo-analyse)
 
-- 1. ○ équations du premier et du second ordre à coefficients constants
+- 1. · équations du premier et du second ordre à coefficients constants — mat-edo-002
 - 2. · équation caractéristique, régimes apériodique, critique, pseudo-périodique — mat-edo-001
-- 3. ○ solution particulière en régime sinusoïdal, régime transitoire
-- 4. ○ systèmes différentiels linéaires
+- 3. · solution particulière en régime sinusoïdal, régime transitoire — mat-edo-003
+- 4. · systèmes différentiels linéaires — mat-edo-004
   - `mat-edo-001` qcm n1 [2] : [équation caractéristique, régime critique] Quel est le régime de la solution ?
+  - `mat-edo-002` numerique n1 [1] : [premier ordre, constante de temps, décroissance exponentielle] Au bout de combien de temps $x$ vaut-il 1 % de $x_0$ ?
+  - `mat-edo-003` qcm n1 [3] : [régime transitoire, solution particulière, régime permanent] Que contient sa réponse pendant les premières oscillations ?
+  - `mat-edo-004` qcm n2 [4] : [système différentiel, valeurs propres, stabilité] Quel est le comportement des solutions ?
 
 ### maths / analyse — Analyse pour le physicien
 
-- 1. ○ développements limités usuels, approximations au premier ordre
-- 2. ○ ordres de grandeur, analyse dimensionnelle
-- 3. ○ intégrales usuelles, valeur moyenne, valeur efficace
-- 4. ○ logarithmes et décibels
+- 1. · développements limités usuels, approximations au premier ordre — mat-ana-001
+- 2. · ordres de grandeur, analyse dimensionnelle — mat-ana-002
+- 3. · intégrales usuelles, valeur moyenne, valeur efficace — mat-ana-003
+- 4. · logarithmes et décibels — mat-ana-001, mat-ana-004
+  - `mat-ana-001` numerique n1 [1, 4] : [développement limité, décibels, petite erreur] Quelle erreur cela fait-il sur le niveau en dB ?
+  - `mat-ana-002` ordre-grandeur n2 [2] : [analyse dimensionnelle, bulle, Minnaert] Ordre de grandeur de la fréquence de résonance ?
+  - `mat-ana-003` numerique n1 [3] : [valeur moyenne, sinus redressé, intégrale] Quelle est sa valeur moyenne ?
+  - `mat-ana-004` numerique n1 [4] : [logarithmes, calcul mental, décibels] Quel est ce gain ?
 
 ### maths / fourier — Séries et transformée de Fourier  (fiche : cours-fourier)
 
@@ -285,11 +292,14 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 
 ### maths / probabilites — Probabilités et statistiques
 
-- 1. ○ moyenne, variance, écart-type, loi normale
-- 2. ○ incertitudes de mesure, propagation des incertitudes
+- 1. · moyenne, variance, écart-type, loi normale — mat-proba-002
+- 2. · incertitudes de mesure, propagation des incertitudes — mat-proba-003
 - 3. · moyennage et réduction du bruit en racine de N — mat-proba-001
-- 4. ○ corrélation
+- 4. · corrélation — mat-proba-004
   - `mat-proba-001` numerique n2 [3] : [moyennage synchrone, rapport signal sur bruit, racine de N] Combien d'essais faut-il pour gagner $20\,\mathrm{dB}$ de rapport sig…
+  - `mat-proba-002` numerique n1 [1] : [variance, somme de variables indépendantes, écart-type] Quel est l'écart-type de leur somme ?
+  - `mat-proba-003` numerique n2 [2] : [propagation des incertitudes, intensité, incertitude relative] Quelle est l'incertitude relative sur $I$ ?
+  - `mat-proba-004` code n2 [4] : [intercorrélation, estimation de retard] Qu'affiche ce code ?
 
 ## vibroacoustique
 
