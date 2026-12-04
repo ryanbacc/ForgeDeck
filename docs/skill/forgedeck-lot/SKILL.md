@@ -1,6 +1,6 @@
 ---
 name: forgedeck-lot
-description: Produire un lot de 10 à 12 cartes ForgeDeck (dépôt ryanbacc/ForgeDeck) pour un domaine ou un chapitre, vérifiées, rendues et poussées. Utiliser quand Ryan demande « lot <domaine> / <chapitre> », « fais des cartes », « continue les cartes ».
+description: Produire un lot de 10 à 12 cartes ForgeDeck (dépôt ryanbacc/ForgeDeck) vérifiées, rendues et poussées. Utiliser pour « lot acoustique / modes », « fais des cartes », « continue les cartes ».
 ---
 
 # Lot de cartes ForgeDeck
