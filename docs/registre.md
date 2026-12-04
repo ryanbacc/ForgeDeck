@@ -339,35 +339,47 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 
 ## programmation
 
-### programmation / numpy — NumPy
+### programmation / numpy — NumPy  (fiche : cours-numpy)
 
-- 1. ○ broadcasting, formes, axes
-- 2. ○ vues et copies, indexation avancée
-- 3. ○ types : entiers qui débordent, float32 contre float64
-- 4. ○ vectorisation contre boucles
+- 1. · broadcasting, formes, axes — prog-np-001
+- 2. · vues et copies, indexation avancée — prog-np-002
+- 3. · types : entiers qui débordent, float32 contre float64 — prog-np-003
+- 4. · vectorisation contre boucles — prog-np-004
+  - `prog-np-001` code n1 [1] : [broadcasting, forme] Qu'affiche ce code ?
+  - `prog-np-002` code n2 [2] : [vue, copie, indexation avancée] Qu'affiche ce code ?
+  - `prog-np-003` code n2 [3] : [int16, débordement, données brutes] Qu'affiche ce code ?
+  - `prog-np-004` qcm n2 [4] : [vectorisation, np.vectorize, performance] Qu'a-t-on gagné en vitesse par rapport à une boucle `for` ?
 
-### programmation / traitement-signal — Traitement du signal
+### programmation / traitement-signal — Traitement du signal  (fiche : cours-traitement-signal)
 
 - 1. · normalisation de la FFT, spectre d'amplitude et de puissance — prog-fft-001
-- 2. ○ Welch, fenêtres, recouvrement
-- 3. ○ filtres numériques : conception, filtfilt, stabilité
+- 2. · Welch, fenêtres, recouvrement — prog-sig-001, prog-sig-002
+- 3. · filtres numériques : conception, filtfilt, stabilité — prog-sig-003, prog-sig-004
 - 4. · décibels : grandeurs de champ et de puissance, références — prog-db-001
   - `prog-db-001` code n1 [4] : [décibels, niveau de pression] Touche la ligne qui contient le bug.
   - `prog-fft-001` code n1 [1] : [FFT, normalisation, numpy] Qu'affiche ce code ?
+  - `prog-sig-001` qcm n1 [2] : [Welch, résolution, variance] Quel est l'effet sur la DSP ?
+  - `prog-sig-002` numerique n2 [2] : [Welch, recouvrement, nombre de moyennes] Combien de segments sont moyennés ?
+  - `prog-sig-003` code n1 [3] : [butter, fréquence normalisée, scipy] Quelle ligne contient l'erreur ?
+  - `prog-sig-004` qcm n3 [3] : [stabilité, sos, filtre IIR] Quelle est la cause ?
 
 ### programmation / numerique — Calcul numérique
 
-- 1. ○ précision des flottants, epsilon machine, annulation catastrophique
+- 1. · précision des flottants, epsilon machine, annulation catastrophique — prog-num-001
 - 2. ○ conditionnement d'un problème
 - 3. ○ intégration et dérivation numériques
-- 4. ○ résolution d'ODE : pas, stabilité, raideur
+- 4. · résolution d'ODE : pas, stabilité, raideur — prog-num-002
+  - `prog-num-001` code n2 [1] : [annulation catastrophique, flottants, cosinus] Qu'affiche ce code ?
+  - `prog-num-002` numerique n2 [4] : [Euler explicite, stabilité, équation raide] Au-delà de quel pas la solution numérique diverge-t-elle ?
 
 ### programmation / python — Python avancé
 
-- 1. ○ mutabilité, arguments par défaut mutables
+- 1. · mutabilité, arguments par défaut mutables — prog-py-001
 - 2. ○ portée des variables, fermetures
 - 3. ○ générateurs, itérateurs, décorateurs
-- 4. ○ pièges classiques : égalité et identité, copie superficielle
+- 4. · pièges classiques : égalité et identité, copie superficielle — prog-py-002
+  - `prog-py-001` code n1 [1] : [argument par défaut mutable] Qu'affiche ce code ?
+  - `prog-py-002` code n2 [4] : [copie superficielle, liste de listes] Qu'affiche ce code ?
 
 ### programmation / algorithmes — Algorithmes
 

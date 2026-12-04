@@ -2395,6 +2395,62 @@
   },
   {
    "schema_version": 0,
+   "id": "cours-numpy",
+   "type": "cours",
+   "titre": "NumPy",
+   "domaine": "programmation",
+   "sous_domaine": "numpy",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/programmation/cours-numpy.md",
+   "hash": "22d1f1b866",
+   "chapitre": "NumPy",
+   "sections": [
+    {
+     "titre": "Broadcasting",
+     "texte": "1. On aligne les formes par la droite.\n2. Deux dimensions sont compatibles si elles sont égales ou si l'une vaut 1.\n3. `(3,)` + `(4, 1)` donne `(4, 3)`."
+    },
+    {
+     "titre": "Vues et copies",
+     "texte": "1. Le découpage simple (`x[1:3]`) rend une **vue** : écrire dedans modifie `x`.\n2. L'indexation avancée (liste, tableau, masque booléen) rend une **copie**.\n3. `np.shares_memory(a, b)` lève le doute."
+    },
+    {
+     "titre": "Types",
+     "texte": "1. Les entiers de taille fixe débordent sans erreur : `int16` va de −32768 à 32767.\n2. `float32` : environ 7 chiffres significatifs. `float64` : environ 16.\n3. Les données de convertisseur arrivent souvent en `int16` ou `int32` : convertir en `float64` avant tout calcul."
+    },
+    {
+     "titre": "Vectorisation",
+     "texte": "1. Une opération NumPy boucle en C : souvent 10 à 100 fois plus rapide qu'une boucle Python.\n2. `np.vectorize` est une commodité d'écriture. Il boucle en Python : il n'accélère rien."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
+   "id": "cours-traitement-signal",
+   "type": "cours",
+   "titre": "Traitement du signal",
+   "domaine": "programmation",
+   "sous_domaine": "traitement-signal",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/programmation/cours-traitement-signal.md",
+   "hash": "89baed7257",
+   "chapitre": "Traitement du signal",
+   "sections": [
+    {
+     "titre": "Welch",
+     "texte": "1. On découpe le signal en segments de `nperseg` points, avec recouvrement.\n2. On fenêtre chaque segment, on calcule sa FFT, on moyenne les spectres.\n3. Résolution : $f_s/\\mathtt{nperseg}$. Nombre de moyennes : $\\lfloor (N - L)/D \\rfloor + 1$, avec $D$ le pas.\n4. Segments longs : meilleure résolution, moins de moyennes, plus de variance.\n5. Hann avec 50 % de recouvrement : bon compromis par défaut."
+    },
+    {
+     "titre": "Filtres",
+     "texte": "1. `signal.butter(n, fc, fs=fs)` : sans `fs`, la fréquence doit être normalisée par Nyquist.\n2. Forme `(b, a)` : instable numériquement pour les ordres élevés ou les coupures très basses.\n3. Préférer `output='sos'` et `sosfiltfilt`.\n4. `filtfilt` filtre aller et retour : phase nulle, ordre doublé. Il n'est pas causal."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
    "id": "prog-db-001",
    "type": "code",
    "mode": "bug",
@@ -2453,6 +2509,422 @@
    "pratique": "Pour un spectre d'amplitude, multiplie par $2/N$. Avec une fenêtre, divise aussi par son gain cohérent.",
    "reference": "Documentation NumPy, module `numpy.fft`.",
    "code": "import numpy as np\nfs, N = 1000, 1000\nt = np.arange(N) / fs\nx = 2 * np.sin(2 * np.pi * 50 * t)\nX = np.fft.rfft(x)\nprint(round(abs(X[50]), 1))"
+  },
+  {
+   "schema_version": 0,
+   "id": "prog-np-001",
+   "type": "code",
+   "mode": "sortie",
+   "langage": "python",
+   "domaine": "programmation",
+   "sous_domaine": "numpy",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-numpy",
+   "tags": [
+    "broadcasting",
+    "forme"
+   ],
+   "sortie": "(4, 3)",
+   "xp": 10,
+   "fichier": "cards/programmation/prog-np-001.md",
+   "hash": "b602a467bd",
+   "chapitre": "NumPy",
+   "enonce": "On additionne deux tableaux de formes différentes.",
+   "question": "Qu'affiche ce code ?",
+   "formule": "$$(3) \\to (1, 3)$$\n\n$$(1, 3) + (4, 1) \\to (4, 3)$$",
+   "explication": "NumPy aligne les formes par la droite. `a` devient `(1, 3)`. Chaque dimension égale à 1 est étirée : le résultat est `(4, 3)`.\n\nChaque élément vaut `a[j] + b[i]` : c'est une table d'addition.",
+   "pratique": "C'est la façon rapide de calculer une grille, par exemple une FRF pour plusieurs fréquences et plusieurs amortissements, sans boucle.",
+   "reference": "Documentation NumPy, *Broadcasting*.",
+   "code": "import numpy as np\na = np.arange(3)\nb = np.arange(4).reshape(4, 1)\nprint((a + b).shape)"
+  },
+  {
+   "schema_version": 0,
+   "id": "prog-np-002",
+   "type": "code",
+   "mode": "sortie",
+   "langage": "python",
+   "domaine": "programmation",
+   "sous_domaine": "numpy",
+   "notions": [
+    2
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-numpy",
+   "tags": [
+    "vue",
+    "copie",
+    "indexation avancée"
+   ],
+   "sortie": "[0. 7. 7. 0. 0.]",
+   "xp": 15,
+   "fichier": "cards/programmation/prog-np-002.md",
+   "hash": "01a03a83ce",
+   "chapitre": "NumPy",
+   "enonce": "On modifie deux extraits d'un même tableau, obtenus de deux façons.",
+   "question": "Qu'affiche ce code ?",
+   "formule": "$$\\texttt{x[1:3]} \\to \\text{vue}$$\n\n$$\\texttt{x[[0, 4]]} \\to \\text{copie}$$",
+   "explication": "`x[1:3]` est une vue : écrire 7 dedans modifie `x`. `x[[0, 4]]` utilise une liste d'indices : c'est une copie. Écrire 9 dedans ne touche pas `x`.\n\nRésultat : `[0. 7. 7. 0. 0.]`.",
+   "pratique": "Pour modifier par indices, écris directement `x[[0, 4]] = 9`. Là, NumPy modifie bien `x`.",
+   "reference": "Documentation NumPy, *Copies and views*.",
+   "code": "import numpy as np\nx = np.zeros(5)\nv = x[1:3]\nv[:] = 7\nf = x[[0, 4]]\nf[:] = 9\nprint(x)"
+  },
+  {
+   "schema_version": 0,
+   "id": "prog-np-003",
+   "type": "code",
+   "mode": "sortie",
+   "langage": "python",
+   "domaine": "programmation",
+   "sous_domaine": "numpy",
+   "notions": [
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-numpy",
+   "tags": [
+    "int16",
+    "débordement",
+    "données brutes"
+   ],
+   "sortie": "[-5536]",
+   "xp": 15,
+   "fichier": "cards/programmation/prog-np-003.md",
+   "hash": "654b6a129a",
+   "chapitre": "NumPy",
+   "enonce": "Des échantillons bruts d'un convertisseur arrivent en `int16`. On applique un gain de 2.",
+   "question": "Qu'affiche ce code ?",
+   "formule": "$$60\\,000 - 65\\,536 = -5536$$",
+   "explication": "Le résultat reste en `int16`, dont le maximum est 32 767. 60 000 déborde et revient par le bas : $60\\,000 - 2^{16} = -5536$.\n\nNumPy ne lève ni erreur ni avertissement pour un calcul sur tableau.",
+   "pratique": "Convertis d'abord : `x.astype(np.float64) * 2`. Un débordement crée des pics aberrants qui polluent tout le spectre.",
+   "reference": "Documentation NumPy, *Data types*.",
+   "code": "import numpy as np\nx = np.array([30000], np.int16)\nprint(x * 2)"
+  },
+  {
+   "schema_version": 0,
+   "id": "prog-np-004",
+   "type": "qcm",
+   "domaine": "programmation",
+   "sous_domaine": "numpy",
+   "notions": [
+    4
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-numpy",
+   "tags": [
+    "vectorisation",
+    "np.vectorize",
+    "performance"
+   ],
+   "choix": [
+    {
+     "texte": "Presque rien, car np.vectorize boucle en Python",
+     "correct": true
+    },
+    {
+     "texte": "Environ 100 fois plus vite, comme une ufunc",
+     "pourquoi": "np.vectorize appelle la fonction Python élément par élément."
+    },
+    {
+     "texte": "Le calcul part sur plusieurs cœurs",
+     "pourquoi": "np.vectorize ne parallélise rien."
+    },
+    {
+     "texte": "La fonction est compilée à la volée",
+     "pourquoi": "C'est le rôle de Numba, pas de np.vectorize."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/programmation/prog-np-004.md",
+   "hash": "140a620742",
+   "chapitre": "NumPy",
+   "enonce": "Une fonction Python `f(x)` contient un `if` et ne s'applique qu'à un scalaire. On l'applique à un million de valeurs avec `np.vectorize(f)(x)`.",
+   "question": "Qu'a-t-on gagné en vitesse par rapport à une boucle `for` ?",
+   "formule": "$$\\text{coût} \\approx N \\times \\text{coût d'un appel Python}$$",
+   "explication": "`np.vectorize` rend la fonction compatible avec les tableaux et le broadcasting. Mais elle appelle `f` une fois par élément, en Python.\n\nPour accélérer, il faut réécrire avec des opérations NumPy : `np.where(x > 0, a, b)` remplace le `if`.",
+   "pratique": "Si la logique ne se vectorise pas, Numba (`@njit`) compile la boucle et donne souvent un gain de 100.",
+   "reference": "Documentation NumPy, `numpy.vectorize`."
+  },
+  {
+   "schema_version": 0,
+   "id": "prog-num-001",
+   "type": "code",
+   "mode": "sortie",
+   "langage": "python",
+   "domaine": "programmation",
+   "sous_domaine": "numerique",
+   "notions": [
+    1
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "tags": [
+    "annulation catastrophique",
+    "flottants",
+    "cosinus"
+   ],
+   "sortie": "0.0 0.5",
+   "xp": 15,
+   "fichier": "cards/programmation/prog-num-001.md",
+   "hash": "a368911d10",
+   "chapitre": "Calcul numérique",
+   "enonce": "On calcule $(1 - \\cos x)/x^2$ pour un petit $x$, de deux façons mathématiquement égales. La limite exacte vaut $1/2$.",
+   "question": "Qu'affiche ce code ?",
+   "formule": "$$1 - \\cos x = 2\\sin^2\\frac{x}{2}$$",
+   "explication": "$\\cos(10^{-8}) = 1 - 5\\cdot10^{-17}$. L'écart est sous l'epsilon machine ($2{,}2\\cdot10^{-16}$) : le résultat arrondi vaut exactement 1. Donc `a = 0.0`.\n\nLa forme en sinus évite la soustraction de deux nombres proches : `b = 0.5`.",
+   "pratique": "Même piège pour $\\sqrt{1 + x} - 1$ ou $e^x - 1$. Utilise `math.expm1`, `math.log1p`, ou réécris la formule.",
+   "reference": "Higham, *Accuracy and Stability of Numerical Algorithms*, 2e éd.",
+   "code": "import math\nx = 1e-8\na = (1 - math.cos(x)) / x**2\nb = 2 * math.sin(x / 2)**2 / x**2\nprint(a, round(b, 3))"
+  },
+  {
+   "schema_version": 0,
+   "id": "prog-num-002",
+   "type": "numerique",
+   "domaine": "programmation",
+   "sous_domaine": "numerique",
+   "notions": [
+    4
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "tags": [
+    "Euler explicite",
+    "stabilité",
+    "équation raide"
+   ],
+   "reponse": 2,
+   "unite": "\\mathrm{ms}",
+   "tolerance": 0.01,
+   "xp": 15,
+   "fichier": "cards/programmation/prog-num-002.md",
+   "hash": "f615584843",
+   "chapitre": "Calcul numérique",
+   "enonce": "On intègre $\\dot y = -1000\\,y$ par la méthode d'Euler explicite, à pas constant $h$.",
+   "question": "Au-delà de quel pas la solution numérique diverge-t-elle ?",
+   "formule": "$$y_{n+1} = (1 + h\\lambda)\\, y_n$$\n\n$$|1 + h\\lambda| < 1$$",
+   "explication": "Avec $\\lambda = -1000\\,\\mathrm{s^{-1}}$ : $|1 - 1000h| < 1$ impose $h < 2/1000 = 2\\,\\mathrm{ms}$.\n\nEntre 1 et 2 ms, la solution reste bornée mais oscille de signe : elle est fausse qualitativement.",
+   "pratique": "Un système avec des constantes de temps très différentes est raide. Le pas est imposé par la plus rapide. Utilise un schéma implicite : `solve_ivp(..., method='BDF')` ou `'Radau'`.",
+   "reference": "Hairer, Wanner, *Solving Ordinary Differential Equations II*."
+  },
+  {
+   "schema_version": 0,
+   "id": "prog-py-001",
+   "type": "code",
+   "mode": "sortie",
+   "langage": "python",
+   "domaine": "programmation",
+   "sous_domaine": "python",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "tags": [
+    "argument par défaut mutable"
+   ],
+   "sortie": "[1, 2]",
+   "xp": 10,
+   "fichier": "cards/programmation/prog-py-001.md",
+   "hash": "ea904acd59",
+   "chapitre": "Python avancé",
+   "enonce": "Une fonction ajoute un élément à une liste, avec une liste vide par défaut.",
+   "question": "Qu'affiche ce code ?",
+   "formule": "$$\\texttt{acc=[]} \\text{ est évalué une seule fois}$$",
+   "explication": "La valeur par défaut est créée une fois, à la définition de la fonction. Tous les appels partagent la même liste. Le premier appel y met 1, le second y ajoute 2.",
+   "pratique": "Écris `acc=None`, puis `if acc is None: acc = []` dans le corps de la fonction.",
+   "reference": "Documentation Python, *Default argument values*.",
+   "code": "def ajoute(x, acc=[]):\n    acc.append(x)\n    return acc\n\najoute(1)\nprint(ajoute(2))"
+  },
+  {
+   "schema_version": 0,
+   "id": "prog-py-002",
+   "type": "code",
+   "mode": "sortie",
+   "langage": "python",
+   "domaine": "programmation",
+   "sous_domaine": "python",
+   "notions": [
+    4
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "tags": [
+    "copie superficielle",
+    "liste de listes"
+   ],
+   "sortie": "5 3",
+   "xp": 15,
+   "fichier": "cards/programmation/prog-py-002.md",
+   "hash": "ba1295de00",
+   "chapitre": "Python avancé",
+   "enonce": "On copie une liste de listes de deux façons, puis on modifie un élément.",
+   "question": "Qu'affiche ce code ?",
+   "formule": "$$\\texttt{copy.copy} \\ne \\texttt{copy.deepcopy}$$",
+   "explication": "`copy.copy` copie la liste extérieure, mais pas les listes intérieures. `b[0]` est le même objet que `a[0]` : `a[0][0]` vaut 5.\n\n`[[0] * 2] * 2` répète **la même** liste intérieure deux fois. Modifier `c[0]` modifie aussi `c[1]` : `c[1][1]` vaut 3.",
+   "pratique": "Pour une grille, utilise `[[0] * 2 for _ in range(2)]`, ou mieux un tableau NumPy.",
+   "reference": "Documentation Python, module `copy`.",
+   "code": "import copy\na = [[0, 0], [0, 0]]\nb = copy.copy(a)\nb[0][0] = 5\nc = [[0] * 2] * 2\nc[0][1] = 3\nprint(a[0][0], c[1][1])"
+  },
+  {
+   "schema_version": 0,
+   "id": "prog-sig-001",
+   "type": "qcm",
+   "domaine": "programmation",
+   "sous_domaine": "traitement-signal",
+   "notions": [
+    2
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-traitement-signal",
+   "tags": [
+    "Welch",
+    "résolution",
+    "variance"
+   ],
+   "choix": [
+    {
+     "texte": "Meilleure résolution, mais estimation plus bruitée",
+     "correct": true
+    },
+    {
+     "texte": "Meilleure résolution et estimation moins bruitée",
+     "pourquoi": "À durée fixe, des segments plus longs donnent moins de moyennes."
+    },
+    {
+     "texte": "Résolution inchangée, estimation moins bruitée",
+     "pourquoi": "La résolution vaut fs/nperseg : elle change."
+    },
+    {
+     "texte": "Moins bonne résolution, estimation plus lisse",
+     "pourquoi": "C'est l'effet inverse : réduire nperseg."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/programmation/prog-sig-001.md",
+   "hash": "5354ef759e",
+   "chapitre": "Traitement du signal",
+   "enonce": "On estime une densité spectrale de puissance avec `scipy.signal.welch`, sur un enregistrement de durée fixe. On passe `nperseg` de 1024 à 8192 points. Le recouvrement reste à 50 %.",
+   "question": "Quel est l'effet sur la DSP ?",
+   "formule": "$$\\Delta f = \\frac{f_s}{\\mathtt{nperseg}}$$\n\n$$\\varepsilon_r \\approx \\frac{1}{\\sqrt{n_\\mathrm{moy}}}$$",
+   "explication": "La résolution est divisée par 8 : meilleure. Mais le nombre de segments est divisé par environ 8. L'erreur aléatoire relative croît d'environ $\\sqrt8 \\approx 2{,}8$.\n\nC'est le compromis biais-variance de Welch : durée fixe, on ne gagne pas sur les deux tableaux.",
+   "pratique": "Pour une raie étroite, prends des segments longs. Pour un bruit large bande, prends des segments courts et beaucoup de moyennes.",
+   "reference": "Bendat, Piersol, *Random Data*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "prog-sig-002",
+   "type": "numerique",
+   "domaine": "programmation",
+   "sous_domaine": "traitement-signal",
+   "notions": [
+    2
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-traitement-signal",
+   "tags": [
+    "Welch",
+    "recouvrement",
+    "nombre de moyennes"
+   ],
+   "reponse": 29,
+   "unite": "",
+   "tolerance": 0.01,
+   "xp": 15,
+   "fichier": "cards/programmation/prog-sig-002.md",
+   "hash": "edc608f5d4",
+   "chapitre": "Traitement du signal",
+   "enonce": "Un signal de $60\\,\\mathrm{s}$ est échantillonné à $f_s = 1024\\,\\mathrm{Hz}$. On applique Welch avec `nperseg = 4096` et 50 % de recouvrement.",
+   "question": "Combien de segments sont moyennés ?",
+   "formule": "$$n = \\left\\lfloor \\frac{N - L}{D} \\right\\rfloor + 1$$",
+   "explication": "$N = 60 \\times 1024 = 61\\,440$. $L = 4096$. Pas $D = 2048$.\n\n$n = \\lfloor 57\\,344/2048 \\rfloor + 1 = 28 + 1 = 29$.\n\nSans recouvrement, on n'aurait que 15 segments.",
+   "pratique": "Avec une fenêtre de Hann, 50 % de recouvrement récupère l'essentiel de l'information perdue sur les bords des segments.",
+   "reference": "Bendat, Piersol, *Random Data*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "prog-sig-003",
+   "type": "code",
+   "mode": "bug",
+   "langage": "python",
+   "domaine": "programmation",
+   "sous_domaine": "traitement-signal",
+   "notions": [
+    3
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-traitement-signal",
+   "tags": [
+    "butter",
+    "fréquence normalisée",
+    "scipy"
+   ],
+   "ligne_bug": 5,
+   "xp": 10,
+   "fichier": "cards/programmation/prog-sig-003.md",
+   "hash": "0b2891b79c",
+   "chapitre": "Traitement du signal",
+   "enonce": "On veut un passe-bas de Butterworth d'ordre 4 à $100\\,\\mathrm{Hz}$. Le code lève une erreur : « Digital filter critical frequencies must be 0 < Wn < 1 ».",
+   "question": "Quelle ligne contient l'erreur ?",
+   "formule": "$$W_n = \\frac{f_c}{f_s/2}$$",
+   "explication": "Sans argument `fs`, `butter` attend une fréquence normalisée par Nyquist, entre 0 et 1. Ici, 100 est hors domaine.\n\nCorrection : `signal.butter(4, 100, fs=fs)`, ou `signal.butter(4, 0.2)`.",
+   "pratique": "Passe toujours `fs=` : le code se lit mieux, et il reste juste si la fréquence d'échantillonnage change.",
+   "reference": "Documentation SciPy, `scipy.signal.butter`.",
+   "code": "import numpy as np\nfrom scipy import signal\nfs = 1000\nx = np.random.randn(fs)\nb, a = signal.butter(4, 100)\ny = signal.filtfilt(b, a, x)"
+  },
+  {
+   "schema_version": 0,
+   "id": "prog-sig-004",
+   "type": "qcm",
+   "domaine": "programmation",
+   "sous_domaine": "traitement-signal",
+   "notions": [
+    3
+   ],
+   "niveau": 3,
+   "statut": "brouillon",
+   "cours": "cours-traitement-signal",
+   "tags": [
+    "stabilité",
+    "sos",
+    "filtre IIR"
+   ],
+   "choix": [
+    {
+     "texte": "Les coefficients (b, a) placent un pôle hors du cercle unité",
+     "correct": true
+    },
+    {
+     "texte": "Butterworth est instable au-delà de l'ordre 8",
+     "pourquoi": "Le filtre théorique est stable à tout ordre. C'est l'arrondi des coefficients qui casse."
+    },
+    {
+     "texte": "filtfilt double l'ordre, ce qui rend le filtre instable",
+     "pourquoi": "filtfilt applique deux fois un filtre. Si le filtre est stable, le résultat l'est aussi."
+    },
+    {
+     "texte": "Le signal d'entrée est trop long",
+     "pourquoi": "La longueur du signal ne change pas la stabilité d'un filtre."
+    }
+   ],
+   "xp": 20,
+   "fichier": "cards/programmation/prog-sig-004.md",
+   "hash": "a9f8e3d49e",
+   "chapitre": "Traitement du signal",
+   "enonce": "On conçoit `b, a = signal.butter(10, 5, fs=1000)` : passe-bas d'ordre 10 à $5\\,\\mathrm{Hz}$. La sortie de `lfilter` diverge vers l'infini.",
+   "question": "Quelle est la cause ?",
+   "formule": "$$\\max_k |p_k| > 1 \\Rightarrow \\text{divergence}$$",
+   "explication": "La coupure est très basse devant $f_s$. Les pôles sont tous près de $z = 1$. Le polynôme $a$ d'ordre 10 est alors très mal conditionné. En double précision, sa plus grande racine sort du cercle unité (module environ 1,03).\n\nAvec `output='sos'`, chaque section d'ordre 2 garde ses pôles justes.",
+   "pratique": "Utilise `sos` par défaut : `sos = signal.butter(10, 5, fs=1000, output='sos')`, puis `signal.sosfiltfilt(sos, x)`.",
+   "reference": "Documentation SciPy, `scipy.signal.butter`."
   },
   {
    "schema_version": 0,
