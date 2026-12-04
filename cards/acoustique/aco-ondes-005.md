@@ -7,6 +7,7 @@ sous_domaine: ondes
 notions: [1]
 niveau: 2
 statut: brouillon
+cours: cours-ondes
 tags: [linéarisation, équation d'Euler, terme convectif]
 choix:
   - texte: Le terme convectif ρ (u·∇)u

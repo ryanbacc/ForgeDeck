@@ -254,3 +254,11 @@ button.tile-name svg { width: 16px; height: 16px; opacity: .8; }
 .row.chap:first-of-type { border-top: 0; }
 .tile .btn-play { align-self: stretch; }
 .badge.rejeu { color: var(--pink); border-color: color-mix(in srgb, var(--pink) 50%, transparent); }
+
+/* Carte dorée : notion clé */
+.card.cle {
+  border-color: var(--gold);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--gold) 12%, var(--surface)) 0%, var(--surface) 45%);
+  box-shadow: 0 0 0 6px var(--surface), 0 0 0 7px color-mix(in srgb, var(--gold) 45%, transparent), 0 0 34px color-mix(in srgb, var(--gold) 45%, transparent);
+}
+.badge.cle { white-space: nowrap; color: var(--on-accent); background: var(--gold); border-color: var(--gold); }

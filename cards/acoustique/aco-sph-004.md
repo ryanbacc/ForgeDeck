@@ -7,6 +7,7 @@ sous_domaine: ondes-spheriques
 notions: [4]
 niveau: 1
 statut: brouillon
+cours: cours-ondes-spheriques
 tags: [divergence cylindrique, source linéique, bruit routier]
 choix:
   - texte: 61 dB

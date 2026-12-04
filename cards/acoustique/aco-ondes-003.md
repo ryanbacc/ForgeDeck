@@ -7,6 +7,7 @@ sous_domaine: ondes
 notions: [4]
 niveau: 1
 statut: brouillon
+cours: cours-ondes
 tags: [longueur d'onde, eau]
 reponse: 1.5
 unite: '\mathrm{m}'

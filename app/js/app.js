@@ -335,7 +335,7 @@ function cardHead(c) {
   </div>
   <div class="card-sub">
     <span class="type">${TYPE_LABEL[c.type]} · ${esc(c.chapitre || "")}</span>
-    <span style="display:flex;gap:6px">${c.rejeu ? `<span class="badge rejeu">rejeu</span>` : ""}${c.statut === "brouillon" ? `<span class="badge">brouillon</span>` : ""}</span>
+    <span style="display:flex;gap:6px">${c.cle ? `<span class="badge cle">★ clé</span>` : ""}${c.rejeu ? `<span class="badge rejeu">rejeu</span>` : ""}${c.statut === "brouillon" ? `<span class="badge">brouillon</span>` : ""}</span>
   </div>`;
 }
 
@@ -382,7 +382,7 @@ function renderFront() {
   const c = S.cards[S.i];
   S.sel = null;
   app.innerHTML = `${hud()}
-  <div class="scene"><article class="card" style="${domStyle(c.domaine)}">
+  <div class="scene"><article class="card${c.cle ? " cle" : ""}" style="${domStyle(c.domaine)}">
     ${cardHead(c)}
     ${widget(c.widget, c.widget_params)}
     ${c.enonce ? `<div class="statement">${md(c.enonce)}</div>` : ""}
@@ -525,7 +525,7 @@ function renderBack(animate) {
   const wrongWhy = c.type === "qcm" && !S.correct && c.choix[S.sel] && c.choix[S.sel].pourquoi
     ? `<div class="panel warn"><p class="label pink">TON CHOIX</p><div class="text">${md(c.choix[S.sel].pourquoi)}</div></div>` : "";
   app.innerHTML = `${hud()}
-  <div class="scene"><article class="card ${animate ? "flip-in" : ""}" style="${domStyle(c.domaine)}">
+  <div class="scene"><article class="card ${c.cle ? "cle" : ""} ${animate ? "flip-in" : ""}" style="${domStyle(c.domaine)}">
     <div class="verdict ${S.correct ? "" : "lost"}">${S.correct ? I.ok : I.ko}<div>
       <p class="t">${S.correct ? "CARTE GAGNÉE" : "CARTE PERDUE"}</p>
       <p class="s">${S.correct && !c.rejeu ? `+${c.xp} XP · ` : ""}Réponse : ${goodAnswer(c)}${next ? ` · ${next}` : ""}</p>

@@ -7,6 +7,7 @@ sous_domaine: ondes-spheriques
 notions: [2]
 niveau: 2
 statut: brouillon
+cours: cours-ondes-spheriques
 tags: [champ proche, impédance de rayonnement, onde sphérique]
 choix:
   - texte: Environ 0,1 ρc, presque en quadrature

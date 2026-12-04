@@ -7,6 +7,7 @@ sous_domaine: ondes
 notions: [5]
 niveau: 2
 statut: brouillon
+cours: cours-ondes
 tags: [absorption atmosphérique, relaxation moléculaire, ISO 9613-1]
 reponse: 14.83
 unite: '\mathrm{dB}'

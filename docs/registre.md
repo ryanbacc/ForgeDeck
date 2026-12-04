@@ -5,11 +5,11 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 
 ## acoustique
 
-### acoustique / ondes — Équation des ondes et célérité
+### acoustique / ondes — Équation des ondes et célérité  (fiche : cours-ondes)
 
 - 1. · linéarisation : petites perturbations, équations d'Euler et de continuité — aco-ondes-004, aco-ondes-005
-- 2. · équation des ondes, célérité adiabatique (Laplace) contre isotherme (Newton) — aco-ondes-002
-- 3. · célérité dans l'air selon la température, dans l'eau, dans les solides — aco-ondes-001
+- 2. · équation des ondes, célérité adiabatique (Laplace) contre isotherme (Newton) — aco-ondes-002, aco-ondes-008
+- 3. · célérité dans l'air selon la température, dans l'eau, dans les solides — aco-ondes-001, aco-ondes-007
 - 4. · longueur d'onde, nombre d'onde, période, pulsation — aco-ondes-003
 - 5. · absorption dans l'air : viscosité, conduction thermique, relaxation de O₂ et N₂ — aco-ondes-006
   - `aco-ondes-001` numerique n1 [3] : [célérité, gaz parfait] Calculer la célérité du son à $20\,{}^\circ\mathrm{C}$.
@@ -18,11 +18,13 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `aco-ondes-004` numerique n1 [1] : [linéarisation, nombre de Mach acoustique, petites perturbations] Que vaut le nombre de Mach acoustique $u/c$ (valeurs efficaces) ?
   - `aco-ondes-005` qcm n2 [1] : [linéarisation, équation d'Euler, terme convectif] Quel terme disparaît ?
   - `aco-ondes-006` ordre-grandeur n2 [5] : [absorption atmosphérique, relaxation moléculaire, ISO 9613-1] Quel est l'ordre de grandeur de l'atténuation due à l'absorption de l…
+  - `aco-ondes-007` ordre-grandeur n1 [3] : [célérité, solide, onde longitudinale, acier] Quel est l'ordre de grandeur de la célérité des ondes longitudinales,…
+  - `aco-ondes-008` qcm n2 [2] : [Newton, Laplace, adiabatique, eau] L'erreur de Newton est-elle aussi forte dans l'eau ?
 
 ### acoustique / grandeurs — Grandeurs acoustiques  (fiche : cours-grandeurs)
 
 - 1. · pression acoustique, valeur efficace, valeur crête — aco-gr-001
-- 2. · vitesse particulaire, déplacement particulaire — aco-gr-002, aco-gr-003
+- 2. · vitesse particulaire, déplacement particulaire — aco-gr-002, aco-gr-003, aco-gr-007
 - 3. · intensité, puissance, densité d'énergie — aco-gr-004
 - 4. · moyennes temporelles, notation complexe — aco-gr-005, aco-gr-006
   - `aco-gr-001` qcm n1 [1] : [valeur efficace, valeur crête, sinus] Quelle est l'amplitude crête de la pression ?
@@ -31,22 +33,26 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `aco-gr-004` qcm n2 [3] : [densité d'énergie, énergie cinétique, énergie potentielle] Quelle relation les lie ?
   - `aco-gr-005` qcm n3 [4] : [notation complexe, intensité active, moyenne temporelle] Quelle expression donne l'intensité active $\langle p\,u \rangle$ ?
   - `aco-gr-006` code n2 [4] : [intensité active, intensité apparente, numpy] Qu'affiche ce code ?
+  - `aco-gr-007` qcm n1 [2] : [déplacement particulaire, vitesse particulaire, quadrature, onde plane] Où le déplacement particulaire est-il maximal ?
 
 ### acoustique / decibels — Niveaux en décibels  (fiche : cours-decibels)
 
-- 1. · niveaux de pression, d'intensité, de puissance ; références dans l'air et dans l'eau — aco-db-003
-- 2. · addition de sources incohérentes et cohérentes — aco-db-001, aco-db-002
-- 3. · bandes d'octave et de tiers d'octave, niveau spectral — aco-db-004
+- 1. · niveaux de pression, d'intensité, de puissance ; références dans l'air et dans l'eau — aco-db-003, aco-db-006
+- 2. · addition de sources incohérentes et cohérentes — aco-db-001, aco-db-002, aco-db-008
+- 3. · bandes d'octave et de tiers d'octave, niveau spectral — aco-db-004, aco-db-007
 - 4. · pondération A, niveau équivalent — aco-db-005
   - `aco-db-001` numerique n1 [2] : [addition de niveaux, sources incohérentes] Quel est le niveau total quand elles tournent ensemble ?
   - `aco-db-002` qcm n1 [2] : [cohérence, interférences, addition de niveaux] Quel niveau mesure-t-on avec les deux haut-parleurs ?
   - `aco-db-003` numerique n2 [1] : [air, eau, référence, intensité] De combien le niveau de pression dans l'eau (dB re 1 µPa) dépasse-t-i…
   - `aco-db-004` qcm n2 [3] : [bande d'octave, tiers d'octave, bruit blanc] Quel niveau donne-t-il dans la bande d'octave centrée sur $1\,\mathrm…
   - `aco-db-005` code n1 [4] : [niveau équivalent, Leq, moyenne énergétique] Quelle ligne contient l'erreur ?
+  - `aco-db-006` code n1 [1] : [valeur efficace, valeur crête, niveau de pression, numpy] Qu'affiche ce code ?
+  - `aco-db-007` numerique n1 [3] : [niveau spectral, tiers d'octave, bruit blanc, largeur de bande] Quel est le niveau dans cette bande, en dB re $20\,\mu\mathrm{Pa}$ ?
+  - `aco-db-008` numerique n1 [2] : [bruit de fond, soustraction de niveaux, correction] Quel est le niveau dû à la machine seule ?
 
 ### acoustique / impedance — Ondes planes et impédance  (fiche : cours-ondes-planes)
 
-- 1. · onde plane progressive : p = ρc u — aco-imp-001
+- 1. · onde plane progressive : p = ρc u — aco-imp-001, aco-imp-005
 - 2. · impédance caractéristique, impédance spécifique, impédance acoustique — aco-imp-003
 - 3. · intensité d'une onde plane — aco-imp-002
 - 4. · valeurs de ρc dans l'air et dans l'eau — aco-imp-004
@@ -54,22 +60,24 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `aco-imp-002` numerique n1 [3] : [intensité, onde plane] Calculer son intensité.
   - `aco-imp-003` qcm n2 [2] : [impédance acoustique, impédance spécifique, unités] Laquelle s'exprime en $\mathrm{Pa{\cdot}s/m^3}$ ?
   - `aco-imp-004` ordre-grandeur n1 [4] : [impédance caractéristique, air, eau] Quel est l'ordre de grandeur du rapport $(\rho c)_\mathrm{eau}/(\rho …
+  - `aco-imp-005` qcm n2 [1] : [onde régressive, signe, équation d'Euler] Quelle relation lie $p$ et $u_x$ ?
 
-### acoustique / ondes-spheriques — Ondes sphériques et divergence
+### acoustique / ondes-spheriques — Ondes sphériques et divergence  (fiche : cours-ondes-spheriques)
 
 - 1. · onde sphérique : décroissance en 1/r, −6 dB par doublement de distance — aco-sph-001
-- 2. · champ proche (kr ≪ 1) et champ lointain — aco-sph-003
+- 2. · champ proche (kr ≪ 1) et champ lointain — aco-sph-003, aco-sph-005
 - 3. · lien entre puissance et pression en champ libre, facteur de directivité — aco-sph-002
 - 4. · divergence cylindrique, −3 dB par doublement de distance — aco-sph-004
   - `aco-sph-001` qcm n1 [1] : [divergence sphérique, champ libre] Comment varie le niveau de pression ?
   - `aco-sph-002` numerique n2 [3] : [puissance acoustique, champ libre, Lw] Quel niveau de pression mesure-t-on à $10\,\mathrm{m}$ ?
   - `aco-sph-003` qcm n2 [2] : [champ proche, impédance de rayonnement, onde sphérique] Que vaut l'impédance spécifique $p/u$ ?
   - `aco-sph-004` qcm n1 [4] : [divergence cylindrique, source linéique, bruit routier] Quel niveau attend-on à $80\,\mathrm{m}$ ?
+  - `aco-sph-005` numerique n2 [2] : [champ proche, champ lointain, impédance de rayonnement, kr] En dessous de quelle distance la vitesse particulaire est-elle déphas…
 
-### acoustique / reflexion — Réflexion et transmission
+### acoustique / reflexion — Réflexion et transmission  (fiche : cours-reflexion)
 
 - 1. · coefficients de réflexion et de transmission en incidence normale — aco-refl-001
-- 2. · paroi rigide, surface libre (paroi molle) — aco-refl-002
+- 2. · paroi rigide, surface libre (paroi molle) — aco-refl-002, aco-refl-005
 - 3. · interface air-eau — aco-refl-001
 - 4. · incidence oblique : loi de Snell-Descartes, angle critique — aco-refl-003
 - 5. · ondes stationnaires, taux d'onde stationnaire — aco-refl-004
@@ -77,10 +85,11 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `aco-refl-002` qcm n1 [2] : [paroi rigide, réflexion, onde stationnaire] Que vaut l'amplitude de la pression **sur la paroi** ?
   - `aco-refl-003` numerique n1 [4] : [Snell-Descartes, angle critique, interface air-eau] Au-delà de quel angle d'incidence aucune onde ne se propage dans l'ea…
   - `aco-refl-004` numerique n2 [5] : [taux d'onde stationnaire, tube de Kundt, absorption] Quel est le coefficient d'absorption de l'échantillon, en incidence n…
+  - `aco-refl-005` qcm n2 [2] : [surface libre, paroi molle, Lloyd, hydrophone] Quel niveau mesure-t-il, par rapport à l'onde incidente seule ?
 
 ### acoustique / modes — Tuyaux, cavités et résonateurs  (fiche : cours-modes)
 
-- 1. · modes d'un tuyau ouvert ou fermé, correction de bout — aco-mod-001, aco-mod-002
+- 1. · modes d'un tuyau ouvert ou fermé, correction de bout — aco-mod-001, aco-mod-002, aco-mod-007
 - 2. · modes d'une cavité rectangulaire — aco-mod-003
 - 3. · résonateur de Helmholtz — aco-mod-004
 - 4. · densité modale, fréquence de Schroeder — aco-mod-005, aco-mod-006
@@ -90,6 +99,7 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `aco-mod-004` numerique n2 [3] : [résonateur de Helmholtz, correction de bout] Quelle est la fréquence de résonance ?
   - `aco-mod-005` ordre-grandeur n2 [4] : [fréquence de Schroeder, champ diffus] Quel est l'ordre de grandeur de sa fréquence de Schroeder ?
   - `aco-mod-006` qcm n3 [4] : [densité modale, tiers d'octave] Combien de modes la bande à 1 kHz contient-elle, par rapport à celle …
+  - `aco-mod-007` qcm n2 [1] : [onde stationnaire, nœud de pression, tuyau fermé-ouvert] Où sont les nœuds de pression, en partant du fond ?
 
 ### acoustique / salles — Acoustique des salles  (fiche : cours-salles)
 
@@ -500,9 +510,10 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 - 1. · pression pariétale sous couche limite turbulente : niveau, vitesse de convection — vac-cl-001
 - 2. · modèle de Corcos : longueurs de corrélation longitudinale et transversale — vac-cl-001, vac-cl-002
 - 3. · pic convectif et domaine sous-convectif, filtrage en nombre d'onde par la structure — vac-cl-002
-- 4. ○ bruit d'écoulement sur un hydrophone : effet de la taille du capteur, moyennage spatial
+- 4. · bruit d'écoulement sur un hydrophone : effet de la taille du capteur, moyennage spatial — vac-cl-003
   - `vac-cl-001` ordre-grandeur n2 [1, 2] : [Corcos, longueur de corrélation, vitesse de convection] Quel est l'ordre de grandeur de la longueur de corrélation longitudin…
   - `vac-cl-002` qcm n3 [2, 3] : [pic convectif, domaine sous-convectif, filtrage en nombre d'onde, Corcos] Quelle est la cause la plus probable de cet écart ?
+  - `vac-cl-003` ordre-grandeur n2 [4] : [bruit d'écoulement, hydrophone, moyennage spatial, Corcos] Par quel facteur le capteur divise-t-il la puissance du bruit d'écoul…
 
 ## mecanique
 
@@ -752,9 +763,10 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 
 - 1. · fréquence de Minnaert d'une bulle — hyd-bul-002
 - 2. · célérité d'un mélange eau-bulles : équation de Wood — hyd-bul-001, hyd-bul-002
-- 3. ○ sillage et rideau de bulles : atténuation, masquage
+- 3. · sillage et rideau de bulles : atténuation, masquage — hyd-bul-003
   - `hyd-bul-001` numerique n1 [2] : [équation de Wood, mélange eau-air, célérité] Quelle est la célérité du son dans le mélange, en m/s ?
   - `hyd-bul-002` qcm n3 [1, 2] : [Minnaert, équation de Wood, domaine de validité, sonar] Cette valeur est-elle valable pour le signal du sonar ?
+  - `hyd-bul-003` numerique n2 [3] : [rideau de bulles, sillage, équation de Wood, masquage] Quelle perte en transmission le rideau apporte-t-il, en dB ?
 
 ## helices
 

@@ -7,6 +7,7 @@ sous_domaine: ondes
 notions: [1]
 niveau: 1
 statut: brouillon
+cours: cours-ondes
 tags: [linéarisation, nombre de Mach acoustique, petites perturbations]
 reponse: 0.00141
 unite: ''

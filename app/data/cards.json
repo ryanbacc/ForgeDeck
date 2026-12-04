@@ -859,6 +859,102 @@
   },
   {
    "schema_version": 0,
+   "id": "aco-db-006",
+   "type": "code",
+   "mode": "sortie",
+   "langage": "python",
+   "domaine": "acoustique",
+   "sous_domaine": "decibels",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-decibels",
+   "tags": [
+    "valeur efficace",
+    "valeur crête",
+    "niveau de pression",
+    "numpy"
+   ],
+   "sortie": "94.0 91.0",
+   "xp": 10,
+   "fichier": "cards/acoustique/aco-db-006.md",
+   "hash": "e4659862d9",
+   "chapitre": "Niveaux en décibels",
+   "enonce": "Un signal sinusoïdal de $1\\,\\mathrm{kHz}$ a une amplitude crête de $1\\,\\mathrm{Pa}$. On calcule son niveau de deux façons.",
+   "question": "Qu'affiche ce code ?",
+   "formule": "$$L_p = 20\\log_{10}\\frac{p_\\mathrm{eff}}{p_\\mathrm{ref}}$$",
+   "explication": "`a` utilise la valeur crête : $20\\log_{10}(1/2\\times10^{-5}) = 94{,}0\\,\\mathrm{dB}$. `b` utilise la valeur efficace $1/\\sqrt2 = 0{,}707\\,\\mathrm{Pa}$ : $91{,}0\\,\\mathrm{dB}$. L'écart vaut $20\\log_{10}\\sqrt2 = 3{,}0\\,\\mathrm{dB}$ pour un sinus. Le niveau de pression se définit avec la valeur efficace : `b` est juste.",
+   "pratique": "Un calibreur à 94 dB produit $1\\,\\mathrm{Pa}$ **efficace**, soit $1{,}41\\,\\mathrm{Pa}$ crête. Confondre les deux décale toute une chaîne de mesure de 3 dB.",
+   "reference": "IEC 61672-1, *Électroacoustique — Sonomètres*.",
+   "code": "import numpy as np\nfs = 48000\nt = np.arange(fs) / fs\np = np.sin(2 * np.pi * 1000 * t)\npref = 20e-6\na = 20 * np.log10(p.max() / pref)\nprms = np.sqrt(np.mean(p**2))\nb = 20 * np.log10(prms / pref)\nprint(round(a, 1), round(b, 1))"
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-db-007",
+   "type": "numerique",
+   "domaine": "acoustique",
+   "sous_domaine": "decibels",
+   "notions": [
+    3
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-decibels",
+   "tags": [
+    "niveau spectral",
+    "tiers d'octave",
+    "bruit blanc",
+    "largeur de bande"
+   ],
+   "reponse": 63.65,
+   "unite": "\\mathrm{dB}",
+   "tolerance": 0.005,
+   "xp": 10,
+   "fichier": "cards/acoustique/aco-db-007.md",
+   "hash": "5de6e75af3",
+   "chapitre": "Niveaux en décibels",
+   "enonce": "Un bruit blanc a un niveau spectral de $40\\,\\mathrm{dB}$ re $(20\\,\\mu\\mathrm{Pa})^2/\\mathrm{Hz}$. On le filtre dans la bande de tiers d'octave centrée sur $1\\,\\mathrm{kHz}$. Bornes de la bande : $f_c\\,2^{\\pm 1/6}$.",
+   "question": "Quel est le niveau dans cette bande, en dB re $20\\,\\mu\\mathrm{Pa}$ ?",
+   "formule": "$$L_\\mathrm{bande} = L_s + 10\\log_{10}\\Delta f$$\n\n$$\\Delta f = f_c\\,(2^{1/6} - 2^{-1/6})$$",
+   "explication": "La largeur de bande vaut $1000 \\times 0{,}2316 = 231{,}6\\,\\mathrm{Hz}$. Un bruit blanc a la même densité à toutes les fréquences : l'énergie de bande est proportionnelle à $\\Delta f$. On ajoute $10\\log_{10} 231{,}6 = 23{,}6\\,\\mathrm{dB}$. Le niveau de bande vaut $63{,}6\\,\\mathrm{dB}$. Un tiers d'octave a une largeur d'environ 23 % de sa fréquence centrale.",
+   "pratique": "Pour comparer un spectre en bandes à un critère en dB/Hz, on retire $10\\log_{10}\\Delta f$ bande par bande. En hydroacoustique, les niveaux de bruit propre se donnent souvent ramenés à $1\\,\\mathrm{Hz}$.",
+   "reference": "IEC 61260-1, *Filtres de bande d'octave et de fractions d'octave*."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-db-008",
+   "type": "numerique",
+   "domaine": "acoustique",
+   "sous_domaine": "decibels",
+   "notions": [
+    2
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-decibels",
+   "tags": [
+    "bruit de fond",
+    "soustraction de niveaux",
+    "correction"
+   ],
+   "reponse": 83.35,
+   "unite": "\\mathrm{dB}",
+   "tolerance": 0.003,
+   "xp": 10,
+   "fichier": "cards/acoustique/aco-db-008.md",
+   "hash": "89eb548423",
+   "chapitre": "Niveaux en décibels",
+   "enonce": "Une machine en marche donne $85\\,\\mathrm{dB}$ au point de mesure. Machine arrêtée, le bruit de fond donne $80\\,\\mathrm{dB}$. Les deux bruits sont incohérents.",
+   "question": "Quel est le niveau dû à la machine seule ?",
+   "formule": "$$E_i = 10^{L_i/10}$$\n\n$$L_m = 10\\log_{10}(E_t - E_f)$$",
+   "explication": "Des sources incohérentes ajoutent leurs carrés de pression efficace. On retire donc l'énergie du fond : $10^{8{,}5} - 10^{8{,}0} = 2{,}162\\times10^{8}$. La machine seule donne $83{,}35\\,\\mathrm{dB}$. La correction vaut $1{,}65\\,\\mathrm{dB}$ pour un écart de $5\\,\\mathrm{dB}$. Plus l'écart est faible, plus la correction est grande et incertaine.",
+   "pratique": "Les normes de mesure de puissance (ISO 3744) appliquent cette correction et exigent un écart minimal avec le fond, de l'ordre de $6\\,\\mathrm{dB}$. En dessous, le résultat n'est qu'une borne supérieure.",
+   "reference": "ISO 3744, *Détermination des niveaux de puissance acoustique — Méthode d'expertise*."
+  },
+  {
+   "schema_version": 0,
    "id": "aco-fond-001",
    "type": "qcm",
    "domaine": "acoustique",
@@ -1291,6 +1387,55 @@
   },
   {
    "schema_version": 0,
+   "id": "aco-gr-007",
+   "type": "qcm",
+   "domaine": "acoustique",
+   "sous_domaine": "grandeurs",
+   "notions": [
+    2
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cle": true,
+   "cours": "cours-grandeurs",
+   "tags": [
+    "déplacement particulaire",
+    "vitesse particulaire",
+    "quadrature",
+    "onde plane"
+   ],
+   "widget_verso": "onde-plane",
+   "choix": [
+    {
+     "texte": "Aux maxima de pression (compressions)",
+     "pourquoi": "C'est là que la vitesse particulaire est maximale. Le déplacement y est nul : les voisins arrivent des deux côtés."
+    },
+    {
+     "texte": "Aux minima de pression (détentes)",
+     "pourquoi": "La vitesse y est maximale vers l'arrière. Le déplacement y est nul, comme aux compressions."
+    },
+    {
+     "texte": "Là où la pression est nulle",
+     "correct": true
+    },
+    {
+     "texte": "Partout, avec la même amplitude au même instant",
+     "pourquoi": "L'amplitude est la même partout, mais pas la valeur instantanée : le déplacement varie le long de l'onde."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/acoustique/aco-gr-007.md",
+   "hash": "6f09077035",
+   "chapitre": "Grandeurs acoustiques",
+   "enonce": "Une onde plane sinusoïdale progresse dans l'air. On regarde l'onde à un instant donné.",
+   "question": "Où le déplacement particulaire est-il maximal ?",
+   "formule": "$$p = \\rho c\\, u$$\n\n$$u = \\frac{\\partial \\xi}{\\partial t}$$",
+   "explication": "Dans une onde progressive, $p$ et $u$ sont en phase. Le déplacement $\\xi$ est l'intégrale de $u$ : il est en quadrature, décalé d'un quart de longueur d'onde. Il est donc maximal là où $p$ et $u$ sont nuls. Autre lecture : une compression se forme là où les particules voisines se rapprochent. Le point central de la compression ne bouge pas à cet instant.",
+   "pratique": "Un capteur de vitesse et un capteur de pression voient le même signal en onde plane. Un capteur de déplacement le voit décalé de $90{}^\\circ$.",
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
+  },
+  {
+   "schema_version": 0,
    "id": "aco-guide-001",
    "type": "numerique",
    "domaine": "acoustique",
@@ -1567,6 +1712,52 @@
    "explication": "Air : $1{,}2 \\times 343 \\approx 413\\,\\mathrm{Pa{\\cdot}s/m}$. Eau : $1000 \\times 1480 \\approx 1{,}5\\cdot10^6\\,\\mathrm{Pa{\\cdot}s/m}$.\n\nLe rapport vaut environ 3600. La densité donne un facteur 800, la célérité un facteur 4,3.",
    "pratique": "À intensité égale, la pression dans l'eau est 60 fois plus forte ($10\\log_{10}3600 \\approx 35{,}5\\,\\mathrm{dB}$). Avec le changement de référence (+26 dB), l'écart de niveau atteint environ 61,5 dB.",
    "reference": "Urick, *Principles of Underwater Sound*, 3e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-imp-005",
+   "type": "qcm",
+   "domaine": "acoustique",
+   "sous_domaine": "impedance",
+   "notions": [
+    1
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-ondes-planes",
+   "tags": [
+    "onde régressive",
+    "signe",
+    "équation d'Euler"
+   ],
+   "choix": [
+    {
+     "texte": "$p = -\\rho c\\, u_x$",
+     "correct": true
+    },
+    {
+     "texte": "$p = \\rho c\\, u_x$",
+     "pourquoi": "C'est la relation de l'onde qui va vers les x croissants."
+    },
+    {
+     "texte": "$p = j\\rho c\\, u_x$",
+     "pourquoi": "Une onde plane progressive n'a pas de déphasage entre p et u. Un terme en j apparaît en champ proche ou en onde stationnaire."
+    },
+    {
+     "texte": "$p = \\rho c\\, |u_x|$",
+     "pourquoi": "La pression change de signe au cours d'une période. Elle ne peut pas suivre un module."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/acoustique/aco-imp-005.md",
+   "hash": "6d9ceb37c9",
+   "chapitre": "Ondes planes et impédance",
+   "enonce": "Une onde plane progresse vers les $x$ **décroissants** : $p = f(t + x/c)$. On note $u_x$ la composante de la vitesse particulaire selon $+x$.",
+   "question": "Quelle relation lie $p$ et $u_x$ ?",
+   "formule": "$$\\rho\\frac{\\partial u_x}{\\partial t} = -\\frac{\\partial p}{\\partial x}$$",
+   "explication": "Avec $p = f(t + x/c)$, on a $\\partial p/\\partial x = f'/c$. L'équation d'Euler donne $\\rho\\,\\partial u_x/\\partial t = -f'/c$, donc $u_x = -p/(\\rho c)$. Une surpression pousse les particules dans le sens de propagation, ici vers $-x$. La relation $p = \\rho c\\,u$ reste vraie si on projette $u$ sur le sens de propagation.",
+   "pratique": "Dans un tube de Kundt, ondes aller et retour se superposent. Le rapport $p/u_x$ n'est égal à $\\rho c$ que si l'onde réfléchie est nulle. La méthode à deux microphones sépare les deux ondes avec ces signes.",
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
   },
   {
    "schema_version": 0,
@@ -2163,6 +2354,58 @@
   },
   {
    "schema_version": 0,
+   "id": "aco-mod-007",
+   "type": "qcm",
+   "domaine": "acoustique",
+   "sous_domaine": "modes",
+   "notions": [
+    1
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cle": true,
+   "cours": "cours-modes",
+   "tags": [
+    "onde stationnaire",
+    "nœud de pression",
+    "tuyau fermé-ouvert"
+   ],
+   "widget_verso": "tuyau-modes",
+   "widget_params": {
+    "bouts": "ferme-ouvert",
+    "n": 2
+   },
+   "choix": [
+    {
+     "texte": "À L/2 et au bout ouvert",
+     "pourquoi": "Des nœuds à L/2 et en L imposent L = λ/2 entre deux nœuds, donc un nœud aussi au fond. C'est un mode de tuyau ouvert-ouvert, impossible avec un fond fermé."
+    },
+    {
+     "texte": "À L/3 et au bout ouvert",
+     "correct": true
+    },
+    {
+     "texte": "Au fond fermé et à 2L/3",
+     "pourquoi": "Le fond fermé impose une vitesse nulle, donc un ventre de pression, pas un nœud."
+    },
+    {
+     "texte": "À L/3 et à 2L/3",
+     "pourquoi": "Ce sont les nœuds internes du mode 3 d'un tuyau ouvert-ouvert. Ici, il manque le nœud du bout ouvert."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/acoustique/aco-mod-007.md",
+   "hash": "4c3918c6bc",
+   "chapitre": "Tuyaux, cavités et résonateurs",
+   "enonce": "Un tuyau de longueur $L$ est fermé au fond ($x = 0$) et ouvert en $x = L$. On néglige la correction de bout. Le tuyau résonne sur son deuxième mode, à $3 f_1$.",
+   "question": "Où sont les nœuds de pression, en partant du fond ?",
+   "formule": "$$p(x) \\propto \\cos\\frac{3\\pi x}{2L}$$",
+   "explication": "Le fond rigide impose $u = 0$ : ventre de pression. Le bout ouvert impose $p \\approx 0$ : nœud de pression. Le deuxième mode contient trois quarts de longueur d'onde : $L = 3\\lambda/4$. Le cosinus s'annule en $3\\pi x/(2L) = \\pi/2$ et $3\\pi/2$, soit $x = L/3$ et $x = L$. La vitesse particulaire a ses ventres à ces mêmes points.",
+   "pratique": "Pour exciter un mode, placer la source sur un ventre de pression. Pour l'amortir, placer l'absorbant là où la vitesse est forte.",
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
+  },
+  {
+   "schema_version": 0,
    "id": "aco-ondes-001",
    "type": "numerique",
    "domaine": "acoustique",
@@ -2249,6 +2492,7 @@
    ],
    "niveau": 1,
    "statut": "brouillon",
+   "cours": "cours-ondes",
    "tags": [
     "longueur d'onde",
     "eau"
@@ -2258,7 +2502,7 @@
    "facteur": 1.5,
    "xp": 10,
    "fichier": "cards/acoustique/aco-ondes-003.md",
-   "hash": "2ddcbaa87d",
+   "hash": "dd233554c7",
    "chapitre": "Équation des ondes et célérité",
    "enonce": "Un sonar émet à $1\\,\\mathrm{kHz}$ dans l'eau de mer.",
    "question": "Ordre de grandeur de la longueur d'onde ?",
@@ -2278,6 +2522,7 @@
    ],
    "niveau": 1,
    "statut": "brouillon",
+   "cours": "cours-ondes",
    "tags": [
     "linéarisation",
     "nombre de Mach acoustique",
@@ -2288,7 +2533,7 @@
    "tolerance": 0.02,
    "xp": 10,
    "fichier": "cards/acoustique/aco-ondes-004.md",
-   "hash": "ad9757cc82",
+   "hash": "e31e3819d8",
    "chapitre": "Équation des ondes et célérité",
    "enonce": "Un son très fort atteint $140\\,\\mathrm{dB}$ re $20\\,\\mathrm{\\mu Pa}$ dans l'air. On prend $\\rho c = 413\\,\\mathrm{Pa{\\cdot}s/m}$ et $c = 343\\,\\mathrm{m/s}$. Onde plane.",
    "question": "Que vaut le nombre de Mach acoustique $u/c$ (valeurs efficaces) ?",
@@ -2308,6 +2553,7 @@
    ],
    "niveau": 2,
    "statut": "brouillon",
+   "cours": "cours-ondes",
    "tags": [
     "linéarisation",
     "équation d'Euler",
@@ -2333,7 +2579,7 @@
    ],
    "xp": 15,
    "fichier": "cards/acoustique/aco-ondes-005.md",
-   "hash": "61cefada44",
+   "hash": "9ff13a94a2",
    "chapitre": "Équation des ondes et célérité",
    "enonce": "On linéarise l'équation d'Euler $\\rho(\\partial_t \\mathbf{u} + (\\mathbf{u}\\cdot\\nabla)\\mathbf{u}) = -\\nabla p$ autour d'un fluide au repos, pour de petites perturbations.",
    "question": "Quel terme disparaît ?",
@@ -2353,6 +2599,7 @@
    ],
    "niveau": 2,
    "statut": "brouillon",
+   "cours": "cours-ondes",
    "tags": [
     "absorption atmosphérique",
     "relaxation moléculaire",
@@ -2363,7 +2610,7 @@
    "facteur": 2,
    "xp": 15,
    "fichier": "cards/acoustique/aco-ondes-006.md",
-   "hash": "306a089c50",
+   "hash": "24bf9d0221",
    "chapitre": "Équation des ondes et célérité",
    "enonce": "Un son pur à $4\\,\\mathrm{kHz}$ se propage dans l'air à $20\\,{}^\\circ\\mathrm{C}$, avec une humidité relative de 50 % et une pression de 1 atm. On ignore la divergence géométrique et le sol.",
    "question": "Quel est l'ordre de grandeur de l'atténuation due à l'absorption de l'air sur $500\\,\\mathrm{m}$, en dB ?",
@@ -2371,6 +2618,86 @@
    "explication": "La norme ISO 9613-1 donne $\\alpha \\approx 29{,}7\\,\\mathrm{dB/km}$ dans ces conditions. Sur $500\\,\\mathrm{m}$, on perd environ $15\\,\\mathrm{dB}$.\n\nTrois mécanismes agissent. La viscosité et la conduction thermique donnent l'absorption classique. Elle ne vaut ici que $2{,}6\\,\\mathrm{dB/km}$, soit 9 % du total.\n\nLe reste vient de la relaxation de vibration des molécules d'O₂ et de N₂. Dans ces conditions, la fréquence de relaxation de O₂ vaut environ $35\\,\\mathrm{kHz}$. Celle de N₂ vaut environ $330\\,\\mathrm{Hz}$.\n\nLa vapeur d'eau accélère ces relaxations. L'absorption dépend donc fortement de l'humidité et de la température.",
    "pratique": "Au-delà de quelques centaines de mètres, l'air coupe les aigus. Un tonnerre lointain gronde au lieu de claquer. Pour un calcul de bruit en champ lointain, appliquer α par bande de tiers d'octave.",
    "reference": "ISO 9613-1, *Atténuation du son lors de sa propagation à l'air libre, partie 1*, 1993."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-ondes-007",
+   "type": "ordre-grandeur",
+   "domaine": "acoustique",
+   "sous_domaine": "ondes",
+   "notions": [
+    3
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-ondes",
+   "tags": [
+    "célérité",
+    "solide",
+    "onde longitudinale",
+    "acier"
+   ],
+   "reponse": 6001,
+   "unite": "\\mathrm{m/s}",
+   "facteur": 2,
+   "xp": 10,
+   "fichier": "cards/acoustique/aco-ondes-007.md",
+   "hash": "d796f6edac",
+   "chapitre": "Équation des ondes et célérité",
+   "enonce": "Un bloc d'acier est grand devant la longueur d'onde. Données : $E = 210\\,\\mathrm{GPa}$, $\\nu = 0{,}3$, $\\rho = 7850\\,\\mathrm{kg/m^3}$.",
+   "question": "Quel est l'ordre de grandeur de la célérité des ondes longitudinales, en m/s ?",
+   "formule": "$$c_L = \\sqrt{\\frac{E(1-\\nu)}{\\rho(1+\\nu)(1-2\\nu)}}$$",
+   "explication": "Le module en jeu est le module de l'onde en milieu infini, pas $E$ seul. Le facteur $(1-\\nu)/((1+\\nu)(1-2\\nu))$ vaut $1{,}35$ pour $\\nu = 0{,}3$. On trouve $c_L \\approx 6000\\,\\mathrm{m/s}$. Dans une barre mince, la section se contracte librement : $c = \\sqrt{E/\\rho} \\approx 5170\\,\\mathrm{m/s}$. Les ondes de cisaillement vont à environ $3200\\,\\mathrm{m/s}$.",
+   "pratique": "En contrôle par ultrasons, on règle l'appareil sur $c_L \\approx 5900\\,\\mathrm{m/s}$ pour l'acier. La valeur de la barre mince donnerait une erreur de 15 % sur les épaisseurs.",
+   "reference": "Graff, *Wave Motion in Elastic Solids*, Dover."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-ondes-008",
+   "type": "qcm",
+   "domaine": "acoustique",
+   "sous_domaine": "ondes",
+   "notions": [
+    2
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-ondes",
+   "tags": [
+    "Newton",
+    "Laplace",
+    "adiabatique",
+    "eau",
+    "rapport des capacités thermiques"
+   ],
+   "choix": [
+    {
+     "texte": "Oui, environ 15 %, comme dans l'air",
+     "pourquoi": "Les 15 % de l'air viennent de √1,4. Ce rapport γ est propre aux gaz parfaits diatomiques."
+    },
+    {
+     "texte": "Oui, plus de 15 %, car l'eau est peu compressible",
+     "pourquoi": "La faible compressibilité fixe la célérité, pas l'écart entre les deux compressibilités."
+    },
+    {
+     "texte": "La question n'a pas de sens pour un liquide",
+     "pourquoi": "Un liquide a bien une compressibilité isotherme et une compressibilité adiabatique. Leur rapport vaut γ."
+    },
+    {
+     "texte": "Non, l'écart reste sous 1 %",
+     "correct": true
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/acoustique/aco-ondes-008.md",
+   "hash": "6f1c913494",
+   "chapitre": "Équation des ondes et célérité",
+   "enonce": "Dans l'air, la formule de Newton (compression isotherme) sous-estime la célérité d'environ 15 %. On applique la même démarche à l'eau à $20\\,{}^\\circ\\mathrm{C}$.",
+   "question": "L'erreur de Newton est-elle aussi forte dans l'eau ?",
+   "formule": "$$\\frac{c_\\mathrm{adiab}}{c_\\mathrm{isoth}} = \\sqrt{\\gamma}$$",
+   "explication": "Le rapport des célérités vaut $\\sqrt{\\gamma}$, avec $\\gamma = c_p/c_v$. Pour l'air, $\\gamma = 1{,}4$ et $\\sqrt{\\gamma} = 1{,}18$. Pour l'eau à $20\\,{}^\\circ\\mathrm{C}$, $\\gamma \\approx 1{,}007$ : la dilatation thermique est faible, donc la compression chauffe peu. L'écart vaut environ $0{,}35\\,\\%$. L'hypothèse adiabatique reste juste, mais elle change peu le résultat.",
+   "pratique": "Pour l'eau, on utilise des formules empiriques en température, salinité et profondeur (Mackenzie, Chen-Millero). Le choix isotherme ou adiabatique n'y joue aucun rôle visible.",
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
   },
   {
    "schema_version": 0,
@@ -2666,6 +2993,54 @@
   },
   {
    "schema_version": 0,
+   "id": "aco-refl-005",
+   "type": "qcm",
+   "domaine": "acoustique",
+   "sous_domaine": "reflexion",
+   "notions": [
+    2
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-reflexion",
+   "tags": [
+    "surface libre",
+    "paroi molle",
+    "Lloyd",
+    "hydrophone"
+   ],
+   "choix": [
+    {
+     "texte": "Environ +6 dB",
+     "pourquoi": "C'est le cas d'une paroi rigide (R = +1) : les deux ondes s'ajoutent en phase."
+    },
+    {
+     "texte": "Environ +3 dB",
+     "pourquoi": "Ce serait une addition incohérente. Ici l'onde réfléchie est cohérente avec l'onde incidente."
+    },
+    {
+     "texte": "Environ −7,6 dB",
+     "detail": "|p| = 2 P sin kd",
+     "correct": true
+    },
+    {
+     "texte": "Environ 0 dB",
+     "pourquoi": "Ce serait vrai loin de la surface, en moyenne sur la profondeur. Près de la surface, l'onde réfléchie annule presque l'onde incidente."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/acoustique/aco-refl-005.md",
+   "hash": "954f5ce06b",
+   "chapitre": "Réflexion et transmission",
+   "enonce": "Une onde plane de $100\\,\\mathrm{Hz}$ monte verticalement vers la surface de la mer, $c = 1500\\,\\mathrm{m/s}$. Un hydrophone est à $0{,}5\\,\\mathrm{m}$ sous la surface. La surface est plane.",
+   "question": "Quel niveau mesure-t-il, par rapport à l'onde incidente seule ?",
+   "formule": "$$R = \\frac{Z_2 - Z_1}{Z_2 + Z_1} \\approx -1$$\n\n$$|p| = 2P\\,|\\sin kd|$$",
+   "explication": "L'air a une impédance 3600 fois plus faible que l'eau : la surface est une paroi molle, $R \\approx -1$. La pression y est presque nulle. À la profondeur $d$, $|p| = 2P|\\sin kd|$. Ici $\\lambda = 15\\,\\mathrm{m}$ et $kd = 0{,}209$ : $|p| = 0{,}416\\,P$, soit $-7{,}6\\,\\mathrm{dB}$. Le gain de $+6\\,\\mathrm{dB}$ n'apparaît qu'à $d = \\lambda/4 = 3{,}75\\,\\mathrm{m}$.",
+   "pratique": "Un hydrophone ou un sonar trop près de la surface perd ses basses fréquences. C'est l'effet miroir de Lloyd : la perte croît de $6\\,\\mathrm{dB}$ par octave quand la fréquence baisse.",
+   "reference": "Urick, *Principles of Underwater Sound*, 3e éd."
+  },
+  {
+   "schema_version": 0,
    "id": "aco-sal-001",
    "type": "numerique",
    "domaine": "acoustique",
@@ -2860,6 +3235,7 @@
    ],
    "niveau": 2,
    "statut": "brouillon",
+   "cours": "cours-ondes-spheriques",
    "tags": [
     "champ proche",
     "impédance de rayonnement",
@@ -2885,7 +3261,7 @@
    ],
    "xp": 15,
    "fichier": "cards/acoustique/aco-sph-003.md",
-   "hash": "f4f03c23bd",
+   "hash": "c941a75895",
    "chapitre": "Ondes sphériques et divergence",
    "enonce": "Une petite source pulsante rayonne une onde sphérique harmonique. On se place à une distance $r$ telle que $kr = 0{,}1$.",
    "question": "Que vaut l'impédance spécifique $p/u$ ?",
@@ -2905,6 +3281,7 @@
    ],
    "niveau": 1,
    "statut": "brouillon",
+   "cours": "cours-ondes-spheriques",
    "tags": [
     "divergence cylindrique",
     "source linéique",
@@ -2930,13 +3307,46 @@
    ],
    "xp": 10,
    "fichier": "cards/acoustique/aco-sph-004.md",
-   "hash": "5b311edfb1",
+   "hash": "b6e9b80ca7",
    "chapitre": "Ondes sphériques et divergence",
    "enonce": "Une route droite et très longue porte un trafic dense et continu. À $10\\,\\mathrm{m}$ de la route, on mesure $70\\,\\mathrm{dB}$. On néglige le sol et l'absorption de l'air.",
    "question": "Quel niveau attend-on à $80\\,\\mathrm{m}$ ?",
    "formule": "$$L_2 = L_1 - 10\\log_{10}\\frac{r_2}{r_1}$$",
    "explication": "Une source linéique incohérente rayonne une onde cylindrique. L'intensité décroît en $1/r$ : $-3\\,\\mathrm{dB}$ par doublement.\n\nDe 10 à 80 m, il y a trois doublements : $70 - 3 \\times 3 = 61\\,\\mathrm{dB}$.",
    "pratique": "Loin de la route, quand la distance dépasse sa longueur vue, la décroissance repasse à 6 dB par doublement.",
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-sph-005",
+   "type": "numerique",
+   "domaine": "acoustique",
+   "sous_domaine": "ondes-spheriques",
+   "notions": [
+    2
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cle": true,
+   "cours": "cours-ondes-spheriques",
+   "tags": [
+    "champ proche",
+    "champ lointain",
+    "impédance de rayonnement",
+    "kr"
+   ],
+   "reponse": 0.5459,
+   "unite": "\\mathrm{m}",
+   "tolerance": 0.02,
+   "xp": 15,
+   "fichier": "cards/acoustique/aco-sph-005.md",
+   "hash": "0e3f9ff085",
+   "chapitre": "Ondes sphériques et divergence",
+   "enonce": "Un monopôle rayonne à $100\\,\\mathrm{Hz}$ dans l'air, $c = 343\\,\\mathrm{m/s}$. On s'approche de la source.",
+   "question": "En dessous de quelle distance la vitesse particulaire est-elle déphasée de plus de $45{}^\\circ$ par rapport à la pression ?",
+   "formule": "$$\\frac{p}{u} = \\rho c\\,\\frac{jkr}{1 + jkr}$$\n\n$$\\varphi = \\arctan\\frac{1}{kr}$$",
+   "explication": "Le déphasage atteint $45{}^\\circ$ pour $kr = 1$, soit $r = c/(2\\pi f) = \\lambda/2\\pi$. On trouve $r = 0{,}546\\,\\mathrm{m}$. Plus près, la vitesse a une forte part réactive : elle stocke de l'énergie sans la transporter. Plus loin, $p/u \\to \\rho c$ et l'onde se comporte localement comme une onde plane. À $kr = 1$, le module de $p/u$ ne vaut que $\\rho c/\\sqrt2$.",
+   "pratique": "Une mesure de pression faite trop près d'une source basse fréquence ne donne pas la puissance rayonnée. La sonde intensimétrique, elle, mesure la seule part active, même en champ proche.",
    "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
   },
   {
@@ -3314,6 +3724,70 @@
   },
   {
    "schema_version": 0,
+   "id": "cours-ondes-spheriques",
+   "type": "cours",
+   "titre": "Ondes sphériques et divergence",
+   "domaine": "acoustique",
+   "sous_domaine": "ondes-spheriques",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/acoustique/cours-ondes-spheriques.md",
+   "hash": "83db68ac36",
+   "chapitre": "Ondes sphériques et divergence",
+   "sections": [
+    {
+     "titre": "Onde sphérique",
+     "texte": "$$p = \\frac{A}{r}\\,e^{j(\\omega t - kr)}$$\n\n1. L'amplitude décroît en $1/r$.\n2. Le niveau perd $6\\,\\mathrm{dB}$ par doublement de distance."
+    },
+    {
+     "titre": "Champ proche et champ lointain",
+     "texte": "$$\\frac{p}{u} = \\rho c\\,\\frac{jkr}{1 + jkr}$$\n\n1. $kr \\ll 1$ : champ proche, $u$ en quadrature avec $p$, énergie surtout réactive.\n2. $kr = 1$, soit $r = \\lambda/2\\pi$ : déphasage de $45{}^\\circ$.\n3. $kr \\gg 1$ : champ lointain, $p/u \\to \\rho c$, onde localement plane."
+    },
+    {
+     "titre": "Puissance et pression en champ libre",
+     "texte": "$$L_p = L_W - 20\\log_{10} r - 11 + 10\\log_{10} Q$$\n\n1. Formule pour l'air, $r$ en mètres.\n2. $Q$ : facteur de directivité ; $Q = 2$ sur un plan réfléchissant."
+    },
+    {
+     "titre": "Divergence cylindrique",
+     "texte": "1. Source linéique (route, conduite) : amplitude en $1/\\sqrt r$.\n2. Le niveau perd $3\\,\\mathrm{dB}$ par doublement de distance."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
+   "id": "cours-ondes",
+   "type": "cours",
+   "titre": "Équation des ondes et célérité",
+   "domaine": "acoustique",
+   "sous_domaine": "ondes",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/acoustique/cours-ondes.md",
+   "hash": "a99bcef26d",
+   "chapitre": "Équation des ondes et célérité",
+   "sections": [
+    {
+     "titre": "Équation des ondes",
+     "texte": "1. Hypothèses : petites perturbations, fluide au repos, sans viscosité.\n2. Euler linéarisé et continuité donnent :\n\n$$\\nabla^2 p - \\frac{1}{c^2}\\frac{\\partial^2 p}{\\partial t^2} = 0$$"
+    },
+    {
+     "titre": "Célérité",
+     "texte": "$$c = \\sqrt{\\frac{1}{\\rho\\,\\kappa_s}}$$\n\n1. $\\kappa_s$ : compressibilité adiabatique.\n2. Gaz parfait : $c = \\sqrt{\\gamma R T/M}$, soit $343\\,\\mathrm{m/s}$ dans l'air à $20\\,{}^\\circ\\mathrm{C}$.\n3. Newton (isotherme) oublie $\\sqrt\\gamma$ : $-15\\,\\%$ dans l'air, $-0{,}35\\,\\%$ dans l'eau.\n4. Eau de mer : environ $1500\\,\\mathrm{m/s}$.\n5. Acier, milieu infini : environ $6000\\,\\mathrm{m/s}$ ; barre mince : $\\sqrt{E/\\rho} \\approx 5200\\,\\mathrm{m/s}$."
+    },
+    {
+     "titre": "Grandeurs de l'onde",
+     "texte": "$$k = \\frac{\\omega}{c} = \\frac{2\\pi}{\\lambda}$$\n\n1. À $1\\,\\mathrm{kHz}$ : $\\lambda = 34\\,\\mathrm{cm}$ dans l'air, $1{,}5\\,\\mathrm{m}$ dans l'eau."
+    },
+    {
+     "titre": "Absorption",
+     "texte": "1. Viscosité et conduction thermique : pertes en $f^2$.\n2. Relaxation moléculaire ($\\mathrm{O_2}$, $\\mathrm{N_2}$ dans l'air ; acide borique et $\\mathrm{MgSO_4}$ dans l'eau de mer) : pertes plus fortes à certaines fréquences."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
    "id": "cours-perception",
    "type": "cours",
    "titre": "Perception et pondérations",
@@ -3341,6 +3815,38 @@
     {
      "titre": "Exposition au travail",
      "texte": "1. $L_{EX,8h}$ : niveau équivalent en dB(A) ramené à 8 h.\n2. France (Code du travail) : valeur d'action inférieure 80 dB(A), supérieure 85 dB(A), valeur limite 87 dB(A) en tenant compte des protecteurs.\n3. Règle des 3 dB : +3 dB divise par 2 la durée admissible."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
+   "id": "cours-reflexion",
+   "type": "cours",
+   "titre": "Réflexion et transmission",
+   "domaine": "acoustique",
+   "sous_domaine": "reflexion",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/acoustique/cours-reflexion.md",
+   "hash": "8227d6fd76",
+   "chapitre": "Réflexion et transmission",
+   "sections": [
+    {
+     "titre": "Incidence normale",
+     "texte": "$$R = \\frac{Z_2 - Z_1}{Z_2 + Z_1}$$\n\n$$\\tau = \\frac{4 Z_1 Z_2}{(Z_1 + Z_2)^2}$$\n\n1. $R$ : rapport des pressions ; $\\tau$ : rapport des intensités.\n2. Paroi rigide : $R = +1$, ventre de pression sur la paroi.\n3. Surface libre (paroi molle) : $R = -1$, nœud de pression sur la surface."
+    },
+    {
+     "titre": "Interface air-eau",
+     "texte": "1. Rapport des impédances : environ 3600.\n2. L'intensité transmise perd environ $30\\,\\mathrm{dB}$.\n3. Vue de l'eau, la surface est une paroi molle : effet miroir de Lloyd."
+    },
+    {
+     "titre": "Incidence oblique",
+     "texte": "$$\\frac{\\sin\\theta_1}{c_1} = \\frac{\\sin\\theta_2}{c_2}$$\n\n1. Si $c_2 > c_1$ : angle critique $\\theta_c = \\arcsin(c_1/c_2)$.\n2. Air vers eau : $\\theta_c \\approx 13{}^\\circ$."
+    },
+    {
+     "titre": "Ondes stationnaires",
+     "texte": "1. Devant une paroi, ondes incidente et réfléchie forment une onde stationnaire.\n2. Taux d'onde stationnaire : $s = p_\\mathrm{max}/p_\\mathrm{min} = (1+|R|)/(1-|R|)$.\n3. Coefficient d'absorption : $\\alpha = 1 - |R|^2$."
     }
    ]
   },
@@ -5183,6 +5689,39 @@
    "explication": "Avec $\\gamma = 1{,}4$, $p_0 = 101\\,325\\,\\mathrm{Pa}$ et $\\rho = 1000\\,\\mathrm{kg/m^3}$, on trouve $f_M \\approx 3{,}3\\,\\mathrm{kHz}$.\n\nWood suppose $f \\ll f_M$ : le gaz se comprime en phase avec la pression. Ici $f \\approx 3\\,f_M$.\n\nAu-dessus de la résonance, les bulles répondent en opposition de phase et leur inertie domine. La célérité du mélange repasse un peu au-dessus de celle de l'eau.\n\nPrès de $f_M$, l'atténuation est maximale. Un rideau réglé sur la bonne taille de bulles atténue donc bien plus qu'il ne ralentit.",
    "pratique": "Toujours comparer la fréquence aux résonances des bulles présentes. Un nuage réel contient une distribution de tailles : chaque classe agit autour de sa propre fréquence.",
    "reference": "Leighton, *The Acoustic Bubble*."
+  },
+  {
+   "schema_version": 0,
+   "id": "hyd-bul-003",
+   "type": "numerique",
+   "domaine": "hydroacoustique",
+   "sous_domaine": "bulles",
+   "notions": [
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-bulles",
+   "tags": [
+    "rideau de bulles",
+    "sillage",
+    "équation de Wood",
+    "masquage",
+    "transmission"
+   ],
+   "reponse": 9.93,
+   "unite": "\\mathrm{dB}",
+   "tolerance": 0.02,
+   "xp": 15,
+   "fichier": "cards/hydroacoustique/hyd-bul-003.md",
+   "hash": "e3293baca7",
+   "chapitre": "Acoustique des bulles",
+   "enonce": "Un rideau de bulles épais entoure une coque. Fraction volumique d'air : $1\\,\\%$. Pression statique : $1{,}5\\times10^5\\,\\mathrm{Pa}$. Gaz adiabatique, $\\gamma = 1{,}4$. Eau : $\\rho = 1000\\,\\mathrm{kg/m^3}$, $c = 1500\\,\\mathrm{m/s}$. Les bulles ont $1\\,\\mathrm{mm}$ de rayon ; on regarde $500\\,\\mathrm{Hz}$, bien sous leur résonance (environ $4\\,\\mathrm{kHz}$).\n\nModèle simple : on multiplie les intensités transmises par les deux faces du rideau. On néglige les réflexions multiples et l'absorption.",
+   "question": "Quelle perte en transmission le rideau apporte-t-il, en dB ?",
+   "formule": "$$\\frac{1}{\\rho_m c_m^2} = \\frac{1-\\beta}{\\rho_e c_e^2} + \\frac{\\beta}{\\gamma P_0}$$\n\n$$\\tau = \\frac{4 Z_1 Z_2}{(Z_1 + Z_2)^2}$$",
+   "explication": "L'équation de Wood donne $c_m \\approx 145\\,\\mathrm{m/s}$ : l'air rend le mélange très compressible, sans l'alléger. L'impédance tombe à $Z_m = 1{,}44\\times10^5\\,\\mathrm{Pa{\\cdot}s/m}$, dix fois moins que l'eau. Chaque face transmet $\\tau = 0{,}319$ de l'intensité, soit $-5{,}0\\,\\mathrm{dB}$. Les deux faces donnent $9{,}9\\,\\mathrm{dB}$. Près de la fréquence de Minnaert, la diffusion et l'amortissement des bulles ajoutent une forte atténuation.",
+   "pratique": "Les rideaux de bulles masquent le bruit rayonné par une coque ou un chantier sous-marin. Le sillage d'un navire agit de même : il atténue le bruit d'hélice vers l'arrière et masque les cibles situées derrière lui.",
+   "reference": "Leighton, *The Acoustic Bubble*, Academic Press."
   },
   {
    "schema_version": 0,
@@ -13205,6 +13744,40 @@
    "explication": "La réponse de la plaque est l'intégrale du spectre d'excitation pondéré par sa sensibilité en nombre d'onde. Cette sensibilité est forte près de $k_f$ et faible ailleurs.\n\nIci $k_f \\ll k_c$. La plaque ne voit pas le pic convectif. Elle voit le domaine sous-convectif, où le niveau est 20 à 40 dB sous le pic.\n\nLe modèle de Corcos décrit bien le pic. Mais sa forme exponentielle laisse trop d'énergie à faible nombre d'onde. Le modèle de Chase corrige ce défaut.",
    "pratique": "Pour une coque immergée à vitesse modérée, choisir un modèle avec un domaine sous-convectif réaliste (Chase, Smol'yakov). Garder Corcos pour les cas de coïncidence aérodynamique, où $k_f \\approx k_c$.",
    "reference": "Blake, *Mechanics of Flow-Induced Sound and Vibration*, 2e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vac-cl-003",
+   "type": "ordre-grandeur",
+   "domaine": "vibroacoustique",
+   "sous_domaine": "couche-limite",
+   "notions": [
+    4
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cle": true,
+   "cours": "cours-couche-limite",
+   "tags": [
+    "bruit d'écoulement",
+    "hydrophone",
+    "moyennage spatial",
+    "Corcos"
+   ],
+   "widget": "hydrophone",
+   "reponse": 163.6,
+   "unite": "",
+   "facteur": 2,
+   "xp": 15,
+   "fichier": "cards/vibroacoustique/vac-cl-003.md",
+   "hash": "8b45a840c8",
+   "chapitre": "Excitation par écoulement turbulent",
+   "enonce": "Un hydrophone carré de côté $D = 5\\,\\mathrm{cm}$ affleure sur une coque. Vitesse $U = 5\\,\\mathrm{m/s}$, vitesse de convection $U_c = 0{,}7\\,U$. On regarde $f = 1\\,\\mathrm{kHz}$. Modèle de Corcos : $\\alpha_x = 0{,}116$, $\\alpha_z = 0{,}7$.\n\nLongueurs de corrélation : $\\Lambda = U_c/(\\alpha\\,\\omega)$. Pour $D \\gg \\Lambda$, le moyennage divise la puissance par $D/(2\\Lambda)$ dans chaque direction.",
+   "question": "Par quel facteur le capteur divise-t-il la puissance du bruit d'écoulement, par rapport à un capteur ponctuel ?",
+   "formule": "$$\\frac{\\overline{p^2}_D}{\\overline{p^2}} \\approx \\frac{2\\Lambda_x}{D}\\,\\frac{2\\Lambda_z}{D}$$",
+   "explication": "$\\omega = 6283\\,\\mathrm{rad/s}$ et $U_c = 3{,}5\\,\\mathrm{m/s}$. On trouve $\\Lambda_x = 4{,}8\\,\\mathrm{mm}$ et $\\Lambda_z = 0{,}80\\,\\mathrm{mm}$. Le facteur vaut $(50/9{,}6)(50/1{,}6) \\approx 164$, soit $-22\\,\\mathrm{dB}$. Les tourbillons sont petits devant $D$ : leurs pressions de signes opposés s'annulent sur la surface. L'onde acoustique a $\\lambda = 1{,}5\\,\\mathrm{m} \\gg D$ : elle reste en phase sur le capteur et n'est pas atténuée.",
+   "pratique": "Le gain croît comme $f^2$, car $\\Lambda \\propto 1/f$. En basse fréquence, les tourbillons deviennent grands et le capteur perd son avantage. On agrandit alors la surface (hydrophones en bande, réseaux) ou on éloigne le capteur de la paroi derrière un dôme.",
+   "reference": "Corcos, *The structure of the turbulent pressure field in boundary-layer flows*, J. Fluid Mech., 1964."
   },
   {
    "schema_version": 0,

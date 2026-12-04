@@ -26,6 +26,7 @@ Ryan compte sur Claude pour produire les cartes. Objectif : des cartes justes, b
 - **Couvrir d'abord les notions `○`.** Puis approfondir les notions `·` avec un autre angle (autre type, autre régime, autre piège). Ne jamais reposer une question proche d'une carte du registre.
 - Mélange : 4 à 5 QCM, 3 à 4 calculs (`numerique`), 1 à 2 `ordre-grandeur`, 1 carte `code` si le chapitre s'y prête.
 - Niveaux 1 et 2 surtout ; niveau 3 pour quelques pièges.
+- **Cartes dorées** : `cle: true` pour les notions vraiment centrales (2 à 4 par lot). Une carte dorée reçoit une animation (`widget` ou `widget_verso`) si l'animation aide vraiment à comprendre. Mettre le widget au verso s'il donne la réponse.
 - **Au moins 90 % de cartes de base** : pas de `widget`. Un widget seulement pour un concept majeur qui se montre bien. `build.py` signale si la part de cartes riches dépasse 10 %.
 - Identifiants : `<préfixe>-<chapitre court>-NNN`. Préfixes : `aco` acoustique, `vib` vibrations, `vac` vibroacoustique, `mat` maths, `prog` programmation, `hyd` hydroacoustique, `hel` hélices, `mec` mécanique. Fiches : `cours-<sujet>`.
 

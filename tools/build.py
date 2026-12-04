@@ -33,11 +33,12 @@ OUT = ROOT / "app" / "data" / "cards.json"
 SCHEMA_VERSION = 0
 TYPES = {"qcm", "numerique", "ordre-grandeur", "code", "cours"}
 STATUTS = {"brouillon", "relu"}
-WIDGETS = {"piston", "masse-ressort", "rayonnement", "impedance", "transmissibilite"}
+WIDGETS = {"piston", "masse-ressort", "rayonnement", "impedance", "transmissibilite",
+           "onde-plane", "tuyau-modes", "hydrophone"}
 XP_PAR_NIVEAU = {1: 10, 2: 15, 3: 20}
 
 COMMUNS = {"schema_version", "id", "type", "domaine", "sous_domaine", "niveau", "statut"}
-OPTIONNELS = {"tags", "cours", "widget", "widget_verso", "widget_params", "notions"}
+OPTIONNELS = {"tags", "cours", "widget", "widget_verso", "widget_params", "notions", "cle"}
 PAR_TYPE = {
     "qcm": ({"choix"}, set()),
     "numerique": ({"reponse", "unite", "tolerance"}, set()),
@@ -237,6 +238,9 @@ def check_fields(h: dict) -> None:
     unknown = h.keys() - COMMUNS - OPTIONNELS - req - opt - {"_titres"}
     if unknown:
         raise CardError(f"champs inconnus : {', '.join(sorted(unknown))}")
+
+    if "cle" in h and not isinstance(h["cle"], bool):
+        raise CardError("cle : true ou false")
 
     for w in ("widget", "widget_verso"):
         if w in h and h[w] not in WIDGETS:
@@ -525,6 +529,7 @@ def build(check_only: bool, detail: bool = False, no_cache: bool = False) -> int
         return 1
     coverage(cards, detail)
     questions = [c for c in cards if c["type"] != "cours"]
+    print(f"Cartes dorées (notions clés) : {sum(bool(c.get('cle')) for c in questions)}")
     riches = [c for c in questions if c.get("widget") or c.get("widget_verso")]
     part = len(riches) / max(1, len(questions))
     print(f"\nCartes riches (figure animée ou simulation) : {len(riches)} / {len(questions)} = {100 * part:.0f} %"

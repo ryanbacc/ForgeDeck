@@ -140,6 +140,137 @@ ${zeta2 != null ? `<text x="8" y="30" fill="#7FB7FF">ζ = ${fmt(zeta2)}</text>` 
 </g>
 </g>
 </svg>`;
+  },
+  // Onde plane progressive : particules (déplacement ξ) et courbes p, u (en phase) et ξ (en quadrature).
+  "onde-plane": () => {
+    const X0 = 10, W = 300, LAM = 150, A = 6, T = "2.4s", N = 16;
+    const k = 2 * Math.PI / LAM;
+    const cols = [];
+    for (let j = 0; j < 30; j++) {
+      const x = X0 + 5 + j * 10;
+      const vals = [];
+      for (let i = 0; i <= N; i++) vals.push(`${(A * Math.sin(2 * Math.PI * i / N - k * (x - X0))).toFixed(2)} 0`);
+      let dots = "";
+      for (let r = 0; r < 5; r++) dots += `<circle cx="${x}" cy="${22 + r * 12}" r="2.6" fill="#C9C7F0"/>`;
+      if (j === 10) dots = dots.replace(/#C9C7F0/g, "#FF5C8A");
+      cols.push(`<g><animateTransform attributeName="transform" type="translate" values="${vals.join(";")}" dur="${T}" repeatCount="indefinite"/>${dots}</g>`);
+    }
+    const wave = (fn, amp, base) => {
+      const pts = [];
+      for (let x = X0 - LAM; x <= X0 + W + 1; x += 3) pts.push(`${x},${(base - amp * fn(k * (x - X0))).toFixed(1)}`);
+      return pts.join(" ");
+    };
+    const mv = `<animateTransform attributeName="transform" type="translate" from="0 0" to="${LAM} 0" dur="${T}" repeatCount="indefinite"/>`;
+    return `
+<svg viewBox="0 0 320 178" role="img" aria-label="Onde plane progressive vers la droite. En haut, des particules d'air oscillent autour de leur position et forment des zones serrées (compressions) et lâches. En bas, la courbe de pression et de vitesse particulaire, en phase, et la courbe du déplacement, décalée d'un quart de longueur d'onde.">
+<defs><clipPath id="op-clip"><rect x="${X0}" y="88" width="${W}" height="70"/></clipPath></defs>
+${cols.join("")}
+<path d="M${X0} 123H${X0 + W}" stroke="#3D3F8F" stroke-dasharray="3 4"/>
+<g clip-path="url(#op-clip)">
+<g>${mv}<polyline fill="none" stroke="#7FB7FF" stroke-width="2" stroke-dasharray="5 4" points="${wave(t => -Math.sin(t), 22, 123)}"/></g>
+<g>${mv}<polyline fill="none" stroke="#FFD166" stroke-width="2.5" points="${wave(t => Math.cos(t), 22, 123)}"/></g>
+</g>
+<g font-family="Inter" font-size="11">
+<text x="${X0}" y="172" fill="#FFD166">p et u (en phase)</text>
+<text x="${X0 + 128}" y="172" fill="#7FB7FF">ξ (quadrature)</text>
+<text x="${X0 + W}" y="172" fill="#C9C7F0" text-anchor="end">propagation →</text>
+</g>
+</svg>`;
+  },
+
+  // Onde stationnaire dans un tuyau. Paramètres : bouts ("ouvert-ouvert" ou "ferme-ouvert"), n (rang du mode).
+  "tuyau-modes": (p = {}) => {
+    const { bouts = "ouvert-ouvert", n = 1 } = p;
+    const X0 = 30, L = 260, N = 16, T = "1.6s", A = 7, BASE = 128, AMP = 26;
+    const ferme = bouts === "ferme-ouvert";
+    const m = ferme ? 2 * n - 1 : n;
+    // pression S(x) et déplacement Ξ(x) : p = −ρc² ∂ξ/∂x
+    const S = x => ferme ? Math.cos(m * Math.PI * x / (2 * L)) : Math.sin(m * Math.PI * x / L);
+    const Xi = x => ferme ? -Math.sin(m * Math.PI * x / (2 * L)) : Math.cos(m * Math.PI * x / L);
+    const cols = [];
+    for (let j = 0; j < 26; j++) {
+      const x = 5 + j * 10;
+      const vals = [];
+      for (let i = 0; i <= N; i++) vals.push(`${(A * Xi(x) * Math.cos(2 * Math.PI * i / N)).toFixed(2)} 0`);
+      let dots = "";
+      for (let r = 0; r < 4; r++) dots += `<circle cx="${X0 + x}" cy="${30 + r * 11}" r="2.4" fill="#C9C7F0"/>`;
+      cols.push(`<g><animateTransform attributeName="transform" type="translate" values="${vals.join(";")}" dur="${T}" repeatCount="indefinite"/>${dots}</g>`);
+    }
+    const curve = a => {
+      const pts = [];
+      for (let x = 0; x <= L; x += 4) pts.push(`${X0 + x},${(BASE - AMP * a * S(x)).toFixed(1)}`);
+      return pts.join(" ");
+    };
+    const frames = [];
+    for (let i = 0; i <= N; i++) frames.push(curve(Math.cos(2 * Math.PI * i / N)));
+    const nodes = [];
+    for (let x = 0; x <= L; x += 1) if (Math.abs(S(x)) < 0.012) nodes.push(x);
+    const nodeMarks = nodes.filter((x, i) => i === 0 || x - nodes[i - 1] > 3)
+      .map(x => `<circle cx="${X0 + x}" cy="${BASE}" r="3.5" fill="none" stroke="#FF5C8A" stroke-width="1.8"/>`).join("");
+    const label = ferme ? "fermé – ouvert" : "ouvert – ouvert";
+    return `
+<svg viewBox="0 0 320 180" role="img" aria-label="Mode ${n} d'un tuyau ${label}. En haut, les particules d'air oscillent fort aux ventres de vitesse et restent immobiles aux nœuds. En bas, la pression oscille sur place entre deux enveloppes ; les cercles marquent les nœuds de pression.">
+<path d="M${X0} 20H${X0 + L}M${X0} 72H${X0 + L}" stroke="#5D60A8" stroke-width="3"/>
+${ferme ? `<rect x="${X0 - 6}" y="18" width="6" height="56" fill="#5D60A8"/>` : ""}
+${cols.join("")}
+<path d="M${X0} ${BASE}H${X0 + L}" stroke="#3D3F8F" stroke-dasharray="3 4"/>
+<polyline fill="none" stroke="#3D3F8F" stroke-width="1.5" stroke-dasharray="4 4" points="${curve(1)}"/>
+<polyline fill="none" stroke="#3D3F8F" stroke-width="1.5" stroke-dasharray="4 4" points="${curve(-1)}"/>
+<polyline fill="none" stroke="#FFD166" stroke-width="2.5" points="${frames[0]}">
+<animate attributeName="points" values="${frames.join(";")}" dur="${T}" repeatCount="indefinite"/>
+</polyline>
+${nodeMarks}
+<g font-family="Inter" font-size="11">
+<text x="${X0}" y="174" fill="#FFD166">pression p</text>
+<text x="${X0 + L}" y="174" fill="#FF5C8A" text-anchor="end">○ nœud de p</text>
+<text x="${X0 + L}" y="12" fill="#C9C7F0" text-anchor="end">${label} · mode ${n}</text>
+</g>
+</svg>`;
+  },
+
+  // Bruit d'écoulement : tourbillons convectés devant un petit et un grand hydrophone. Les jauges sont calculées ici.
+  hydrophone: () => {
+    const P = 160, T = "3.2s", N = 32, WALL = 92;
+    // Motif de tourbillons (+ / −), déterministe, de période P.
+    const ed = [];
+    for (let i = 0; i < 16; i++) ed.push({ x: i * 10 + 3 * Math.sin(i * 2.3), y: WALL - 10 - 22 * Math.abs(Math.sin(i * 1.7)), r: 5 + 2 * Math.abs(Math.cos(i * 1.3)), s: i % 2 ? -1 : 1 });
+    const blobs = off => ed.map(e => `<circle cx="${(e.x + off).toFixed(1)}" cy="${e.y.toFixed(1)}" r="${e.r.toFixed(1)}" fill="${e.s > 0 ? "#FF5C8A" : "#7FB7FF"}" opacity=".55"/>`).join("");
+    // Pression pariétale p(x) à l'instant où le motif est décalé de d.
+    const pw = (x, d) => ed.reduce((a, e) => {
+      let u = ((x - e.x - d) % P + P) % P; if (u > P / 2) u -= P;
+      return a + e.s * Math.exp(-(u * u) / 30);
+    }, 0);
+    const avg = (x0, w, d) => { let s = 0; for (let i = 0; i < 40; i++) s += pw(x0 + w * (i + 0.5) / 40, d); return s / 40; };
+    const SM = { x: 70, w: 8 }, LG = { x: 160, w: 120 };
+    const gauge = (c, gx) => {
+      const v = []; for (let i = 0; i <= N; i++) v.push(avg(c.x, c.w, P * i / N));
+      const h = v.map(a => Math.max(1, Math.abs(a) * 34).toFixed(1));
+      const y = v.map(a => (a >= 0 ? 150 - Math.max(1, Math.abs(a) * 34) : 150).toFixed(1));
+      return `<rect x="${gx}" y="149" width="14" height="2" fill="#FFD166">
+<animate attributeName="height" values="${h.join(";")}" dur="${T}" repeatCount="indefinite"/>
+<animate attributeName="y" values="${y.join(";")}" dur="${T}" repeatCount="indefinite"/></rect>`;
+    };
+    return `
+<svg viewBox="0 0 320 186" role="img" aria-label="Tourbillons d'une couche limite, de signe positif ou négatif, convectés le long d'une paroi. Un petit hydrophone suit chaque tourbillon et sa jauge oscille fort. Un grand hydrophone couvre de nombreux tourbillons ; les signes opposés s'annulent et sa jauge reste faible.">
+<defs><clipPath id="hy-clip"><rect x="10" y="10" width="300" height="${WALL - 10}"/></clipPath></defs>
+<g clip-path="url(#hy-clip)"><g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="${P} 0" dur="${T}" repeatCount="indefinite"/>
+${blobs(-P)}${blobs(0)}${blobs(P)}
+</g></g>
+<rect x="10" y="${WALL}" width="300" height="6" fill="#5D60A8"/>
+<rect x="${SM.x}" y="${WALL - 3}" width="${SM.w}" height="6" fill="#FFD166"/>
+<rect x="${LG.x}" y="${WALL - 3}" width="${LG.w}" height="6" fill="#FFD166"/>
+<path d="M20 20h40" stroke="#C9C7F0" stroke-width="1.5"/><path d="M56 16l6 4-6 4" fill="none" stroke="#C9C7F0" stroke-width="1.5"/>
+<text x="20" y="34" fill="#C9C7F0" font-family="STIX Two Text" font-style="italic" font-size="13">U<tspan font-size="9" dy="3">c</tspan></text>
+<path d="M60 150H110M140 150H300" stroke="#3D3F8F" stroke-dasharray="3 4"/>
+${gauge(SM, 67)}${gauge(LG, 213)}
+<g font-family="Inter" font-size="11" fill="#C9C7F0">
+<text x="74" y="114" text-anchor="middle">petit</text>
+<text x="220" y="114" text-anchor="middle">grand capteur</text>
+<text x="74" y="178" text-anchor="middle">suit chaque tourbillon</text>
+<text x="220" y="178" text-anchor="middle">+ et − s'annulent</text>
+</g>
+</svg>`;
   }
 };
 
