@@ -15,12 +15,18 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `aco-ondes-002` qcm n1 [2] : [célérité, Laplace, Newton, adiabatique] D'où vient son erreur ?
   - `aco-ondes-003` ordre-grandeur n1 [4] : [longueur d'onde, eau] Ordre de grandeur de la longueur d'onde ?
 
-### acoustique / grandeurs — Grandeurs acoustiques
+### acoustique / grandeurs — Grandeurs acoustiques  (fiche : cours-grandeurs)
 
-- 1. ○ pression acoustique, valeur efficace, valeur crête
-- 2. ○ vitesse particulaire, déplacement particulaire
-- 3. ○ intensité, puissance, densité d'énergie
-- 4. ○ moyennes temporelles, notation complexe
+- 1. · pression acoustique, valeur efficace, valeur crête — aco-gr-001
+- 2. · vitesse particulaire, déplacement particulaire — aco-gr-002, aco-gr-003
+- 3. · intensité, puissance, densité d'énergie — aco-gr-004
+- 4. · moyennes temporelles, notation complexe — aco-gr-005, aco-gr-006
+  - `aco-gr-001` qcm n1 [1] : [valeur efficace, valeur crête, sinus] Quelle est l'amplitude crête de la pression ?
+  - `aco-gr-002` numerique n1 [2] : [déplacement particulaire, vitesse particulaire, onde plane] Quel est le déplacement particulaire efficace, en micromètres ?
+  - `aco-gr-003` ordre-grandeur n1 [2] : [seuil d'audition, déplacement particulaire] Quel est l'ordre de grandeur du déplacement particulaire efficace, en…
+  - `aco-gr-004` qcm n2 [3] : [densité d'énergie, énergie cinétique, énergie potentielle] Quelle relation les lie ?
+  - `aco-gr-005` qcm n3 [4] : [notation complexe, intensité active, moyenne temporelle] Quelle expression donne l'intensité active $\langle p\,u \rangle$ ?
+  - `aco-gr-006` code n2 [4] : [intensité active, intensité apparente, numpy] Qu'affiche ce code ?
 
 ### acoustique / decibels — Niveaux en décibels  (fiche : cours-decibels)
 
@@ -61,12 +67,18 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `aco-refl-001` numerique n2 [1, 3] : [transmission, interface air-eau, impédance] De combien de décibels l'intensité transmise est-elle inférieure à l'…
   - `aco-refl-002` qcm n1 [2] : [paroi rigide, réflexion, onde stationnaire] Que vaut l'amplitude de la pression **sur la paroi** ?
 
-### acoustique / modes — Tuyaux, cavités et résonateurs
+### acoustique / modes — Tuyaux, cavités et résonateurs  (fiche : cours-modes)
 
-- 1. ○ modes d'un tuyau ouvert ou fermé, correction de bout
-- 2. ○ modes d'une cavité rectangulaire
-- 3. ○ résonateur de Helmholtz
-- 4. ○ densité modale, fréquence de Schroeder
+- 1. · modes d'un tuyau ouvert ou fermé, correction de bout — aco-mod-001, aco-mod-002
+- 2. · modes d'une cavité rectangulaire — aco-mod-003
+- 3. · résonateur de Helmholtz — aco-mod-004
+- 4. · densité modale, fréquence de Schroeder — aco-mod-005, aco-mod-006
+  - `aco-mod-001` numerique n2 [1] : [tuyau quart d'onde, correction de bout] Quelle est la fréquence du premier mode, avec la correction de bout ?
+  - `aco-mod-002` qcm n1 [1] : [tuyau fermé-ouvert, harmoniques impaires] Quelles sont les fréquences des deux modes suivants ?
+  - `aco-mod-003` numerique n1 [2] : [cavité rectangulaire, mode tangentiel] Quelle est la fréquence du mode tangentiel $(1,1,0)$ ?
+  - `aco-mod-004` numerique n2 [3] : [résonateur de Helmholtz, correction de bout] Quelle est la fréquence de résonance ?
+  - `aco-mod-005` ordre-grandeur n2 [4] : [fréquence de Schroeder, champ diffus] Quel est l'ordre de grandeur de sa fréquence de Schroeder ?
+  - `aco-mod-006` qcm n3 [4] : [densité modale, tiers d'octave] Combien de modes la bande à 1 kHz contient-elle, par rapport à celle …
 
 ### acoustique / salles — Acoustique des salles
 

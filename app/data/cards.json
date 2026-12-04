@@ -530,6 +530,237 @@
   },
   {
    "schema_version": 0,
+   "id": "aco-gr-001",
+   "type": "qcm",
+   "domaine": "acoustique",
+   "sous_domaine": "grandeurs",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-grandeurs",
+   "tags": [
+    "valeur efficace",
+    "valeur crête",
+    "sinus"
+   ],
+   "choix": [
+    {
+     "texte": "1,41 Pa",
+     "correct": true
+    },
+    {
+     "texte": "1,00 Pa",
+     "pourquoi": "C'est la valeur efficace. Le niveau en dB se calcule avec elle."
+    },
+    {
+     "texte": "2,83 Pa",
+     "pourquoi": "C'est la valeur crête-à-crête."
+    },
+    {
+     "texte": "0,71 Pa",
+     "pourquoi": "Le facteur $\\sqrt{2}$ multiplie la valeur efficace. Il ne la divise pas."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/acoustique/aco-gr-001.md",
+   "hash": "f24d550ddf",
+   "chapitre": "Grandeurs acoustiques",
+   "enonce": "Un son pur sinusoïdal donne $94\\,\\mathrm{dB}$ re $20\\,\\mathrm{\\mu Pa}$ dans l'air.",
+   "question": "Quelle est l'amplitude crête de la pression ?",
+   "formule": "$$p_\\mathrm{eff} = p_\\mathrm{ref}\\, 10^{L/20}$$\n\n$$\\hat p = \\sqrt{2}\\, p_\\mathrm{eff}$$",
+   "explication": "$p_\\mathrm{eff} = 2\\cdot10^{-5} \\times 10^{94/20} \\approx 1{,}00\\,\\mathrm{Pa}$. Pour un sinus, la crête vaut $\\sqrt{2}$ fois la valeur efficace : $\\hat p \\approx 1{,}41\\,\\mathrm{Pa}$.",
+   "pratique": "Un calibreur à 94 dB délivre 1 Pa efficace. Sur un oscilloscope, on lit environ 1,41 Pa crête.",
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-gr-002",
+   "type": "numerique",
+   "domaine": "acoustique",
+   "sous_domaine": "grandeurs",
+   "notions": [
+    2
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-grandeurs",
+   "tags": [
+    "déplacement particulaire",
+    "vitesse particulaire",
+    "onde plane"
+   ],
+   "reponse": 0.386,
+   "unite": "\\mathrm{\\mu m}",
+   "tolerance": 0.02,
+   "xp": 10,
+   "fichier": "cards/acoustique/aco-gr-002.md",
+   "hash": "bd19384776",
+   "chapitre": "Grandeurs acoustiques",
+   "enonce": "Une onde plane progressive à $1\\,\\mathrm{kHz}$ se propage dans l'air. Niveau : $94\\,\\mathrm{dB}$ re $20\\,\\mathrm{\\mu Pa}$. On prend $\\rho c = 413\\,\\mathrm{Pa{\\cdot}s/m}$.",
+   "question": "Quel est le déplacement particulaire efficace, en micromètres ?",
+   "formule": "$$u = \\frac{p}{\\rho c}$$\n\n$$\\xi = \\frac{u}{\\omega}$$",
+   "explication": "$p_\\mathrm{eff} = 1{,}00\\,\\mathrm{Pa}$. Vitesse : $u = 1{,}00/413 = 2{,}43\\,\\mathrm{mm/s}$. Déplacement : $\\xi = u/(2\\pi \\times 1000) = 0{,}386\\,\\mathrm{\\mu m}$.\n\nÀ niveau constant, $\\xi$ varie en $1/f$. À $100\\,\\mathrm{Hz}$, il vaut environ $3{,}9\\,\\mathrm{\\mu m}$.",
+   "pratique": "Même un son fort déplace l'air de moins d'un micromètre. C'est pourquoi un microphone mesure une pression et non un déplacement.",
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-gr-003",
+   "type": "ordre-grandeur",
+   "domaine": "acoustique",
+   "sous_domaine": "grandeurs",
+   "notions": [
+    2
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-grandeurs",
+   "tags": [
+    "seuil d'audition",
+    "déplacement particulaire"
+   ],
+   "reponse": 7.7,
+   "unite": "\\mathrm{pm}",
+   "facteur": 3,
+   "xp": 10,
+   "fichier": "cards/acoustique/aco-gr-003.md",
+   "hash": "0e19a2549d",
+   "chapitre": "Grandeurs acoustiques",
+   "enonce": "Une onde plane à $1\\,\\mathrm{kHz}$ arrive au seuil d'audition : $0\\,\\mathrm{dB}$ re $20\\,\\mathrm{\\mu Pa}$. Air : $\\rho c \\approx 413\\,\\mathrm{Pa{\\cdot}s/m}$.",
+   "question": "Quel est l'ordre de grandeur du déplacement particulaire efficace, en picomètres ?",
+   "formule": "$$\\xi = \\frac{p}{\\rho c\\, \\omega}$$",
+   "explication": "$u = 2\\cdot10^{-5}/413 \\approx 4{,}8\\cdot10^{-8}\\,\\mathrm{m/s}$. Puis $\\xi = u/(2\\pi \\times 1000) \\approx 7{,}7\\cdot10^{-12}\\,\\mathrm{m}$, soit environ $8\\,\\mathrm{pm}$.\n\nC'est environ un dixième du diamètre d'un atome.",
+   "pratique": "L'oreille détecte des mouvements plus petits qu'un atome. Le bruit thermique de l'air fixe une limite proche.",
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-gr-004",
+   "type": "qcm",
+   "domaine": "acoustique",
+   "sous_domaine": "grandeurs",
+   "notions": [
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-grandeurs",
+   "tags": [
+    "densité d'énergie",
+    "énergie cinétique",
+    "énergie potentielle"
+   ],
+   "choix": [
+    {
+     "texte": "Égales en tout point et à chaque instant",
+     "correct": true
+    },
+    {
+     "texte": "Égales seulement en moyenne temporelle",
+     "pourquoi": "Trop faible. En onde progressive, p et u sont en phase : l'égalité tient à chaque instant, pas seulement en moyenne."
+    },
+    {
+     "texte": "L'énergie cinétique vaut le double",
+     "pourquoi": "Aucun facteur 2 n'apparaît quand on pose $u = p/(\\rho c)$."
+    },
+    {
+     "texte": "En quadrature, l'une maximale quand l'autre est nulle",
+     "pourquoi": "En onde plane progressive, $p$ et $u$ sont en phase. Les deux énergies varient ensemble."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/acoustique/aco-gr-004.md",
+   "hash": "abd3a39dcd",
+   "chapitre": "Grandeurs acoustiques",
+   "enonce": "On considère une onde plane progressive dans un fluide parfait. On compare la densité d'énergie cinétique et la densité d'énergie potentielle.",
+   "question": "Quelle relation les lie ?",
+   "formule": "$$w_c = \\tfrac12 \\rho u^2$$\n\n$$w_p = \\frac{p^2}{2\\rho c^2}$$",
+   "explication": "Avec $u = p/(\\rho c)$ : $w_c = \\tfrac12 \\rho\\, p^2/(\\rho c)^2 = p^2/(2\\rho c^2) = w_p$. L'égalité tient à chaque instant, car $p$ et $u$ sont en phase.\n\nIl en résulte $I = c\\,w$ : l'énergie se déplace à la célérité $c$.",
+   "pratique": "En champ proche ou en onde stationnaire, l'égalité disparaît. L'écart entre les deux énergies sert d'indicateur de champ réactif.",
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-gr-005",
+   "type": "qcm",
+   "domaine": "acoustique",
+   "sous_domaine": "grandeurs",
+   "notions": [
+    4
+   ],
+   "niveau": 3,
+   "statut": "brouillon",
+   "cours": "cours-grandeurs",
+   "tags": [
+    "notation complexe",
+    "intensité active",
+    "moyenne temporelle"
+   ],
+   "choix": [
+    {
+     "texte": "$\\tfrac12 \\mathrm{Re}(\\hat p\\, \\hat u^*)$",
+     "correct": true
+    },
+    {
+     "texte": "$\\mathrm{Re}(\\hat p\\, \\hat u^*)$",
+     "pourquoi": "Ce serait juste avec des amplitudes efficaces. Avec des amplitudes crête, il manque le facteur 1/2."
+    },
+    {
+     "texte": "$\\tfrac12 |\\hat p|\\,|\\hat u|$",
+     "pourquoi": "C'est l'intensité apparente : elle ignore le déphasage entre p et u."
+    },
+    {
+     "texte": "$\\tfrac12 \\mathrm{Re}(\\hat p\\, \\hat u)$",
+     "pourquoi": "Sans conjugué, le produit dépend de la phase d'origine. Ce n'est pas une moyenne."
+    }
+   ],
+   "xp": 20,
+   "fichier": "cards/acoustique/aco-gr-005.md",
+   "hash": "c8f2a044df",
+   "chapitre": "Grandeurs acoustiques",
+   "enonce": "En régime harmonique, $p(t) = \\mathrm{Re}(\\hat p\\, e^{j\\omega t})$ et $u(t) = \\mathrm{Re}(\\hat u\\, e^{j\\omega t})$. Les amplitudes complexes $\\hat p$ et $\\hat u$ sont des valeurs **crête**.",
+   "question": "Quelle expression donne l'intensité active $\\langle p\\,u \\rangle$ ?",
+   "formule": "$$\\langle p u \\rangle = \\tfrac12 \\mathrm{Re}(\\hat p\\, \\hat u^*)$$",
+   "explication": "Le produit $p(t)u(t)$ contient un terme constant et un terme à $2\\omega$. La moyenne garde le terme constant : $\\tfrac12 |\\hat p||\\hat u|\\cos\\varphi$, soit $\\tfrac12 \\mathrm{Re}(\\hat p\\, \\hat u^*)$.\n\nLa partie imaginaire donne l'intensité réactive. Elle ne transporte pas d'énergie en moyenne.",
+   "pratique": "Vérifie toujours la convention (crête ou efficace) d'un code ou d'un logiciel. Un facteur 2 sur une puissance fait 3 dB d'erreur.",
+   "reference": "Fahy, *Sound Intensity*, 2e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-gr-006",
+   "type": "code",
+   "mode": "sortie",
+   "langage": "python",
+   "domaine": "acoustique",
+   "sous_domaine": "grandeurs",
+   "notions": [
+    4
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-grandeurs",
+   "tags": [
+    "intensité active",
+    "intensité apparente",
+    "numpy"
+   ],
+   "sortie": "1.5 3.0",
+   "xp": 15,
+   "fichier": "cards/acoustique/aco-gr-006.md",
+   "hash": "e2d6be2927",
+   "chapitre": "Grandeurs acoustiques",
+   "enonce": "On compare une moyenne temporelle directe et un calcul en notation complexe. La pression et la vitesse sont déphasées de $60{}^\\circ$. Le signal dure exactement 10 périodes.",
+   "question": "Qu'affiche ce code ?",
+   "formule": "$$\\langle p u \\rangle = \\tfrac12 |\\hat p||\\hat u| \\cos\\varphi$$",
+   "explication": "`a` est la moyenne directe : $\\tfrac12 \\times 2 \\times 3 \\times \\cos 60{}^\\circ = 1{,}5$. `b` utilise le module du produit : il ignore la phase et donne $3{,}0$.\n\n`b` est l'intensité apparente. Pour l'intensité active, il faut `0.5 * (P * np.conj(U)).real`.",
+   "pratique": "Dans un champ réactif, l'écart entre intensité apparente et intensité active peut dépasser 10 dB.",
+   "reference": "Fahy, *Sound Intensity*, 2e éd.",
+   "code": "import numpy as np\nt = np.linspace(0, 1, 1000,\n                endpoint=False)\nw = 2 * np.pi * 10\np = 2 * np.cos(w * t)\nu = 3 * np.cos(w * t - np.pi / 3)\nP = 2 + 0j\nU = 3 * np.exp(-1j * np.pi / 3)\na = np.mean(p * u)\nb = 0.5 * abs(P * U)\nprint(round(a, 2), round(b, 2))"
+  },
+  {
+   "schema_version": 0,
    "id": "aco-imp-001",
    "type": "numerique",
    "domaine": "acoustique",
@@ -587,6 +818,216 @@
    "explication": "$p_\\mathrm{eff} = 20\\cdot10^{-6} \\times 10^{5} = 2\\,\\mathrm{Pa}$. $I = 4/413 = 9{,}68\\cdot10^{-3}\\,\\mathrm{W/m^2}$.\n\nSon niveau d'intensité vaut $L_I = 99{,}9\\,\\mathrm{dB}$ : dans l'air, $L_I \\approx L_p$ car $\\rho c \\approx 400$.",
    "pratique": "Cette égalité ne vaut que pour une onde plane progressive. En champ proche ou dans une onde stationnaire, $L_I$ et $L_p$ diffèrent. C'est la base de la mesure d'intensimétrie.",
    "reference": "Fahy, *Sound Intensity*, 2e éd., chap. 2."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-mod-001",
+   "type": "numerique",
+   "domaine": "acoustique",
+   "sous_domaine": "modes",
+   "notions": [
+    1
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-modes",
+   "tags": [
+    "tuyau quart d'onde",
+    "correction de bout"
+   ],
+   "reponse": 167.4,
+   "unite": "\\mathrm{Hz}",
+   "tolerance": 0.02,
+   "xp": 15,
+   "fichier": "cards/acoustique/aco-mod-001.md",
+   "hash": "b3574f1485",
+   "chapitre": "Tuyaux, cavités et résonateurs",
+   "enonce": "Un tube de longueur $L = 0{,}50\\,\\mathrm{m}$ et de rayon $a = 2\\,\\mathrm{cm}$ est fermé à un bout. L'autre bout est ouvert, sans baffle. Air : $c = 343\\,\\mathrm{m/s}$.",
+   "question": "Quelle est la fréquence du premier mode, avec la correction de bout ?",
+   "formule": "$$L' = L + 0{,}61\\,a$$\n\n$$f_1 = \\frac{c}{4L'}$$",
+   "explication": "$L' = 0{,}50 + 0{,}61 \\times 0{,}02 = 0{,}512\\,\\mathrm{m}$. Donc $f_1 = 343/(4 \\times 0{,}512) = 167{,}4\\,\\mathrm{Hz}$.\n\nSans correction, on trouverait $171{,}5\\,\\mathrm{Hz}$ : une erreur de 2,4 %. Le bout fermé ne demande pas de correction.",
+   "pratique": "La correction compte surtout pour les tubes courts et larges. Un baffle à l'ouverture la porte à environ $0{,}85\\,a$.",
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-mod-002",
+   "type": "qcm",
+   "domaine": "acoustique",
+   "sous_domaine": "modes",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-modes",
+   "tags": [
+    "tuyau fermé-ouvert",
+    "harmoniques impaires"
+   ],
+   "choix": [
+    {
+     "texte": "300 Hz et 500 Hz",
+     "correct": true
+    },
+    {
+     "texte": "200 Hz et 300 Hz",
+     "pourquoi": "C'est la série d'un tuyau ouvert aux deux bouts."
+    },
+    {
+     "texte": "200 Hz et 400 Hz",
+     "pourquoi": "Ce sont des harmoniques paires : elles exigent un ventre de pression au bout ouvert."
+    },
+    {
+     "texte": "150 Hz et 200 Hz",
+     "pourquoi": "Les modes d'un tuyau sont des multiples entiers du fondamental."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/acoustique/aco-mod-002.md",
+   "hash": "c66e9ac656",
+   "chapitre": "Tuyaux, cavités et résonateurs",
+   "enonce": "Un tuyau fermé à un bout et ouvert à l'autre a son premier mode à $100\\,\\mathrm{Hz}$. On néglige la dispersion de la correction de bout.",
+   "question": "Quelles sont les fréquences des deux modes suivants ?",
+   "formule": "$$f_n = (2n-1)\\frac{c}{4L'}$$",
+   "explication": "Le bout fermé impose un ventre de pression. Le bout ouvert impose un nœud de pression. La longueur contient donc un nombre impair de quarts d'onde. Seules les harmoniques impaires existent : 100, 300, 500 Hz.",
+   "pratique": "C'est le son « creux » de la clarinette, qui se comporte en tuyau fermé-ouvert. La flûte, ouverte aux deux bouts, a toutes les harmoniques.",
+   "reference": "Fletcher, Rossing, *The Physics of Musical Instruments*, 2e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-mod-003",
+   "type": "numerique",
+   "domaine": "acoustique",
+   "sous_domaine": "modes",
+   "notions": [
+    2
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-modes",
+   "tags": [
+    "cavité rectangulaire",
+    "mode tangentiel"
+   ],
+   "reponse": 54.9,
+   "unite": "\\mathrm{Hz}",
+   "tolerance": 0.02,
+   "xp": 10,
+   "fichier": "cards/acoustique/aco-mod-003.md",
+   "hash": "9863a13014",
+   "chapitre": "Tuyaux, cavités et résonateurs",
+   "enonce": "Une salle rectangulaire mesure $5 \\times 4 \\times 3\\,\\mathrm{m}$. Les parois sont rigides. Air : $c = 343\\,\\mathrm{m/s}$.",
+   "question": "Quelle est la fréquence du mode tangentiel $(1,1,0)$ ?",
+   "formule": "$$f = \\frac{c}{2}\\sqrt{\\frac{1}{L_x^2} + \\frac{1}{L_y^2}}$$",
+   "explication": "$f = 171{,}5 \\times \\sqrt{1/25 + 1/16} = 171{,}5 \\times 0{,}320 = 54{,}9\\,\\mathrm{Hz}$.\n\nLes modes axiaux voisins sont $(1,0,0)$ à $34{,}3\\,\\mathrm{Hz}$ et $(0,1,0)$ à $42{,}9\\,\\mathrm{Hz}$.",
+   "pratique": "Dans une petite salle, ces premiers modes sont bien séparés. Ils créent des basses très inégales selon la position d'écoute.",
+   "reference": "Kuttruff, *Room Acoustics*, 6e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-mod-004",
+   "type": "numerique",
+   "domaine": "acoustique",
+   "sous_domaine": "modes",
+   "notions": [
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-modes",
+   "tags": [
+    "résonateur de Helmholtz",
+    "correction de bout"
+   ],
+   "reponse": 118.2,
+   "unite": "\\mathrm{Hz}",
+   "tolerance": 0.02,
+   "xp": 15,
+   "fichier": "cards/acoustique/aco-mod-004.md",
+   "hash": "677534dc35",
+   "chapitre": "Tuyaux, cavités et résonateurs",
+   "enonce": "Un résonateur de Helmholtz a un volume $V = 1\\,\\mathrm{L}$. Son col mesure $5\\,\\mathrm{cm}$ de long et $1\\,\\mathrm{cm}$ de rayon. On prend une correction de bout totale de $1{,}7\\,a$. Air : $c = 343\\,\\mathrm{m/s}$.",
+   "question": "Quelle est la fréquence de résonance ?",
+   "formule": "$$L' = L + 1{,}7\\,a$$\n\n$$f_0 = \\frac{c}{2\\pi}\\sqrt{\\frac{S}{V L'}}$$",
+   "explication": "$S = \\pi a^2 = 3{,}14\\cdot10^{-4}\\,\\mathrm{m^2}$. $L' = 0{,}05 + 0{,}017 = 0{,}067\\,\\mathrm{m}$.\n\n$f_0 = 54{,}6 \\times \\sqrt{3{,}14\\cdot10^{-4}/(10^{-3} \\times 0{,}067)} = 118\\,\\mathrm{Hz}$.\n\nHypothèse vérifiée : $\\lambda \\approx 2{,}9\\,\\mathrm{m}$, bien plus grand que le résonateur.",
+   "pratique": "On accorde ces résonateurs sur un mode gênant de salle ou de conduit. Un matériau poreux dans le col élargit la bande et réduit le pic.",
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-mod-005",
+   "type": "ordre-grandeur",
+   "domaine": "acoustique",
+   "sous_domaine": "modes",
+   "notions": [
+    4
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-modes",
+   "tags": [
+    "fréquence de Schroeder",
+    "champ diffus"
+   ],
+   "reponse": 141,
+   "unite": "\\mathrm{Hz}",
+   "facteur": 2,
+   "xp": 15,
+   "fichier": "cards/acoustique/aco-mod-005.md",
+   "hash": "febd4b018f",
+   "chapitre": "Tuyaux, cavités et résonateurs",
+   "enonce": "Une salle de réunion a un volume de $200\\,\\mathrm{m^3}$. Son temps de réverbération vaut $1\\,\\mathrm{s}$.",
+   "question": "Quel est l'ordre de grandeur de sa fréquence de Schroeder ?",
+   "formule": "$$f_S \\approx 2000\\sqrt{\\frac{T}{V}}$$",
+   "explication": "$f_S \\approx 2000 \\times \\sqrt{1/200} \\approx 141\\,\\mathrm{Hz}$.\n\nSous cette fréquence, les modes sont séparés : on doit raisonner mode par mode. Au-dessus, ils se recouvrent et le modèle de champ diffus devient valable.",
+   "pratique": "Les formules de Sabine et la mesure en salle réverbérante ne valent qu'au-dessus de $f_S$. Pour une chambre réverbérante, on vise $f_S$ sous la plus basse bande de mesure.",
+   "reference": "Kuttruff, *Room Acoustics*, 6e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-mod-006",
+   "type": "qcm",
+   "domaine": "acoustique",
+   "sous_domaine": "modes",
+   "notions": [
+    4
+   ],
+   "niveau": 3,
+   "statut": "brouillon",
+   "cours": "cours-modes",
+   "tags": [
+    "densité modale",
+    "tiers d'octave"
+   ],
+   "choix": [
+    {
+     "texte": "Environ 1000 fois plus",
+     "correct": true
+    },
+    {
+     "texte": "Environ 100 fois plus",
+     "pourquoi": "Tu as pris la densité en f², mais oublié que la bande s'élargit aussi."
+    },
+    {
+     "texte": "Environ 10 fois plus",
+     "pourquoi": "C'est seulement le rapport des largeurs de bande."
+    },
+    {
+     "texte": "Le même nombre",
+     "pourquoi": "La largeur relative est fixe, mais la densité modale croît avec f."
+    }
+   ],
+   "xp": 20,
+   "fichier": "cards/acoustique/aco-mod-006.md",
+   "hash": "cbf5f0b62f",
+   "chapitre": "Tuyaux, cavités et résonateurs",
+   "enonce": "Dans une grande salle rectangulaire, on compte les modes dans deux bandes de tiers d'octave. L'une est centrée sur $100\\,\\mathrm{Hz}$, l'autre sur $1\\,\\mathrm{kHz}$. On utilise l'approximation asymptotique de la densité modale.",
+   "question": "Combien de modes la bande à 1 kHz contient-elle, par rapport à celle à 100 Hz ?",
+   "formule": "$$\\frac{\\mathrm{d}N}{\\mathrm{d}f} \\approx \\frac{4\\pi V f^2}{c^3}$$\n\n$$\\Delta N \\approx \\frac{\\mathrm{d}N}{\\mathrm{d}f}\\,\\Delta f$$",
+   "explication": "La densité croît en $f^2$ : facteur 100. La largeur d'une bande de tiers d'octave est proportionnelle à $f$ : facteur 10. Au total, $\\Delta N$ croît en $f^3$ : facteur 1000.",
+   "pratique": "C'est pour cela que la réponse d'une salle est très irrégulière en basse fréquence et lisse en haute fréquence.",
+   "reference": "Kuttruff, *Room Acoustics*, 6e éd."
   },
   {
    "schema_version": 0,
@@ -881,6 +1322,70 @@
     {
      "titre": "Pondération A",
      "texte": "Elle imite la sensibilité de l'oreille à niveau modéré. Elle atténue fortement les basses fréquences : environ −26 dB à 63 Hz, −9 dB à 250 Hz, 0 dB à 1 kHz."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
+   "id": "cours-grandeurs",
+   "type": "cours",
+   "titre": "Grandeurs acoustiques",
+   "domaine": "acoustique",
+   "sous_domaine": "grandeurs",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/acoustique/cours-grandeurs.md",
+   "hash": "36fcd944e8",
+   "chapitre": "Grandeurs acoustiques",
+   "sections": [
+    {
+     "titre": "Pression",
+     "texte": "1. La pression acoustique $p$ est l'écart à la pression statique.\n2. Valeur efficace : $p_\\mathrm{eff} = \\sqrt{\\langle p^2 \\rangle}$.\n3. Pour un sinus : $p_\\mathrm{eff} = \\hat p/\\sqrt{2}$. Le niveau en dB utilise toujours la valeur efficace.\n4. Facteur de crête : $\\hat p / p_\\mathrm{eff}$. Il vaut $\\sqrt{2}$ pour un sinus, 1 pour un carré."
+    },
+    {
+     "titre": "Vitesse et déplacement",
+     "texte": "1. Onde plane : $u = p/(\\rho c)$.\n2. En régime harmonique : $\\xi = u/\\omega$.\n3. Dans l'air, $\\rho c \\approx 413\\,\\mathrm{Pa{\\cdot}s/m}$ à $20\\,{}^\\circ\\mathrm{C}$."
+    },
+    {
+     "titre": "Énergie et intensité",
+     "texte": "1. Densité d'énergie cinétique : $\\tfrac12 \\rho u^2$.\n2. Densité d'énergie potentielle : $p^2/(2\\rho c^2)$.\n3. Onde plane progressive : les deux sont égales à chaque instant.\n4. Intensité : $I = \\langle p u \\rangle$. Onde plane : $I = p_\\mathrm{eff}^2/(\\rho c) = c\\,\\langle w \\rangle$.\n5. Puissance : flux de l'intensité à travers une surface fermée."
+    },
+    {
+     "titre": "Notation complexe",
+     "texte": "1. Convention $p(t) = \\mathrm{Re}(\\hat p\\, e^{j\\omega t})$, $\\hat p$ amplitude crête complexe.\n2. Moyenne d'un produit : $\\langle p u \\rangle = \\tfrac12 \\mathrm{Re}(\\hat p\\, \\hat u^*)$.\n3. Avec des amplitudes efficaces, le facteur $\\tfrac12$ disparaît.\n4. $\\tfrac12 |\\hat p\\,\\hat u|$ est l'intensité **apparente**. Elle ignore le déphasage."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
+   "id": "cours-modes",
+   "type": "cours",
+   "titre": "Tuyaux, cavités et résonateurs",
+   "domaine": "acoustique",
+   "sous_domaine": "modes",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/acoustique/cours-modes.md",
+   "hash": "f440bc562a",
+   "chapitre": "Tuyaux, cavités et résonateurs",
+   "sections": [
+    {
+     "titre": "Tuyaux",
+     "texte": "1. Ouvert-ouvert : $f_n = n c/(2L')$, toutes les harmoniques.\n2. Fermé-ouvert : $f_n = (2n-1) c/(4L')$, harmoniques impaires seulement.\n3. Correction de bout : $L' = L + \\delta$ par extrémité ouverte.\n4. $\\delta \\approx 0{,}61a$ sans baffle, $\\delta \\approx 0{,}85a$ avec baffle ($a$ : rayon)."
+    },
+    {
+     "titre": "Cavité rectangulaire",
+     "texte": "Parois rigides, dimensions $L_x, L_y, L_z$ :\n\n$$f = \\frac{c}{2}\\sqrt{\\sum \\left(\\frac{n_i}{L_i}\\right)^2}$$\n\n1. Modes axiaux : un seul indice non nul.\n2. Modes tangentiels : deux indices non nuls.\n3. Modes obliques : trois indices non nuls."
+    },
+    {
+     "titre": "Résonateur de Helmholtz",
+     "texte": "Le gaz du col est une masse. Le volume est un ressort.\n\n$$f_0 = \\frac{c}{2\\pi}\\sqrt{\\frac{S}{V L'}}$$\n\n1. Valable si toutes les dimensions sont petites devant $\\lambda$.\n2. $L'$ inclut les corrections de bout des deux côtés du col."
+    },
+    {
+     "titre": "Densité modale",
+     "texte": "1. Nombre de modes sous $f$ : $N \\approx 4\\pi V f^3/(3c^3)$.\n2. Densité : $\\mathrm{d}N/\\mathrm{d}f \\approx 4\\pi V f^2/c^3$.\n3. Fréquence de Schroeder : $f_S \\approx 2000\\sqrt{T/V}$ ($T$ en s, $V$ en m³).\n4. Au-dessus de $f_S$, les modes se recouvrent : le champ devient diffus."
     }
    ]
   },
