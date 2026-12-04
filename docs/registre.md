@@ -669,19 +669,26 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `hel-geo-005` numerique n1 [1] : [pas, rapport pas/diamètre, angle de pas] Quel est l'angle de pas géométrique de cette section ?
   - `hel-geo-006` numerique n2 [3] : [disque actif, quantité de mouvement, rendement idéal] Quel est le rendement idéal ?
 
-### helices / sillage — Sillage
+### helices / sillage — Sillage  (fiche : cours-sillage)
 
-- 1. ○ sillage nominal et effectif
-- 2. ○ décomposition en harmoniques circonférentielles
-- 3. ○ influence des appendices et des lignes d'arbres
-- 4. ○ sillage et fluctuations d'angle d'incidence
+- 1. · sillage nominal et effectif — hel-sil-001
+- 2. · décomposition en harmoniques circonférentielles — hel-sil-002
+- 3. · influence des appendices et des lignes d'arbres — hel-sil-003
+- 4. · sillage et fluctuations d'angle d'incidence — hel-sil-004
+  - `hel-sil-001` qcm n2 [1] : [sillage nominal, sillage effectif, égalité de poussée] Pourquoi le sillage effectif est-il plus faible ?
+  - `hel-sil-002` numerique n2 [2] : [harmoniques de sillage, série de Fourier, défaut de sillage] Quelle est l'amplitude de l'harmonique d'ordre 5 de la vitesse axiale…
+  - `hel-sil-003` qcm n2 [3] : [appendices, barres en croix, choix du nombre de pales] Quel nombre de pales limite le mieux la fluctuation de poussée ?
+  - `hel-sil-004` numerique n2 [4] : [angle d'incidence, défaut de sillage, angle d'avance] De combien varie l'angle d'incidence de la section ?
 
-### helices / efforts-instationnaires — Efforts instationnaires
+### helices / efforts-instationnaires — Efforts instationnaires  (fiche : cours-efforts-instationnaires)
 
 - 1. · efforts aux paliers : poussée et couple (harmoniques mZ), efforts transverses (mZ ± 1) — hel-efforts-paliers-001
-- 2. ○ pression rayonnée vers la coque (hull pressure)
-- 3. ○ fonction de Sears, réponse instationnaire d'un profil
-- 4. ○ transmission vers la structure par la ligne d'arbres
+- 2. · pression rayonnée vers la coque (hull pressure) — hel-eff-001
+- 3. · fonction de Sears, réponse instationnaire d'un profil — hel-eff-002
+- 4. · transmission vers la structure par la ligne d'arbres — hel-eff-003
+  - `hel-eff-001` qcm n2 [2] : [pression sur la coque, hull pressure, cavitation de poche] Comment évoluent les pressions sur la coque au-dessus de l'hélice, à …
+  - `hel-eff-002` numerique n3 [3] : [fonction de Sears, fréquence réduite, portance instationnaire] Quelle est la fréquence réduite $k$ vue par la section ?
+  - `hel-eff-003` qcm n2 [4] : [ligne d'arbres, butée, résonance axiale, resonance changer] Quel remède agit sur la cause de cette raie ?
   - `hel-efforts-paliers-001` qcm n3 [1] : [sillage, harmoniques, efforts aux paliers, fréquence de pale] Quelles harmoniques du sillage créent la fluctuation de poussée sur l…
 
 ### helices / cavitation — Cavitation  (fiche : cours-cavitation)
@@ -706,10 +713,14 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `hel-bruit-003` qcm n2 [4] : [dévers, skew, efforts instationnaires] Qu'est-ce que le dévers réduit surtout ?
   - `hel-bruit-004` qcm n2 [2] : [bruit large bande, turbulence incidente, bord d'attaque] Quel mécanisme domine ce bruit large bande en basse fréquence ?
 
-### helices / similitude — Essais et similitude
+### helices / similitude — Essais et similitude  (fiche : cours-similitude)
 
-- 1. ○ nombres de Froude, de Reynolds, de cavitation, d'avance
-- 2. ○ impossibilité de les respecter tous : choix et corrections
-- 3. ○ tunnel de cavitation, bassin des carènes, essais en mer
-- 4. ○ extrapolation modèle-réel (ITTC)
+- 1. · nombres de Froude, de Reynolds, de cavitation, d'avance — hel-sim-001
+- 2. · impossibilité de les respecter tous : choix et corrections — hel-sim-002
+- 3. · tunnel de cavitation, bassin des carènes, essais en mer — hel-sim-003
+- 4. · extrapolation modèle-réel (ITTC) — hel-sim-004
+  - `hel-sim-001` numerique n1 [1] : [similitude de Froude, échelle, vitesse du modèle] À quelle vitesse faut-il tracter la maquette ?
+  - `hel-sim-002` numerique n2 [2] : [Reynolds, Froude, effet d'échelle] Quel est le rapport des nombres de Reynolds, navire sur modèle ?
+  - `hel-sim-003` qcm n1 [3] : [tunnel de cavitation, bassin des carènes, essais] Quelle installation convient ?
+  - `hel-sim-004` numerique n2 [4] : [ITTC 1957, facteur de forme, extrapolation] De combien faut-il réduire le coefficient de résistance totale pour p…
 

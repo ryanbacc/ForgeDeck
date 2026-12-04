@@ -2829,6 +2829,38 @@
   },
   {
    "schema_version": 0,
+   "id": "cours-efforts-instationnaires",
+   "type": "cours",
+   "titre": "Efforts instationnaires",
+   "domaine": "helices",
+   "sous_domaine": "efforts-instationnaires",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/helices/cours-efforts-instationnaires.md",
+   "hash": "39b138e385",
+   "chapitre": "Efforts instationnaires",
+   "sections": [
+    {
+     "titre": "Efforts aux paliers",
+     "texte": "1. Poussée et couple : raies à $mZn$, créées par les harmoniques $mZ$ du sillage.\n2. Efforts et moments transverses : harmoniques $mZ \\pm 1$."
+    },
+    {
+     "titre": "Pression sur la coque",
+     "texte": "1. Champ proche de l'hélice : épaisseur des pales (monopôle) et charge (dipôle).\n2. La poche de cavitation qui grossit et se résorbe agit comme un monopôle fort. Elle peut multiplier les pressions par 5 à 10.\n3. Leviers : jeu entre bout de pale et coque, dévers, déchargement du bout de pale."
+    },
+    {
+     "titre": "Réponse d'un profil (Sears)",
+     "texte": "Fréquence réduite, avec $c$ la corde et $U$ la vitesse relative :\n\n$$k = \\frac{\\omega c}{2U}$$\n\n1. La fonction de Sears $S(k)$ corrige la portance quasi statique.\n2. Approximation courante : $|S| \\approx 1/\\sqrt{1 + 2\\pi k}$.\n3. À $k \\approx 1$, la portance instationnaire vaut environ le tiers de la valeur quasi statique."
+    },
+    {
+     "titre": "Ligne d'arbres",
+     "texte": "1. La poussée fluctuante passe par l'arbre et la butée vers la coque.\n2. Danger : la fréquence de pale près de la résonance axiale arbre, butée, coque.\n3. Remèdes : décaler la résonance (raideur de butée), ajouter un résonateur hydraulique (resonance changer)."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
    "id": "cours-helice",
    "type": "cours",
    "titre": "Géométrie et performances d'une hélice",
@@ -2852,6 +2884,70 @@
     {
      "titre": "Interaction avec la coque",
      "texte": "1. Sillage : $V_a = V(1 - w)$. Succion : $T(1 - t)$ = résistance de la coque.\n2. Rendement de carène : $\\eta_H = (1 - t)/(1 - w)$. Il dépasse souvent 1.\n3. Rendement propulsif : $\\eta_D = \\eta_0\\, \\eta_H\\, \\eta_R$."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
+   "id": "cours-sillage",
+   "type": "cours",
+   "titre": "Sillage",
+   "domaine": "helices",
+   "sous_domaine": "sillage",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/helices/cours-sillage.md",
+   "hash": "b9e3571fb5",
+   "chapitre": "Sillage",
+   "sections": [
+    {
+     "titre": "Nominal et effectif",
+     "texte": "1. Sillage nominal : mesuré dans le disque de l'hélice, hélice absente.\n2. Sillage effectif : vitesse vue par l'hélice qui fonctionne. On l'identifie par égalité de poussée avec l'essai en eau libre.\n3. Coefficient de sillage de Taylor :\n\n$$w = 1 - \\frac{V_a}{V}$$\n\n4. En général $w_\\mathrm{eff} < w_\\mathrm{nom}$ : l'hélice aspire et accélère la couche limite."
+    },
+    {
+     "titre": "Harmoniques",
+     "texte": "Sur un rayon, on décompose la vitesse axiale en série de Fourier en angle :\n\n$$u(\\theta) = u_0 + \\sum_m a_m\\cos(m\\theta + \\varphi_m)$$\n\n1. Poussée et couple fluctuants : harmoniques $mZ$.\n2. Efforts transverses : harmoniques $mZ \\pm 1$."
+    },
+    {
+     "titre": "Appendices",
+     "texte": "1. Barres, safrans, chaises d'arbre et ligne d'arbres creusent des défauts étroits.\n2. Un défaut étroit est riche en harmoniques élevées.\n3. On choisit $Z$ pour éviter que $mZ$ tombe sur un multiple du nombre d'appendices aux bas ordres."
+    },
+    {
+     "titre": "Incidence",
+     "texte": "À la section de rayon $r$, l'angle d'avance vaut $\\beta = \\arctan(V_a/\\omega r)$. Un défaut de vitesse axiale $\\Delta u$ change l'incidence :\n\n$$\\Delta\\beta \\approx \\frac{\\omega r\\,\\Delta u}{V_a^2 + (\\omega r)^2}$$"
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
+   "id": "cours-similitude",
+   "type": "cours",
+   "titre": "Essais et similitude",
+   "domaine": "helices",
+   "sous_domaine": "similitude",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/helices/cours-similitude.md",
+   "hash": "193232fc29",
+   "chapitre": "Essais et similitude",
+   "sections": [
+    {
+     "titre": "Nombres sans dimension",
+     "texte": "$$J = \\frac{V_a}{nD}, \\quad Fr = \\frac{V}{\\sqrt{gL}}$$\n\n$$Re = \\frac{V c}{\\nu}, \\quad \\sigma = \\frac{p - p_v}{\\tfrac12\\rho V^2}$$"
+    },
+    {
+     "titre": "Ce qu'on respecte",
+     "texte": "1. À l'échelle $\\lambda$, même $Fr$ impose $V_m = V_s/\\sqrt\\lambda$.\n2. Alors $Re_s/Re_m = \\lambda^{3/2}$ : le Reynolds ne peut pas suivre.\n3. Même $J$ fixe le régime de rotation : $n_m = n_s\\sqrt\\lambda$.\n4. Même $\\sigma$ demande de baisser la pression : c'est le rôle du tunnel de cavitation."
+    },
+    {
+     "titre": "Installations",
+     "texte": "1. Bassin des carènes : résistance, autopropulsion, eau libre. Pression atmosphérique.\n2. Tunnel de cavitation : pression réglable, observation de la cavitation, bruit.\n3. Essais en mer : validation finale, vitesse, bruit rayonné."
+    },
+    {
+     "titre": "Extrapolation (ITTC)",
+     "texte": "Ligne de frottement ITTC 1957 :\n\n$$C_F = \\frac{0{,}075}{(\\log_{10} Re - 2)^2}$$\n\n1. Méthode à facteur de forme : $C_{T,s} = C_{T,m} - (1 + k)(C_{F,m} - C_{F,s}) + \\ldots$\n2. On ajoute la correction de rugosité et la résistance de l'air.\n3. Pour l'hélice, l'ITTC corrige aussi $K_T$ et $K_Q$ pour l'effet d'échelle sur le frottement des pales."
     }
    ]
   },
@@ -3179,6 +3275,130 @@
   },
   {
    "schema_version": 0,
+   "id": "hel-eff-001",
+   "type": "qcm",
+   "domaine": "helices",
+   "sous_domaine": "efforts-instationnaires",
+   "notions": [
+    2
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-efforts-instationnaires",
+   "tags": [
+    "pression sur la coque",
+    "hull pressure",
+    "cavitation de poche"
+   ],
+   "choix": [
+    {
+     "texte": "Elles baissent, car la poche décharge la pale",
+     "pourquoi": "La perte de portance est faible. L'effet de volume de la poche domine."
+    },
+    {
+     "texte": "Elles changent peu, car la charge moyenne reste la même",
+     "pourquoi": "Ce n'est pas la charge moyenne qui compte, mais la variation de volume de la poche."
+    },
+    {
+     "texte": "Elles augmentent fortement, d'un facteur de l'ordre de 5 à 10",
+     "correct": true
+    },
+    {
+     "texte": "Elles n'augmentent qu'en haute fréquence, au-dessus de 1 kHz",
+     "pourquoi": "La hausse touche surtout la fréquence de pale et ses premières harmoniques."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/helices/hel-eff-001.md",
+   "hash": "ee905f6e93",
+   "chapitre": "Efforts instationnaires",
+   "enonce": "Un navire à hélice unique navigue d'abord sans cavitation. En accélérant, une poche de cavitation apparaît sur le dos des pales à chaque passage dans le pic de sillage, en haut.",
+   "question": "Comment évoluent les pressions sur la coque au-dessus de l'hélice, à la fréquence de pale ?",
+   "formule": "$$p(t) \\approx \\frac{\\rho}{4\\pi r}\\,\\ddot V_c(t)$$",
+   "explication": "La poche grossit puis se résorbe à chaque tour. Sa variation de volume $V_c$ agit comme un monopôle. Ce terme dépasse de loin les termes d'épaisseur et de charge. Les pressions sur la coque montent d'un facteur 5 à 10 à la fréquence de pale et à ses harmoniques.",
+   "pratique": "Les critères de vibration à bord se jouent souvent sur ce point. On agit sur le jeu entre bout de pale et coque, le dévers et le déchargement du bout.",
+   "reference": "Carlton, *Marine Propellers and Propulsion*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "hel-eff-002",
+   "type": "numerique",
+   "domaine": "helices",
+   "sous_domaine": "efforts-instationnaires",
+   "notions": [
+    3
+   ],
+   "niveau": 3,
+   "statut": "brouillon",
+   "cours": "cours-efforts-instationnaires",
+   "tags": [
+    "fonction de Sears",
+    "fréquence réduite",
+    "portance instationnaire"
+   ],
+   "reponse": 1.352,
+   "unite": "",
+   "tolerance": 0.02,
+   "xp": 20,
+   "fichier": "cards/helices/hel-eff-002.md",
+   "hash": "75b58fc37a",
+   "chapitre": "Efforts instationnaires",
+   "enonce": "Hélice de $4\\,\\mathrm{m}$ à $2\\,\\mathrm{tr/s}$, $V_a = 6\\,\\mathrm{m/s}$. À $0{,}7R$, la corde vaut $0{,}8\\,\\mathrm{m}$. On étudie la réponse à l'harmonique 5 du sillage. On néglige les vitesses induites.",
+   "question": "Quelle est la fréquence réduite $k$ vue par la section ?",
+   "formule": "$$U = \\sqrt{V_a^2 + (\\omega r)^2}$$\n\n$$k = \\frac{\\omega c}{2U}, \\quad \\omega = 2\\pi\\,m\\,n$$",
+   "explication": "$\\omega r = 17{,}6\\,\\mathrm{m/s}$, donc $U = 18{,}6\\,\\mathrm{m/s}$. La pale voit l'harmonique 5 à $5 \\times 2 = 10\\,\\mathrm{Hz}$. On obtient $k = 62{,}8 \\times 0{,}8/(2 \\times 18{,}6) \\approx 1{,}35$. Avec $|S| \\approx 1/\\sqrt{1 + 2\\pi k}$, la portance instationnaire vaut environ $0{,}32$ fois la valeur quasi statique.",
+   "pratique": "Un calcul quasi statique surestime ici l'effort d'un facteur 3. Pour les harmoniques élevées, l'effet instationnaire domine.",
+   "reference": "Blake, *Mechanics of Flow-Induced Sound and Vibration*, 2e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "hel-eff-003",
+   "type": "qcm",
+   "domaine": "helices",
+   "sous_domaine": "efforts-instationnaires",
+   "notions": [
+    4
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-efforts-instationnaires",
+   "tags": [
+    "ligne d'arbres",
+    "butée",
+    "résonance axiale",
+    "resonance changer"
+   ],
+   "choix": [
+    {
+     "texte": "Rigidifier les paliers transverses",
+     "pourquoi": "Le mode en cause est axial : les paliers transverses ne le touchent pas."
+    },
+    {
+     "texte": "Mieux équilibrer l'hélice",
+     "pourquoi": "Le balourd agit à la fréquence de rotation, pas à la fréquence de pale."
+    },
+    {
+     "texte": "Décaler la résonance axiale ou ajouter un résonateur sur la butée",
+     "correct": true
+    },
+    {
+     "texte": "Augmenter le rapport de surface des pales",
+     "pourquoi": "Ce levier agit sur la cavitation, pas sur la fluctuation de poussée transmise."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/helices/hel-eff-003.md",
+   "hash": "590f06d945",
+   "chapitre": "Efforts instationnaires",
+   "enonce": "Sur un sous-marin, une raie forte apparaît à la fréquence de pale dans le bruit rayonné. Elle est proche de la résonance axiale du système ligne d'arbres, butée et coque.",
+   "question": "Quel remède agit sur la cause de cette raie ?",
+   "formule": "$$f_\\mathrm{pale} = Z\\,n \\approx f_\\mathrm{axiale}$$",
+   "explication": "La poussée fluctuante passe par l'arbre et la butée. Près de la résonance axiale, la force transmise à la coque est amplifiée. La coque rayonne alors fort à cette fréquence. Changer la raideur de la butée décale la résonance. Un résonateur hydraulique (resonance changer) ajoute raideur et amortissement accordés.",
+   "pratique": "On vérifie dès la conception que la fréquence de pale, sur toute la plage de vitesse, évite cette résonance. Sinon, on prévoit une butée réglable.",
+   "reference": "Ross, *Mechanics of Underwater Noise*, Pergamon."
+  },
+  {
+   "schema_version": 0,
    "id": "hel-efforts-paliers-001",
    "type": "qcm",
    "domaine": "helices",
@@ -3423,6 +3643,299 @@
    "explication": "$A = 12{,}57\\,\\mathrm{m^2}$ et $\\tfrac12\\rho A V_a^2 = 231{,}8\\,\\mathrm{kN}$. Donc $C_T = 0{,}863$ et $\\eta_i \\approx 0{,}846$. Ce rendement est une borne haute : il ignore la rotation du sillage et le frottement des pales. La théorie de l'élément de pale, puis la ligne portante, ajoutent ces pertes.",
    "pratique": "Une hélice plus grande réduit $C_T$ et augmente le rendement idéal. Le tirant d'eau et le jeu avec la coque limitent ce gain.",
    "reference": "Carlton, *Marine Propellers and Propulsion*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "hel-sil-001",
+   "type": "qcm",
+   "domaine": "helices",
+   "sous_domaine": "sillage",
+   "notions": [
+    1
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-sillage",
+   "tags": [
+    "sillage nominal",
+    "sillage effectif",
+    "égalité de poussée"
+   ],
+   "choix": [
+    {
+     "texte": "L'hélice aspire et accélère la couche limite de la coque",
+     "correct": true
+    },
+    {
+     "texte": "La mesure nominale ignore la rotation de l'hélice",
+     "pourquoi": "La rotation du sillage existe, mais elle ne réduit pas la composante axiale moyenne."
+    },
+    {
+     "texte": "Le sillage effectif est mesuré en eau libre",
+     "pourquoi": "On l'identifie avec les courbes en eau libre, mais il reste celui derrière la coque."
+    },
+    {
+     "texte": "L'écart vient d'une erreur de mesure du sillage nominal",
+     "pourquoi": "C'est un effet physique systématique, pas une erreur."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/helices/hel-sil-001.md",
+   "hash": "2336b3481e",
+   "chapitre": "Sillage",
+   "enonce": "Un essai de maquette donne un sillage nominal $w_n = 0{,}25$, mesuré sans hélice. L'essai d'autopropulsion, par égalité de poussée, donne $w_e = 0{,}20$.",
+   "question": "Pourquoi le sillage effectif est-il plus faible ?",
+   "formule": "$$w = 1 - \\frac{V_a}{V}$$",
+   "explication": "L'hélice crée une dépression en amont. Elle aspire le fluide lent de la couche limite et l'accélère. La vitesse qu'elle voit est donc plus forte que la vitesse mesurée sans elle. $w_e$ intègre aussi l'interaction entre les tourbillons de l'hélice et la couche limite.",
+   "pratique": "Pour le calcul instationnaire, on part du sillage nominal mesuré, puis on le corrige vers un sillage effectif. Sur un sous-marin, cet écart pèse beaucoup.",
+   "reference": "Carlton, *Marine Propellers and Propulsion*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "hel-sil-002",
+   "type": "numerique",
+   "domaine": "helices",
+   "sous_domaine": "sillage",
+   "notions": [
+    2
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-sillage",
+   "tags": [
+    "harmoniques de sillage",
+    "série de Fourier",
+    "défaut de sillage"
+   ],
+   "reponse": 0.246,
+   "unite": "\\mathrm{m/s}",
+   "tolerance": 0.02,
+   "xp": 15,
+   "fichier": "cards/helices/hel-sil-002.md",
+   "hash": "28ae94bf6f",
+   "chapitre": "Sillage",
+   "enonce": "Sur un rayon donné, la vitesse axiale est uniforme sauf derrière un appendice. Là, elle chute de $\\Delta V = 2\\,\\mathrm{m/s}$ sur un secteur de $30{}^\\circ$ (défaut rectangulaire).",
+   "question": "Quelle est l'amplitude de l'harmonique d'ordre 5 de la vitesse axiale ?",
+   "formule": "$$|a_m| = \\frac{2\\Delta V}{m\\pi}\\left|\\sin\\frac{m\\Delta\\theta}{2}\\right|$$",
+   "explication": "Le coefficient de Fourier d'un créneau de largeur $\\Delta\\theta$ suit la formule ci-dessus. Avec $m = 5$ et $\\Delta\\theta = \\pi/6$ : $\\sin(5\\pi/12) = 0{,}966$. On obtient $|a_5| = 4/(5\\pi) \\times 0{,}966 \\approx 0{,}246\\,\\mathrm{m/s}$. Plus le défaut est étroit, plus les harmoniques élevées restent fortes.",
+   "pratique": "Pour une hélice à 5 pales, cette harmonique crée directement la fluctuation de poussée à la fréquence de pale. Affiner l'appendice ou l'éloigner réduit le défaut.",
+   "reference": "Breslin, Andersen, *Hydrodynamics of Ship Propellers*, Cambridge."
+  },
+  {
+   "schema_version": 0,
+   "id": "hel-sil-003",
+   "type": "qcm",
+   "domaine": "helices",
+   "sous_domaine": "sillage",
+   "notions": [
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-sillage",
+   "tags": [
+    "appendices",
+    "barres en croix",
+    "choix du nombre de pales"
+   ],
+   "choix": [
+    {
+     "texte": "4 pales",
+     "pourquoi": "La poussée répond aux harmoniques 4, 8, 12 : toutes forcées par les barres."
+    },
+    {
+     "texte": "6 pales",
+     "pourquoi": "L'harmonique 12, forte, est un multiple de 4."
+    },
+    {
+     "texte": "7 pales",
+     "correct": true
+    },
+    {
+     "texte": "8 pales",
+     "pourquoi": "Les harmoniques 8 et 16 sont des multiples de 4."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/helices/hel-sil-003.md",
+   "hash": "478e767b55",
+   "chapitre": "Sillage",
+   "enonce": "Un sous-marin a 4 barres de plongée et de direction en croix, devant l'hélice. Elles créent 4 défauts de sillage identiques, à $90{}^\\circ$ les uns des autres.",
+   "question": "Quel nombre de pales limite le mieux la fluctuation de poussée ?",
+   "formule": "$$\\text{sillage} : m = 4, 8, 12, \\ldots$$\n\n$$\\text{poussée} : m = Z, 2Z, 3Z, \\ldots$$",
+   "explication": "Quatre défauts identiques ne créent que les harmoniques multiples de 4. La poussée ne répond qu'aux harmoniques multiples de $Z$. Avec $Z = 7$, la première coïncidence est à l'ordre 28, très faible. Avec 4, 6 ou 8 pales, une coïncidence existe dès l'ordre 4, 8 ou 12. Attention : les efforts transverses répondent à $mZ \\pm 1$, donc à 8 pour $Z = 7$.",
+   "pratique": "On retrouve souvent 7 pales derrière une croix. Le choix de $Z$ résulte d'un compromis entre poussée et efforts transverses.",
+   "reference": "Carlton, *Marine Propellers and Propulsion*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "hel-sil-004",
+   "type": "numerique",
+   "domaine": "helices",
+   "sous_domaine": "sillage",
+   "notions": [
+    4
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-sillage",
+   "tags": [
+    "angle d'incidence",
+    "défaut de sillage",
+    "angle d'avance"
+   ],
+   "reponse": 1.459,
+   "unite": "{}^\\circ",
+   "tolerance": 0.02,
+   "xp": 15,
+   "fichier": "cards/helices/hel-sil-004.md",
+   "hash": "a7fa86ff76",
+   "chapitre": "Sillage",
+   "enonce": "Hélice de $4\\,\\mathrm{m}$ à $2\\,\\mathrm{tr/s}$, vitesse d'avance moyenne $V_a = 6\\,\\mathrm{m/s}$. À $0{,}7R$, un défaut de sillage réduit la vitesse axiale de $0{,}5\\,\\mathrm{m/s}$. On néglige les vitesses induites.",
+   "question": "De combien varie l'angle d'incidence de la section ?",
+   "formule": "$$\\beta = \\arctan\\frac{V_a}{\\omega r}$$\n\n$$\\Delta\\beta \\approx \\frac{\\omega r\\,\\Delta u}{V_a^2 + (\\omega r)^2}$$",
+   "explication": "$\\omega r = 0{,}7\\pi \\times 2 \\times 4 = 17{,}6\\,\\mathrm{m/s}$, donc $\\beta \\approx 18{,}8{}^\\circ$. On obtient $\\Delta\\beta \\approx 17{,}6 \\times 0{,}5/345 = 0{,}0255\\,\\mathrm{rad}$, soit $1{,}46{}^\\circ$. Une vitesse axiale plus faible diminue $\\beta$ : l'incidence augmente du même angle. La portance de la section monte donc au passage du défaut.",
+   "pratique": "Une hausse d'incidence de 1 à 2° suffit à déclencher une poche de cavitation sur le dos. C'est pourquoi la cavitation apparaît souvent dans le pic de sillage.",
+   "reference": "Carlton, *Marine Propellers and Propulsion*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "hel-sim-001",
+   "type": "numerique",
+   "domaine": "helices",
+   "sous_domaine": "similitude",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-similitude",
+   "tags": [
+    "similitude de Froude",
+    "échelle",
+    "vitesse du modèle"
+   ],
+   "reponse": 1.725,
+   "unite": "\\mathrm{m/s}",
+   "tolerance": 0.01,
+   "xp": 10,
+   "fichier": "cards/helices/hel-sim-001.md",
+   "hash": "bc1cab5ee7",
+   "chapitre": "Essais et similitude",
+   "enonce": "Un navire file $15\\,\\mathrm{nœuds}$. On essaie sa maquette au bassin à l'échelle $\\lambda = 20$, à même nombre de Froude.",
+   "question": "À quelle vitesse faut-il tracter la maquette ?",
+   "formule": "$$V_m = \\frac{V_s}{\\sqrt\\lambda}$$",
+   "explication": "$15\\,\\mathrm{nœuds} = 7{,}72\\,\\mathrm{m/s}$. Même Froude impose $V/\\sqrt{L}$ constant, donc $V_m = 7{,}72/\\sqrt{20} = 1{,}73\\,\\mathrm{m/s}$. Pour garder le même $J$, l'hélice du modèle tourne $\\sqrt{20} \\approx 4{,}5$ fois plus vite que celle du navire.",
+   "pratique": "Le Froude règle les vagues de carène. C'est donc lui qu'on respecte au bassin, et on corrige ensuite le Reynolds.",
+   "reference": "Carlton, *Marine Propellers and Propulsion*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "hel-sim-002",
+   "type": "numerique",
+   "domaine": "helices",
+   "sous_domaine": "similitude",
+   "notions": [
+    2
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-similitude",
+   "tags": [
+    "Reynolds",
+    "Froude",
+    "effet d'échelle"
+   ],
+   "reponse": 89.44,
+   "unite": "",
+   "tolerance": 0.01,
+   "xp": 15,
+   "fichier": "cards/helices/hel-sim-002.md",
+   "hash": "b1358855dd",
+   "chapitre": "Essais et similitude",
+   "enonce": "Une maquette à l'échelle $\\lambda = 20$ est essayée à même nombre de Froude que le navire. L'eau a la même viscosité dans les deux cas.",
+   "question": "Quel est le rapport des nombres de Reynolds, navire sur modèle ?",
+   "formule": "$$\\frac{Re_s}{Re_m} = \\frac{V_s L_s}{V_m L_m} = \\lambda^{3/2}$$",
+   "explication": "Même Froude donne $V_s/V_m = \\sqrt\\lambda$. Le rapport des longueurs vaut $\\lambda$. Le rapport des Reynolds vaut donc $20^{1{,}5} \\approx 89$. Respecter les deux à la fois demanderait un fluide 89 fois moins visqueux que l'eau : c'est impossible. On respecte Froude et on corrige le frottement.",
+   "pratique": "Le modèle a une couche limite plus épaisse et en partie laminaire. On place des stimulateurs de turbulence et on applique la méthode ITTC.",
+   "reference": "Carlton, *Marine Propellers and Propulsion*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "hel-sim-003",
+   "type": "qcm",
+   "domaine": "helices",
+   "sous_domaine": "similitude",
+   "notions": [
+    3
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-similitude",
+   "tags": [
+    "tunnel de cavitation",
+    "bassin des carènes",
+    "essais"
+   ],
+   "choix": [
+    {
+     "texte": "Le bassin des carènes",
+     "pourquoi": "Il travaille à pression atmosphérique : $\\sigma$ y est bien trop élevé."
+    },
+    {
+     "texte": "Le tunnel de cavitation",
+     "correct": true
+    },
+    {
+     "texte": "Une soufflerie",
+     "pourquoi": "L'air ne cavite pas."
+    },
+    {
+     "texte": "Les essais en mer seulement",
+     "pourquoi": "Ils viennent trop tard et ne permettent pas de balayer $J$ et $\\sigma$ librement."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/helices/hel-sim-003.md",
+   "hash": "536330cd6c",
+   "chapitre": "Essais et similitude",
+   "enonce": "On veut trouver le nombre de cavitation d'inception d'une hélice, à plusieurs rapports d'avance $J$. On veut aussi mesurer le bruit associé.",
+   "question": "Quelle installation convient ?",
+   "formule": "$$\\sigma = \\frac{p - p_v}{\\tfrac12\\rho V^2}$$",
+   "explication": "À l'échelle du modèle, les vitesses sont faibles. Pour retrouver le $\\sigma$ du réel, il faut baisser la pression statique. Seul le tunnel de cavitation le permet, avec un réglage de la teneur en gaz. Le bassin des carènes sert aux essais de résistance, d'autopropulsion et d'eau libre.",
+   "pratique": "Les grands tunnels ont une veine silencieuse pour mesurer le bruit. Les essais en mer valident ensuite la vitesse critique de cavitation.",
+   "reference": "Carlton, *Marine Propellers and Propulsion*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "hel-sim-004",
+   "type": "numerique",
+   "domaine": "helices",
+   "sous_domaine": "similitude",
+   "notions": [
+    4
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-similitude",
+   "tags": [
+    "ITTC 1957",
+    "facteur de forme",
+    "extrapolation"
+   ],
+   "reponse": 0.002388,
+   "unite": "",
+   "tolerance": 0.01,
+   "xp": 15,
+   "fichier": "cards/helices/hel-sim-004.md",
+   "hash": "dec39df59e",
+   "chapitre": "Essais et similitude",
+   "enonce": "Au bassin, le modèle a un Reynolds $Re_m = 5 \\times 10^{6}$. Le navire a $Re_s = 2 \\times 10^{9}$. Le facteur de forme vaut $1 + k = 1{,}2$. On utilise la ligne ITTC 1957.",
+   "question": "De combien faut-il réduire le coefficient de résistance totale pour passer au navire, hors rugosité et air ?",
+   "formule": "$$C_F = \\frac{0{,}075}{(\\log_{10} Re - 2)^2}$$\n\n$$\\Delta C = (1 + k)(C_{F,m} - C_{F,s})$$",
+   "explication": "$C_{F,m} = 0{,}075/4{,}70^2 = 3{,}40 \\times 10^{-3}$. $C_{F,s} = 0{,}075/7{,}30^2 = 1{,}41 \\times 10^{-3}$. On obtient $\\Delta C = 1{,}2 \\times 1{,}99 \\times 10^{-3} \\approx 2{,}39 \\times 10^{-3}$. La résistance de vagues, supposée en similitude de Froude, ne change pas de coefficient.",
+   "pratique": "On ajoute ensuite la correction de rugosité et la résistance de l'air. Pour l'hélice, l'ITTC 1978 corrige aussi $K_T$ et $K_Q$.",
+   "reference": "ITTC, *Recommended Procedures: 1978 ITTC Performance Prediction Method*."
   },
   {
    "schema_version": 0,
