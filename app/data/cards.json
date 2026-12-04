@@ -1980,6 +1980,38 @@
   },
   {
    "schema_version": 0,
+   "id": "cours-continus",
+   "type": "cours",
+   "titre": "Milieux continus",
+   "domaine": "vibrations",
+   "sous_domaine": "continus",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/vibrations/cours-continus.md",
+   "hash": "9d982d21ed",
+   "chapitre": "Milieux continus",
+   "sections": [
+    {
+     "titre": "Modèles",
+     "texte": "1. Corde : $c = \\sqrt{T/\\mu}$, ondes non dispersives.\n2. Barre en traction-compression : $c_L = \\sqrt{E/\\rho}$, environ 5100 m/s pour l'acier.\n3. Poutre d'Euler-Bernoulli : $EI\\,\\partial_x^4 w + \\rho A\\,\\partial_t^2 w = 0$.\n4. Timoshenko ajoute le cisaillement et l'inertie de rotation. Utile quand la longueur d'onde approche quelques épaisseurs."
+    },
+    {
+     "titre": "Ondes de flexion",
+     "texte": "$$k_f^4 = \\omega^2 \\frac{\\rho A}{EI}$$\n\n1. Vitesse de phase : $c_\\varphi = \\omega/k_f \\propto \\sqrt\\omega$. L'onde est dispersive.\n2. Vitesse de groupe : $c_g = 2c_\\varphi$."
+    },
+    {
+     "titre": "Poutres simples",
+     "texte": "$$f_n = \\frac{(\\beta_n L)^2}{2\\pi L^2}\\sqrt{\\frac{EI}{\\rho A}}$$\n\n1. Bi-appuyée : $\\beta_n L = n\\pi$, donc $f_n \\propto n^2$.\n2. Encastrée-libre : $\\beta_1 L = 1{,}875$, $\\beta_2 L = 4{,}694$.\n3. Libre-libre et encastrée-encastrée : $\\beta_1 L = 4{,}730$."
+    },
+    {
+     "titre": "Densité modale",
+     "texte": "1. Poutre en flexion : $n(f) \\propto 1/\\sqrt f$.\n2. Plaque mince : $n = \\dfrac{S}{2}\\sqrt{\\dfrac{\\rho h}{D}}$ modes par hertz, indépendante de $f$."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
    "id": "cours-impedance-mecanique",
    "type": "cours",
    "titre": "Impédance mécanique d'un oscillateur",
@@ -2003,6 +2035,38 @@
     {
      "titre": "À retenir",
      "texte": "1. La mobilité est l'inverse de l'impédance : $Y = v/F = 1/Z$.\n2. La puissance injectée vaut $P = \\tfrac12 |F|^2\\,\\mathrm{Re}(Y)$.\n3. Analogie électrique force-tension : $m \\leftrightarrow L$, $k \\leftrightarrow 1/C$, $c \\leftrightarrow R$."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
+   "id": "cours-mdof",
+   "type": "cours",
+   "titre": "Systèmes à plusieurs degrés de liberté",
+   "domaine": "vibrations",
+   "sous_domaine": "mdof",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/vibrations/cours-mdof.md",
+   "hash": "5d32f09ffa",
+   "chapitre": "Systèmes à plusieurs degrés de liberté",
+   "sections": [
+    {
+     "titre": "Équation du mouvement",
+     "texte": "$$M\\ddot x + C\\dot x + K x = f$$\n\n1. $M$ et $K$ sont symétriques. $M$ est définie positive.\n2. Modes propres non amortis : $(K - \\omega^2 M)\\varphi = 0$.\n3. C'est un problème aux valeurs propres **généralisé** : `scipy.linalg.eigh(K, M)`."
+    },
+    {
+     "titre": "Orthogonalité",
+     "texte": "1. Pour $i \\ne j$ : $\\varphi_i^T M \\varphi_j = 0$ et $\\varphi_i^T K \\varphi_j = 0$.\n2. En général, $\\varphi_i^T \\varphi_j \\ne 0$ : l'orthogonalité passe par $M$.\n3. Masse modale $m_i = \\varphi_i^T M \\varphi_i$. Raideur modale $k_i = \\omega_i^2 m_i$.\n4. Normalisation à la masse : $m_i = 1$. La masse modale dépend donc de la normalisation."
+    },
+    {
+     "titre": "Amortissement",
+     "texte": "1. Hypothèse de Basile : $C$ est diagonale dans la base modale.\n2. Rayleigh : $C = \\alpha M + \\beta K$.\n3. Alors $\\zeta_i = \\alpha/(2\\omega_i) + \\beta\\omega_i/2$."
+    },
+    {
+     "titre": "Superposition modale",
+     "texte": "1. $x = \\sum q_i \\varphi_i$ : chaque $q_i$ suit un oscillateur à 1 DDL.\n2. Troncature : on garde les modes jusqu'à 1,5 à 2 fois la fréquence max d'intérêt.\n3. Les modes écartés répondent de façon quasi statique. La correction statique ajoute cette souplesse résiduelle."
     }
    ]
   },
@@ -2048,6 +2112,206 @@
   },
   {
    "schema_version": 0,
+   "id": "vib-cont-001",
+   "type": "numerique",
+   "domaine": "vibrations",
+   "sous_domaine": "continus",
+   "notions": [
+    3
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-continus",
+   "tags": [
+    "poutre bi-appuyée",
+    "Euler-Bernoulli",
+    "fréquence propre"
+   ],
+   "reponse": 5.86,
+   "unite": "\\mathrm{Hz}",
+   "tolerance": 0.02,
+   "xp": 10,
+   "fichier": "cards/vibrations/vib-cont-001.md",
+   "hash": "c24b39ac4d",
+   "chapitre": "Milieux continus",
+   "enonce": "Un plat d'acier de $2\\,\\mathrm{m}$ repose sur deux appuis simples à ses extrémités. Section : $50 \\times 10\\,\\mathrm{mm}$, il fléchit dans le sens de la faible épaisseur. Acier : $E = 210\\,\\mathrm{GPa}$, $\\rho = 7850\\,\\mathrm{kg/m^3}$.",
+   "question": "Quelle est sa première fréquence propre de flexion ?",
+   "formule": "$$f_1 = \\frac{\\pi}{2L^2}\\sqrt{\\frac{EI}{\\rho A}}$$\n\n$$I = \\frac{b h^3}{12}$$",
+   "explication": "$I = 0{,}05 \\times 0{,}01^3/12 = 4{,}17\\cdot10^{-9}\\,\\mathrm{m^4}$. $A = 5\\cdot10^{-4}\\,\\mathrm{m^2}$.\n\n$\\sqrt{EI/(\\rho A)} = \\sqrt{875/3{,}93} = 14{,}9\\,\\mathrm{m^2/s}$. Donc $f_1 = (\\pi/8) \\times 14{,}9 = 5{,}86\\,\\mathrm{Hz}$.\n\nLe rapport $L/h = 200$ est grand : Euler-Bernoulli est valable.",
+   "pratique": "$f_1$ varie comme $h/L^2$. Doubler l'épaisseur double la fréquence. Doubler la portée la divise par 4.",
+   "reference": "Blevins, *Formulas for Natural Frequency and Mode Shape*."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-cont-002",
+   "type": "qcm",
+   "domaine": "vibrations",
+   "sous_domaine": "continus",
+   "notions": [
+    2
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-continus",
+   "tags": [
+    "ondes de flexion",
+    "dispersion",
+    "vitesse de groupe"
+   ],
+   "choix": [
+    {
+     "texte": "Le double de la vitesse de phase",
+     "correct": true
+    },
+    {
+     "texte": "Égale à la vitesse de phase",
+     "pourquoi": "C'est le cas d'une onde non dispersive (corde, barre en compression)."
+    },
+    {
+     "texte": "La moitié de la vitesse de phase",
+     "pourquoi": "C'est le cas des ondes de surface en eau profonde, où ω ∝ √k."
+    },
+    {
+     "texte": "Égale à la célérité longitudinale",
+     "pourquoi": "Les ondes de flexion sont bien plus lentes que les ondes longitudinales en basse fréquence."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/vibrations/vib-cont-002.md",
+   "hash": "ba325fd4f9",
+   "chapitre": "Milieux continus",
+   "enonce": "Une onde de flexion se propage dans une poutre d'Euler-Bernoulli. On compare la vitesse de groupe (transport de l'énergie) et la vitesse de phase.",
+   "question": "Que vaut la vitesse de groupe ?",
+   "formule": "$$\\omega = k^2\\sqrt{\\frac{EI}{\\rho A}}$$\n\n$$c_g = \\frac{\\mathrm{d}\\omega}{\\mathrm{d}k}$$",
+   "explication": "$c_\\varphi = \\omega/k = k\\sqrt{EI/(\\rho A)}$. $c_g = \\mathrm{d}\\omega/\\mathrm{d}k = 2k\\sqrt{EI/(\\rho A)} = 2c_\\varphi$.\n\nLes deux croissent en $\\sqrt\\omega$. Un choc s'étale donc : les hautes fréquences arrivent en premier.",
+   "pratique": "En mesure de propagation dans une structure, le retard d'arrivée d'un paquet d'ondes donne $c_g$, pas $c_\\varphi$.",
+   "reference": "Cremer, Heckl, Petersson, *Structure-Borne Sound*, 3e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-cont-003",
+   "type": "ordre-grandeur",
+   "domaine": "vibrations",
+   "sous_domaine": "continus",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-continus",
+   "tags": [
+    "barre",
+    "ondes longitudinales",
+    "mode libre-libre"
+   ],
+   "reponse": 2586,
+   "unite": "\\mathrm{Hz}",
+   "facteur": 2,
+   "xp": 10,
+   "fichier": "cards/vibrations/vib-cont-003.md",
+   "hash": "79edaba329",
+   "chapitre": "Milieux continus",
+   "enonce": "Une barre d'acier de $1\\,\\mathrm{m}$ est suspendue par des fils : ses deux bouts sont libres. On la frappe en bout, dans l'axe. Acier : $E = 210\\,\\mathrm{GPa}$, $\\rho = 7850\\,\\mathrm{kg/m^3}$.",
+   "question": "Ordre de grandeur de la première fréquence propre longitudinale ?",
+   "formule": "$$c_L = \\sqrt{E/\\rho}$$\n\n$$f_1 = \\frac{c_L}{2L}$$",
+   "explication": "$c_L = \\sqrt{210\\cdot10^9/7850} \\approx 5170\\,\\mathrm{m/s}$. Bouts libres : la barre contient une demi-longueur d'onde. $f_1 = 5170/2 \\approx 2600\\,\\mathrm{Hz}$.\n\nLe modèle de barre vaut tant que la section est petite devant la longueur d'onde (ici environ 5 m).",
+   "pratique": "C'est une méthode simple pour mesurer le module d'Young : on mesure $f_1$, la longueur et la masse volumique.",
+   "reference": "Cremer, Heckl, Petersson, *Structure-Borne Sound*, 3e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-cont-004",
+   "type": "qcm",
+   "domaine": "vibrations",
+   "sous_domaine": "continus",
+   "notions": [
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-continus",
+   "tags": [
+    "poutre console",
+    "conditions aux limites",
+    "rapport de fréquences"
+   ],
+   "choix": [
+    {
+     "texte": "Environ 6,3",
+     "correct": true
+    },
+    {
+     "texte": "4",
+     "pourquoi": "C'est le rapport pour une poutre bi-appuyée, où f ∝ n²."
+    },
+    {
+     "texte": "2",
+     "pourquoi": "C'est le rapport pour une corde ou une barre (ondes non dispersives)."
+    },
+    {
+     "texte": "3",
+     "pourquoi": "C'est le rapport des modes d'un tuyau fermé-ouvert."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/vibrations/vib-cont-004.md",
+   "hash": "b8d68da0c2",
+   "chapitre": "Milieux continus",
+   "enonce": "Une poutre d'Euler-Bernoulli est encastrée à un bout et libre à l'autre (console).",
+   "question": "Que vaut le rapport $f_2/f_1$ de ses deux premières fréquences de flexion ?",
+   "formule": "$$\\frac{f_2}{f_1} = \\left(\\frac{\\beta_2 L}{\\beta_1 L}\\right)^2$$",
+   "explication": "Pour la console : $\\beta_1 L = 1{,}875$ et $\\beta_2 L = 4{,}694$. Rapport : $(4{,}694/1{,}875)^2 = 6{,}27$.\n\nLes modes de flexion sont très espacés, car $f \\propto (\\beta L)^2$.",
+   "pratique": "Une antenne ou un mât en console a un seul mode bas. Le second est loin : un modèle à 1 DDL suffit souvent en basse fréquence.",
+   "reference": "Blevins, *Formulas for Natural Frequency and Mode Shape*."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-cont-005",
+   "type": "qcm",
+   "domaine": "vibrations",
+   "sous_domaine": "continus",
+   "notions": [
+    4
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-continus",
+   "tags": [
+    "densité modale",
+    "plaque",
+    "flexion"
+   ],
+   "choix": [
+    {
+     "texte": "Elle ne dépend pas de la fréquence",
+     "correct": true
+    },
+    {
+     "texte": "Elle croît comme f",
+     "pourquoi": "C'est le cas d'une cavité acoustique à deux dimensions."
+    },
+    {
+     "texte": "Elle croît comme f²",
+     "pourquoi": "C'est le cas d'une cavité acoustique à trois dimensions."
+    },
+    {
+     "texte": "Elle décroît comme 1/√f",
+     "pourquoi": "C'est le cas d'une poutre en flexion."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/vibrations/vib-cont-005.md",
+   "hash": "5e4f1822cb",
+   "chapitre": "Milieux continus",
+   "enonce": "On considère une plaque mince en flexion, de grande surface. On utilise l'expression asymptotique de la densité modale (nombre de modes par hertz).",
+   "question": "Comment varie la densité modale avec la fréquence ?",
+   "formule": "$$n = \\frac{S}{2}\\sqrt{\\frac{\\rho h}{D}}$$",
+   "explication": "En flexion, $k^2 \\propto \\omega$. Le nombre de modes sous $\\omega$ est proportionnel à l'aire $\\pi k^2$ dans le plan des nombres d'onde, donc à $\\omega$. Sa dérivée est constante.\n\nPour l'acier de $10\\,\\mathrm{mm}$, on compte environ $0{,}03$ mode par hertz et par mètre carré.",
+   "pratique": "La SEA s'appuie sur cette densité. Une plaque fine a plus de modes par bande qu'une plaque épaisse : $n \\propto 1/h$.",
+   "reference": "Cremer, Heckl, Petersson, *Structure-Borne Sound*, 3e éd."
+  },
+  {
+   "schema_version": 0,
    "id": "vib-impedance-001",
    "type": "numerique",
    "domaine": "vibrations",
@@ -2079,6 +2343,222 @@
    "explication": "$\\omega = 942{,}5\\,\\mathrm{rad/s}$. Partie masse : $\\omega m = 1885$. Partie raideur : $k/\\omega = 848{,}8$. La masse domine : on est au-dessus de $f_0$. $|Z| = \\sqrt{40^2 + 1036{,}1^2} \\approx 1036{,}9\\,\\mathrm{N{\\cdot}s/m}$.",
    "pratique": "Au-dessus de la résonance, l'amortissement ne pèse presque plus sur $|Z|$.",
    "reference": "Thomson, Dahleh, *Theory of Vibration with Applications*, 5e éd., chap. 3."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-impedance-002",
+   "type": "code",
+   "mode": "sortie",
+   "langage": "python",
+   "domaine": "vibrations",
+   "sous_domaine": "impedance",
+   "notions": [
+    1
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-impedance-mecanique",
+   "tags": [
+    "réceptance",
+    "mobilité",
+    "accélérance"
+   ],
+   "sortie": "-0.395",
+   "xp": 15,
+   "fichier": "cards/vibrations/vib-impedance-002.md",
+   "hash": "aaaafdddf6",
+   "chapitre": "Impédance et mobilité",
+   "enonce": "On convertit une réceptance réelle (en phase avec la force) en mobilité, puis en accélérance. Convention $e^{j\\omega t}$.",
+   "question": "Qu'affiche ce code ?",
+   "formule": "$$A = j\\omega\\, Y = -\\omega^2 H$$",
+   "explication": "Chaque dérivation temporelle multiplie par $j\\omega$. Deux dérivations donnent $j^2\\omega^2 = -\\omega^2$.\n\n$\\omega^2 = (628{,}3)^2 = 3{,}95\\cdot10^5$. Donc $A = -0{,}395\\,\\mathrm{(m/s^2)/N}$ : réel et **négatif**.",
+   "pratique": "Sous la résonance (régime raideur), l'accélérance est en opposition de phase avec la force. Au-dessus (régime masse), elle tend vers $+1/m$.",
+   "reference": "Ewins, *Modal Testing*, 2e éd.",
+   "code": "import numpy as np\nw = 2 * np.pi * 100.0\nH = 1e-6         # réceptance, m/N\nY = 1j * w * H   # mobilité\nA = 1j * w * Y   # accélérance\nprint(round(A.real, 3))"
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-impedance-003",
+   "type": "numerique",
+   "domaine": "vibrations",
+   "sous_domaine": "impedance",
+   "notions": [
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-impedance-mecanique",
+   "tags": [
+    "mobilité ponctuelle",
+    "plaque infinie",
+    "puissance injectée"
+   ],
+   "reponse": 5.09,
+   "unite": "\\mathrm{mW}",
+   "tolerance": 0.02,
+   "xp": 15,
+   "fichier": "cards/vibrations/vib-impedance-003.md",
+   "hash": "53e5a8fe9c",
+   "chapitre": "Impédance et mobilité",
+   "enonce": "Une force harmonique d'amplitude crête $10\\,\\mathrm{N}$ agit en un point d'une grande plaque d'acier. Épaisseur $h = 10\\,\\mathrm{mm}$, $E = 210\\,\\mathrm{GPa}$, $\\rho = 7850\\,\\mathrm{kg/m^3}$, $\\nu = 0{,}3$. On modélise la plaque comme infinie.",
+   "question": "Quelle puissance la force injecte-t-elle dans la plaque ?",
+   "formule": "$$Y = \\frac{1}{8\\sqrt{D\\rho h}}$$\n\n$$P = \\tfrac12 |F|^2\\, \\mathrm{Re}(Y)$$",
+   "explication": "$D = Eh^3/(12(1-\\nu^2)) = 1{,}92\\cdot10^4\\,\\mathrm{N{\\cdot}m}$. $\\rho h = 78{,}5\\,\\mathrm{kg/m^2}$.\n\n$Y = 1/(8 \\times 1229) = 1{,}02\\cdot10^{-4}\\,\\mathrm{m/(N{\\cdot}s)}$, réelle et indépendante de $f$.\n\n$P = 0{,}5 \\times 100 \\times 1{,}02\\cdot10^{-4} = 5{,}1\\,\\mathrm{mW}$.",
+   "pratique": "Une plaque finie a une mobilité qui oscille autour de cette valeur. La plaque infinie en donne la moyenne en fréquence.",
+   "reference": "Cremer, Heckl, Petersson, *Structure-Borne Sound*, 3e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-mdof-001",
+   "type": "numerique",
+   "domaine": "vibrations",
+   "sous_domaine": "mdof",
+   "notions": [
+    1
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-mdof",
+   "tags": [
+    "valeurs propres",
+    "2 DDL",
+    "système en chaîne"
+   ],
+   "reponse": 3.11,
+   "unite": "\\mathrm{Hz}",
+   "tolerance": 0.02,
+   "xp": 15,
+   "fichier": "cards/vibrations/vib-mdof-001.md",
+   "hash": "1cceb0057c",
+   "chapitre": "Systèmes à plusieurs degrés de liberté",
+   "enonce": "Deux masses $m = 1\\,\\mathrm{kg}$ forment une chaîne verticale. Un ressort $k = 1000\\,\\mathrm{N/m}$ relie le bâti à la masse 1. Un ressort identique relie la masse 1 à la masse 2. La masse 2 est libre.",
+   "question": "Quelle est la première fréquence propre ?",
+   "formule": "$$K = k\\begin{pmatrix} 2 & -1 \\\\ -1 & 1 \\end{pmatrix}$$\n\n$$\\det(K - \\omega^2 M) = 0$$",
+   "explication": "Avec $\\lambda = m\\omega^2/k$ : $\\lambda^2 - 3\\lambda + 1 = 0$, donc $\\lambda = (3 \\mp \\sqrt5)/2$.\n\n$\\omega_1 = 0{,}618\\sqrt{k/m} = 19{,}5\\,\\mathrm{rad/s}$, soit $f_1 = 3{,}11\\,\\mathrm{Hz}$. Le second mode est à $8{,}14\\,\\mathrm{Hz}$.\n\nAu mode 1, les deux masses bougent en phase. Au mode 2, elles sont en opposition.",
+   "pratique": "Le rapport $1{,}618^2 = 2{,}618$ entre les deux $\\omega^2$ est le nombre d'or au carré. Un bon test pour valider un code aux valeurs propres.",
+   "reference": "Géradin, Rixen, *Mechanical Vibrations*, 3e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-mdof-002",
+   "type": "qcm",
+   "domaine": "vibrations",
+   "sous_domaine": "mdof",
+   "notions": [
+    2
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-mdof",
+   "tags": [
+    "orthogonalité",
+    "modes propres",
+    "masse modale"
+   ],
+   "choix": [
+    {
+     "texte": "$\\varphi_1^T M \\varphi_2 = 0$",
+     "correct": true
+    },
+    {
+     "texte": "$\\varphi_1^T \\varphi_2 = 0$",
+     "pourquoi": "Faux en général. C'est vrai seulement si M est proportionnelle à l'identité."
+    },
+    {
+     "texte": "$\\varphi_1^T M \\varphi_1 = 1$",
+     "pourquoi": "Cela dépend de la normalisation choisie. Ce n'est pas une propriété du système."
+    },
+    {
+     "texte": "$\\varphi_1^T K \\varphi_2 = \\omega_1^2$",
+     "pourquoi": "Le produit croisé par K est nul, comme celui par M."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/vibrations/vib-mdof-002.md",
+   "hash": "1727a4f0f7",
+   "chapitre": "Systèmes à plusieurs degrés de liberté",
+   "enonce": "Un système non amorti a une matrice de masse $M$ pleine et une matrice de raideur $K$. On note $\\varphi_1$ et $\\varphi_2$ deux modes propres de fréquences distinctes.",
+   "question": "Quelle relation est toujours vraie ?",
+   "formule": "$$K\\varphi_i = \\omega_i^2 M\\varphi_i$$",
+   "explication": "On multiplie l'équation du mode 1 par $\\varphi_2^T$, et celle du mode 2 par $\\varphi_1^T$. Par symétrie de $K$ et $M$, la différence donne $(\\omega_1^2 - \\omega_2^2)\\,\\varphi_1^T M \\varphi_2 = 0$.\n\nComme $\\omega_1 \\ne \\omega_2$, le produit par $M$ est nul. Le produit par $K$ l'est donc aussi.",
+   "pratique": "Le critère MAC compare des formes modales sans $M$. Il ne vaut donc pas zéro entre deux modes distincts d'un modèle à masse non uniforme.",
+   "reference": "Géradin, Rixen, *Mechanical Vibrations*, 3e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-mdof-003",
+   "type": "numerique",
+   "domaine": "vibrations",
+   "sous_domaine": "mdof",
+   "notions": [
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-mdof",
+   "tags": [
+    "amortissement de Rayleigh",
+    "amortissement modal"
+   ],
+   "reponse": 1.15,
+   "unite": "\\%",
+   "tolerance": 0.02,
+   "xp": 15,
+   "fichier": "cards/vibrations/vib-mdof-003.md",
+   "hash": "2d1b6bdd13",
+   "chapitre": "Systèmes à plusieurs degrés de liberté",
+   "enonce": "On règle un amortissement de Rayleigh $C = \\alpha M + \\beta K$. On impose $\\zeta = 2\\,\\%$ à $10\\,\\mathrm{Hz}$ et à $100\\,\\mathrm{Hz}$.",
+   "question": "Quel amortissement réduit obtient-on à $31{,}6\\,\\mathrm{Hz}$, en pourcentage ?",
+   "formule": "$$\\zeta(\\omega) = \\frac{\\alpha}{2\\omega} + \\frac{\\beta\\omega}{2}$$",
+   "explication": "Les deux conditions donnent $\\alpha = 2{,}28\\,\\mathrm{s^{-1}}$ et $\\beta = 5{,}79\\cdot10^{-5}\\,\\mathrm{s}$.\n\n$31{,}6\\,\\mathrm{Hz}$ est la moyenne géométrique des deux fréquences. C'est là que $\\zeta$ est minimal : $\\zeta \\approx 1{,}15\\,\\%$.\n\nHors de la bande, $\\zeta$ croît vite : en $1/\\omega$ en dessous, en $\\omega$ au-dessus.",
+   "pratique": "Entre les deux fréquences de calage, Rayleigh sous-amortit d'un facteur proche de 2. Avec un amortissement modal, on fixe $\\zeta$ mode par mode.",
+   "reference": "Géradin, Rixen, *Mechanical Vibrations*, 3e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-mdof-004",
+   "type": "qcm",
+   "domaine": "vibrations",
+   "sous_domaine": "mdof",
+   "notions": [
+    4
+   ],
+   "niveau": 3,
+   "statut": "brouillon",
+   "cours": "cours-mdof",
+   "tags": [
+    "troncature modale",
+    "correction statique",
+    "superposition modale"
+   ],
+   "choix": [
+    {
+     "texte": "Il est sous-estimé. Les modes écartés ajoutent une souplesse quasi statique.",
+     "correct": true
+    },
+    {
+     "texte": "Il est exact : les modes au-delà de 200 Hz ne répondent pas à 20 Hz.",
+     "pourquoi": "Ils ne résonnent pas, mais ils répondent en quasi-statique : q ≈ F/k."
+    },
+    {
+     "texte": "Il est surestimé, car on retire de l'amortissement.",
+     "pourquoi": "Loin de leur résonance, les modes écartés sont peu sensibles à l'amortissement."
+    },
+    {
+     "texte": "L'erreur ne porte que sur la phase.",
+     "pourquoi": "La contribution manquante est en phase avec la force : elle modifie l'amplitude."
+    }
+   ],
+   "xp": 20,
+   "fichier": "cards/vibrations/vib-mdof-004.md",
+   "hash": "82cc04e790",
+   "chapitre": "Systèmes à plusieurs degrés de liberté",
+   "enonce": "Une structure est excitée par une force ponctuelle à $20\\,\\mathrm{Hz}$. On calcule la réponse par superposition modale. On garde les modes jusqu'à $200\\,\\mathrm{Hz}$, sans correction statique. On regarde le déplacement **au point d'excitation**.",
+   "question": "Que dire du déplacement calculé ?",
+   "formule": "$$x \\approx \\sum_{i \\le N} \\frac{\\varphi_i \\varphi_i^T F}{k_i - \\omega^2 m_i}$$\n\n$$\\quad + \\sum_{i > N} \\frac{\\varphi_i \\varphi_i^T F}{k_i}$$",
+   "explication": "Pour $\\omega \\ll \\omega_i$, un mode écarté répond comme un ressort : $q_i \\approx \\varphi_i^T F/k_i$. Au point d'excitation, chaque terme $\\varphi_i\\varphi_i^T/k_i$ est positif. Les oublier rend la structure trop raide.\n\nL'erreur est forte au point d'excitation. Elle l'est aussi pour les contraintes locales, qui demandent beaucoup de modes.",
+   "pratique": "On ajoute des modes d'accélération (correction statique) : un calcul statique par cas de charge suffit.",
+   "reference": "Géradin, Rixen, *Mechanical Vibrations*, 3e éd."
   },
   {
    "schema_version": 0,

@@ -116,25 +116,36 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 
 ### vibrations / impedance — Impédance et mobilité  (fiche : cours-impedance-mecanique)
 
-- 1. ○ impédance mécanique, mobilité, accélérance, réceptance
+- 1. · impédance mécanique, mobilité, accélérance, réceptance — vib-impedance-002
 - 2. · régimes raideur / amortissement / masse — vib-impedance-001
-- 3. ○ puissance injectée, mobilité ponctuelle d'une plaque et d'une poutre infinies
+- 3. · puissance injectée, mobilité ponctuelle d'une plaque et d'une poutre infinies — vib-impedance-003
 - 4. ○ analogies électriques, couplage de sous-systèmes par les mobilités
   - `vib-impedance-001` numerique n2 [2] : Calculer le module de l'impédance mécanique $|Z|$ à $f = 150\,\mathrm…
+  - `vib-impedance-002` code n2 [1] : [réceptance, mobilité, accélérance] Qu'affiche ce code ?
+  - `vib-impedance-003` numerique n2 [3] : [mobilité ponctuelle, plaque infinie, puissance injectée] Quelle puissance la force injecte-t-elle dans la plaque ?
 
-### vibrations / mdof — Systèmes à plusieurs degrés de liberté
+### vibrations / mdof — Systèmes à plusieurs degrés de liberté  (fiche : cours-mdof)
 
-- 1. ○ matrices de masse et de raideur, problème aux valeurs propres généralisé
-- 2. ○ orthogonalité, masses et raideurs modales, normalisation
-- 3. ○ amortissement de Rayleigh, amortissement modal, hypothèse de Basile
-- 4. ○ superposition modale, troncature, correction statique
+- 1. · matrices de masse et de raideur, problème aux valeurs propres généralisé — vib-mdof-001
+- 2. · orthogonalité, masses et raideurs modales, normalisation — vib-mdof-002
+- 3. · amortissement de Rayleigh, amortissement modal, hypothèse de Basile — vib-mdof-003
+- 4. · superposition modale, troncature, correction statique — vib-mdof-004
+  - `vib-mdof-001` numerique n2 [1] : [valeurs propres, 2 DDL, système en chaîne] Quelle est la première fréquence propre ?
+  - `vib-mdof-002` qcm n2 [2] : [orthogonalité, modes propres, masse modale] Quelle relation est toujours vraie ?
+  - `vib-mdof-003` numerique n2 [3] : [amortissement de Rayleigh, amortissement modal] Quel amortissement réduit obtient-on à $31{,}6\,\mathrm{Hz}$, en pour…
+  - `vib-mdof-004` qcm n3 [4] : [troncature modale, correction statique, superposition modale] Que dire du déplacement calculé ?
 
-### vibrations / continus — Milieux continus
+### vibrations / continus — Milieux continus  (fiche : cours-continus)
 
-- 1. ○ corde, barre, poutre d'Euler-Bernoulli et de Timoshenko
-- 2. ○ relations de dispersion, vitesse de phase et de groupe des ondes de flexion
-- 3. ○ conditions aux limites, fréquences propres de poutres et de plaques simples
-- 4. ○ densité modale
+- 1. · corde, barre, poutre d'Euler-Bernoulli et de Timoshenko — vib-cont-003
+- 2. · relations de dispersion, vitesse de phase et de groupe des ondes de flexion — vib-cont-002
+- 3. · conditions aux limites, fréquences propres de poutres et de plaques simples — vib-cont-001, vib-cont-004
+- 4. · densité modale — vib-cont-005
+  - `vib-cont-001` numerique n1 [3] : [poutre bi-appuyée, Euler-Bernoulli, fréquence propre] Quelle est sa première fréquence propre de flexion ?
+  - `vib-cont-002` qcm n2 [2] : [ondes de flexion, dispersion, vitesse de groupe] Que vaut la vitesse de groupe ?
+  - `vib-cont-003` ordre-grandeur n1 [1] : [barre, ondes longitudinales, mode libre-libre] Ordre de grandeur de la première fréquence propre longitudinale ?
+  - `vib-cont-004` qcm n2 [3] : [poutre console, conditions aux limites, rapport de fréquences] Que vaut le rapport $f_2/f_1$ de ses deux premières fréquences de fle…
+  - `vib-cont-005` qcm n2 [4] : [densité modale, plaque, flexion] Comment varie la densité modale avec la fréquence ?
 
 ### vibrations / aleatoire — Vibrations aléatoires
 
