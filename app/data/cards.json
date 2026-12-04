@@ -3354,6 +3354,38 @@
   },
   {
    "schema_version": 0,
+   "id": "cours-calcul-numerique",
+   "type": "cours",
+   "titre": "Calcul numérique",
+   "domaine": "programmation",
+   "sous_domaine": "numerique",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/programmation/cours-calcul-numerique.md",
+   "hash": "a2d224d9b5",
+   "chapitre": "Calcul numérique",
+   "sections": [
+    {
+     "titre": "Flottants",
+     "texte": "1. Double précision : epsilon machine $\\varepsilon \\approx 2{,}2\\cdot10^{-16}$, soit environ 16 chiffres.\n2. Soustraire deux nombres proches fait perdre des chiffres : annulation catastrophique."
+    },
+    {
+     "titre": "Conditionnement",
+     "texte": "1. $\\kappa(A) = \\|A\\|\\,\\|A^{-1}\\|$ mesure l'amplification des erreurs relatives.\n2. Règle pratique : on perd environ $\\log_{10}\\kappa$ chiffres significatifs.\n3. Un mauvais conditionnement vient du problème, pas de l'algorithme. Changer d'algorithme ne le corrige pas ; reformuler le problème, si."
+    },
+    {
+     "titre": "Dérivation et intégration",
+     "texte": "1. Différence avant : erreur de troncature en $h$, erreur d'arrondi en $\\varepsilon/h$. Pas optimal : $h \\approx \\sqrt\\varepsilon \\approx 10^{-8}$.\n2. Différence centrée : troncature en $h^2$, pas optimal vers $\\varepsilon^{1/3} \\approx 10^{-5}$.\n3. Trapèzes : erreur en $h^2$. Simpson : en $h^4$.\n4. Pour une fonction périodique intégrée sur une période entière, les trapèzes convergent très vite."
+    },
+    {
+     "titre": "Équations différentielles",
+     "texte": "1. Schémas explicites : pas limité par la stabilité, $|1 + h\\lambda| < 1$ pour Euler.\n2. Problèmes raides : schémas implicites (`BDF`, `Radau`)."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
    "id": "cours-numpy",
    "type": "cours",
    "titre": "NumPy",
@@ -3386,6 +3418,38 @@
   },
   {
    "schema_version": 0,
+   "id": "cours-python",
+   "type": "cours",
+   "titre": "Python avancé et algorithmes",
+   "domaine": "programmation",
+   "sous_domaine": "python",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/programmation/cours-python.md",
+   "hash": "d050aa2ed2",
+   "chapitre": "Python avancé",
+   "sections": [
+    {
+     "titre": "Portée et fermetures",
+     "texte": "1. Règle LEGB : local, englobant, global, natif.\n2. Une fermeture capture la **variable**, pas sa valeur. Elle lit la valeur au moment de l'appel.\n3. Astuce : `lambda i=i: i` fige la valeur par argument par défaut."
+    },
+    {
+     "titre": "Itérateurs et générateurs",
+     "texte": "1. Un générateur produit ses valeurs une à une. Il s'épuise après un parcours.\n2. Un décorateur est une fonction qui prend une fonction et en rend une autre.\n3. `functools.wraps` garde le nom et la documentation de la fonction décorée."
+    },
+    {
+     "titre": "Complexité",
+     "texte": "1. `x in liste` : $O(n)$. `x in ensemble` ou `dict` : $O(1)$ en moyenne.\n2. Recherche dichotomique dans une liste triée : $O(\\log n)$.\n3. Tas (`heapq`) : ajout et retrait du minimum en $O(\\log n)$."
+    },
+    {
+     "titre": "Programmation dynamique",
+     "texte": "1. On découpe en sous-problèmes qui se recoupent, et on mémorise leurs résultats.\n2. `functools.lru_cache` (ou `cache`) mémorise automatiquement.\n3. Fibonacci naïf : $O(\\varphi^n)$ appels. Avec mémoire : $O(n)$."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
    "id": "cours-traitement-signal",
    "type": "cours",
    "titre": "Traitement du signal",
@@ -3407,6 +3471,149 @@
      "texte": "1. `signal.butter(n, fc, fs=fs)` : sans `fs`, la fréquence doit être normalisée par Nyquist.\n2. Forme `(b, a)` : instable numériquement pour les ordres élevés ou les coupures très basses.\n3. Préférer `output='sos'` et `sosfiltfilt`.\n4. `filtfilt` filtre aller et retour : phase nulle, ordre doublé. Il n'est pas causal."
     }
    ]
+  },
+  {
+   "schema_version": 0,
+   "id": "prog-alg-001",
+   "type": "qcm",
+   "domaine": "programmation",
+   "sous_domaine": "algorithmes",
+   "notions": [
+    1,
+    2
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-python",
+   "tags": [
+    "complexité",
+    "liste",
+    "ensemble"
+   ],
+   "choix": [
+    {
+     "texte": "Convertir ref en set",
+     "detail": "O(n) au lieu de O(n²)",
+     "correct": true
+    },
+    {
+     "texte": "Trier ref, puis garder la liste",
+     "pourquoi": "`in` sur une liste triée reste linéaire. Il faudrait aussi une dichotomie (bisect)."
+    },
+    {
+     "texte": "Remplacer la compréhension par une boucle for",
+     "pourquoi": "La complexité reste O(n²). Seule la syntaxe change."
+    },
+    {
+     "texte": "Utiliser un tableau NumPy pour ref",
+     "pourquoi": "`in` sur un tableau NumPy reste un parcours linéaire. np.isin serait mieux."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/programmation/prog-alg-001.md",
+   "hash": "1f9ca34dcc",
+   "chapitre": "Algorithmes",
+   "enonce": "On filtre 100 000 identifiants de capteurs : on garde ceux présents dans une liste de référence `ref` de 100 000 éléments. Le code est `[x for x in ids if x in ref]`. Il prend plusieurs minutes.",
+   "question": "Quelle modification change l'ordre de complexité ?",
+   "formule": "$$n \\times O(n) = O(n^2)$$\n\n$$n \\times O(1) = O(n)$$",
+   "explication": "`x in ref` parcourt toute la liste : $O(n)$. Répété $n$ fois : $10^{10}$ comparaisons.\n\nUn `set` utilise une table de hachage : test en $O(1)$ en moyenne. Le filtre devient $O(n)$ : quelques millisecondes.",
+   "pratique": "Dès qu'un test d'appartenance est dans une boucle, pense `set` ou `dict`.",
+   "reference": "Documentation Python, *Time complexity* (wiki)."
+  },
+  {
+   "schema_version": 0,
+   "id": "prog-alg-002",
+   "type": "code",
+   "mode": "sortie",
+   "langage": "python",
+   "domaine": "programmation",
+   "sous_domaine": "algorithmes",
+   "notions": [
+    2
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-python",
+   "tags": [
+    "tas",
+    "heapq",
+    "file de priorité"
+   ],
+   "sortie": "1 2",
+   "xp": 10,
+   "fichier": "cards/programmation/prog-alg-002.md",
+   "hash": "e09460df15",
+   "chapitre": "Algorithmes",
+   "enonce": "On utilise le module `heapq` comme file de priorité.",
+   "question": "Qu'affiche ce code ?",
+   "formule": "$$h[0] = \\min(h)$$",
+   "explication": "`heapq` maintient un tas min : le plus petit élément est toujours en `h[0]`. `heappop` retire 1. Le nouveau minimum, 2, remonte en tête.\n\nLe reste de la liste n'est pas trié : seule la tête est garantie.",
+   "pratique": "Pour garder les 10 plus fortes raies d'un spectre sans tout trier : `heapq.nlargest(10, ...)`.",
+   "reference": "Documentation Python, module `heapq`.",
+   "code": "import heapq\nh = []\nfor x in [5, 1, 4, 2]:\n    heapq.heappush(h, x)\nprint(heapq.heappop(h), h[0])"
+  },
+  {
+   "schema_version": 0,
+   "id": "prog-alg-003",
+   "type": "numerique",
+   "domaine": "programmation",
+   "sous_domaine": "algorithmes",
+   "notions": [
+    3
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-python",
+   "tags": [
+    "recherche dichotomique",
+    "logarithme",
+    "bisect"
+   ],
+   "reponse": 20,
+   "unite": "",
+   "tolerance": 0.01,
+   "xp": 10,
+   "fichier": "cards/programmation/prog-alg-003.md",
+   "hash": "b001ca88bb",
+   "chapitre": "Algorithmes",
+   "enonce": "On cherche une valeur dans une liste triée d'un million d'éléments, par dichotomie (`bisect`).",
+   "question": "Combien de comparaisons faut-il au plus ?",
+   "formule": "$$n_\\mathrm{comp} = \\lceil \\log_2 N \\rceil$$",
+   "explication": "Chaque comparaison divise l'intervalle par deux. $\\log_2 10^6 = 19{,}9$, donc 20 comparaisons.\n\nUne recherche linéaire en demanderait jusqu'à un million.",
+   "pratique": "`np.searchsorted` fait la même chose sur un tableau trié, pour beaucoup de valeurs à la fois. Pratique pour retrouver les indices de fréquences dans un spectre.",
+   "reference": "Cormen, Leiserson, Rivest, Stein, *Introduction to Algorithms*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "prog-alg-004",
+   "type": "code",
+   "mode": "sortie",
+   "langage": "python",
+   "domaine": "programmation",
+   "sous_domaine": "algorithmes",
+   "notions": [
+    4
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-python",
+   "tags": [
+    "mémoïsation",
+    "lru_cache",
+    "Fibonacci"
+   ],
+   "sortie": "23416728348467685",
+   "xp": 15,
+   "fichier": "cards/programmation/prog-alg-004.md",
+   "hash": "f6f9de55f0",
+   "chapitre": "Algorithmes",
+   "enonce": "On calcule le 80e terme de Fibonacci avec une fonction récursive mémoïsée.",
+   "question": "Qu'affiche ce code ? (Bonus : combien de temps faudrait-il sans le cache ?)",
+   "formule": "$$F_{80} = 23\\,416\\,728\\,348\\,467\\,685$$",
+   "explication": "Le cache stocke chaque `fib(k)` au premier calcul. Il y a 81 calculs distincts : le résultat est immédiat.\n\nSans cache, le nombre d'appels croît comme $\\varphi^n$ : environ $10^{17}$ pour $n = 80$. Des milliers d'années.\n\nLes entiers Python n'ont pas de limite : pas de débordement.",
+   "pratique": "C'est l'idée de la programmation dynamique : mémoriser les sous-problèmes communs. Elle sert aussi pour l'alignement de signaux (DTW).",
+   "reference": "Documentation Python, `functools.lru_cache`.",
+   "code": "from functools import lru_cache\n\n@lru_cache(None)\ndef fib(n):\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)\n\nprint(fib(80))"
   },
   {
    "schema_version": 0,
@@ -3673,6 +3880,114 @@
   },
   {
    "schema_version": 0,
+   "id": "prog-num-003",
+   "type": "qcm",
+   "domaine": "programmation",
+   "sous_domaine": "numerique",
+   "notions": [
+    2
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-calcul-numerique",
+   "tags": [
+    "conditionnement",
+    "système linéaire",
+    "chiffres significatifs"
+   ],
+   "choix": [
+    {
+     "texte": "Environ 6",
+     "correct": true
+    },
+    {
+     "texte": "Environ 16",
+     "pourquoi": "C'est la précision des données. Le conditionnement amplifie leurs erreurs d'un facteur 10¹⁰."
+    },
+    {
+     "texte": "Environ 10",
+     "pourquoi": "On perd log₁₀κ = 10 chiffres. Il en reste 16 − 10 = 6."
+    },
+    {
+     "texte": "Aucun, le résultat est faux",
+     "pourquoi": "Le résultat reste utile, avec moins de chiffres fiables."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/programmation/prog-num-003.md",
+   "hash": "a43edb8637",
+   "chapitre": "Calcul numérique",
+   "enonce": "On résout $Ax = b$ en double précision avec `np.linalg.solve`. Le conditionnement de $A$ vaut $\\kappa(A) = 10^{10}$. Les données $A$ et $b$ sont exactes au dernier bit.",
+   "question": "Combien de chiffres significatifs de $x$ peut-on espérer justes ?",
+   "formule": "$$\\frac{\\|\\delta x\\|}{\\|x\\|} \\lesssim \\kappa(A)\\,\\varepsilon$$",
+   "explication": "$\\varepsilon \\approx 10^{-16}$. L'erreur relative peut atteindre $10^{10} \\times 10^{-16} = 10^{-6}$. Il reste environ 6 chiffres justes.\n\nSi les données viennent de mesures à 3 chiffres, le résultat n'a plus aucun chiffre fiable.",
+   "pratique": "Un ajustement polynomial de haut degré donne des matrices très mal conditionnées. Utilise `np.polynomial.Polynomial.fit`, qui recentre et met à l'échelle les abscisses.",
+   "reference": "Higham, *Accuracy and Stability of Numerical Algorithms*, 2e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "prog-num-004",
+   "type": "ordre-grandeur",
+   "domaine": "programmation",
+   "sous_domaine": "numerique",
+   "notions": [
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-calcul-numerique",
+   "tags": [
+    "différence finie",
+    "pas optimal",
+    "erreur d'arrondi"
+   ],
+   "reponse": 1.5e-08,
+   "unite": "",
+   "facteur": 5,
+   "xp": 15,
+   "fichier": "cards/programmation/prog-num-004.md",
+   "hash": "95dcf708be",
+   "chapitre": "Calcul numérique",
+   "enonce": "On estime $f'(x)$ par la différence avant $(f(x + h) - f(x))/h$, en double précision. $f$ et ses dérivées sont d'ordre 1.",
+   "question": "Ordre de grandeur du pas $h$ qui minimise l'erreur totale ?",
+   "formule": "$$E(h) \\approx \\frac{h}{2}|f''| + \\frac{2\\varepsilon}{h}|f|$$\n\n$$h_\\mathrm{opt} \\approx \\sqrt{\\varepsilon}$$",
+   "explication": "L'erreur de troncature croît avec $h$. L'erreur d'arrondi croît quand $h$ diminue. Leur somme est minimale vers $h \\approx \\sqrt{\\varepsilon} \\approx 1{,}5\\cdot10^{-8}$.\n\nL'erreur vaut alors environ $10^{-8}$ : on n'a que la moitié des chiffres.",
+   "pratique": "Avec $h = 10^{-12}$, l'erreur remonte à $10^{-4}$. Plus petit n'est pas plus précis. Préfère la différence centrée, ou la différentiation automatique.",
+   "reference": "Higham, *Accuracy and Stability of Numerical Algorithms*, 2e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "prog-num-005",
+   "type": "code",
+   "mode": "sortie",
+   "langage": "python",
+   "domaine": "programmation",
+   "sous_domaine": "numerique",
+   "notions": [
+    3
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-calcul-numerique",
+   "tags": [
+    "méthode des trapèzes",
+    "intégration numérique"
+   ],
+   "sortie": "1.57",
+   "xp": 10,
+   "fichier": "cards/programmation/prog-num-005.md",
+   "hash": "4c984472a8",
+   "chapitre": "Calcul numérique",
+   "enonce": "On intègre $\\sin x$ entre 0 et $\\pi$ par la méthode des trapèzes, avec très peu de points. La valeur exacte vaut 2.",
+   "question": "Qu'affiche ce code ?",
+   "formule": "$$I \\approx h\\left(\\frac{y_0}{2} + y_1 + \\frac{y_2}{2}\\right)$$",
+   "explication": "Trois points : $0$, $\\pi/2$, $\\pi$. Valeurs : 0, 1, 0. Pas $h = \\pi/2$.\n\n$I = (\\pi/2)(0 + 1 + 0) = 1{,}57$. L'erreur de 21 % vient du pas trop grand. Elle décroît en $h^2$.",
+   "pratique": "Avec 101 points, l'erreur tombe sous $2\\cdot10^{-4}$. `scipy.integrate.simpson` converge en $h^4$.",
+   "reference": "Documentation NumPy, `numpy.trapezoid`.",
+   "code": "import numpy as np\nx = np.linspace(0, np.pi, 3)\nI = np.trapezoid(np.sin(x), x)\nprint(round(I, 2))"
+  },
+  {
+   "schema_version": 0,
    "id": "prog-py-001",
    "type": "code",
    "mode": "sortie",
@@ -3729,6 +4044,101 @@
    "pratique": "Pour une grille, utilise `[[0] * 2 for _ in range(2)]`, ou mieux un tableau NumPy.",
    "reference": "Documentation Python, module `copy`.",
    "code": "import copy\na = [[0, 0], [0, 0]]\nb = copy.copy(a)\nb[0][0] = 5\nc = [[0] * 2] * 2\nc[0][1] = 3\nprint(a[0][0], c[1][1])"
+  },
+  {
+   "schema_version": 0,
+   "id": "prog-py-003",
+   "type": "code",
+   "mode": "sortie",
+   "langage": "python",
+   "domaine": "programmation",
+   "sous_domaine": "python",
+   "notions": [
+    2
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-python",
+   "tags": [
+    "fermeture",
+    "liaison tardive",
+    "lambda"
+   ],
+   "sortie": "[2, 2, 2]",
+   "xp": 15,
+   "fichier": "cards/programmation/prog-py-003.md",
+   "hash": "c2edc6f6be",
+   "chapitre": "Python avancé",
+   "enonce": "On crée trois fonctions dans une liste en compréhension, puis on les appelle.",
+   "question": "Qu'affiche ce code ?",
+   "formule": "$$\\text{la fermeture lit } i \\text{ à l'appel}$$",
+   "explication": "Chaque `lambda` capture la variable `i`, pas sa valeur. À l'appel, la boucle est finie et `i` vaut 2. Les trois fonctions renvoient 2.\n\nCorrection : `lambda i=i: i`. L'argument par défaut est évalué à la création.",
+   "pratique": "Le piège revient avec des callbacks créés en boucle, par exemple un bouton par canal de mesure. Utilise aussi `functools.partial`.",
+   "reference": "Documentation Python, FAQ de programmation.",
+   "code": "fs = [lambda: i for i in range(3)]\nprint([f() for f in fs])"
+  },
+  {
+   "schema_version": 0,
+   "id": "prog-py-004",
+   "type": "code",
+   "mode": "sortie",
+   "langage": "python",
+   "domaine": "programmation",
+   "sous_domaine": "python",
+   "notions": [
+    3
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-python",
+   "tags": [
+    "générateur",
+    "épuisement",
+    "itérateur"
+   ],
+   "sortie": "14 0",
+   "xp": 10,
+   "fichier": "cards/programmation/prog-py-004.md",
+   "hash": "f0fbaa9f46",
+   "chapitre": "Python avancé",
+   "enonce": "On fait deux sommes sur la même expression génératrice.",
+   "question": "Qu'affiche ce code ?",
+   "formule": "$$0 + 1 + 4 + 9 = 14$$",
+   "explication": "La première somme parcourt le générateur jusqu'au bout : 14. Le générateur est alors épuisé. La seconde somme ne reçoit aucune valeur : 0.\n\nUne liste `[x * x for x in range(4)]` donnerait `14 14`.",
+   "pratique": "Un générateur économise la mémoire pour un gros fichier de mesure lu bloc par bloc. Mais il ne se relit pas : recrée-le, ou passe par une liste.",
+   "reference": "Documentation Python, *Generator expressions*.",
+   "code": "g = (x * x for x in range(4))\nprint(sum(g), sum(g))"
+  },
+  {
+   "schema_version": 0,
+   "id": "prog-py-005",
+   "type": "code",
+   "mode": "sortie",
+   "langage": "python",
+   "domaine": "programmation",
+   "sous_domaine": "python",
+   "notions": [
+    3
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-python",
+   "tags": [
+    "décorateur",
+    "fonction d'ordre supérieur"
+   ],
+   "sortie": "8",
+   "xp": 10,
+   "fichier": "cards/programmation/prog-py-005.md",
+   "hash": "2ef9640e07",
+   "chapitre": "Python avancé",
+   "enonce": "On décore une fonction avec un décorateur maison.",
+   "question": "Qu'affiche ce code ?",
+   "formule": "$$\\texttt{inc} = \\texttt{double(inc)}$$",
+   "explication": "`@double` remplace `inc` par `double(inc)`, c'est-à-dire `g`. L'appel `inc(3)` calcule `2 * (3 + 1)` = 8.",
+   "pratique": "Ajoute `@functools.wraps(f)` sur `g`. Sinon `inc.__name__` vaut `'g'`, ce qui gêne le débogage et la documentation.",
+   "reference": "Documentation Python, *Function definitions*.",
+   "code": "def double(f):\n    def g(x):\n        return 2 * f(x)\n    return g\n\n@double\ndef inc(x):\n    return x + 1\n\nprint(inc(3))"
   },
   {
    "schema_version": 0,

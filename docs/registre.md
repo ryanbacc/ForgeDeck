@@ -395,30 +395,40 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `prog-sig-003` code n1 [3] : [butter, fréquence normalisée, scipy] Quelle ligne contient l'erreur ?
   - `prog-sig-004` qcm n3 [3] : [stabilité, sos, filtre IIR] Quelle est la cause ?
 
-### programmation / numerique — Calcul numérique
+### programmation / numerique — Calcul numérique  (fiche : cours-calcul-numerique)
 
 - 1. · précision des flottants, epsilon machine, annulation catastrophique — prog-num-001
-- 2. ○ conditionnement d'un problème
-- 3. ○ intégration et dérivation numériques
+- 2. · conditionnement d'un problème — prog-num-003
+- 3. · intégration et dérivation numériques — prog-num-004, prog-num-005
 - 4. · résolution d'ODE : pas, stabilité, raideur — prog-num-002
   - `prog-num-001` code n2 [1] : [annulation catastrophique, flottants, cosinus] Qu'affiche ce code ?
   - `prog-num-002` numerique n2 [4] : [Euler explicite, stabilité, équation raide] Au-delà de quel pas la solution numérique diverge-t-elle ?
+  - `prog-num-003` qcm n2 [2] : [conditionnement, système linéaire, chiffres significatifs] Combien de chiffres significatifs de $x$ peut-on espérer justes ?
+  - `prog-num-004` ordre-grandeur n2 [3] : [différence finie, pas optimal, erreur d'arrondi] Ordre de grandeur du pas $h$ qui minimise l'erreur totale ?
+  - `prog-num-005` code n1 [3] : [méthode des trapèzes, intégration numérique] Qu'affiche ce code ?
 
-### programmation / python — Python avancé
+### programmation / python — Python avancé  (fiche : cours-python)
 
 - 1. · mutabilité, arguments par défaut mutables — prog-py-001
-- 2. ○ portée des variables, fermetures
-- 3. ○ générateurs, itérateurs, décorateurs
+- 2. · portée des variables, fermetures — prog-py-003
+- 3. · générateurs, itérateurs, décorateurs — prog-py-004, prog-py-005
 - 4. · pièges classiques : égalité et identité, copie superficielle — prog-py-002
   - `prog-py-001` code n1 [1] : [argument par défaut mutable] Qu'affiche ce code ?
   - `prog-py-002` code n2 [4] : [copie superficielle, liste de listes] Qu'affiche ce code ?
+  - `prog-py-003` code n2 [2] : [fermeture, liaison tardive, lambda] Qu'affiche ce code ?
+  - `prog-py-004` code n1 [3] : [générateur, épuisement, itérateur] Qu'affiche ce code ?
+  - `prog-py-005` code n1 [3] : [décorateur, fonction d'ordre supérieur] Qu'affiche ce code ?
 
 ### programmation / algorithmes — Algorithmes
 
-- 1. ○ complexité, notation grand O
-- 2. ○ structures de données : listes, dictionnaires, ensembles, tas
-- 3. ○ tri, recherche, récursivité
-- 4. ○ programmation dynamique
+- 1. · complexité, notation grand O — prog-alg-001
+- 2. · structures de données : listes, dictionnaires, ensembles, tas — prog-alg-001, prog-alg-002
+- 3. · tri, recherche, récursivité — prog-alg-003
+- 4. · programmation dynamique — prog-alg-004
+  - `prog-alg-001` qcm n1 [1, 2] : [complexité, liste, ensemble] Quelle modification change l'ordre de complexité ?
+  - `prog-alg-002` code n1 [2] : [tas, heapq, file de priorité] Qu'affiche ce code ?
+  - `prog-alg-003` numerique n1 [3] : [recherche dichotomique, logarithme, bisect] Combien de comparaisons faut-il au plus ?
+  - `prog-alg-004` code n2 [4] : [mémoïsation, lru_cache, Fibonacci] Qu'affiche ce code ? (Bonus : combien de temps faudrait-il sans le ca…
 
 ## helices
 
