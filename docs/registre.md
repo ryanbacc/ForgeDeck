@@ -11,12 +11,13 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 - 2. · équation des ondes, célérité adiabatique (Laplace) contre isotherme (Newton) — aco-ondes-002
 - 3. · célérité dans l'air selon la température, dans l'eau, dans les solides — aco-ondes-001
 - 4. · longueur d'onde, nombre d'onde, période, pulsation — aco-ondes-003
-- 5. ○ absorption dans l'air : viscosité, conduction thermique, relaxation de O₂ et N₂
+- 5. · absorption dans l'air : viscosité, conduction thermique, relaxation de O₂ et N₂ — aco-ondes-006
   - `aco-ondes-001` numerique n1 [3] : [célérité, gaz parfait] Calculer la célérité du son à $20\,{}^\circ\mathrm{C}$.
   - `aco-ondes-002` qcm n1 [2] : [célérité, Laplace, Newton, adiabatique] D'où vient son erreur ?
   - `aco-ondes-003` ordre-grandeur n1 [4] : [longueur d'onde, eau] Ordre de grandeur de la longueur d'onde ?
   - `aco-ondes-004` numerique n1 [1] : [linéarisation, nombre de Mach acoustique, petites perturbations] Que vaut le nombre de Mach acoustique $u/c$ (valeurs efficaces) ?
   - `aco-ondes-005` qcm n2 [1] : [linéarisation, équation d'Euler, terme convectif] Quel terme disparaît ?
+  - `aco-ondes-006` ordre-grandeur n2 [5] : [absorption atmosphérique, relaxation moléculaire, ISO 9613-1] Quel est l'ordre de grandeur de l'atténuation due à l'absorption de l…
 
 ### acoustique / grandeurs — Grandeurs acoustiques  (fiche : cours-grandeurs)
 
@@ -222,12 +223,13 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 - 2. · relations de dispersion, vitesse de phase et de groupe des ondes de flexion — vib-cont-002
 - 3. · conditions aux limites, fréquences propres de poutres et de plaques simples — vib-cont-001, vib-cont-004
 - 4. · densité modale — vib-cont-005
-- 5. ○ ondes dans les solides : compression, cisaillement, ondes de Rayleigh et de Lamb
+- 5. · ondes dans les solides : compression, cisaillement, ondes de Rayleigh et de Lamb — vib-cont-006
   - `vib-cont-001` numerique n1 [3] : [poutre bi-appuyée, Euler-Bernoulli, fréquence propre] Quelle est sa première fréquence propre de flexion ?
   - `vib-cont-002` qcm n2 [2] : [ondes de flexion, dispersion, vitesse de groupe] Que vaut la vitesse de groupe ?
   - `vib-cont-003` ordre-grandeur n1 [1] : [barre, ondes longitudinales, mode libre-libre] Ordre de grandeur de la première fréquence propre longitudinale ?
   - `vib-cont-004` qcm n2 [3] : [poutre console, conditions aux limites, rapport de fréquences] Que vaut le rapport $f_2/f_1$ de ses deux premières fréquences de fle…
   - `vib-cont-005` qcm n2 [4] : [densité modale, plaque, flexion] Comment varie la densité modale avec la fréquence ?
+  - `vib-cont-006` qcm n2 [5] : [ondes de compression, ondes de cisaillement, ondes de Rayleigh, ondes de Lamb] Quel classement des célérités est juste ?
 
 ### vibrations / aleatoire — Vibrations aléatoires  (fiche : cours-aleatoire)
 
@@ -386,10 +388,12 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 
 - 1. · gradient, divergence, rotationnel, laplacien en coordonnées cartésiennes, cylindriques, sphériques — mat-av-001
 - 2. · théorème de Green-Ostrogradski (flux-divergence) — mat-av-002
-- 3. ○ théorème de Stokes, champs irrotationnels et potentiel des vitesses
-- 4. ○ identités : rot grad = 0, div rot = 0, rot rot = grad div − Δ
+- 3. · théorème de Stokes, champs irrotationnels et potentiel des vitesses — mat-av-003
+- 4. · identités : rot grad = 0, div rot = 0, rot rot = grad div − Δ — mat-av-004
   - `mat-av-001` qcm n2 [1] : [laplacien sphérique, onde sphérique, d'Alembert] Pourquoi cette forme est-elle une solution exacte de l'équation des o…
   - `mat-av-002` ordre-grandeur n1 [2] : [Green-Ostrogradski, flux, débit volumique, monopole] Quel est l'ordre de grandeur de l'amplitude du débit volumique de la …
+  - `mat-av-003` numerique n1 [3] : [théorème de Stokes, circulation, rotationnel, tourbillon] Quelle est la circulation de la vitesse sur ce cercle, en $\mathrm{m^…
+  - `mat-av-004` qcm n2 [4] : [rot grad, potentiel des vitesses, équation d'Euler linéarisée, vorticité] Pourquoi peut-on écrire la vitesse acoustique sous la forme $\mathbf{…
 
 ### maths / systemes-lineaires — Systèmes linéaires et transformées  (fiche : cours-systemes-lineaires)
 
@@ -403,11 +407,14 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `mat-sl-004` qcm n3 [4] : [Wiener-Khintchine, autocorrélation, bruit à bande limitée] Quelle est la forme de son autocorrélation $R_{xx}(\tau)$ ?
   - `mat-sl-005` ordre-grandeur n2 [4] : [intercorrélation, retard, localisation de fuite] À quelle distance de A se trouve la fuite ?
 
-### maths / fonctions-speciales — Fonctions spéciales
+### maths / fonctions-speciales — Fonctions spéciales  (fiche : cours-fonctions-speciales)
 
-- 1. ○ fonctions de Bessel J₀, J₁ : zéros, modes d'une membrane circulaire
-- 2. ○ fonctions de Hankel : onde cylindrique sortante, comportement asymptotique en 1/√r
-- 3. ○ directivité du piston : 2J₁(x)/x
+- 1. · fonctions de Bessel J₀, J₁ : zéros, modes d'une membrane circulaire — mat-fs-001
+- 2. · fonctions de Hankel : onde cylindrique sortante, comportement asymptotique en 1/√r — mat-fs-002
+- 3. · directivité du piston : 2J₁(x)/x — mat-fs-003
+  - `mat-fs-001` numerique n1 [1] : [Bessel, zéro de J0, membrane circulaire] Quelle est la fréquence de son premier mode, en hertz ?
+  - `mat-fs-002` qcm n2 [2] : [Hankel, onde cylindrique, convention temporelle, champ lointain] Quelle fonction décrit la pression rayonnée, et comment décroît son a…
+  - `mat-fs-003` numerique n2 [3] : [piston bafflé, directivité, zéro de J1, lobe principal] À quel angle par rapport à l'axe se trouve le premier zéro de directi…
 
 ## vibroacoustique
 
@@ -417,11 +424,12 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 - 2. · facteur de rayonnement : sous et au-dessus de la fréquence critique, effets de bord et de coin — vac-ray-001
 - 3. · court-circuit acoustique, modes de bord et de coin — vac-ray-002
 - 4. · puissance rayonnée par une plaque excitée ponctuellement — vac-ray-003
-- 5. ○ réciprocité vibroacoustique (Lyamshev) : mesure indirecte du rayonnement
+- 5. · réciprocité vibroacoustique (Lyamshev) : mesure indirecte du rayonnement — vac-ray-004
   - `vac-coincidence-001` ordre-grandeur n2 [1] : [fréquence critique, ondes de flexion, coïncidence] Donne l'ordre de grandeur de sa fréquence critique (coïncidence).
   - `vac-ray-001` qcm n1 [2] : [facteur de rayonnement, fréquence critique] Où $\sigma$ dépasse-t-il nettement 1 ?
   - `vac-ray-002` qcm n2 [3] : [court-circuit acoustique, modes de coin, modes de bord] Par où la plaque rayonne-t-elle surtout ?
   - `vac-ray-003` numerique n3 [4] : [excitation ponctuelle, plaque infinie, puissance rayonnée] Quelle puissance acoustique la zone excitée rayonne-t-elle, en microw…
+  - `vac-ray-004` qcm n2 [5] : [réciprocité, Lyamshev, mesure indirecte, fonction de transfert] Quelle mesure donne la même fonction de transfert $p_A/F_B$ ?
 
 ### vibroacoustique / transmission — Transmission sonore  (fiche : cours-transmission)
 
@@ -487,12 +495,14 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `vac-num-007` numerique n2 [7] : [calcul harmonique, pas en fréquence, résonance manquée] Quelle est la largeur de bande à −3 dB de ce mode ?
   - `vac-num-008` numerique n2 [8] : [CFL, pas de temps, schéma explicite] Quel est le pas de temps maximal selon le critère de Courant (CFL) ?
 
-### vibroacoustique / couche-limite — Excitation par écoulement turbulent
+### vibroacoustique / couche-limite — Excitation par écoulement turbulent  (fiche : cours-couche-limite)
 
-- 1. ○ pression pariétale sous couche limite turbulente : niveau, vitesse de convection
-- 2. ○ modèle de Corcos : longueurs de corrélation longitudinale et transversale
-- 3. ○ pic convectif et domaine sous-convectif, filtrage en nombre d'onde par la structure
+- 1. · pression pariétale sous couche limite turbulente : niveau, vitesse de convection — vac-cl-001
+- 2. · modèle de Corcos : longueurs de corrélation longitudinale et transversale — vac-cl-001, vac-cl-002
+- 3. · pic convectif et domaine sous-convectif, filtrage en nombre d'onde par la structure — vac-cl-002
 - 4. ○ bruit d'écoulement sur un hydrophone : effet de la taille du capteur, moyennage spatial
+  - `vac-cl-001` ordre-grandeur n2 [1, 2] : [Corcos, longueur de corrélation, vitesse de convection] Quel est l'ordre de grandeur de la longueur de corrélation longitudin…
+  - `vac-cl-002` qcm n3 [2, 3] : [pic convectif, domaine sous-convectif, filtrage en nombre d'onde, Corcos] Quelle est la cause la plus probable de cet écart ?
 
 ## mecanique
 
@@ -504,13 +514,14 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 - 4. · flèches usuelles de poutres (console, bi-appuyée) — mec-rdm-004
 - 5. · critères de résistance : von Mises, limite élastique, coefficient de sécurité — mec-rdm-005
 - 6. · concentrations de contraintes et fatigue : courbe de Wöhler, limite d'endurance — mec-rdm-006
-- 7. ○ tenseur des contraintes, contraintes principales, cercle de Mohr
+- 7. · tenseur des contraintes, contraintes principales, cercle de Mohr — mec-rdm-007
   - `mec-rdm-001` numerique n1 [1] : [traction, loi de Hooke, allongement] De combien s'allonge-t-elle ?
   - `mec-rdm-002` numerique n1 [2] : [flexion, contrainte de flexion, console] Quelle est la contrainte maximale de flexion à l'encastrement ?
   - `mec-rdm-003` qcm n1 [3] : [moment quadratique, raideur en flexion, hauteur de section] Comment varie la raideur en flexion $EI$ ?
   - `mec-rdm-004` numerique n1 [4] : [flèche, console, rigidité] Quelle est la flèche en bout ?
   - `mec-rdm-005` numerique n2 [5] : [von Mises, contrainte équivalente, coefficient de sécurité] Quelle est la contrainte équivalente de von Mises ?
   - `mec-rdm-006` qcm n2 [6] : [concentration de contrainte, fatigue, trou] Quelle contrainte maximale règne au bord du trou ?
+  - `mec-rdm-007` numerique n1 [7] : [cercle de Mohr, contraintes principales, état plan] Quelle est la plus grande contrainte principale $\sigma_1$, en MPa ?
 
 ### mecanique / elements-finis — Méthode des éléments finis  (fiche : cours-elements-finis)
 
@@ -737,11 +748,13 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `hyd-trans-003` numerique n2 [3] : [Van Dyke, coefficient de couplage, résonance, antirésonance] Quel est le coefficient de couplage effectif $k_\mathrm{eff}$ ?
   - `hyd-trans-004` numerique n1 [4] : [hydrophone, sensibilité en réception, dB re 1 V/µPa] Quelle tension efficace délivre-t-il ?
 
-### hydroacoustique / bulles — Acoustique des bulles
+### hydroacoustique / bulles — Acoustique des bulles  (fiche : cours-bulles)
 
-- 1. ○ fréquence de Minnaert d'une bulle
-- 2. ○ célérité d'un mélange eau-bulles : équation de Wood
+- 1. · fréquence de Minnaert d'une bulle — hyd-bul-002
+- 2. · célérité d'un mélange eau-bulles : équation de Wood — hyd-bul-001, hyd-bul-002
 - 3. ○ sillage et rideau de bulles : atténuation, masquage
+  - `hyd-bul-001` numerique n1 [2] : [équation de Wood, mélange eau-air, célérité] Quelle est la célérité du son dans le mélange, en m/s ?
+  - `hyd-bul-002` qcm n3 [1, 2] : [Minnaert, équation de Wood, domaine de validité, sonar] Cette valeur est-elle valable pour le signal du sonar ?
 
 ## helices
 

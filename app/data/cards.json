@@ -2344,6 +2344,36 @@
   },
   {
    "schema_version": 0,
+   "id": "aco-ondes-006",
+   "type": "ordre-grandeur",
+   "domaine": "acoustique",
+   "sous_domaine": "ondes",
+   "notions": [
+    5
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "tags": [
+    "absorption atmosphérique",
+    "relaxation moléculaire",
+    "ISO 9613-1"
+   ],
+   "reponse": 14.83,
+   "unite": "\\mathrm{dB}",
+   "facteur": 2,
+   "xp": 15,
+   "fichier": "cards/acoustique/aco-ondes-006.md",
+   "hash": "306a089c50",
+   "chapitre": "Équation des ondes et célérité",
+   "enonce": "Un son pur à $4\\,\\mathrm{kHz}$ se propage dans l'air à $20\\,{}^\\circ\\mathrm{C}$, avec une humidité relative de 50 % et une pression de 1 atm. On ignore la divergence géométrique et le sol.",
+   "question": "Quel est l'ordre de grandeur de l'atténuation due à l'absorption de l'air sur $500\\,\\mathrm{m}$, en dB ?",
+   "formule": "$$A = \\alpha\\,d$$\n\n$$\\alpha_{\\mathrm{classique}} \\propto f^2$$",
+   "explication": "La norme ISO 9613-1 donne $\\alpha \\approx 29{,}7\\,\\mathrm{dB/km}$ dans ces conditions. Sur $500\\,\\mathrm{m}$, on perd environ $15\\,\\mathrm{dB}$.\n\nTrois mécanismes agissent. La viscosité et la conduction thermique donnent l'absorption classique. Elle ne vaut ici que $2{,}6\\,\\mathrm{dB/km}$, soit 9 % du total.\n\nLe reste vient de la relaxation de vibration des molécules d'O₂ et de N₂. Dans ces conditions, la fréquence de relaxation de O₂ vaut environ $35\\,\\mathrm{kHz}$. Celle de N₂ vaut environ $330\\,\\mathrm{Hz}$.\n\nLa vapeur d'eau accélère ces relaxations. L'absorption dépend donc fortement de l'humidité et de la température.",
+   "pratique": "Au-delà de quelques centaines de mètres, l'air coupe les aigus. Un tonnerre lointain gronde au lieu de claquer. Pour un calcul de bruit en champ lointain, appliquer α par bande de tiers d'octave.",
+   "reference": "ISO 9613-1, *Atténuation du son lors de sa propagation à l'air libre, partie 1*, 1993."
+  },
+  {
+   "schema_version": 0,
    "id": "aco-perc-001",
    "type": "qcm",
    "domaine": "acoustique",
@@ -4634,6 +4664,38 @@
   },
   {
    "schema_version": 0,
+   "id": "cours-bulles",
+   "type": "cours",
+   "titre": "Acoustique des bulles",
+   "domaine": "hydroacoustique",
+   "sous_domaine": "bulles",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/hydroacoustique/cours-bulles.md",
+   "hash": "64366ace81",
+   "chapitre": "Acoustique des bulles",
+   "sections": [
+    {
+     "titre": "Fréquence de Minnaert",
+     "texte": "1. Une bulle de gaz dans l'eau est un oscillateur : le gaz fait ressort, l'eau autour fait masse.\n2. Pour une bulle de rayon $a$ sous la pression $p_0$ :\n\n$$f_M = \\frac{1}{2\\pi a}\\sqrt{\\frac{3\\gamma p_0}{\\rho}}$$\n\n3. Près de la surface, $f_M\\,a \\approx 3{,}3\\,\\mathrm{Hz{\\cdot}m}$. Une bulle de 1 mm résonne vers 3,3 kHz."
+    },
+    {
+     "titre": "Équation de Wood",
+     "texte": "1. Pour $f \\ll f_M$, le mélange se comporte comme un fluide homogène.\n2. Les compressibilités s'ajoutent en proportion des volumes :\n\n$$\\frac{1}{\\rho c^2} = \\sum_i \\frac{\\phi_i}{\\rho_i c_i^2}$$\n\n3. La masse volumique suit la moyenne volumique : $\\rho = \\sum_i \\phi_i \\rho_i$.\n4. Une fraction d'air de $10^{-3}$ fait chuter la célérité vers 360 m/s."
+    },
+    {
+     "titre": "Domaines de fréquence",
+     "texte": "1. Sous $f_M$ : célérité faible, peu d'atténuation.\n2. Près de $f_M$ : forte atténuation et forte diffusion.\n3. Au-dessus de $f_M$ : les bulles réagissent en masse ; la célérité revient près de celle de l'eau."
+    },
+    {
+     "titre": "Sillages et rideaux",
+     "texte": "1. Le sillage d'un navire contient des bulles longtemps après son passage.\n2. Un rideau de bulles atténue le bruit d'une source ou masque un écho."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
    "id": "cours-propagation",
    "type": "cours",
    "titre": "Propagation et pertes dans l'océan",
@@ -5041,6 +5103,86 @@
    "explication": "La fréquence de rotation vaut $1500/60 = 25\\,\\mathrm{Hz}$. En 4 temps, chaque cylindre s'allume un tour sur deux. Avec 6 cylindres : $6/2 \\times 25 = 75\\,\\mathrm{Hz}$. La signature contient aussi la raie à 25 Hz (balourd) et les harmoniques de 75 Hz.",
    "pratique": "Ces raies sont stables et typées : elles aident à classer une cible. Les suspensions élastiques des machines servent à les réduire.",
    "reference": "Ross, *Mechanics of Underwater Noise*, Pergamon."
+  },
+  {
+   "schema_version": 0,
+   "id": "hyd-bul-001",
+   "type": "numerique",
+   "domaine": "hydroacoustique",
+   "sous_domaine": "bulles",
+   "notions": [
+    2
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-bulles",
+   "tags": [
+    "équation de Wood",
+    "mélange eau-air",
+    "célérité"
+   ],
+   "reponse": 361.7,
+   "unite": "\\mathrm{m/s}",
+   "tolerance": 0.02,
+   "xp": 10,
+   "fichier": "cards/hydroacoustique/hyd-bul-001.md",
+   "hash": "e2ce6c9faa",
+   "chapitre": "Acoustique des bulles",
+   "enonce": "De l'eau contient des petites bulles d'air près de la surface. La fraction volumique d'air vaut $\\phi = 10^{-3}$. On prend pour l'eau $\\rho_e = 1000\\,\\mathrm{kg/m^3}$ et $c_e = 1500\\,\\mathrm{m/s}$. On prend pour l'air $\\rho_a = 1{,}2\\,\\mathrm{kg/m^3}$ et $c_a = 340\\,\\mathrm{m/s}$. La fréquence est très inférieure à la résonance des bulles.",
+   "question": "Quelle est la célérité du son dans le mélange, en m/s ?",
+   "formule": "$$\\frac{1}{\\rho c^2} = \\frac{1-\\phi}{\\rho_e c_e^2} + \\frac{\\phi}{\\rho_a c_a^2}$$\n\n$$\\rho = (1-\\phi)\\rho_e + \\phi\\rho_a$$",
+   "explication": "La compressibilité de l'eau vaut $4{,}4 \\times 10^{-10}\\,\\mathrm{Pa^{-1}}$. Celle de l'air vaut $7{,}2 \\times 10^{-6}\\,\\mathrm{Pa^{-1}}$, soit 16 000 fois plus.\n\nAvec $\\phi = 10^{-3}$, la part de l'air vaut $7{,}2 \\times 10^{-9}$. Elle domine celle de l'eau. La masse volumique reste presque celle de l'eau : $999\\,\\mathrm{kg/m^3}$.\n\n$c = 1/\\sqrt{999 \\times 7{,}65 \\times 10^{-9}} \\approx 362\\,\\mathrm{m/s}$.\n\nL'air donne la souplesse, l'eau donne l'inertie. La célérité chute d'un facteur 4 pour un millième d'air.",
+   "pratique": "Près de la surface par mer forte, ou dans un sillage, la célérité locale peut changer fortement. Cela fausse un modèle de propagation qui suppose de l'eau pure.",
+   "reference": "Leighton, *The Acoustic Bubble*."
+  },
+  {
+   "schema_version": 0,
+   "id": "hyd-bul-002",
+   "type": "qcm",
+   "domaine": "hydroacoustique",
+   "sous_domaine": "bulles",
+   "notions": [
+    1,
+    2
+   ],
+   "niveau": 3,
+   "statut": "brouillon",
+   "cours": "cours-bulles",
+   "tags": [
+    "Minnaert",
+    "équation de Wood",
+    "domaine de validité",
+    "sonar"
+   ],
+   "choix": [
+    {
+     "texte": "Oui, car l'équation de Wood ne dépend pas de la fréquence",
+     "pourquoi": "Wood suppose que chaque bulle suit la pression en quasi-statique. Cette hypothèse tombe près et au-dessus de la résonance."
+    },
+    {
+     "texte": "Non, car 10 kHz dépasse la fréquence de Minnaert des bulles",
+     "detail": "f_M ≈ 3,3 kHz pour a = 1 mm",
+     "correct": true
+    },
+    {
+     "texte": "Oui, car le mélange est dilué",
+     "pourquoi": "La dilution ne change pas la limite en fréquence. Un millième d'air suffit déjà à diviser la célérité par 4 en basse fréquence."
+    },
+    {
+     "texte": "Non, il faut prendre la célérité de l'air seul",
+     "pourquoi": "L'eau impose l'inertie du mélange. La célérité de l'air seul n'a aucun sens ici."
+    }
+   ],
+   "xp": 20,
+   "fichier": "cards/hydroacoustique/hyd-bul-002.md",
+   "hash": "ab8e72b571",
+   "chapitre": "Acoustique des bulles",
+   "enonce": "Un sonar émet à $10\\,\\mathrm{kHz}$ à travers un rideau de bulles d'air près de la surface. Les bulles ont un rayon $a = 1\\,\\mathrm{mm}$. La fraction d'air vaut $10^{-3}$. L'équation de Wood donne une célérité de $362\\,\\mathrm{m/s}$.",
+   "question": "Cette valeur est-elle valable pour le signal du sonar ?",
+   "formule": "$$f_M = \\frac{1}{2\\pi a}\\sqrt{\\frac{3\\gamma p_0}{\\rho}}$$",
+   "explication": "Avec $\\gamma = 1{,}4$, $p_0 = 101\\,325\\,\\mathrm{Pa}$ et $\\rho = 1000\\,\\mathrm{kg/m^3}$, on trouve $f_M \\approx 3{,}3\\,\\mathrm{kHz}$.\n\nWood suppose $f \\ll f_M$ : le gaz se comprime en phase avec la pression. Ici $f \\approx 3\\,f_M$.\n\nAu-dessus de la résonance, les bulles répondent en opposition de phase et leur inertie domine. La célérité du mélange repasse un peu au-dessus de celle de l'eau.\n\nPrès de $f_M$, l'atténuation est maximale. Un rideau réglé sur la bonne taille de bulles atténue donc bien plus qu'il ne ralentit.",
+   "pratique": "Toujours comparer la fréquence aux résonances des bulles présentes. Un nuage réel contient une distribution de tailles : chaque classe agit autour de sa propre fréquence.",
+   "reference": "Leighton, *The Acoustic Bubble*."
   },
   {
    "schema_version": 0,
@@ -5927,6 +6069,38 @@
   },
   {
    "schema_version": 0,
+   "id": "cours-fonctions-speciales",
+   "type": "cours",
+   "titre": "Fonctions de Bessel et de Hankel",
+   "domaine": "maths",
+   "sous_domaine": "fonctions-speciales",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/maths/cours-fonctions-speciales.md",
+   "hash": "a262544479",
+   "chapitre": "Fonctions spéciales",
+   "sections": [
+    {
+     "titre": "Équation de Bessel",
+     "texte": "1. Le laplacien en coordonnées cylindriques, avec séparation des variables, donne l'équation de Bessel d'ordre $n$.\n2. Ses solutions régulières en $r = 0$ sont les fonctions $J_n$.\n3. Les solutions singulières en $r = 0$ sont les fonctions $Y_n$ (Neumann)."
+    },
+    {
+     "titre": "Zéros utiles",
+     "texte": "1. Premier zéro de $J_0$ : $j_{0,1} \\approx 2{,}405$.\n2. Premier zéro de $J_1$ : $j_{1,1} \\approx 3{,}832$.\n3. Membrane circulaire fixée au bord, mode $(0,1)$ :\n\n$$f_{01} = \\frac{j_{0,1}\\,c}{2\\pi a}$$"
+    },
+    {
+     "titre": "Fonctions de Hankel",
+     "texte": "1. Définition :\n\n$$H_n^{(2)} = J_n - jY_n$$\n\n2. Avec la convention $e^{j\\omega t}$, $H_0^{(2)}(kr)$ est l'onde cylindrique sortante.\n3. Comportement pour $kr \\gg 1$ :\n\n$$H_0^{(2)}(kr) \\approx \\sqrt{\\frac{2}{\\pi kr}}\\,e^{-j(kr-\\pi/4)}$$\n\n4. L'amplitude décroît en $1/\\sqrt{r}$ : −3 dB par doublement de distance."
+    },
+    {
+     "titre": "Piston bafflé",
+     "texte": "1. Directivité en champ lointain :\n\n$$D(\\theta) = \\frac{2J_1(x)}{x}$$\n\n2. Avec $x = ka\\sin\\theta$. Premier zéro pour $x = 3{,}832$."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
    "id": "cours-fourier",
    "type": "cours",
    "titre": "Séries et transformée de Fourier",
@@ -6375,6 +6549,85 @@
    "formule": "$$Q = \\oint_S \\mathbf{v}\\cdot\\mathbf{n}\\,\\mathrm{d}S$$\n\n$$Q = 4\\pi a^2 v_0$$",
    "explication": "Le débit est le flux de la vitesse à travers la surface. La vitesse est normale et uniforme : le flux vaut aire fois vitesse.\n\n$Q = 4\\pi \\times (0{,}05)^2 \\times 10^{-3} = 3{,}1 \\times 10^{-5}\\,\\mathrm{m^3/s}$, soit environ $31\\,\\mathrm{cm^3/s}$.\n\nPar Green-Ostrogradski, ce flux égale l'intégrale de $\\mathrm{div}\\,\\mathbf{v}$ dans le volume. Ce débit est le terme source de l'équation des ondes. On peut donc remplacer la sphère par un monopole ponctuel.",
    "pratique": "Seul le débit compte pour une source compacte ($ka \\ll 1$). Une forme quelconque qui déplace le même volume rayonne la même pression en champ lointain.",
+   "reference": "Pierce, *Acoustics: An Introduction to Its Physical Principles and Applications*, 3e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-av-003",
+   "type": "numerique",
+   "domaine": "maths",
+   "sous_domaine": "analyse-vectorielle",
+   "notions": [
+    3
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-analyse-vectorielle",
+   "tags": [
+    "théorème de Stokes",
+    "circulation",
+    "rotationnel",
+    "tourbillon"
+   ],
+   "reponse": 0.1571,
+   "unite": "\\mathrm{m^2/s}",
+   "tolerance": 0.01,
+   "xp": 10,
+   "fichier": "cards/maths/mat-av-003.md",
+   "hash": "1baa8f5ee9",
+   "chapitre": "Analyse vectorielle",
+   "enonce": "Un fluide tourne en bloc autour de l'axe $z$ à $\\Omega = 10\\,\\mathrm{rad/s}$. Son champ de vitesse vaut $\\mathbf{v} = \\Omega\\,\\mathbf{e}_z \\times \\mathbf{r}$. On considère un cercle de rayon $R = 5\\,\\mathrm{cm}$ centré sur l'axe, dans le plan $xy$.",
+   "question": "Quelle est la circulation de la vitesse sur ce cercle, en $\\mathrm{m^2/s}$ ?",
+   "formule": "$$\\oint_C \\mathbf{v}\\cdot\\mathrm{d}\\mathbf{l} = \\iint_S \\mathrm{rot}\\,\\mathbf{v}\\cdot\\mathbf{n}\\,\\mathrm{d}S$$\n\n$$\\mathrm{rot}\\,\\mathbf{v} = 2\\Omega\\,\\mathbf{e}_z$$",
+   "explication": "Calcul direct : la vitesse est tangente et vaut $\\Omega R$ sur le cercle. $\\Gamma = 2\\pi R \\times \\Omega R = 2\\pi R^2\\Omega$.\n\nPar Stokes : le rotationnel est uniforme et vaut $2\\Omega$. Son flux sur le disque vaut $2\\Omega \\times \\pi R^2$. On retrouve le même résultat.\n\n$\\Gamma = 2\\pi \\times 0{,}05^2 \\times 10 \\approx 0{,}157\\,\\mathrm{m^2/s}$.\n\nContre-exemple : le tourbillon libre $v_\\theta = \\Gamma_0/(2\\pi r)$ a un rotationnel nul hors de l'axe. Sa circulation vaut pourtant $\\Gamma_0$ sur tout cercle autour de l'axe. Le domaine sans l'axe n'est pas simplement connexe : Stokes ne s'applique pas sur le disque entier.",
+   "pratique": "Un champ acoustique est irrotationnel : sa circulation est nulle sur tout contour d'un domaine simplement connexe. La vitesse dérive alors d'un potentiel, $\\mathbf{v} = \\mathrm{grad}\\,\\varphi$.",
+   "reference": "Arfken, Weber, Harris, *Mathematical Methods for Physicists*, 7e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-av-004",
+   "type": "qcm",
+   "domaine": "maths",
+   "sous_domaine": "analyse-vectorielle",
+   "notions": [
+    4
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-analyse-vectorielle",
+   "tags": [
+    "rot grad",
+    "potentiel des vitesses",
+    "équation d'Euler linéarisée",
+    "vorticité"
+   ],
+   "choix": [
+    {
+     "texte": "Parce que div rot = 0 dans l'équation d'Euler",
+     "pourquoi": "Cette identité sert si l'on prend la divergence. Elle conduit à l'équation des ondes, pas à l'absence de rotationnel."
+    },
+    {
+     "texte": "Parce qu'une onde acoustique est longitudinale par définition",
+     "pourquoi": "C'est la conclusion, pas la preuve. Il faut montrer que la vorticité ne peut pas naître."
+    },
+    {
+     "texte": "Parce que le laplacien de la pression est nul",
+     "pourquoi": "Le laplacien de p vaut (1/c²) ∂²p/∂t². Il n'est pas nul et ne joue aucun rôle ici."
+    },
+    {
+     "texte": "Parce que rot grad p = 0, donc la vorticité ne varie pas dans le temps",
+     "correct": true
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/maths/mat-av-004.md",
+   "hash": "41cdcd16a7",
+   "chapitre": "Analyse vectorielle",
+   "enonce": "Un fluide parfait est au repos, sans vorticité. Une perturbation acoustique y naît. On utilise l'équation d'Euler linéarisée.",
+   "question": "Pourquoi peut-on écrire la vitesse acoustique sous la forme $\\mathbf{u} = \\mathrm{grad}\\,\\varphi$ ?",
+   "formule": "$$\\rho_0\\frac{\\partial \\mathbf{u}}{\\partial t} = -\\mathrm{grad}\\,p$$\n\n$$\\mathrm{rot}\\,\\mathrm{grad} = 0$$",
+   "explication": "On prend le rotationnel de l'équation d'Euler. Le second membre devient $-\\mathrm{rot}\\,\\mathrm{grad}\\,p = 0$.\n\nIl reste $\\partial(\\mathrm{rot}\\,\\mathbf{u})/\\partial t = 0$. La vorticité reste égale à sa valeur initiale, donc nulle.\n\nUn champ irrotationnel dérive d'un potentiel : $\\mathbf{u} = \\mathrm{grad}\\,\\varphi$. Alors $p = -\\rho_0\\,\\partial\\varphi/\\partial t$.\n\nL'identité $\\mathrm{rot}\\,\\mathrm{rot} = \\mathrm{grad}\\,\\mathrm{div} - \\Delta$ montre aussi que, pour ce champ, $\\Delta\\mathbf{u} = \\mathrm{grad}\\,\\mathrm{div}\\,\\mathbf{u}$.",
+   "pratique": "La viscosité et un écoulement porteur cisaillé créent de la vorticité. Près d'une paroi, dans la couche limite acoustique, le potentiel seul ne suffit plus.",
    "reference": "Pierce, *Acoustics: An Introduction to Its Physical Principles and Applications*, 3e éd."
   },
   {
@@ -7049,6 +7302,117 @@
    "pratique": "Écris l'argument nommé : `rfftfreq(N, d=1/fs)`. L'erreur saute alors aux yeux.",
    "reference": "Documentation NumPy, module `numpy.fft`.",
    "code": "import numpy as np\nfs, N = 1000, 1000\nt = np.arange(N) / fs\nx = np.sin(2 * np.pi * 50 * t)\nX = np.abs(np.fft.rfft(x))\nf = np.fft.rfftfreq(N, fs)\nprint(f[np.argmax(X)])"
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-fs-001",
+   "type": "numerique",
+   "domaine": "maths",
+   "sous_domaine": "fonctions-speciales",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-fonctions-speciales",
+   "tags": [
+    "Bessel",
+    "zéro de J0",
+    "membrane circulaire"
+   ],
+   "reponse": 114.11,
+   "unite": "\\mathrm{Hz}",
+   "tolerance": 0.02,
+   "xp": 10,
+   "fichier": "cards/maths/mat-fs-001.md",
+   "hash": "769f86f986",
+   "chapitre": "Fonctions spéciales",
+   "enonce": "Une membrane circulaire de rayon $a = 15\\,\\mathrm{cm}$ est fixée sur son bord. Sa tension vaut $T = 1000\\,\\mathrm{N/m}$. Sa masse surfacique vaut $\\sigma = 0{,}5\\,\\mathrm{kg/m^2}$.",
+   "question": "Quelle est la fréquence de son premier mode, en hertz ?",
+   "formule": "$$c = \\sqrt{T/\\sigma}$$\n\n$$f_{01} = \\frac{j_{0,1}\\,c}{2\\pi a}$$",
+   "explication": "Les ondes transverses sur la membrane ont la célérité $c = \\sqrt{1000/0{,}5} = 44{,}7\\,\\mathrm{m/s}$.\n\nLe mode à symétrie de révolution suit $J_0(kr)$. Le bord fixe impose $J_0(ka) = 0$, donc $ka = j_{0,1} = 2{,}405$.\n\n$f_{01} = 2{,}405 \\times 44{,}7 / (2\\pi \\times 0{,}15) \\approx 114\\,\\mathrm{Hz}$.\n\nLes modes suivants ne sont pas harmoniques : $j_{1,1}/j_{0,1} = 1{,}59$. C'est pourquoi une timbale n'a pas de hauteur nette sans réglage.",
+   "pratique": "Le même calcul donne les modes d'un diaphragme de capteur ou d'une membrane de haut-parleur, tant que la raideur de flexion reste négligeable devant la tension.",
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-fs-002",
+   "type": "qcm",
+   "domaine": "maths",
+   "sous_domaine": "fonctions-speciales",
+   "notions": [
+    2
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-fonctions-speciales",
+   "tags": [
+    "Hankel",
+    "onde cylindrique",
+    "convention temporelle",
+    "champ lointain"
+   ],
+   "choix": [
+    {
+     "texte": "$J_0(kr)$, amplitude en $1/\\sqrt{r}$",
+     "pourquoi": "J0 est réelle. Elle est la demi-somme d'une onde entrante et d'une onde sortante, donc une onde stationnaire."
+    },
+    {
+     "texte": "$H_0^{(1)}(kr)$, amplitude en $1/\\sqrt{r}$",
+     "pourquoi": "Avec la convention e^{jωt}, H0^(1) varie en e^{+jkr}. Elle décrit une onde qui converge vers l'axe."
+    },
+    {
+     "texte": "$H_0^{(2)}(kr)$, amplitude en $1/r$",
+     "pourquoi": "La décroissance en 1/r est celle de l'onde sphérique. L'énergie d'une onde cylindrique se répartit sur une surface en r, donc la pression décroît en 1/√r."
+    },
+    {
+     "texte": "$H_0^{(2)}(kr)$, amplitude en $1/\\sqrt{r}$",
+     "detail": "−3 dB par doublement de distance",
+     "correct": true
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/maths/mat-fs-002.md",
+   "hash": "329b35af36",
+   "chapitre": "Fonctions spéciales",
+   "enonce": "Une source linéique infinie rayonne à la pulsation $\\omega$ dans un fluide au repos. On utilise la convention temporelle $e^{j\\omega t}$.",
+   "question": "Quelle fonction décrit la pression rayonnée, et comment décroît son amplitude pour $kr \\gg 1$ ?",
+   "formule": "$$H_0^{(2)} = J_0 - jY_0$$\n\n$$H_0^{(2)}(kr) \\approx \\sqrt{\\frac{2}{\\pi kr}}\\,e^{-j(kr-\\pi/4)}$$",
+   "explication": "La solution doit être sortante et singulière sur l'axe. Avec $e^{j\\omega t}$, le terme $e^{-jkr}$ donne $e^{j(\\omega t - kr)}$ : l'onde s'éloigne de l'axe. C'est $H_0^{(2)}$.\n\nLe flux d'énergie traverse un cylindre de surface $2\\pi r L$. L'intensité varie donc en $1/r$ et la pression en $1/\\sqrt{r}$.\n\nLe terme $\\pi/4$ est un retard de phase propre à la géométrie cylindrique.\n\nAvec la convention $e^{-i\\omega t}$ des physiciens, l'onde sortante est $H_0^{(1)}$. Il faut toujours vérifier la convention d'un logiciel ou d'un ouvrage.",
+   "pratique": "Une route ou une conduite rectiligne longue se comporte comme une source linéique : −3 dB par doublement de distance, contre −6 dB pour une source ponctuelle.",
+   "reference": "Morse, Ingard, *Theoretical Acoustics*."
+  },
+  {
+   "schema_version": 0,
+   "id": "mat-fs-003",
+   "type": "numerique",
+   "domaine": "maths",
+   "sous_domaine": "fonctions-speciales",
+   "notions": [
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-fonctions-speciales",
+   "tags": [
+    "piston bafflé",
+    "directivité",
+    "zéro de J1",
+    "lobe principal"
+   ],
+   "reponse": 24.73,
+   "unite": "{}^\\circ",
+   "tolerance": 0.02,
+   "xp": 15,
+   "fichier": "cards/maths/mat-fs-003.md",
+   "hash": "c6122bf783",
+   "chapitre": "Fonctions spéciales",
+   "enonce": "Un piston circulaire de rayon $a = 10\\,\\mathrm{cm}$ est monté dans un baffle plan infini. Il rayonne à $f = 5\\,\\mathrm{kHz}$ dans l'air ($c = 343\\,\\mathrm{m/s}$).",
+   "question": "À quel angle par rapport à l'axe se trouve le premier zéro de directivité, en degrés ?",
+   "formule": "$$D(\\theta) = \\frac{2J_1(x)}{x}$$\n\n$$x = ka\\sin\\theta$$",
+   "explication": "Le nombre d'onde vaut $k = 2\\pi f/c = 91{,}6\\,\\mathrm{rad/m}$. Donc $ka = 9{,}16$.\n\nLe premier zéro de $J_1$ est $3{,}832$. On écrit $ka\\sin\\theta = 3{,}832$, d'où $\\sin\\theta = 0{,}418$.\n\n$\\theta = \\arcsin(0{,}418) \\approx 24{,}7{}^\\circ$. Le lobe principal a donc une ouverture totale d'environ $49{}^\\circ$ entre zéros.\n\nSi $ka < 3{,}832$, il n'y a aucun zéro : le piston rayonne sans zéro dans tout le demi-espace.",
+   "pratique": "Pour un transducteur sonar, la même formule donne la largeur du faisceau. Doubler le diamètre divise environ par deux l'ouverture du lobe.",
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
   },
   {
    "schema_version": 0,
@@ -8430,6 +8794,37 @@
    "explication": "Les lignes d'effort contournent le trou et se resserrent sur ses bords. Pour un trou circulaire dans une plaque infinie, $K_t = 3$. Donc $\\sigma_\\mathrm{max} \\approx 150\\,\\mathrm{MPa}$.\n\n$K_t$ ne dépend pas de la taille du trou, seulement de sa forme.",
    "pratique": "En statique, un matériau ductile plastifie localement et tolère le pic. En fatigue, ce pic amorce les fissures : c'est là que les pièces cassent.",
    "reference": "Pilkey, Pilkey, *Peterson's Stress Concentration Factors*, 3e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-rdm-007",
+   "type": "numerique",
+   "domaine": "mecanique",
+   "sous_domaine": "rdm",
+   "notions": [
+    7
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-rdm",
+   "tags": [
+    "cercle de Mohr",
+    "contraintes principales",
+    "état plan"
+   ],
+   "reponse": 88.31,
+   "unite": "\\mathrm{MPa}",
+   "tolerance": 0.01,
+   "xp": 10,
+   "fichier": "cards/mecanique/mec-rdm-007.md",
+   "hash": "3aa4bfd05b",
+   "chapitre": "Résistance des matériaux",
+   "enonce": "En un point d'une pièce, l'état de contrainte est plan. On mesure $\\sigma_x = 80\\,\\mathrm{MPa}$, $\\sigma_y = -20\\,\\mathrm{MPa}$ et $\\tau_{xy} = 30\\,\\mathrm{MPa}$.",
+   "question": "Quelle est la plus grande contrainte principale $\\sigma_1$, en MPa ?",
+   "formule": "$$C = \\frac{\\sigma_x + \\sigma_y}{2}$$\n\n$$R = \\sqrt{\\left(\\frac{\\sigma_x - \\sigma_y}{2}\\right)^2 + \\tau_{xy}^2}$$\n\n$$\\sigma_{1,2} = C \\pm R$$",
+   "explication": "Le centre du cercle de Mohr vaut $C = 30\\,\\mathrm{MPa}$. Le rayon vaut $R = \\sqrt{50^2 + 30^2} = 58{,}3\\,\\mathrm{MPa}$.\n\n$\\sigma_1 = 30 + 58{,}3 = 88{,}3\\,\\mathrm{MPa}$ et $\\sigma_2 = 30 - 58{,}3 = -28{,}3\\,\\mathrm{MPa}$.\n\nLes directions principales font un angle $\\theta_p = \\tfrac{1}{2}\\arctan(2\\tau_{xy}/(\\sigma_x-\\sigma_y)) = 15{,}5{}^\\circ$ avec l'axe $x$.\n\nLe cisaillement maximal dans le plan vaut le rayon : $58{,}3\\,\\mathrm{MPa}$, à $45{}^\\circ$ des directions principales.",
+   "pratique": "Une rosette de jauges donne trois déformations. Le cercle de Mohr en déduit les contraintes principales, puis la contrainte de von Mises.",
+   "reference": "Timoshenko, Goodier, *Theory of Elasticity*, 3e éd."
   },
   {
    "schema_version": 0,
@@ -10991,6 +11386,54 @@
   },
   {
    "schema_version": 0,
+   "id": "vib-cont-006",
+   "type": "qcm",
+   "domaine": "vibrations",
+   "sous_domaine": "continus",
+   "notions": [
+    5
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-continus",
+   "tags": [
+    "ondes de compression",
+    "ondes de cisaillement",
+    "ondes de Rayleigh",
+    "ondes de Lamb"
+   ],
+   "choix": [
+    {
+     "texte": "c_L > c_R > c_T",
+     "pourquoi": "L'onde de Rayleigh est plus lente que l'onde de cisaillement, d'environ 7 % pour l'acier."
+    },
+    {
+     "texte": "c_T > c_L > c_R",
+     "pourquoi": "L'onde de compression est toujours la plus rapide. Son module λ + 2μ dépasse le module de cisaillement μ."
+    },
+    {
+     "texte": "c_L > c_T > c_R",
+     "detail": "6020 > 3220 > 2980 m/s",
+     "correct": true
+    },
+    {
+     "texte": "c_L > c_T = c_R",
+     "pourquoi": "L'égalité est fausse. Le rapport c_R/c_T dépend du coefficient de Poisson et vaut environ 0,93 ici."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/vibrations/vib-cont-006.md",
+   "hash": "5b9ddf1095",
+   "chapitre": "Milieux continus",
+   "enonce": "Un bloc d'acier est grand devant la longueur d'onde. On a $E = 210\\,\\mathrm{GPa}$, $\\nu = 0{,}3$ et $\\rho = 7800\\,\\mathrm{kg/m^3}$. On compare trois ondes : compression ($c_L$), cisaillement ($c_T$) et Rayleigh en surface ($c_R$).",
+   "question": "Quel classement des célérités est juste ?",
+   "formule": "$$c_L = \\sqrt{\\frac{E(1-\\nu)}{\\rho(1+\\nu)(1-2\\nu)}}$$\n\n$$c_T = \\sqrt{\\frac{E}{2\\rho(1+\\nu)}}$$\n\n$$c_R \\approx c_T\\,\\frac{0{,}862 + 1{,}14\\nu}{1+\\nu}$$",
+   "explication": "On trouve $c_L \\approx 6020\\,\\mathrm{m/s}$, $c_T \\approx 3220\\,\\mathrm{m/s}$ et $c_R \\approx 2980\\,\\mathrm{m/s}$.\n\nL'onde de compression en milieu infini dépasse l'onde longitudinale dans une barre, $\\sqrt{E/\\rho} = 5190\\,\\mathrm{m/s}$. Dans la barre, la contraction latérale est libre.\n\nDans une plaque, les ondes guidées sont les ondes de Lamb. En basse fréquence, le mode S0 va à $\\sqrt{E/(\\rho(1-\\nu^2))} = 5440\\,\\mathrm{m/s}$. Le mode A0 devient l'onde de flexion, dispersive.\n\nÀ haute fréquence, A0 et S0 tendent vers $c_R$ : l'épaisseur devient grande devant la longueur d'onde.",
+   "pratique": "Le contrôle non destructif par ultrasons sépare les échos par leur temps d'arrivée : compression d'abord, cisaillement ensuite. Les ondes de Lamb servent à inspecter de grandes tôles.",
+   "reference": "Graff, *Wave Motion in Elastic Solids*."
+  },
+  {
+   "schema_version": 0,
    "id": "vib-exp-001",
    "type": "qcm",
    "domaine": "vibrations",
@@ -12525,6 +12968,38 @@
   },
   {
    "schema_version": 0,
+   "id": "cours-couche-limite",
+   "type": "cours",
+   "titre": "Excitation par couche limite turbulente",
+   "domaine": "vibroacoustique",
+   "sous_domaine": "couche-limite",
+   "niveau": 2,
+   "statut": "brouillon",
+   "xp": 15,
+   "fichier": "cards/vibroacoustique/cours-couche-limite.md",
+   "hash": "d5383dc707",
+   "chapitre": "Excitation par écoulement turbulent",
+   "sections": [
+    {
+     "titre": "Pression pariétale",
+     "texte": "1. Sous une couche limite turbulente, la paroi subit une pression fluctuante aléatoire.\n2. Les structures turbulentes sont convectées à la vitesse $U_c \\approx 0{,}6$ à $0{,}8\\,U_\\infty$.\n3. Le spectre ponctuel $\\Phi_{pp}(\\omega)$ est donné par des modèles empiriques (Goody, Chase)."
+    },
+    {
+     "titre": "Modèle de Corcos",
+     "texte": "1. La cohérence décroît de façon exponentielle avec la séparation :\n\n$$\\Gamma = e^{-|\\xi_x|/L_x}\\,e^{-|\\xi_y|/L_y}$$\n\n2. Elle porte une phase de convection :\n\n$$\\times\\,e^{-j\\omega\\xi_x/U_c}$$\n\n3. Longueurs de corrélation :\n\n$$L_x = \\frac{U_c}{\\alpha_x\\,\\omega}$$\n\n$$L_y = \\frac{U_c}{\\alpha_y\\,\\omega}$$\n\n4. Valeurs usuelles : $\\alpha_x \\approx 0{,}1$ à $0{,}12$, $\\alpha_y \\approx 0{,}7$ à $0{,}8$."
+    },
+    {
+     "titre": "Domaine en nombre d'onde",
+     "texte": "1. Le spectre présente un pic convectif en $k_c = \\omega/U_c$.\n2. Pour $k \\ll k_c$, c'est le domaine sous-convectif. Le niveau y est bien plus faible.\n3. Une structure filtre le spectre : elle répond surtout aux nombres d'onde proches des siens.\n4. Dans l'eau, à vitesse modérée, les nombres d'onde de flexion sont très inférieurs à $k_c$.\n5. Corcos surestime le niveau sous-convectif. D'autres modèles (Chase) le corrigent."
+    },
+    {
+     "titre": "Capteur",
+     "texte": "1. Un hydrophone de grande taille moyenne la pression sur sa surface.\n2. Les petites structures turbulentes se compensent : le bruit d'écoulement mesuré baisse."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
    "id": "cours-rayonnement",
    "type": "cours",
    "titre": "Rayonnement des structures",
@@ -12650,6 +13125,86 @@
      "texte": "1. $\\tau_\\mathrm{moy} = \\sum S_i \\tau_i / \\sum S_i$, avec $\\tau = 10^{-R/10}$.\n2. Une petite ouverture domine vite le résultat.\n3. Isolement réel : il faut ajouter les transmissions latérales par la structure."
     }
    ]
+  },
+  {
+   "schema_version": 0,
+   "id": "vac-cl-001",
+   "type": "ordre-grandeur",
+   "domaine": "vibroacoustique",
+   "sous_domaine": "couche-limite",
+   "notions": [
+    1,
+    2
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-couche-limite",
+   "tags": [
+    "Corcos",
+    "longueur de corrélation",
+    "vitesse de convection"
+   ],
+   "reponse": 20.26,
+   "unite": "\\mathrm{mm}",
+   "facteur": 2,
+   "xp": 15,
+   "fichier": "cards/vibroacoustique/vac-cl-001.md",
+   "hash": "bd493f19f4",
+   "chapitre": "Excitation par écoulement turbulent",
+   "enonce": "Une coque avance dans l'eau à $U_\\infty = 10\\,\\mathrm{m/s}$. La couche limite est turbulente. On prend $U_c = 0{,}7\\,U_\\infty$ et les coefficients de Corcos $\\alpha_x = 0{,}11$, $\\alpha_y = 0{,}7$.",
+   "question": "Quel est l'ordre de grandeur de la longueur de corrélation longitudinale à $500\\,\\mathrm{Hz}$, en millimètres ?",
+   "formule": "$$L_x = \\frac{U_c}{\\alpha_x\\,\\omega}$$",
+   "explication": "La vitesse de convection vaut $U_c = 7\\,\\mathrm{m/s}$. La pulsation vaut $\\omega = 3142\\,\\mathrm{rad/s}$.\n\n$L_x = 7/(0{,}11 \\times 3142) \\approx 0{,}020\\,\\mathrm{m}$, soit environ $20\\,\\mathrm{mm}$.\n\nEn transversal, $L_y = 7/(0{,}7 \\times 3142) \\approx 3{,}2\\,\\mathrm{mm}$. Les structures sont allongées dans le sens de l'écoulement, d'un facteur $\\alpha_y/\\alpha_x \\approx 6$.\n\nLa longueur d'onde convective vaut $U_c/f = 14\\,\\mathrm{mm}$. $L_x$ couvre donc environ une longueur d'onde et demie : les tourbillons perdent leur cohérence après peu de cycles.",
+   "pratique": "Ces longueurs fixent la taille utile d'un hydrophone. Un capteur plus grand que $L_y$ moyenne la pression et réduit le bruit d'écoulement mesuré.",
+   "reference": "Corcos, « The structure of the turbulent pressure field in boundary-layer flows », *Journal of Fluid Mechanics*, 1964."
+  },
+  {
+   "schema_version": 0,
+   "id": "vac-cl-002",
+   "type": "qcm",
+   "domaine": "vibroacoustique",
+   "sous_domaine": "couche-limite",
+   "notions": [
+    2,
+    3
+   ],
+   "niveau": 3,
+   "statut": "brouillon",
+   "cours": "cours-couche-limite",
+   "tags": [
+    "pic convectif",
+    "domaine sous-convectif",
+    "filtrage en nombre d'onde",
+    "Corcos"
+   ],
+   "choix": [
+    {
+     "texte": "Corcos surestime le niveau du domaine sous-convectif, seul domaine que la plaque filtre",
+     "correct": true
+    },
+    {
+     "texte": "La plaque répond surtout au pic convectif, que Corcos prédit mal",
+     "pourquoi": "Le nombre d'onde de flexion, environ 14 rad/m, est 30 fois plus petit que kc. La plaque ne couple pas avec le pic convectif."
+    },
+    {
+     "texte": "Corcos sous-estime les longueurs de corrélation transversales",
+     "pourquoi": "L'écart sur Ly existe, mais il change peu le niveau à faible nombre d'onde. Il n'explique pas un écart de 10 à 20 dB."
+    },
+    {
+     "texte": "Le spectre ponctuel de pression pariétale est faux d'un facteur 10",
+     "pourquoi": "Le spectre ponctuel vient des mesures et reste juste à quelques dB. L'erreur vient de la répartition en nombre d'onde."
+    }
+   ],
+   "xp": 20,
+   "fichier": "cards/vibroacoustique/vac-cl-002.md",
+   "hash": "cfd623d619",
+   "chapitre": "Excitation par écoulement turbulent",
+   "enonce": "Une plaque d'acier de $10\\,\\mathrm{mm}$ est soumise à une couche limite turbulente dans l'eau. On a $U_c = 7\\,\\mathrm{m/s}$ et $f = 500\\,\\mathrm{Hz}$. Le nombre d'onde convectif vaut $k_c \\approx 450\\,\\mathrm{rad/m}$. Le nombre d'onde de flexion de la plaque vaut environ $14\\,\\mathrm{rad/m}$.\n\nUn calcul avec le modèle de Corcos prédit une vibration de 10 à 20 dB au-dessus de la mesure.",
+   "question": "Quelle est la cause la plus probable de cet écart ?",
+   "formule": "$$k_c = \\frac{\\omega}{U_c}$$\n\n$$k_f = \\left(\\frac{\\omega^2 \\rho h}{D}\\right)^{1/4}$$",
+   "explication": "La réponse de la plaque est l'intégrale du spectre d'excitation pondéré par sa sensibilité en nombre d'onde. Cette sensibilité est forte près de $k_f$ et faible ailleurs.\n\nIci $k_f \\ll k_c$. La plaque ne voit pas le pic convectif. Elle voit le domaine sous-convectif, où le niveau est 20 à 40 dB sous le pic.\n\nLe modèle de Corcos décrit bien le pic. Mais sa forme exponentielle laisse trop d'énergie à faible nombre d'onde. Le modèle de Chase corrige ce défaut.",
+   "pratique": "Pour une coque immergée à vitesse modérée, choisir un modèle avec un domaine sous-convectif réaliste (Chase, Smol'yakov). Garder Corcos pour les cas de coïncidence aérodynamique, où $k_f \\approx k_c$.",
+   "reference": "Blake, *Mechanics of Flow-Induced Sound and Vibration*, 2e éd."
   },
   {
    "schema_version": 0,
@@ -13418,6 +13973,54 @@
    "explication": "$W = 1{,}2/(2\\pi \\times 343 \\times 15{,}7^2) = 2{,}26\\cdot10^{-6}\\,\\mathrm{W}$, soit $L_W \\approx 63{,}5\\,\\mathrm{dB}$.\n\nCe rayonnement vient du champ proche autour du point d'excitation. Il ne dépend ni de la fréquence ni de la raideur : seulement de la masse surfacique.",
    "pratique": "Doubler $m''$ autour du point d'attache d'une machine baisse ce rayonnement de 6 dB. D'où l'intérêt des masses locales sous les supports.",
    "reference": "Cremer, Heckl, Petersson, *Structure-Borne Sound*, 3e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vac-ray-004",
+   "type": "qcm",
+   "domaine": "vibroacoustique",
+   "sous_domaine": "rayonnement-plaques",
+   "notions": [
+    5
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-rayonnement",
+   "tags": [
+    "réciprocité",
+    "Lyamshev",
+    "mesure indirecte",
+    "fonction de transfert"
+   ],
+   "choix": [
+    {
+     "texte": "Mettre une source de débit Q en A et mesurer la vitesse normale v en B, dans l'axe de la force",
+     "detail": "p_A/F_B = v_B/Q_A",
+     "correct": true
+    },
+    {
+     "texte": "Mettre une source de débit Q en A et mesurer la pression pariétale en B",
+     "pourquoi": "La pression et la force ne forment pas une paire conjuguée. Le rapport p/Q n'a pas la dimension de p/F."
+    },
+    {
+     "texte": "Mesurer la mobilité en B et la multiplier par un facteur de rayonnement",
+     "pourquoi": "Ce produit donne au mieux une puissance rayonnée moyenne. Il ne donne ni la pression en un point ni la directivité."
+    },
+    {
+     "texte": "Mettre une source de débit Q en A, mesurer v en B, et prendre p_A/F_B = Q_A/v_B",
+     "pourquoi": "Le rapport est inversé. p/F et v/Q ont tous deux la dimension m⁻², pas Q/v."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/vibroacoustique/vac-ray-004.md",
+   "hash": "737b48e8ad",
+   "chapitre": "Rayonnement des structures",
+   "enonce": "On veut la pression rayonnée en un point A de l'eau, loin d'une coque, quand une force ponctuelle agit en B sur un support de machine. On ne peut pas installer de pot vibrant en B.",
+   "question": "Quelle mesure donne la même fonction de transfert $p_A/F_B$ ?",
+   "formule": "$$\\frac{p_A}{F_B} = \\frac{v_B}{Q_A}$$",
+   "explication": "C'est la réciprocité vibroacoustique de Lyamshev. Le système fluide-structure est linéaire, passif et sans écoulement : ses fonctions de transfert sont symétriques.\n\nOn échange la cause et l'effet. La force devient une vitesse mesurée, la pression devient un débit imposé.\n\nLa vitesse doit être mesurée en B dans la direction de la force. Les deux membres ont la dimension $\\mathrm{m^{-2}}$.\n\nUn hydrophone calibré en émission sert de source de débit. Un accéléromètre donne $v_B = a_B/(j\\omega)$.",
+   "pratique": "Cette méthode sert à classer les chemins de transmission d'une machine vers le champ lointain. Elle évite d'exciter chaque point d'appui. Un écoulement autour de la coque rompt la réciprocité.",
+   "reference": "Fahy, Gardonio, *Sound and Structural Vibration*, 2e éd."
   },
   {
    "schema_version": 0,
