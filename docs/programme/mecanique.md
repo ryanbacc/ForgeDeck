@@ -21,6 +21,9 @@ poids: 12
 - matrice de masse cohérente et concentrée
 - convergence en maillage, verrouillage (cisaillement, incompressibilité)
 - qualité de maillage : distorsion, rapport d'aspect, raffinement local
+- élément isoparamétrique, jacobien, intégration réduite et modes parasites (hourglass), contraintes aux points de Gauss
+- poutres, plaques et coques : Euler-Bernoulli, Timoshenko, Kirchhoff, Mindlin ; choix d'un élément
+- dynamique : analyse modale, superposition modale, amortissement de Rayleigh, schémas implicite et explicite
 
 ## stabilite — Flambement et stabilité
 

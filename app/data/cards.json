@@ -325,7 +325,10 @@
      "assemblage, conditions aux limites, mouvements de corps rigide",
      "matrice de masse cohérente et concentrée",
      "convergence en maillage, verrouillage (cisaillement, incompressibilité)",
-     "qualité de maillage : distorsion, rapport d'aspect, raffinement local"
+     "qualité de maillage : distorsion, rapport d'aspect, raffinement local",
+     "élément isoparamétrique, jacobien, intégration réduite et modes parasites (hourglass), contraintes aux points de Gauss",
+     "poutres, plaques et coques : Euler-Bernoulli, Timoshenko, Kirchhoff, Mindlin ; choix d'un élément",
+     "dynamique : analyse modale, superposition modale, amortissement de Rayleigh, schémas implicite et explicite"
     ],
     "stabilite": [
      "flambement d'Euler : charge critique, longueur de flambement selon les appuis",
@@ -10255,6 +10258,194 @@
   },
   {
    "schema_version": 0,
+   "id": "cours-ef-dynamique",
+   "type": "cours",
+   "titre": "Éléments finis en dynamique",
+   "domaine": "mecanique",
+   "sous_domaine": "elements-finis",
+   "niveau": 2,
+   "statut": "brouillon",
+   "xp": 15,
+   "fichier": "cards/mecanique/cours-ef-dynamique.md",
+   "hash": "c9c5252738",
+   "chapitre": "Méthode des éléments finis",
+   "sections": [
+    {
+     "titre": "Équation du mouvement",
+     "texte": "$$M\\ddot x + C\\dot x + Kx = F(t)$$\n\n1. $M$ : masse (cohérente ou concentrée). $K$ : raideur. $C$ : amortissement.\n2. Trois analyses courantes : modale, harmonique, temporelle."
+    },
+    {
+     "titre": "Analyse modale",
+     "texte": "$$(K - \\omega^2 M)\\,\\varphi = 0$$\n\n1. On obtient les pulsations propres $\\omega_i$ et les modes $\\varphi_i$.\n2. Normalisation par la masse : $\\varphi_i^T M \\varphi_i = 1$. Alors $\\varphi_i^T K \\varphi_i = \\omega_i^2$.\n3. Les modes sont orthogonaux par rapport à $M$ et à $K$.\n4. Masse modale effective : part de la masse qui participe à un mode, pour une excitation par la base. On garde assez de modes pour cumuler environ 90 % de la masse dans chaque direction."
+    },
+    {
+     "titre": "Superposition modale",
+     "texte": "1. On écrit $x = \\sum q_i\\,\\varphi_i$. Chaque $q_i$ obéit à un oscillateur à 1 ddl.\n2. On garde les modes jusqu'à 1,5 à 2 fois la plus haute fréquence utile.\n3. Les modes coupés manquent surtout en statique : la réponse quasi statique est trop faible. Correction : terme statique résiduel (« correction statique »)."
+    },
+    {
+     "titre": "Exemple : combien de modes",
+     "texte": "1. On veut la réponse d'un support jusqu'à 200 Hz.\n2. On calcule les modes jusqu'à 300 à 400 Hz.\n3. Si la masse effective cumulée verticale n'atteint que 60 %, un mode important manque (souvent un mode local de masse lourde). On monte la limite ou on ajoute la correction statique."
+    },
+    {
+     "titre": "Amortissement de Rayleigh",
+     "texte": "$$C = \\alpha M + \\beta K$$\n\n$$\\zeta(\\omega) = \\frac{\\alpha}{2\\omega} + \\frac{\\beta\\,\\omega}{2}$$\n\n1. On choisit $\\alpha$ et $\\beta$ pour obtenir $\\zeta$ voulu à deux fréquences.\n2. Entre ces deux fréquences, $\\zeta$ est plus faible. En dehors, il est plus fort."
+    },
+    {
+     "titre": "Exemple : régler Rayleigh",
+     "texte": "1. Objectif : $\\zeta = 2\\,\\%$ à 10 Hz et à 100 Hz.\n2. $\\alpha = 2\\zeta\\omega_1\\omega_2/(\\omega_1+\\omega_2) \\approx 2{,}28\\,\\mathrm{s^{-1}}$. $\\beta = 2\\zeta/(\\omega_1+\\omega_2) \\approx 5{,}8\\cdot10^{-5}$ s.\n3. Résultat : 2 % à 10 et 100 Hz, mais 1,2 % à 30 Hz et 5,5 % à 300 Hz.\n4. Les modes hauts sont donc trop amortis. Pour une réponse riche en hautes fréquences, préférer l'amortissement modal (un $\\zeta$ par mode) quand le solveur le permet."
+    },
+    {
+     "titre": "Calcul temporel",
+     "texte": "1. Implicite (Newmark, $\\gamma = 1/2$, $\\beta = 1/4$) : stable quel que soit le pas. On résout un système à chaque pas. Le pas est choisi pour la précision : environ 20 pas par période de la plus haute fréquence utile.\n2. Explicite (différences centrées) : pas de système à résoudre si $M$ est diagonale. Stable seulement si $\\Delta t < 2/\\omega_\\mathrm{max}$, soit environ le temps de traversée du plus petit élément par l'onde.\n3. Choix : explicite pour les chocs, crashs, explosions (phénomènes brefs, très non linéaires). Implicite pour les réponses lentes ou longues."
+    },
+    {
+     "titre": "Exemple : pas de temps explicite",
+     "texte": "1. Acier, $c \\approx 5000$ m/s. Plus petit élément : 10 mm.\n2. $\\Delta t \\lesssim h/c = 2$ µs.\n3. Simuler 10 ms demande 5000 pas. Un seul élément de 1 mm divise le pas par 10 pour tout le modèle. D'où l'intérêt de vérifier le plus petit élément, ou d'utiliser le « mass scaling » avec prudence."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
+   "id": "cours-ef-elements",
+   "type": "cours",
+   "titre": "Choisir un élément fini",
+   "domaine": "mecanique",
+   "sous_domaine": "elements-finis",
+   "niveau": 2,
+   "statut": "brouillon",
+   "xp": 15,
+   "fichier": "cards/mecanique/cours-ef-elements.md",
+   "hash": "72db10f42f",
+   "chapitre": "Méthode des éléments finis",
+   "sections": [
+    {
+     "titre": "Familles",
+     "texte": "1. Barre : effort axial seul. 1 ddl par nœud et par direction.\n2. Poutre : flexion, torsion, traction. 6 ddl par nœud en 3D.\n3. Plaque et coque : structures minces. 5 ou 6 ddl par nœud.\n4. Volumique : tétraèdres et hexaèdres. 3 ddl par nœud (translations seules).\n5. Règle : prendre l'élément le plus simple qui représente la physique. Une tôle de 5 mm en volumique demande des millions d'éléments. En coque, quelques milliers."
+    },
+    {
+     "titre": "Poutres",
+     "texte": "1. Euler-Bernoulli : les sections restent perpendiculaires à la fibre neutre. Pas de déformation de cisaillement.\n2. Fonctions de forme cubiques (Hermite) : 2 ddl par nœud dans le plan, flèche $w$ et rotation $\\theta$.\n3. Un élément cubique donne la flèche exacte sous charges nodales.\n4. Timoshenko : ajoute le cisaillement et l'inertie de rotation. Utile si la poutre est courte ou si on regarde des modes élevés.\n5. Repère : l'écart devient sensible quand la longueur d'onde (ou la portée) descend sous environ 10 fois la hauteur."
+    },
+    {
+     "titre": "Exemple : poutre courte",
+     "texte": "1. Poutre en console, rectangle plein, portée 5 fois la hauteur.\n2. Le cisaillement ajoute environ 3 % à la flèche d'Euler-Bernoulli (acier, $\\nu = 0{,}3$).\n3. Portée 2 fois la hauteur : environ 20 %. Euler-Bernoulli surestime alors nettement la raideur et les fréquences."
+    },
+    {
+     "titre": "Plaques et coques",
+     "texte": "1. Kirchhoff : plaque mince, pas de cisaillement transverse. Équivalent plaque d'Euler-Bernoulli.\n2. Mindlin-Reissner : cisaillement transverse inclus. Équivalent plaque de Timoshenko. Base de la plupart des coques des logiciels.\n3. Coques Mindlin linéaires : verrouillage en cisaillement quand la plaque est mince. Les logiciels le traitent (intégration réduite sélective, formulations MITC).\n4. Coque : on maille la surface moyenne. L'épaisseur est une propriété. Les décalages (offsets) placent la peau par rapport au raidisseur."
+    },
+    {
+     "titre": "Volumiques",
+     "texte": "1. Tétraèdre linéaire (TET4) : déformation constante, trop raide en flexion. À éviter, sauf avec un maillage très fin.\n2. Tétraèdre quadratique (TET10) : bon choix pour les pièces de forme complexe. Le mailleur automatique le produit facilement.\n3. Hexaèdre linéaire (HEX8) : correct avec intégration adaptée. Demande un maillage structuré.\n4. Hexaèdre quadratique (HEX20) : le plus précis, mais coûteux à mailler."
+    },
+    {
+     "titre": "Exemple : poutre en volumique",
+     "texte": "1. Une console mince maillée avec 1 seul TET4 dans l'épaisseur.\n2. La flèche obtenue peut être plusieurs fois trop faible : les éléments ne savent pas fléchir.\n3. Le même maillage en TET10 donne quelques pour cent d'erreur.\n4. Règle : au moins 2 éléments quadratiques, ou 4 à 6 linéaires, dans l'épaisseur d'une zone en flexion."
+    },
+    {
+     "titre": "Verrouillage",
+     "texte": "1. Cisaillement : éléments linéaires minces en flexion. Ils créent du cisaillement parasite et deviennent trop raides.\n2. Volumique : matériau presque incompressible ($\\nu$ proche de 0,5, caoutchouc, plasticité). Le champ de pression devient faux.\n3. Remèdes : éléments quadratiques, intégration réduite sélective, formulations mixtes (déplacement-pression), modes incompatibles.\n4. Symptôme typique : la flèche ne converge pas quand on raffine, ou converge très lentement par en dessous."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
+   "id": "cours-ef-gauss",
+   "type": "cours",
+   "titre": "Élément isoparamétrique et points de Gauss",
+   "domaine": "mecanique",
+   "sous_domaine": "elements-finis",
+   "niveau": 2,
+   "statut": "brouillon",
+   "xp": 15,
+   "fichier": "cards/mecanique/cours-ef-gauss.md",
+   "hash": "9a29dd86c5",
+   "chapitre": "Méthode des éléments finis",
+   "sections": [
+    {
+     "titre": "Élément de référence",
+     "texte": "1. Chaque élément réel est l'image d'un élément de référence : segment $\\xi \\in [-1, 1]$, carré $[-1,1]^2$, cube $[-1,1]^3$.\n2. Isoparamétrique : les mêmes fonctions de forme décrivent la géométrie et le déplacement.\n\n$$x = \\sum N_i(\\xi)\\,x_i$$\n\n$$u = \\sum N_i(\\xi)\\,u_i$$\n\n3. Avantage : un seul jeu de fonctions et une seule règle d'intégration pour tous les éléments, quelle que soit leur forme."
+    },
+    {
+     "titre": "Jacobien",
+     "texte": "1. 1D : $J = \\mathrm{d}x/\\mathrm{d}\\xi$. Segment $[a, b]$ : $J = (b-a)/2$.\n2. Changement de variable :\n\n$$\\int_a^b f\\,dx = \\int_{-1}^{1} f\\,J\\,d\\xi$$\n\n3. 2D et 3D : $J$ est une matrice. Son déterminant donne le rapport des aires ou des volumes.\n4. $\\det J \\leq 0$ en un point : l'élément est retourné ou trop déformé. Le calcul s'arrête ou devient faux.\n5. $\\det J$ très variable dans l'élément : forte distorsion, précision dégradée."
+    },
+    {
+     "titre": "Quadrature de Gauss",
+     "texte": "On remplace l'intégrale par une somme pondérée :\n\n$$\\int_{-1}^{1} f\\,d\\xi \\approx \\sum_{i=1}^n w_i\\,f(\\xi_i)$$\n\n1. $n = 1$ : $\\xi = 0$, $w = 2$.\n2. $n = 2$ : $\\xi = \\pm 1/\\sqrt3 \\approx \\pm 0{,}577$, $w = 1$.\n3. $n = 3$ : $\\xi = 0$ ($w = 8/9$) et $\\xi = \\pm\\sqrt{0{,}6} \\approx \\pm 0{,}775$ ($w = 5/9$).\n4. $n$ points intègrent exactement un polynôme de degré $2n - 1$. C'est le meilleur possible avec $n$ points.\n5. 2D et 3D : produit des règles 1D. Quadrangle « 2 × 2 » : 4 points."
+    },
+    {
+     "titre": "Exemple : intégrer un polynôme",
+     "texte": "$\\int_{-1}^{1}(\\xi^3 + \\xi^2)\\,d\\xi = 2/3$.\n\n1. 1 point : $2 \\times f(0) = 0$. Faux : degré 3 > 1.\n2. 2 points : $f(-0{,}577) + f(0{,}577) = 0{,}667$. Exact : degré 3 ≤ 3.\n3. Le terme $\\xi^3$ est impair : il s'annule aux points symétriques. Le terme $\\xi^2$ donne $2 \\times 1/3$."
+    },
+    {
+     "titre": "Exemple : sur un vrai élément",
+     "texte": "$\\int_2^4 x^2\\,dx = 56/3 \\approx 18{,}67$.\n\n1. $J = (4-2)/2 = 1$. Points réels : $x = 3 \\mp 0{,}577$, soit 2,423 et 3,577.\n2. Somme : $2{,}423^2 + 3{,}577^2 \\approx 5{,}87 + 12{,}80 = 18{,}67$. Exact."
+    },
+    {
+     "titre": "Combien de points",
+     "texte": "1. Raideur d'un élément linéaire : $\\int B^T D B$, avec $B$ constant en 1D. 1 point suffit.\n2. Quadrangle bilinéaire (Q4) non déformé : intégration complète en 2 × 2.\n3. Masse cohérente : $\\int N^T N$, degré double de celui de $N$. Elle demande plus de points que la raideur.\n4. Élément très déformé : $J$ n'est plus constant, l'intégrande n'est plus un polynôme. Gauss devient approché."
+    },
+    {
+     "titre": "Intégration réduite",
+     "texte": "On prend volontairement moins de points que l'intégration complète.\n\n1. Avantage : supprime le verrouillage (cisaillement, incompressibilité) et réduit le coût.\n2. Risque : modes parasites à énergie nulle (« hourglass », sablier). Le maillage se déforme en zigzag sans résistance.\n3. Exemple : Q4 avec 1 point au centre. Un mode en sablier ne déforme pas le centre de l'élément. Le point de Gauss ne le voit pas.\n4. Remède : contrôle d'hourglass (raideur artificielle). Vérifier que l'énergie d'hourglass reste sous quelques pour cent de l'énergie de déformation."
+    },
+    {
+     "titre": "Où lire les contraintes",
+     "texte": "1. Les contraintes sont les plus précises aux points de Gauss (superconvergence pour les éléments réguliers).\n2. Aux nœuds, elles sont extrapolées puis moyennées. Elles y sont moins justes, surtout au bord du modèle.\n3. Exemple : barre 1D en éléments linéaires sous charge répartie. L'effort normal EF est exact au milieu de chaque élément (point de Gauss à 1 point) et faux aux nœuds."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
+   "id": "cours-ef-methode",
+   "type": "cours",
+   "titre": "Éléments finis pas à pas, sur une barre",
+   "domaine": "mecanique",
+   "sous_domaine": "elements-finis",
+   "niveau": 1,
+   "statut": "brouillon",
+   "xp": 10,
+   "fichier": "cards/mecanique/cours-ef-methode.md",
+   "hash": "0bbecc9a9d",
+   "chapitre": "Méthode des éléments finis",
+   "sections": [
+    {
+     "titre": "Le problème",
+     "texte": "Barre de longueur $L$, raideur $EA$, encastrée en $x = 0$, libre en $x = L$. Charge axiale répartie $q$ (son poids, par exemple).\n\n1. Forme forte : $EA\\,u'' + q = 0$.\n2. Conditions : $u(0) = 0$ (déplacement imposé), $EA\\,u'(L) = 0$ (bout libre).\n3. Solution exacte : $u = \\frac{q}{EA}\\big(Lx - \\frac{x^2}{2}\\big)$, effort normal $N = q(L - x)$."
+    },
+    {
+     "titre": "Étape 1 : forme faible",
+     "texte": "On multiplie par une fonction test $v$ nulle en $x = 0$, puis on intègre par parties :\n\n$$\\int_0^L EA\\,u'v'\\,dx = \\int_0^L q\\,v\\,dx$$\n\n1. C'est le principe des travaux virtuels : travail intérieur = travail extérieur, pour tout déplacement virtuel admissible.\n2. La condition du bout libre a disparu : elle est « naturelle ». La condition $u(0) = 0$ reste à imposer : elle est « essentielle ».\n3. On ne demande plus que $u'$ soit continue. Une fonction continue par morceaux suffit."
+    },
+    {
+     "titre": "Étape 2 : discrétisation",
+     "texte": "On coupe la barre en éléments de longueur $h$. Dans chaque élément, $u$ est linéaire entre ses deux nœuds :\n\n$$u = N_1 u_1 + N_2 u_2$$\n\n1. Fonctions de forme : $N_1 = 1 - \\xi$, $N_2 = \\xi$, avec $\\xi = x/h$ local.\n2. Les inconnues sont les déplacements des nœuds."
+    },
+    {
+     "titre": "Étape 3 : matrices élémentaires",
+     "texte": "En remplaçant $u$ et $v$ dans la forme faible :\n\n$$K_e = \\frac{EA}{h}\\begin{bmatrix}1 & -1\\\\ -1 & 1\\end{bmatrix}$$\n\n$$F_e = \\frac{q\\,h}{2}\\begin{bmatrix}1\\\\ 1\\end{bmatrix}$$\n\n1. $K_e$ : un ressort de raideur $EA/h$ entre les deux nœuds.\n2. $F_e$ : la charge de l'élément, partagée moitié-moitié entre ses nœuds."
+    },
+    {
+     "titre": "Étape 4 : assemblage",
+     "texte": "On additionne les termes qui portent sur le même nœud. Deux éléments, nœuds 1, 2, 3 :\n\n$$K = \\frac{EA}{h}\\begin{bmatrix}1 & -1 & 0\\\\ -1 & 2 & -1\\\\ 0 & -1 & 1\\end{bmatrix}$$\n\n1. Le nœud 2 appartient aux deux éléments : son terme diagonal vaut 2.\n2. $K$ est singulière : la barre peut encore glisser en bloc (mode de corps rigide)."
+    },
+    {
+     "titre": "Étape 5 : conditions aux limites et résolution",
+     "texte": "1. On impose $u_1 = 0$ : on supprime la ligne et la colonne 1.\n2. Avec $h = L/2$, il reste :\n\n$$\\frac{EA}{h}\\begin{bmatrix}2 & -1\\\\ -1 & 1\\end{bmatrix}\\begin{bmatrix}u_2\\\\ u_3\\end{bmatrix} = \\begin{bmatrix}qh\\\\ qh/2\\end{bmatrix}$$\n\n3. Solution : $u_2 = \\frac{3qL^2}{8EA}$, $u_3 = \\frac{qL^2}{2EA}$.\n4. La ligne supprimée donne la réaction à l'encastrement : $R = qL$, comme l'équilibre l'exige."
+    },
+    {
+     "titre": "Exemple : comparer avec la solution exacte",
+     "texte": "1. Déplacements aux nœuds : exacts. C'est une propriété des barres 1D avec éléments linéaires.\n2. Entre les nœuds : $u$ est linéaire, alors que la solution exacte est parabolique. Petite erreur.\n3. Effort normal : constant par élément. Élément 1 : $3qL/4$. Élément 2 : $qL/4$.\n4. La solution exacte va de $qL$ à $qL/2$ dans l'élément 1. La valeur EF est juste **au milieu** de l'élément, faux aux nœuds.\n5. Leçon générale : les déplacements convergent plus vite que les contraintes. Les contraintes sont meilleures aux points de Gauss qu'aux nœuds."
+    },
+    {
+     "titre": "Étape 6 : post-traitement",
+     "texte": "1. Contraintes : dérivées des déplacements, calculées dans chaque élément.\n2. Les logiciels lissent les contraintes aux nœuds (moyenne des éléments voisins). Un gros saut entre éléments voisins signale un maillage trop grossier.\n3. Vérifier toujours : somme des réactions = charges appliquées."
+    }
+   ]
+  },
+  {
+   "schema_version": 0,
    "id": "cours-elements-finis",
    "type": "cours",
    "titre": "Méthode des éléments finis",
@@ -10783,6 +10974,303 @@
    "explication": "En élasticité, un angle vif rentrant donne une contrainte infinie au sommet. Raffiner fait monter le pic sans fin : il n'y a pas de convergence.\n\nLa vraie pièce a un rayon de fabrication. Il faut le modéliser, ou lire les contraintes à une distance du coin.",
    "pratique": "Vérifie toujours la convergence d'une contrainte locale en raffinant deux fois. Une valeur qui ne se stabilise pas est un artefact.",
    "reference": "Cook, Malkus, Plesha, Witt, *Concepts and Applications of Finite Element Analysis*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-ef-007",
+   "type": "qcm",
+   "domaine": "mecanique",
+   "sous_domaine": "elements-finis",
+   "notions": [
+    7
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-ef-methode",
+   "tags": [
+    "post-traitement",
+    "contraintes",
+    "points de Gauss",
+    "barre"
+   ],
+   "choix": [
+    {
+     "texte": "Aux nœuds, car ce sont les inconnues du calcul",
+     "pourquoi": "Les déplacements nodaux sont précis. Les contraintes, elles, sont des dérivées calculées dans l'élément, puis extrapolées aux nœuds."
+    },
+    {
+     "texte": "Au milieu de chaque élément",
+     "detail": "point de Gauss de la règle à 1 point",
+     "correct": true
+    },
+    {
+     "texte": "Elles sont aussi précises partout dans l'élément",
+     "pourquoi": "L'effort EF est constant par élément, alors que l'effort exact varie linéairement. Il n'est juste qu'en un point."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/mecanique/mec-ef-007.md",
+   "hash": "7a36dab6be",
+   "chapitre": "Méthode des éléments finis",
+   "enonce": "Une barre encastrée porte une charge axiale répartie uniforme. On la maille avec des éléments linéaires à 2 nœuds. L'effort normal exact varie linéairement le long de la barre.",
+   "question": "Où l'effort normal calculé est-il exact ?",
+   "explication": "Avec des éléments linéaires, l'effort normal est constant dans chaque élément. Il vaut la moyenne de l'effort exact sur l'élément, donc l'effort exact au milieu. Ce point est le point de Gauss de la règle à 1 point. Aux nœuds, l'erreur est maximale : une demi-variation de l'effort sur l'élément. Les déplacements aux nœuds, eux, sont exacts dans ce cas 1D.",
+   "pratique": "En 2D et 3D aussi, les contraintes sont meilleures aux points de Gauss. Les valeurs aux nœuds affichées par les logiciels sont extrapolées et lissées. Un grand écart entre valeurs lissées et non lissées signale un maillage trop grossier.",
+   "reference": "O. C. Zienkiewicz, R. L. Taylor, *The Finite Element Method*, Butterworth-Heinemann."
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-ef-008",
+   "type": "qcm",
+   "domaine": "mecanique",
+   "sous_domaine": "elements-finis",
+   "notions": [
+    7
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-ef-gauss",
+   "tags": [
+    "intégration réduite",
+    "hourglass",
+    "quadrangle"
+   ],
+   "choix": [
+    {
+     "texte": "Un verrouillage en cisaillement",
+     "pourquoi": "Le verrouillage rend le modèle trop raide. Ici, il est au contraire trop souple. L'intégration réduite combat justement le verrouillage."
+    },
+    {
+     "texte": "Un défaut du mailleur, sans lien avec l'intégration",
+     "pourquoi": "Le motif en zigzag sur des éléments réguliers est la signature d'un mode à énergie nulle, lié à l'intégration."
+    },
+    {
+     "texte": "Des modes parasites à énergie nulle (hourglass)",
+     "detail": "le point central ne voit pas la déformation",
+     "correct": true
+    },
+    {
+     "texte": "Un mode de corps rigide mal bloqué",
+     "pourquoi": "Un mouvement de corps rigide déplace le modèle en bloc. Il ne déforme pas chaque élément en zigzag."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/mecanique/mec-ef-008.md",
+   "hash": "80741cd8ca",
+   "chapitre": "Méthode des éléments finis",
+   "enonce": "Un modèle de plaque utilise des quadrangles linéaires avec **un seul** point de Gauss par élément. La déformée montre un motif en zigzag, élément par élément. La flèche est beaucoup trop grande.",
+   "question": "Quelle est la cause la plus probable ?",
+   "explication": "Avec 1 point au centre, certains modes de déformation (en forme de sablier) ne créent aucune déformation au centre. Le point de Gauss ne les voit pas : ils ont une énergie nulle. Le maillage peut alors se déformer sans résistance. Les logiciels ajoutent un contrôle d'hourglass (raideur artificielle). On vérifie que l'énergie d'hourglass reste faible devant l'énergie de déformation.",
+   "pratique": "Charges ponctuelles et zones peu maillées favorisent ce problème. Répartir la charge sur plusieurs nœuds et raffiner le maillage aident aussi.",
+   "reference": "T. Belytschko, W. K. Liu, B. Moran, *Nonlinear Finite Elements for Continua and Structures*, Wiley."
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-ef-009",
+   "type": "qcm",
+   "domaine": "mecanique",
+   "sous_domaine": "elements-finis",
+   "notions": [
+    7,
+    6
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-ef-gauss",
+   "tags": [
+    "jacobien",
+    "élément isoparamétrique",
+    "qualité de maillage"
+   ],
+   "choix": [
+    {
+     "texte": "Un élément est retourné ou trop déformé",
+     "detail": "det J ≤ 0 en un point",
+     "correct": true
+    },
+    {
+     "texte": "Le matériau a un module d'Young négatif",
+     "pourquoi": "Le jacobien ne dépend que de la géométrie de l'élément, pas du matériau."
+    },
+    {
+     "texte": "Il manque des conditions aux limites",
+     "pourquoi": "Un manque d'appuis rend la matrice singulière (pivot nul). Ce n'est pas un problème de jacobien."
+    },
+    {
+     "texte": "Le pas de temps est trop grand",
+     "pourquoi": "Le jacobien est une propriété géométrique, calculée avant toute résolution."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/mecanique/mec-ef-009.md",
+   "hash": "1f1f9202fb",
+   "chapitre": "Méthode des éléments finis",
+   "enonce": "Le solveur s'arrête avec le message « jacobien négatif » dans un élément.",
+   "question": "Que signifie ce message ?",
+   "formule": "$$dV = \\det J\\;d\\xi\\,d\\eta\\,d\\zeta$$",
+   "explication": "Chaque élément est l'image d'un élément de référence. Le déterminant du jacobien donne le rapport des volumes locaux. S'il devient nul ou négatif, la transformation replie l'élément sur lui-même : nœuds mal ordonnés, angle rentrant de plus de 180°, nœud milieu mal placé sur une arête courbe. Le calcul de raideur n'a alors plus de sens.",
+   "pratique": "Contrôler la qualité du maillage avant le calcul : rapport de jacobien, angles, rapport d'aspect. En grandes déformations, des éléments peuvent se retourner en cours de calcul : il faut alors remailler ou raffiner.",
+   "reference": "O. C. Zienkiewicz, R. L. Taylor, *The Finite Element Method*, Butterworth-Heinemann."
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-ef-010",
+   "type": "numerique",
+   "domaine": "mecanique",
+   "sous_domaine": "elements-finis",
+   "notions": [
+    7,
+    2
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-ef-gauss",
+   "tags": [
+    "quadrature de Gauss",
+    "jacobien",
+    "intégration numérique"
+   ],
+   "reponse": 18.667,
+   "unite": "",
+   "tolerance": 0.01,
+   "xp": 10,
+   "fichier": "cards/mecanique/mec-ef-010.md",
+   "hash": "d187dfbf96",
+   "chapitre": "Méthode des éléments finis",
+   "enonce": "On calcule $\\int_2^4 x^2\\,dx$ avec la quadrature de Gauss à 2 points. Sur $[-1, 1]$, les points sont $\\xi = \\pm 1/\\sqrt3$ et les poids valent 1.",
+   "question": "Quelle valeur donne la quadrature ?",
+   "formule": "$$x = 3 + \\xi, \\quad J = 1$$\n\n$$I \\approx J\\sum_i w_i\\,f(x_i)$$",
+   "explication": "Le segment $[2, 4]$ a pour milieu 3 et pour demi-longueur 1 : $x = 3 + \\xi$, $J = 1$. Les points réels sont $x \\approx 2{,}423$ et $3{,}577$. La somme vaut $5{,}87 + 12{,}80 \\approx 18{,}67$. C'est la valeur exacte $56/3$ : 2 points intègrent exactement un polynôme jusqu'au degré 3.",
+   "pratique": "Oublier le jacobien est une erreur classique dans un code EF fait maison. Sur un élément de longueur $h$, il vaut $h/2$.",
+   "reference": "O. C. Zienkiewicz, R. L. Taylor, *The Finite Element Method*, Butterworth-Heinemann."
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-ef-011",
+   "type": "qcm",
+   "domaine": "mecanique",
+   "sous_domaine": "elements-finis",
+   "notions": [
+    8
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-ef-elements",
+   "tags": [
+    "poutre",
+    "Timoshenko",
+    "Euler-Bernoulli",
+    "cisaillement"
+   ],
+   "choix": [
+    {
+     "texte": "Euler-Bernoulli, car il est plus précis",
+     "pourquoi": "Il néglige le cisaillement. Pour une poutre courte ou des modes élevés, il surestime la raideur."
+    },
+    {
+     "texte": "Timoshenko, car le cisaillement n'est plus négligeable",
+     "detail": "portée ≈ 3 hauteurs",
+     "correct": true
+    },
+    {
+     "texte": "Les deux donnent le même résultat à moins de 0,1 %",
+     "pourquoi": "Pour une portée de 3 hauteurs, le cisaillement ajoute environ 9 % à la flèche d'une console."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/mecanique/mec-ef-011.md",
+   "hash": "c4ca71d417",
+   "chapitre": "Méthode des éléments finis",
+   "enonce": "On modélise une poutre en acier épaisse : portée environ 3 fois sa hauteur. On veut sa flèche et ses premiers modes de flexion.",
+   "question": "Quel élément de poutre choisir ?",
+   "explication": "L'élément d'Euler-Bernoulli suppose que les sections restent perpendiculaires à la fibre neutre. Il néglige la déformation de cisaillement et l'inertie de rotation. Ces effets croissent comme $(h/L)^2$. Pour une console rectangulaire en acier, le cisaillement ajoute environ $0{,}8\\,(h/L)^2$ à la flèche : 3 % pour $L = 5h$, 9 % pour $L = 3h$. Pour les modes, c'est la longueur d'onde qui compte : les modes élevés sont plus touchés que le premier.",
+   "pratique": "Les éléments de poutre de la plupart des logiciels sont de type Timoshenko par défaut. Vérifier l'option : certains demandent un coefficient de cisaillement de la section.",
+   "reference": "S. Timoshenko, D. H. Young, W. Weaver, *Vibration Problems in Engineering*, Wiley."
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-ef-012",
+   "type": "qcm",
+   "domaine": "mecanique",
+   "sous_domaine": "elements-finis",
+   "notions": [
+    9
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-ef-dynamique",
+   "tags": [
+    "schéma explicite",
+    "schéma implicite",
+    "choc",
+    "pas de temps"
+   ],
+   "choix": [
+    {
+     "texte": "Implicite, car il est stable quel que soit le pas de temps",
+     "pourquoi": "Stable ne veut pas dire précis. Pour un choc de 2 ms, il faut de toute façon des pas très petits, et chaque pas implicite demande une résolution coûteuse."
+    },
+    {
+     "texte": "Explicite, car l'événement est bref et le pas de temps doit rester petit",
+     "correct": true
+    },
+    {
+     "texte": "Une superposition modale linéaire",
+     "pourquoi": "L'impact crée du contact et de la plasticité. Le problème n'est pas linéaire."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/mecanique/mec-ef-012.md",
+   "hash": "3afeec8805",
+   "chapitre": "Méthode des éléments finis",
+   "enonce": "On simule l'impact d'un objet sur une tôle. L'événement dure environ 2 ms, avec contact et plasticité.",
+   "question": "Quel schéma d'intégration en temps choisir ?",
+   "explication": "Le schéma explicite (différences centrées) ne résout pas de système : chaque pas est peu coûteux, surtout avec une masse diagonale. Il est stable seulement si le pas est sous le temps de traversée du plus petit élément par l'onde, de l'ordre de la microseconde en acier. Pour un événement de quelques millisecondes, cela fait quelques milliers de pas : acceptable. Il gère bien le contact et les fortes non-linéarités. Le schéma implicite convient aux réponses lentes ou longues, où l'on veut un grand pas.",
+   "pratique": "Un seul élément très petit impose son pas à tout le modèle explicite. Vérifier la taille minimale des éléments avant de lancer le calcul.",
+   "reference": "T. Belytschko, W. K. Liu, B. Moran, *Nonlinear Finite Elements for Continua and Structures*, Wiley."
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-ef-013",
+   "type": "qcm",
+   "domaine": "mecanique",
+   "sous_domaine": "elements-finis",
+   "notions": [
+    9
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-ef-dynamique",
+   "tags": [
+    "amortissement de Rayleigh",
+    "modes élevés",
+    "réglage"
+   ],
+   "choix": [
+    {
+     "texte": "2 % aussi, comme aux deux fréquences de réglage",
+     "pourquoi": "Le modèle de Rayleigh ne donne 2 % qu'aux deux fréquences choisies."
+    },
+    {
+     "texte": "Environ 1 %",
+     "pourquoi": "C'est le cas entre les deux fréquences de réglage (vers 30 Hz). Au-delà de 100 Hz, le terme en β domine et ζ augmente."
+    },
+    {
+     "texte": "Environ 5,5 %",
+     "detail": "ζ croît comme βω/2",
+     "correct": true
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/mecanique/mec-ef-013.md",
+   "hash": "8213c3a30c",
+   "chapitre": "Méthode des éléments finis",
+   "enonce": "On règle un amortissement de Rayleigh $C = \\alpha M + \\beta K$ pour avoir $\\zeta = 2\\,\\%$ à 10 Hz et à 100 Hz.",
+   "question": "Quel amortissement obtient-on à 300 Hz ?",
+   "formule": "$$\\zeta(\\omega) = \\frac{\\alpha}{2\\omega} + \\frac{\\beta\\,\\omega}{2}$$",
+   "explication": "Le réglage donne $\\alpha \\approx 2{,}28\\,\\mathrm{s^{-1}}$ et $\\beta \\approx 5{,}8\\cdot10^{-5}$ s. À 300 Hz, le terme en $\\alpha$ devient négligeable et le terme en $\\beta$ vaut environ 5,5 %. Les modes au-dessus de la plage de réglage sont donc trop amortis. Entre 10 et 100 Hz, au contraire, $\\zeta$ descend sous 2 % (environ 1,2 % à 30 Hz).",
+   "pratique": "Choisir les deux fréquences aux bords de la bande utile. Si la réponse en haute fréquence compte, préférer un amortissement modal.",
+   "reference": "R. W. Clough, J. Penzien, *Dynamics of Structures*, McGraw-Hill."
   },
   {
    "schema_version": 0,

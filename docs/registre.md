@@ -585,20 +585,30 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `mec-rdm-018` qcm n2 [7] : [cercle de Mohr, cisaillement maximal, traction simple] Quel est le cisaillement maximal dans le matériau, et sur quelles fac…
   - `mec-rdm-019` ordre-grandeur n1 [2] : [flexion, console, module de flexion, section carrée] Quel est l'ordre de grandeur de la contrainte maximale de flexion, en…
 
-### mecanique / elements-finis — Méthode des éléments finis  (fiche : cours-elements-finis)
+### mecanique / elements-finis — Méthode des éléments finis  (fiche : cours-ef-dynamique, cours-ef-elements, cours-ef-gauss, cours-ef-methode, cours-elements-finis)
 
 - 1. · formulation faible, principe des travaux virtuels — mec-ef-001
-- 2. · fonctions de forme, éléments linéaires et quadratiques, intégration de Gauss — mec-ef-002
+- 2. · fonctions de forme, éléments linéaires et quadratiques, intégration de Gauss — mec-ef-002, mec-ef-010
 - 3. · assemblage, conditions aux limites, mouvements de corps rigide — mec-ef-003
 - 4. · matrice de masse cohérente et concentrée — mec-ef-004
 - 5. · convergence en maillage, verrouillage (cisaillement, incompressibilité) — mec-ef-005, mec-ef-006
-- 6. · qualité de maillage : distorsion, rapport d'aspect, raffinement local — mec-ef-006
+- 6. · qualité de maillage : distorsion, rapport d'aspect, raffinement local — mec-ef-006, mec-ef-009
+- 7. · élément isoparamétrique, jacobien, intégration réduite et modes parasites (hourglass), contraintes aux points de Gauss — mec-ef-007, mec-ef-008, mec-ef-009, mec-ef-010
+- 8. · poutres, plaques et coques : Euler-Bernoulli, Timoshenko, Kirchhoff, Mindlin ; choix d'un élément — mec-ef-011
+- 9. · dynamique : analyse modale, superposition modale, amortissement de Rayleigh, schémas implicite et explicite — mec-ef-012, mec-ef-013
   - `mec-ef-001` qcm n2 [1] : [formulation faible, conditions aux limites, Neumann] Comment cette condition entre-t-elle dans la formulation ?
   - `mec-ef-002` numerique n1 [2] : [intégration de Gauss, quadrature] Combien de points de Gauss faut-il au minimum ?
   - `mec-ef-003` qcm n1 [3] : [modes de corps rigide, structure libre, analyse modale] Combien de modes à fréquence nulle (ou quasi nulle) doit-on trouver ?
   - `mec-ef-004` code n2 [4] : [masse cohérente, masse concentrée, barre] Qu'affiche ce code ?
   - `mec-ef-005` qcm n2 [5] : [verrouillage en cisaillement, éléments linéaires, flexion] Que donne le modèle pour la flèche ?
   - `mec-ef-006` qcm n1 [6, 5] : [convergence, raffinement local, singularité] Que conclure ?
+  - `mec-ef-007` qcm n1 [7] : [post-traitement, contraintes, points de Gauss, barre] Où l'effort normal calculé est-il exact ?
+  - `mec-ef-008` qcm n2 [7] : [intégration réduite, hourglass, quadrangle] Quelle est la cause la plus probable ?
+  - `mec-ef-009` qcm n1 [7, 6] : [jacobien, élément isoparamétrique, qualité de maillage] Que signifie ce message ?
+  - `mec-ef-010` numerique n1 [7, 2] : [quadrature de Gauss, jacobien, intégration numérique] Quelle valeur donne la quadrature ?
+  - `mec-ef-011` qcm n2 [8] : [poutre, Timoshenko, Euler-Bernoulli, cisaillement] Quel élément de poutre choisir ?
+  - `mec-ef-012` qcm n1 [9] : [schéma explicite, schéma implicite, choc, pas de temps] Quel schéma d'intégration en temps choisir ?
+  - `mec-ef-013` qcm n2 [9] : [amortissement de Rayleigh, modes élevés, réglage] Quel amortissement obtient-on à 300 Hz ?
 
 ### mecanique / stabilite — Flambement et stabilité  (fiche : cours-stabilite)
 
