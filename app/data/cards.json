@@ -4752,7 +4752,7 @@
    "statut": "brouillon",
    "xp": 10,
    "fichier": "cards/acoustique/cours-modes.md",
-   "hash": "b09dc8ae82",
+   "hash": "dd6f4086d2",
    "chapitre": "Tuyaux, cavités et résonateurs",
    "sections": [
     {
@@ -4777,7 +4777,7 @@
     },
     {
      "titre": "Exemple : bouteille",
-     "texte": "1. Volume 0,75 L, col de 2 cm de diamètre et 7 cm de long.\n2. $S = 3{,}1\\cdot10^{-4}\\,\\mathrm{m^2}$. $L' \\approx 0{,}07 + 1{,}7 \\times 0{,}01 = 0{,}087$ m.\n3. $S/(V L') \\approx 4{,}8\\,\\mathrm{m^{-2}}$, donc $f_0 \\approx 55 \\times \\sqrt{4{,}8} \\approx 120$ Hz.\n4. On l'entend en soufflant sur le goulot. Remplir à moitié la bouteille divise $V$ par 2 : $f_0$ monte de $\\sqrt2$, vers 170 Hz."
+     "texte": "1. Volume 0,75 L, col de 2 cm de diamètre et 7 cm de long.\n2. $S = 3{,}1\\cdot10^{-4}\\,\\mathrm{m^2}$. $L' \\approx 0{,}07 + 0{,}017$, soit $0{,}087$ m.\n3. $S/(V L') \\approx 4{,}8\\,\\mathrm{m^{-2}}$, donc $f_0 \\approx 55 \\times \\sqrt{4{,}8} \\approx 120$ Hz.\n4. On l'entend en soufflant sur le goulot. Remplir à moitié la bouteille divise $V$ par 2 : $f_0$ monte de $\\sqrt2$, vers 170 Hz."
     },
     {
      "titre": "Densité modale",
