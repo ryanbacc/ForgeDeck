@@ -140,3 +140,13 @@ Complète D11.
 2. Réglage « Calculs parmi les nouvelles cartes » : 25 % (défaut), 50 % ou libre. Calcul = type `numerique` ou `ordre-grandeur`. S'il manque des cartes de compréhension, les calculs complètent.
 3. Parmi les nouvelles cartes d'un domaine, le niveau 1 sort d'abord.
 4. Cartes de compréhension : QCM niveau 1 sans calcul, tag `compréhension`. Elles testent le sens physique (pourquoi, quel effet, quel régime).
+
+## D19 – Tirage aléatoire et équilibré des sessions — 2026-12-10
+
+Complète D11 et D18.
+
+1. Nouvelles cartes, trois choix successifs : domaine le plus en retard sur son poids, puis chapitre le moins découvert parmi les cartes du niveau le plus facile restant, puis carte au hasard dans ce chapitre.
+2. Toute égalité de score (domaine ou chapitre) est tirée au sort. L'ordre du fichier ne décide plus rien.
+3. Revues dues : les plus en retard d'abord. À échéance égale, ordre tiré au sort.
+4. Alternance des domaines : l'ordre des domaines est tiré au sort à chaque session.
+5. Contrôle (simulation 60 jours) : les 12 premières nouvelles cartes d'acoustique couvrent 12 chapitres (avant : 6 décibels). Première carte de session : 8 domaines (avant : acoustique 28 fois sur 60).

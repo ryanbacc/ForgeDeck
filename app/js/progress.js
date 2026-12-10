@@ -193,26 +193,51 @@ function forecast(deck, n = 7) {
 }
 
 /* -------------------------------------------------- construire une session */
-// Nouvelles cartes : le domaine le plus en retard sur son poids passe d'abord.
-// « Retard » = cartes déjà découvertes dans ce domaine, rapportées à son poids.
+// Mélange de Fisher-Yates (copie).
+function shuffle(a) {
+  a = [...a];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+// Élément de score minimal ; égalité tirée au sort.
+function argmin(items, score) {
+  let best = [], s0 = Infinity;
+  for (const x of items) {
+    const s = score(x);
+    if (s < s0) { s0 = s; best = [x]; } else if (s === s0) best.push(x);
+  }
+  return best[Math.floor(Math.random() * best.length)];
+}
+
+// Nouvelles cartes, en trois choix successifs :
+//   1. domaine : le plus en retard sur son poids (cartes découvertes / poids) ;
+//   2. chapitre : parmi les cartes du niveau le plus facile restant, le chapitre le moins découvert ;
+//   3. carte : au hasard dans ce chapitre.
+// Les égalités sont tirées au sort.
 function pickFresh(fresh, weights, n, deck) {
   const piles = {};
   for (const c of fresh) (piles[c.domaine] ||= []).push(c);
-  // Dans chaque domaine, les cartes faciles (niveau 1) sortent d'abord.
-  for (const p of Object.values(piles)) p.sort((a, b) => a.niveau - b.niveau);
-  const count = {};
-  for (const c of deck) if (data.cards[c.id]) count[c.domaine] = (count[c.domaine] || 0) + 1;
+  const count = {}, chap = {};
+  const ck = c => c.domaine + "/" + c.sous_domaine;
+  const mark = c => { count[c.domaine] = (count[c.domaine] || 0) + 1; chap[ck(c)] = (chap[ck(c)] || 0) + 1; };
+  for (const c of deck) if (data.cards[c.id]) mark(c);
   const out = [];
-  while (out.length < n && Object.values(piles).some(p => p.length)) {
-    let best = null, bestScore = Infinity;
-    for (const [d, p] of Object.entries(piles)) {
-      if (!p.length) continue;
-      const w = (weights && weights[d]) || 1;
-      const score = ((count[d] || 0) + 1) / w;
-      if (score < bestScore) { bestScore = score; best = d; }
-    }
-    out.push(piles[best].shift());
-    count[best] = (count[best] || 0) + 1;
+  while (out.length < n) {
+    const doms = Object.keys(piles).filter(d => piles[d].length);
+    if (!doms.length) break;
+    const d = argmin(doms, d => ((count[d] || 0) + 1) / ((weights && weights[d]) || 1));
+    const pile = piles[d];
+    const lvl = Math.min(...pile.map(c => c.niveau));
+    const easy = pile.filter(c => c.niveau === lvl);
+    const ch = argmin([...new Set(easy.map(ck))], k => chap[k] || 0);
+    const pool = easy.filter(c => ck(c) === ch);
+    const c = pool[Math.floor(Math.random() * pool.length)];
+    pile.splice(pile.indexOf(c), 1);
+    out.push(c);
+    mark(c);
   }
   return out;
 }
@@ -244,7 +269,8 @@ function buildSession(deck, { domaine = null, chapitre = null, ids = null, size 
   const pool = deck.filter(c =>
     (set ? set.has(c.id) : domaine ? c.domaine === domaine && (!chapitre || c.sous_domaine === chapitre) : !data.settings.off[c.domaine]) &&
     (set || data.settings.drafts || c.statut === "relu"));
-  const due = pool.filter(c => data.cards[c.id] && data.cards[c.id].due <= t)
+  // Revues dues : les plus en retard d'abord ; même échéance → ordre tiré au sort (tri stable après mélange).
+  const due = shuffle(pool.filter(c => data.cards[c.id] && data.cards[c.id].due <= t))
     .sort((a, b) => data.cards[a.id].due.localeCompare(data.cards[b.id].due));
   const fresh = pool.filter(c => !data.cards[c.id]);
   const max = data.settings.newPerDay;
@@ -265,10 +291,11 @@ function buildSession(deck, { domaine = null, chapitre = null, ids = null, size 
 }
 
 // Alterne les domaines pour ne pas enchaîner deux cartes du même thème.
+// L'ordre des domaines est tiré au sort ; dans un domaine, l'ordre reçu est gardé (revues avant nouvelles).
 function interleave(cards) {
   const piles = {};
   for (const c of cards) (piles[c.domaine] ||= []).push(c);
-  const p = Object.values(piles), out = [];
+  const p = shuffle(Object.values(piles)), out = [];
   while (p.some(x => x.length)) for (const x of p) if (x.length) out.push(x.shift());
   return out;
 }
