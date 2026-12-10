@@ -133,3 +133,10 @@ Complète D11.
 3. Points faibles : cartes ratées au moins une fois, triées par taux d'erreur.
 4. Accueil : prévision des revues sur 7 jours.
 5. Clavier sur PC : 1-4 ou A-D pour choisir, Entrée pour valider et passer, H pour « J'ai hésité ».
+
+## D18 – « Je ne sais pas » et part des calculs — 2026-12-10
+
+1. Recto : bouton « Je ne sais pas ». Il ouvre le verso tout de suite, avec la fiche de cours en haut. La carte compte comme perdue : elle revient vite et elle est rejouée en fin de session. Raccourci PC : `?`.
+2. Réglage « Calculs parmi les nouvelles cartes » : 25 % (défaut), 50 % ou libre. Calcul = type `numerique` ou `ordre-grandeur`. S'il manque des cartes de compréhension, les calculs complètent.
+3. Parmi les nouvelles cartes d'un domaine, le niveau 1 sort d'abord.
+4. Cartes de compréhension : QCM niveau 1 sans calcul, tag `compréhension`. Elles testent le sens physique (pourquoi, quel effet, quel régime).

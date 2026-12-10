@@ -397,6 +397,7 @@ function renderFront() {
     <div class="question">${md(c.question)}</div>
   </article></div>
   ${answerZone(c)}
+  <button class="btn-reveal" id="reveal" title="Raccourci : ?">${I.book} Je ne sais pas : voir la réponse et la fiche</button>
   <div class="actions">${S.preview ? "" : `<button class="btn-ghost" id="skip">PASSER</button>`}<button class="btn-main" id="play" disabled>${c.rejeu ? "REJOUER LA CARTE" : `JOUER LA CARTE · +${c.xp} XP`}</button></div>`;
   bindQuit();
   const sk = app.querySelector("#skip");
@@ -413,6 +414,7 @@ function renderFront() {
     num.addEventListener("keydown", e => { if (e.key === "Enter" && !play.disabled) play.click(); });
   }
   play.addEventListener("click", () => answer(c));
+  app.querySelector("#reveal").addEventListener("click", () => { S.sel = null; answer(c, true); });
   math();
 }
 
@@ -427,9 +429,11 @@ function check(c, sel) {
   }
 }
 
-function answer(c) {
+/** giveUp : « Je ne sais pas ». La carte compte comme perdue (elle revient vite) et le verso s'ouvre tout de suite. */
+function answer(c, giveUp = false) {
   S.answered = true;
-  S.correct = check(c, S.sel);
+  S.revealed = giveUp;
+  S.correct = giveUp ? false : check(c, S.sel);
   if (S.preview) { S.answered = true; return renderBack(false); }
   S.hesite = false;
   if (!c.rejeu) {
@@ -455,13 +459,13 @@ function answer(c) {
     const k = +b.dataset.k;
     if (k === c.ligne_bug) b.classList.add("good"); else if (k === S.sel) b.classList.add("bad");
   });
-  app.querySelectorAll(".choice, .code button, input, #play").forEach(x => x.disabled = true);
+  app.querySelectorAll(".choice, .code button, input, #play, #reveal, #skip").forEach(x => x.disabled = true);
   const card = app.querySelector(".card");
   setTimeout(() => {
     if (location.hash !== "#/session") return;   // l'utilisateur a quitté entre-temps
     card.classList.add("flip-out");
     setTimeout(() => renderBack(true), 220);
-  }, 650);
+  }, giveUp ? 0 : 650);
 }
 
 function goodAnswer(c) {
@@ -535,10 +539,11 @@ function renderBack(animate) {
   app.innerHTML = `${hud()}
   <div class="scene"><article class="card ${c.cle ? "cle" : ""} ${animate ? "flip-in" : ""}" style="${domStyle(c.domaine)}">
     <div class="verdict ${S.correct ? "" : "lost"}">${S.correct ? I.ok : I.ko}<div>
-      <p class="t">${S.correct ? "CARTE GAGNÉE" : "CARTE PERDUE"}</p>
+      <p class="t">${S.correct ? "CARTE GAGNÉE" : S.revealed ? "RÉPONSE DÉVOILÉE" : "CARTE PERDUE"}</p>
       <p class="s">${S.correct && !c.rejeu ? `+${c.xp} XP · ` : ""}Réponse : ${goodAnswer(c)}${next ? ` · ${next}` : ""}</p>
     </div></div>
     ${wrongWhy}
+    ${S.revealed && c.cours && COURS[c.cours] ? `<button class="btn-ghost btn-cours" id="fiche-top">${I.book} Lire la fiche : ${esc(COURS[c.cours].titre)}</button>` : ""}
     ${c.formule ? `<div class="panel"><p class="label">LA FORMULE CLÉ</p><div class="formula">${md(c.formule)}</div></div>` : ""}
     ${widget(c.widget_verso, c.widget_params)}
     <div><p class="label gold">POURQUOI ?</p><div class="text">${md(c.explication)}</div></div>
@@ -569,8 +574,7 @@ function renderBack(animate) {
     regrade(c.id, S.snap, "hesite"); Store.save();
     S.hesite = true; toast("Noté : la carte ne monte pas de boîte."); renderBack(false);
   });
-  const f = app.querySelector("#fiche");
-  if (f) f.addEventListener("click", () => go(`#/cours/${encodeURIComponent(c.cours)}`));
+  app.querySelectorAll("#fiche, #fiche-top").forEach(f => f.addEventListener("click", () => go(`#/cours/${encodeURIComponent(c.cours)}`)));
 }
 
 function renderEnd() {
@@ -646,6 +650,8 @@ function renderSettings() {
       <div class="seg">${sizes.map(n => `<button data-size="${n}" aria-pressed="${st.settings.size === n}">${n}</button>`).join("")}</div></div>
     <div class="row"><span>Nouvelles cartes par jour<small>Session du jour seulement</small></span>
       <div class="seg">${[5, 10, 20, 0].map(n => `<button data-new="${n}" aria-pressed="${st.settings.newPerDay === n}">${n || "∞"}</button>`).join("")}</div></div>
+    <div class="row"><span>Calculs parmi les nouvelles cartes<small>Le reste : questions de compréhension</small></span>
+      <div class="seg">${[[25, "25 %"], [50, "50 %"], [100, "libre"]].map(([n, t]) => `<button data-calc="${n}" aria-pressed="${(st.settings.calc ?? 100) === n}">${t}</button>`).join("")}</div></div>
     <div class="row" style="--dom:var(--gold)"><span>Inclure les brouillons<small>Cartes pas encore relues</small></span>
       <button class="switch" role="switch" id="drafts" aria-checked="${st.settings.drafts}" aria-label="Inclure les brouillons"></button></div>
   </section>
@@ -686,6 +692,9 @@ function renderSettings() {
   }));
   app.querySelectorAll("[data-new]").forEach(b => b.addEventListener("click", () => {
     st.settings.newPerDay = +b.dataset.new; Store.save(); renderSettings();
+  }));
+  app.querySelectorAll("[data-calc]").forEach(b => b.addEventListener("click", () => {
+    st.settings.calc = +b.dataset.calc; Store.save(); renderSettings();
   }));
   app.querySelector("#drafts").addEventListener("click", () => {
     st.settings.drafts = !st.settings.drafts; Store.save(); renderSettings();
@@ -747,7 +756,7 @@ const installRow = () => installPrompt && !standalone()
 function bindInstall() { const b = app.querySelector("#install"); if (b) b.addEventListener("click", install); }
 
 /* ========================================================== clavier (PC) */
-// Recto : 1-4 ou A-D choisit, Entrée valide. Verso : Entrée ou Espace passe, H = « J'ai hésité ».
+// Recto : 1-4 ou A-D choisit, Entrée valide, ? = « Je ne sais pas ». Verso : Entrée ou Espace passe, H = « J'ai hésité ».
 document.addEventListener("keydown", e => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   const tag = e.target.tagName, key = e.key.toLowerCase();
@@ -759,6 +768,7 @@ document.addEventListener("keydown", e => {
     const b = k >= 0 && app.querySelectorAll(".choice")[k % 4];
     if (b && !b.disabled) { b.click(); e.preventDefault(); }
     else if (key === "enter" && !play.disabled) { play.click(); e.preventDefault(); }
+    else if (key === "?") app.querySelector("#reveal")?.click();
   } else if (next) {
     if (key === "enter" || key === " ") { next.click(); e.preventDefault(); }
     else if (key === "h") app.querySelector("#hesite")?.click();

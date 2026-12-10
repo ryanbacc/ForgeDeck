@@ -13,7 +13,7 @@ const blank = () => ({
   cards: {},                 // id -> { box, due, seen, wins, last }
   xp: {},                    // domaine -> XP
   streak: { count: 0, last: null },
-  settings: { size: 10, off: {}, drafts: true, newPerDay: 10 },   // newPerDay 0 = sans limite
+  settings: { size: 10, off: {}, drafts: true, newPerDay: 10, calc: 25 },   // calc : % max de cartes de calcul parmi les nouvelles (100 = libre)   // newPerDay 0 = sans limite
   daily: { day: null, fresh: 0 },   // nouvelles cartes découvertes aujourd'hui
   review: {}                 // id -> { hash, avis: "ok" | "corriger", note, date }
 });
@@ -198,6 +198,8 @@ function forecast(deck, n = 7) {
 function pickFresh(fresh, weights, n, deck) {
   const piles = {};
   for (const c of fresh) (piles[c.domaine] ||= []).push(c);
+  // Dans chaque domaine, les cartes faciles (niveau 1) sortent d'abord.
+  for (const p of Object.values(piles)) p.sort((a, b) => a.niveau - b.niveau);
   const count = {};
   for (const c of deck) if (data.cards[c.id]) count[c.domaine] = (count[c.domaine] || 0) + 1;
   const out = [];
@@ -211,6 +213,22 @@ function pickFresh(fresh, weights, n, deck) {
     }
     out.push(piles[best].shift());
     count[best] = (count[best] || 0) + 1;
+  }
+  return out;
+}
+
+// Nouvelles cartes avec au plus calc % de cartes de calcul (numerique, ordre-grandeur).
+// S'il manque des cartes de compréhension, les calculs complètent.
+const isCalc = c => c.type === "numerique" || c.type === "ordre-grandeur";
+function pickMix(fresh, weights, n, deck) {
+  const pct = data.settings.calc ?? 100;
+  if (pct >= 100 || !n) return pickFresh(fresh, weights, n, deck);
+  const calc = pickFresh(fresh.filter(isCalc), weights, Math.round(n * pct / 100), deck);
+  const other = pickFresh(fresh.filter(c => !isCalc(c)), weights, n - calc.length, deck);
+  const out = [...other, ...calc];
+  if (out.length < n) {
+    const used = new Set(out.map(c => c.id));
+    out.push(...pickFresh(fresh.filter(c => !used.has(c.id)), weights, n - out.length, deck));
   }
   return out;
 }
@@ -232,7 +250,7 @@ function buildSession(deck, { domaine = null, chapitre = null, ids = null, size 
   const max = data.settings.newPerDay;
   const allowed = limit && max ? Math.max(0, max - freshToday()) : Infinity;
   const nFresh = Math.min(Math.max(0, size - due.length), allowed);
-  let pick = [...due.slice(0, size), ...pickFresh(fresh, weights, nFresh, deck)];
+  let pick = [...due.slice(0, size), ...pickMix(fresh, weights, nFresh, deck)];
   let libre = false;
   const capped = limit && fresh.length > 0 && allowed < Math.max(0, size - due.length);
   const seen = pool.filter(c => data.cards[c.id] && data.cards[c.id].due > t);

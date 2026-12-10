@@ -1093,6 +1093,52 @@
   },
   {
    "schema_version": 0,
+   "id": "aco-db-009",
+   "type": "qcm",
+   "domaine": "acoustique",
+   "sous_domaine": "decibels",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-decibels",
+   "tags": [
+    "compréhension",
+    "niveau de pression",
+    "logarithme"
+   ],
+   "choix": [
+    {
+     "texte": "Multipliée par 10",
+     "correct": true
+    },
+    {
+     "texte": "Multipliée par 100",
+     "pourquoi": "C'est le rapport des **intensités** (ou des puissances). La pression est une grandeur de champ, au carré dans l'intensité."
+    },
+    {
+     "texte": "Multipliée par 20",
+     "pourquoi": "Les décibels ne sont pas proportionnels. +20 dB est un facteur, pas un ajout."
+    },
+    {
+     "texte": "Doublée",
+     "pourquoi": "Doubler la pression donne +6 dB."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/acoustique/aco-db-009.md",
+   "hash": "afae2d833b",
+   "chapitre": "Niveaux en décibels",
+   "enonce": "Le niveau de pression d'une source passe de $60\\,\\mathrm{dB}$ à $80\\,\\mathrm{dB}$.",
+   "question": "Que devient la pression efficace ?",
+   "formule": "$$L_p = 20\\log_{10}\\frac{p_\\mathrm{eff}}{p_\\mathrm{ref}}$$",
+   "explication": "Un niveau de pression utilise $20\\log_{10}$, car l'intensité varie comme $p^2$. Donc +20 dB = pression ×10 = intensité ×100. Repères : +6 dB double la pression, +3 dB double la puissance, +10 dB multiplie la puissance par 10.",
+   "pratique": "Toujours se demander si on parle d'une grandeur de champ (pression, vitesse, accélération : 20 log) ou de puissance (intensité, puissance : 10 log).",
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
+  },
+  {
+   "schema_version": 0,
    "id": "aco-fond-001",
    "type": "qcm",
    "domaine": "acoustique",
@@ -1674,6 +1720,52 @@
   },
   {
    "schema_version": 0,
+   "id": "aco-gr-008",
+   "type": "qcm",
+   "domaine": "acoustique",
+   "sous_domaine": "grandeurs",
+   "notions": [
+    2
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-grandeurs",
+   "tags": [
+    "compréhension",
+    "vitesse particulaire",
+    "célérité"
+   ],
+   "choix": [
+    {
+     "texte": "La vitesse d'oscillation des particules autour de leur position moyenne",
+     "correct": true
+    },
+    {
+     "texte": "La vitesse à laquelle l'onde avance",
+     "pourquoi": "C'est la célérité $c$. La vitesse particulaire décrit le mouvement local du fluide, pas la propagation."
+    },
+    {
+     "texte": "La vitesse moyenne du vent qui porte le son",
+     "pourquoi": "Un écoulement moyen existe parfois, mais ce n'est pas la vitesse particulaire. Celle-ci est de moyenne nulle."
+    },
+    {
+     "texte": "La vitesse d'agitation thermique des molécules",
+     "pourquoi": "Cette agitation est aléatoire et vaut des centaines de m/s. La vitesse particulaire est le mouvement d'ensemble, cohérent, causé par l'onde."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/acoustique/aco-gr-008.md",
+   "hash": "07060a3d53",
+   "chapitre": "Grandeurs acoustiques",
+   "enonce": "Une onde plane de niveau $94\\,\\mathrm{dB}$ ($p_\\mathrm{eff} = 1\\,\\mathrm{Pa}$) se propage dans l'air à $343\\,\\mathrm{m/s}$.",
+   "question": "Que désigne la vitesse particulaire $u$ ?",
+   "formule": "$$u = \\frac{p}{\\rho c}$$",
+   "explication": "Le fluide ne voyage pas avec l'onde. Chaque petit volume oscille autour de sa position : c'est la vitesse particulaire. Ici $u = 1/413 \\approx 2{,}4\\,\\mathrm{mm/s}$, soit environ 140 000 fois moins que $c$. L'onde transporte de l'énergie, pas de la matière.",
+   "pratique": "Une sonde d'intensité p-u ou p-p mesure cette petite vitesse, pas la célérité.",
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
+  },
+  {
+   "schema_version": 0,
    "id": "aco-guide-001",
    "type": "numerique",
    "domaine": "acoustique",
@@ -2159,6 +2251,52 @@
    "formule": "$$\\rho\\frac{\\partial u_x}{\\partial t} = -\\frac{\\partial p}{\\partial x}$$",
    "explication": "Avec $p = f(t + x/c)$, on a $\\partial p/\\partial x = f'/c$. L'équation d'Euler donne $\\rho\\,\\partial u_x/\\partial t = -f'/c$, donc $u_x = -p/(\\rho c)$. Une surpression pousse les particules dans le sens de propagation, ici vers $-x$. La relation $p = \\rho c\\,u$ reste vraie si on projette $u$ sur le sens de propagation.",
    "pratique": "Dans un tube de Kundt, ondes aller et retour se superposent. Le rapport $p/u_x$ n'est égal à $\\rho c$ que si l'onde réfléchie est nulle. La méthode à deux microphones sépare les deux ondes avec ces signes.",
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-imp-006",
+   "type": "qcm",
+   "domaine": "acoustique",
+   "sous_domaine": "impedance",
+   "notions": [
+    2
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-ondes-planes",
+   "tags": [
+    "compréhension",
+    "impédance caractéristique",
+    "onde plane"
+   ],
+   "choix": [
+    {
+     "texte": "Du milieu seulement",
+     "correct": true
+    },
+    {
+     "texte": "De la fréquence de l'onde",
+     "pourquoi": "Pour une onde plane progressive, $p/u = \\rho c$ à toutes les fréquences. La fréquence intervient pour l'onde sphérique en champ proche, pas ici."
+    },
+    {
+     "texte": "De l'amplitude de l'onde",
+     "pourquoi": "En acoustique linéaire, $p$ et $u$ sont proportionnels. Leur rapport ne dépend pas de l'amplitude."
+    },
+    {
+     "texte": "De la source qui émet l'onde",
+     "pourquoi": "La source fixe l'amplitude, pas le rapport $p/u$ d'une onde plane libre."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/acoustique/aco-imp-006.md",
+   "hash": "c11525ddd8",
+   "chapitre": "Ondes planes et impédance",
+   "enonce": "Pour une onde plane progressive, le rapport $p/u$ vaut l'impédance caractéristique $\\rho c$ : environ $413\\,\\mathrm{Pa{\\cdot}s/m}$ dans l'air.",
+   "question": "De quoi dépend cette impédance ?",
+   "formule": "$$Z_c = \\rho\\, c$$",
+   "explication": "$\\rho$ et $c$ sont des propriétés du fluide (et de sa température). $Z_c$ est donc une carte d'identité du milieu : $413\\,\\mathrm{Pa{\\cdot}s/m}$ pour l'air, $1{,}5\\times 10^6$ pour l'eau. L'impédance **d'une paroi** ou **de rayonnement** dépend, elle, de la fréquence et de la géométrie.",
+   "pratique": "Comparer les $\\rho c$ de deux milieux suffit pour savoir si une interface réfléchit beaucoup.",
    "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
   },
   {
@@ -3377,6 +3515,100 @@
   },
   {
    "schema_version": 0,
+   "id": "aco-ondes-009",
+   "type": "qcm",
+   "domaine": "acoustique",
+   "sous_domaine": "ondes",
+   "notions": [
+    3
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-ondes",
+   "tags": [
+    "compréhension",
+    "célérité",
+    "compressibilité",
+    "eau"
+   ],
+   "choix": [
+    {
+     "texte": "L'eau est beaucoup moins compressible que l'air",
+     "correct": true
+    },
+    {
+     "texte": "L'eau est plus dense que l'air",
+     "pourquoi": "Une densité plus forte **ralentit** l'onde : plus d'inertie à mettre en mouvement. Seule, elle donnerait un son plus lent dans l'eau."
+    },
+    {
+     "texte": "Les molécules d'eau sont plus proches, le choc se transmet plus vite",
+     "pourquoi": "Image intuitive mais fausse. Ce qui compte est le rapport raideur / inertie du milieu, pas la distance entre molécules."
+    },
+    {
+     "texte": "La température de l'eau est plus élevée",
+     "pourquoi": "La température joue peu dans l'eau. L'écart air-eau (facteur 4) vient de la compressibilité."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/acoustique/aco-ondes-009.md",
+   "hash": "07ba0e5bbd",
+   "chapitre": "Équation des ondes et célérité",
+   "enonce": "Le son va à environ $343\\,\\mathrm{m/s}$ dans l'air et $1480\\,\\mathrm{m/s}$ dans l'eau. Pourtant l'eau est environ 800 fois plus dense que l'air.",
+   "question": "Pourquoi le son va-t-il plus vite dans l'eau ?",
+   "formule": "$$c = \\sqrt{\\frac{K}{\\rho}}$$",
+   "explication": "La célérité est le rapport d'une raideur (module de compressibilité $K$) et d'une inertie (masse volumique $\\rho$). La densité freine l'onde. Mais $K$ de l'eau ($\\approx 2{,}2\\,\\mathrm{GPa}$) vaut environ 15 000 fois celui de l'air en régime adiabatique ($\\gamma P_0 \\approx 0{,}14\\,\\mathrm{MPa}$). La raideur gagne sur l'inertie : $\\sqrt{15\\,000/800} \\approx 4$.",
+   "pratique": "Même logique pour une corde ou une poutre : une vitesse d'onde est toujours la racine d'une raideur sur une inertie.",
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-ondes-010",
+   "type": "qcm",
+   "domaine": "acoustique",
+   "sous_domaine": "ondes",
+   "notions": [
+    4
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-ondes",
+   "tags": [
+    "compréhension",
+    "fréquence",
+    "longueur d'onde",
+    "changement de milieu"
+   ],
+   "choix": [
+    {
+     "texte": "La fréquence",
+     "correct": true
+    },
+    {
+     "texte": "La longueur d'onde",
+     "pourquoi": "Elle change : $\\lambda = c/f$ et la célérité passe de 343 à 1480 m/s. La longueur d'onde est environ 4 fois plus grande dans l'eau."
+    },
+    {
+     "texte": "La célérité",
+     "pourquoi": "La célérité dépend du milieu. Elle est environ 4 fois plus grande dans l'eau."
+    },
+    {
+     "texte": "Le nombre d'onde",
+     "pourquoi": "$k = \\omega/c$ : il change avec la célérité."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/acoustique/aco-ondes-010.md",
+   "hash": "b00987e241",
+   "chapitre": "Équation des ondes et célérité",
+   "enonce": "Une onde sonore de $1\\,\\mathrm{kHz}$ passe de l'air dans l'eau.",
+   "question": "Quelle grandeur reste la même des deux côtés de l'interface ?",
+   "formule": "$$\\lambda = \\frac{c}{f}$$",
+   "explication": "L'interface oscille au rythme de l'onde incidente. Elle impose ce rythme à l'onde transmise : la fréquence se conserve. La célérité change avec le milieu, donc la longueur d'onde change aussi : environ $34\\,\\mathrm{cm}$ dans l'air, $1{,}5\\,\\mathrm{m}$ dans l'eau.",
+   "pratique": "Un hydrophone et un micro qui captent la même source voient le même spectre en fréquence, pas les mêmes longueurs d'onde.",
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
+  },
+  {
+   "schema_version": 0,
    "id": "aco-perc-001",
    "type": "qcm",
    "domaine": "acoustique",
@@ -3768,6 +4000,53 @@
    "explication": "L'air a une impédance 3600 fois plus faible que l'eau : la surface est une paroi molle, $R \\approx -1$. La pression y est presque nulle. À la profondeur $d$, $|p| = 2P|\\sin kd|$. Ici $\\lambda = 15\\,\\mathrm{m}$ et $kd = 0{,}209$ : $|p| = 0{,}416\\,P$, soit $-7{,}6\\,\\mathrm{dB}$. Le gain de $+6\\,\\mathrm{dB}$ n'apparaît qu'à $d = \\lambda/4 = 3{,}75\\,\\mathrm{m}$.",
    "pratique": "Un hydrophone ou un sonar trop près de la surface perd ses basses fréquences. C'est l'effet miroir de Lloyd : la perte croît de $6\\,\\mathrm{dB}$ par octave quand la fréquence baisse.",
    "reference": "Urick, *Principles of Underwater Sound*, 3e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "aco-refl-006",
+   "type": "qcm",
+   "domaine": "acoustique",
+   "sous_domaine": "reflexion",
+   "notions": [
+    1,
+    3
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-reflexion",
+   "tags": [
+    "compréhension",
+    "interface air-eau",
+    "désadaptation d'impédance"
+   ],
+   "choix": [
+    {
+     "texte": "Leurs impédances caractéristiques sont très différentes",
+     "correct": true
+    },
+    {
+     "texte": "L'eau absorbe le son",
+     "pourquoi": "L'absorption dans l'eau est très faible. Le son est réfléchi à l'interface, pas absorbé."
+    },
+    {
+     "texte": "La surface de l'eau n'est jamais plane",
+     "pourquoi": "Les vagues diffusent un peu le son, mais une surface parfaitement plane réfléchirait autant."
+    },
+    {
+     "texte": "L'onde va trop vite dans l'eau pour entrer",
+     "pourquoi": "La différence de célérité change l'angle de réfraction. La quantité réfléchie dépend surtout du rapport des impédances."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/acoustique/aco-refl-006.md",
+   "hash": "655fa003c9",
+   "chapitre": "Réflexion et transmission",
+   "enonce": "Une personne parle au bord d'une piscine. Un plongeur sous l'eau l'entend très mal.",
+   "question": "Pourquoi presque tout le son est-il réfléchi à la surface ?",
+   "formule": "$$\\tau_I = \\frac{4 Z_1 Z_2}{(Z_1+Z_2)^2}$$",
+   "explication": "Le rapport $\\rho c$ eau / air vaut environ 3600. Une onde ne passe bien que si les deux milieux ont des impédances proches. Ici $\\tau_I \\approx 4/3600 \\approx 0{,}1\\,\\%$ : 99,9 % de l'énergie est réfléchie. La transmission perd environ 30 dB.",
+   "pratique": "Même raison pour le gel d'échographie : il supprime la couche d'air entre la sonde et la peau.",
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
   },
   {
    "schema_version": 0,
@@ -14404,6 +14683,48 @@
   },
   {
    "schema_version": 0,
+   "id": "vib-impedance-006",
+   "type": "qcm",
+   "domaine": "vibrations",
+   "sous_domaine": "impedance",
+   "notions": [
+    2
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-impedance-mecanique",
+   "tags": [
+    "compréhension",
+    "régime de masse",
+    "régime de raideur"
+   ],
+   "choix": [
+    {
+     "texte": "La masse",
+     "correct": true
+    },
+    {
+     "texte": "La raideur",
+     "pourquoi": "La raideur domine **en dessous** de la fréquence propre."
+    },
+    {
+     "texte": "L'amortissement",
+     "pourquoi": "L'amortissement domine seulement autour de la fréquence propre."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/vibrations/vib-impedance-006.md",
+   "hash": "9b23b5f6d1",
+   "chapitre": "Impédance et mobilité",
+   "enonce": "Un oscillateur masse-ressort a une fréquence propre de $20\\,\\mathrm{Hz}$. On l'excite à $500\\,\\mathrm{Hz}$.",
+   "question": "Quel élément contrôle surtout la réponse ?",
+   "formule": "$$Z(\\omega) = c + \\mathrm{j}\\left(\\omega m - \\frac{k}{\\omega}\\right)$$",
+   "explication": "Le terme de masse $\\omega m$ croît avec la fréquence. Le terme de raideur $k/\\omega$ décroît. Bien au-dessus de $f_0$, la masse l'emporte : le système répond comme une masse seule, et le déplacement chute en $1/\\omega^2$. Trois régimes : raideur sous $f_0$, amortissement autour, masse au-dessus.",
+   "pratique": "En haute fréquence, alourdir une paroi ou un capot réduit sa vibration (loi de masse). Le raidir ne sert presque à rien.",
+   "reference": "Géradin, Rixen, *Mechanical Vibrations*, 3e éd."
+  },
+  {
+   "schema_version": 0,
    "id": "vib-iso-001",
    "type": "qcm",
    "domaine": "vibrations",
@@ -14653,6 +14974,49 @@
    "explication": "L'efficacité compare la vitesse de la fondation sans et avec plot. $Y_m$, $Y_i$, $Y_f$ sont les mobilités de la machine, du plot et de la fondation.\n\nLe plot n'isole que si sa mobilité $Y_i$ domine $Y_m + Y_f$. Aux résonances de la fondation, $Y_f$ devient grand : l'efficacité chute.",
    "pratique": "Mesure la mobilité aux points d'attache de la fondation. Choisis des plots au moins 10 fois plus mobiles, dans toute la bande.",
    "reference": "Cremer, Heckl, Petersson, *Structure-Borne Sound*, 3e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-iso-007",
+   "type": "qcm",
+   "domaine": "vibrations",
+   "sous_domaine": "isolation",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-isolation",
+   "tags": [
+    "compréhension",
+    "suspension",
+    "fréquence propre",
+    "isolation"
+   ],
+   "choix": [
+    {
+     "texte": "Nettement plus basse que la fréquence d'excitation",
+     "correct": true
+    },
+    {
+     "texte": "Nettement plus haute que la fréquence d'excitation",
+     "pourquoi": "Une suspension très raide transmet la force presque entière. Elle ne filtre rien."
+    },
+    {
+     "texte": "Égale à la fréquence d'excitation",
+     "pourquoi": "C'est la résonance. La force transmise est amplifiée, c'est le pire réglage."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/vibrations/vib-iso-007.md",
+   "hash": "8cca894d38",
+   "chapitre": "Isolation et contrôle des vibrations",
+   "enonce": "On pose une pompe qui tourne à $50\\,\\mathrm{Hz}$ sur des plots élastiques. On veut réduire la force transmise au sol.",
+   "question": "Comment choisir la fréquence propre de la pompe sur ses plots ?",
+   "formule": "$$f_\\mathrm{exc} > \\sqrt{2}\\, f_0$$",
+   "explication": "Une suspension agit comme un filtre passe-bas. Elle ne réduit la force transmise qu'au-dessus de $\\sqrt{2}\\,f_0$. Plus $f_0$ est basse devant l'excitation, meilleure est l'isolation. Il faut donc des plots souples. Viser par exemple $f_0 \\approx 10\\,\\mathrm{Hz}$ pour $50\\,\\mathrm{Hz}$.",
+   "pratique": "Au démarrage, la pompe traverse $f_0$ : prévoir un peu d'amortissement ou un passage rapide.",
+   "reference": "Harris, Piersol, *Harris' Shock and Vibration Handbook*, 5e éd."
   },
   {
    "schema_version": 0,
@@ -14962,6 +15326,52 @@
    "explication": "$\\mathbf{x}^T\\mathbf{K}\\mathbf{x} = k(3 - 2 + 1) = 2k$ et $\\mathbf{x}^T\\mathbf{M}\\mathbf{x} = 3m$. Donc $R = 2k/(3m) = 1667\\,\\mathrm{s^{-2}}$ et $f \\approx 6{,}50\\,\\mathrm{Hz}$.\n\nLe vrai premier mode est $(1,\\ 2)^T$, avec $\\omega_1^2 = k/(2m)$, soit $f_1 = 5{,}63\\,\\mathrm{Hz}$. L'estimation dépasse de 15 %.\n\nLe quotient de Rayleigh est toujours une borne supérieure de $\\omega_1^2$. Une erreur du premier ordre sur le vecteur ne donne qu'une erreur du second ordre sur la fréquence.",
    "pratique": "Avec la déformée statique sous poids propre comme vecteur d'essai, la méthode de Rayleigh donne souvent la première fréquence à quelques pour cent près. C'est un bon contrôle rapide d'un calcul éléments finis.",
    "reference": "M. Géradin, D. Rixen, *Mechanical Vibrations: Theory and Application to Structural Dynamics*, Wiley."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-mdof-009",
+   "type": "qcm",
+   "domaine": "vibrations",
+   "sous_domaine": "mdof",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-mdof",
+   "tags": [
+    "compréhension",
+    "mode propre",
+    "déformée modale"
+   ],
+   "choix": [
+    {
+     "texte": "Une forme de vibration où tous les points oscillent à la même fréquence, en phase ou en opposition",
+     "correct": true
+    },
+    {
+     "texte": "La forme que prend la structure sous une charge statique",
+     "pourquoi": "C'est la déformée statique. Elle dépend de la charge. Un mode est une propriété de la structure seule."
+    },
+    {
+     "texte": "La réponse de la structure à une force à n'importe quelle fréquence",
+     "pourquoi": "La réponse forcée est une **somme** de modes. Elle n'est proche d'un seul mode qu'au voisinage de sa fréquence."
+    },
+    {
+     "texte": "La vibration la plus forte mesurée sur la structure",
+     "pourquoi": "Ce que l'on mesure dépend de l'excitation. Un mode existe même s'il n'est pas excité."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/vibrations/vib-mdof-009.md",
+   "hash": "6f6d8b88ca",
+   "chapitre": "Systèmes à plusieurs degrés de liberté",
+   "enonce": "Une poutre a plusieurs modes propres.",
+   "question": "Qu'est-ce qu'un mode propre ?",
+   "formule": "$$\\left(K - \\omega_i^2 M\\right)\\phi_i = 0$$",
+   "explication": "Un mode est un couple fréquence propre $\\omega_i$ - déformée $\\phi_i$. Lâchée dans cette forme, la structure non amortie vibre seule, à $\\omega_i$, sans changer de forme. Tous les points passent par zéro en même temps. Il dépend seulement des matrices de masse $M$ et de raideur $K$, pas de l'excitation.",
+   "pratique": "On décrit une réponse complexe comme une somme de quelques modes : c'est la base de l'analyse modale et de la superposition modale.",
+   "reference": "Géradin, Rixen, *Mechanical Vibrations*, 3e éd."
   },
   {
    "schema_version": 0,
@@ -15574,6 +15984,141 @@
    "explication": "À $\\omega_0$, la raideur et l'inertie se compensent : $k - m\\omega_0^2 = 0$. Il reste $H = 1/(jc\\omega_0)$, imaginaire pur. Le déplacement est donc en retard de $90{}^\\circ$ sur la force.\n\nCe résultat ne dépend pas de $\\zeta$. L'amortissement change seulement la raideur de la transition de phase autour de $\\omega_0$. Le maximum d'amplitude, lui, se trouve un peu sous $\\omega_0$.",
    "pratique": "En essai, la quadrature est un repère plus précis que le pic d'amplitude pour trouver $f_0$. La vitesse est alors en phase avec la force : la puissance injectée est maximale.",
    "reference": "Rao, *Mechanical Vibrations*."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-sdof-011",
+   "type": "qcm",
+   "domaine": "vibrations",
+   "sous_domaine": "sdof",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-sdof",
+   "tags": [
+    "compréhension",
+    "fréquence propre",
+    "masse",
+    "raideur"
+   ],
+   "choix": [
+    {
+     "texte": "Elle baisse",
+     "correct": true
+    },
+    {
+     "texte": "Elle monte",
+     "pourquoi": "Plus de masse = plus d'inertie. Le système répond plus lentement."
+    },
+    {
+     "texte": "Elle ne change pas, seule l'amplitude change",
+     "pourquoi": "$f_0$ dépend directement de $m$ : $f_0 = \\frac{1}{2\\pi}\\sqrt{k/m}$."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/vibrations/vib-sdof-011.md",
+   "hash": "dba78bb56a",
+   "chapitre": "Oscillateur à un degré de liberté",
+   "enonce": "Un capteur fixé sur une tôle forme un système masse-ressort. On remplace ce capteur par un modèle plus lourd. La raideur ne change pas.",
+   "question": "Que fait la fréquence propre ?",
+   "formule": "$$f_0 = \\frac{1}{2\\pi}\\sqrt{\\frac{k}{m}}$$",
+   "explication": "La raideur rappelle, la masse résiste. Plus de masse avec la même raideur : le système oscille plus lentement. Masse ×4 donne $f_0$ ÷2.",
+   "pratique": "C'est l'effet de masse du capteur : un accéléromètre lourd sur une structure légère abaisse les fréquences mesurées.",
+   "reference": "Géradin, Rixen, *Mechanical Vibrations*, 3e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-sdof-012",
+   "type": "qcm",
+   "domaine": "vibrations",
+   "sous_domaine": "sdof",
+   "notions": [
+    1
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-sdof",
+   "tags": [
+    "compréhension",
+    "amortissement critique",
+    "réponse libre"
+   ],
+   "choix": [
+    {
+     "texte": "Le système revient à l'équilibre sans osciller, le plus vite possible",
+     "correct": true
+    },
+    {
+     "texte": "Le système oscille sans jamais s'arrêter",
+     "pourquoi": "C'est le cas $\\zeta = 0$ : aucun amortissement."
+    },
+    {
+     "texte": "Le système ne revient jamais à l'équilibre",
+     "pourquoi": "Un système amorti et stable revient toujours à l'équilibre. Seule la façon de revenir change."
+    },
+    {
+     "texte": "Le système oscille une seule fois puis s'arrête",
+     "pourquoi": "Avec $\\zeta \\geq 1$, il n'y a aucune oscillation, même pas une."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/vibrations/vib-sdof-012.md",
+   "hash": "98bcf207ff",
+   "chapitre": "Oscillateur à un degré de liberté",
+   "enonce": "Un oscillateur a un amortissement réduit $\\zeta = 1$. On l'écarte de sa position d'équilibre puis on le lâche.",
+   "question": "Que se passe-t-il ?",
+   "formule": "$$\\zeta = \\frac{c}{2\\sqrt{k m}}$$",
+   "explication": "$\\zeta = 1$ est l'amortissement critique. En dessous ($\\zeta < 1$), le système oscille et l'amplitude décroît. Au-dessus ($\\zeta > 1$), il revient sans osciller mais lentement. À $\\zeta = 1$, le retour est le plus rapide sans dépassement.",
+   "pratique": "Les ferme-portes et les aiguilles d'appareils de mesure sont réglés près de l'amortissement critique. Les structures réelles ont plutôt $\\zeta$ de 0,1 % à 5 %.",
+   "reference": "Géradin, Rixen, *Mechanical Vibrations*, 3e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "vib-sdof-013",
+   "type": "qcm",
+   "domaine": "vibrations",
+   "sous_domaine": "sdof",
+   "notions": [
+    2
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-sdof",
+   "tags": [
+    "compréhension",
+    "résonance",
+    "amortissement"
+   ],
+   "choix": [
+    {
+     "texte": "L'amortissement",
+     "correct": true
+    },
+    {
+     "texte": "La raideur",
+     "pourquoi": "À la résonance, l'effort de raideur et l'effort d'inertie se compensent. La raideur ne limite plus rien."
+    },
+    {
+     "texte": "La masse",
+     "pourquoi": "Même raison que la raideur. Masse et raideur fixent la fréquence de résonance, pas la hauteur du pic."
+    },
+    {
+     "texte": "Rien, l'amplitude devient infinie",
+     "pourquoi": "Seulement si l'amortissement est nul. Toute structure réelle a un peu d'amortissement."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/vibrations/vib-sdof-013.md",
+   "hash": "0e4d1156e5",
+   "chapitre": "Oscillateur à un degré de liberté",
+   "enonce": "Un oscillateur masse-ressort-amortisseur est excité par une force sinusoïdale à sa fréquence propre.",
+   "question": "Qu'est-ce qui limite l'amplitude de la réponse ?",
+   "formule": "$$\\frac{X_\\mathrm{res}}{X_\\mathrm{stat}} \\approx \\frac{1}{2\\zeta}$$",
+   "explication": "À la résonance, $k x$ et $m \\ddot x$ s'annulent. La force extérieure n'est équilibrée que par l'amortisseur. Le pic vaut environ $1/(2\\zeta)$ fois la flèche statique : 50 pour $\\zeta = 1\\,\\%$. Loin de la résonance, l'amortissement change peu la réponse.",
+   "pratique": "Ajouter de l'amortissement est efficace à la résonance. Hors résonance, il faut agir sur la masse ou la raideur.",
+   "reference": "Géradin, Rixen, *Mechanical Vibrations*, 3e éd."
   },
   {
    "schema_version": 0,

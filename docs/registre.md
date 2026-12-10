@@ -9,8 +9,8 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 
 - 1. · linéarisation : petites perturbations, équations d'Euler et de continuité — aco-ondes-004, aco-ondes-005
 - 2. · équation des ondes, célérité adiabatique (Laplace) contre isotherme (Newton) — aco-ondes-002, aco-ondes-008
-- 3. · célérité dans l'air selon la température, dans l'eau, dans les solides — aco-ondes-001, aco-ondes-007
-- 4. · longueur d'onde, nombre d'onde, période, pulsation — aco-ondes-003
+- 3. · célérité dans l'air selon la température, dans l'eau, dans les solides — aco-ondes-001, aco-ondes-007, aco-ondes-009
+- 4. · longueur d'onde, nombre d'onde, période, pulsation — aco-ondes-003, aco-ondes-010
 - 5. · absorption dans l'air : viscosité, conduction thermique, relaxation de O₂ et N₂ — aco-ondes-006
   - `aco-ondes-001` numerique n1 [3] : [célérité, gaz parfait] Calculer la célérité du son à $20\,{}^\circ\mathrm{C}$.
   - `aco-ondes-002` qcm n1 [2] : [célérité, Laplace, Newton, adiabatique] D'où vient son erreur ?
@@ -20,11 +20,13 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `aco-ondes-006` ordre-grandeur n2 [5] : [absorption atmosphérique, relaxation moléculaire, ISO 9613-1] Quel est l'ordre de grandeur de l'atténuation due à l'absorption de l…
   - `aco-ondes-007` ordre-grandeur n1 [3] : [célérité, solide, onde longitudinale, acier] Quel est l'ordre de grandeur de la célérité des ondes longitudinales,…
   - `aco-ondes-008` qcm n2 [2] : [Newton, Laplace, adiabatique, eau] L'erreur de Newton est-elle aussi forte dans l'eau ?
+  - `aco-ondes-009` qcm n1 [3] : [compréhension, célérité, compressibilité, eau] Pourquoi le son va-t-il plus vite dans l'eau ?
+  - `aco-ondes-010` qcm n1 [4] : [compréhension, fréquence, longueur d'onde, changement de milieu] Quelle grandeur reste la même des deux côtés de l'interface ?
 
 ### acoustique / grandeurs — Grandeurs acoustiques  (fiche : cours-grandeurs)
 
 - 1. · pression acoustique, valeur efficace, valeur crête — aco-gr-001
-- 2. · vitesse particulaire, déplacement particulaire — aco-gr-002, aco-gr-003, aco-gr-007
+- 2. · vitesse particulaire, déplacement particulaire — aco-gr-002, aco-gr-003, aco-gr-007, aco-gr-008
 - 3. · intensité, puissance, densité d'énergie — aco-gr-004
 - 4. · moyennes temporelles, notation complexe — aco-gr-005, aco-gr-006
   - `aco-gr-001` qcm n1 [1] : [valeur efficace, valeur crête, sinus] Quelle est l'amplitude crête de la pression ?
@@ -34,10 +36,11 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `aco-gr-005` qcm n3 [4] : [notation complexe, intensité active, moyenne temporelle] Quelle expression donne l'intensité active $\langle p\,u \rangle$ ?
   - `aco-gr-006` code n2 [4] : [intensité active, intensité apparente, numpy] Qu'affiche ce code ?
   - `aco-gr-007` qcm n1 [2] : [déplacement particulaire, vitesse particulaire, quadrature, onde plane] Où le déplacement particulaire est-il maximal ?
+  - `aco-gr-008` qcm n1 [2] : [compréhension, vitesse particulaire, célérité] Que désigne la vitesse particulaire $u$ ?
 
 ### acoustique / decibels — Niveaux en décibels  (fiche : cours-decibels)
 
-- 1. · niveaux de pression, d'intensité, de puissance ; références dans l'air et dans l'eau — aco-db-003, aco-db-006
+- 1. · niveaux de pression, d'intensité, de puissance ; références dans l'air et dans l'eau — aco-db-003, aco-db-006, aco-db-009
 - 2. · addition de sources incohérentes et cohérentes — aco-db-001, aco-db-002, aco-db-008
 - 3. · bandes d'octave et de tiers d'octave, niveau spectral — aco-db-004, aco-db-007
 - 4. · pondération A, niveau équivalent — aco-db-005
@@ -49,11 +52,12 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `aco-db-006` code n1 [1] : [valeur efficace, valeur crête, niveau de pression, numpy] Qu'affiche ce code ?
   - `aco-db-007` numerique n1 [3] : [niveau spectral, tiers d'octave, bruit blanc, largeur de bande] Quel est le niveau dans cette bande, en dB re $20\,\mu\mathrm{Pa}$ ?
   - `aco-db-008` numerique n1 [2] : [bruit de fond, soustraction de niveaux, correction] Quel est le niveau dû à la machine seule ?
+  - `aco-db-009` qcm n1 [1] : [compréhension, niveau de pression, logarithme] Que devient la pression efficace ?
 
 ### acoustique / impedance — Ondes planes et impédance  (fiche : cours-ondes-planes)
 
 - 1. · onde plane progressive : p = ρc u — aco-imp-001, aco-imp-005
-- 2. · impédance caractéristique, impédance spécifique, impédance acoustique — aco-imp-003
+- 2. · impédance caractéristique, impédance spécifique, impédance acoustique — aco-imp-003, aco-imp-006
 - 3. · intensité d'une onde plane — aco-imp-002
 - 4. · valeurs de ρc dans l'air et dans l'eau — aco-imp-004
   - `aco-imp-001` numerique n1 [1] : [vitesse particulaire, impédance caractéristique] Calculer la vitesse particulaire efficace.
@@ -61,6 +65,7 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `aco-imp-003` qcm n2 [2] : [impédance acoustique, impédance spécifique, unités] Laquelle s'exprime en $\mathrm{Pa{\cdot}s/m^3}$ ?
   - `aco-imp-004` ordre-grandeur n1 [4] : [impédance caractéristique, air, eau] Quel est l'ordre de grandeur du rapport $(\rho c)_\mathrm{eau}/(\rho …
   - `aco-imp-005` qcm n2 [1] : [onde régressive, signe, équation d'Euler] Quelle relation lie $p$ et $u_x$ ?
+  - `aco-imp-006` qcm n1 [2] : [compréhension, impédance caractéristique, onde plane] De quoi dépend cette impédance ?
 
 ### acoustique / ondes-spheriques — Ondes sphériques et divergence  (fiche : cours-ondes-spheriques)
 
@@ -76,9 +81,9 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 
 ### acoustique / reflexion — Réflexion et transmission  (fiche : cours-reflexion)
 
-- 1. · coefficients de réflexion et de transmission en incidence normale — aco-refl-001
+- 1. · coefficients de réflexion et de transmission en incidence normale — aco-refl-001, aco-refl-006
 - 2. · paroi rigide, surface libre (paroi molle) — aco-refl-002, aco-refl-005
-- 3. · interface air-eau — aco-refl-001
+- 3. · interface air-eau — aco-refl-001, aco-refl-006
 - 4. · incidence oblique : loi de Snell-Descartes, angle critique — aco-refl-003
 - 5. · ondes stationnaires, taux d'onde stationnaire — aco-refl-004
   - `aco-refl-001` numerique n2 [1, 3] : [transmission, interface air-eau, impédance] De combien de décibels l'intensité transmise est-elle inférieure à l'…
@@ -86,6 +91,7 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `aco-refl-003` numerique n1 [4] : [Snell-Descartes, angle critique, interface air-eau] Au-delà de quel angle d'incidence aucune onde ne se propage dans l'ea…
   - `aco-refl-004` numerique n2 [5] : [taux d'onde stationnaire, tube de Kundt, absorption] Quel est le coefficient d'absorption de l'échantillon, en incidence n…
   - `aco-refl-005` qcm n2 [2] : [surface libre, paroi molle, Lloyd, hydrophone] Quel niveau mesure-t-il, par rapport à l'onde incidente seule ?
+  - `aco-refl-006` qcm n1 [1, 3] : [compréhension, interface air-eau, désadaptation d'impédance] Pourquoi presque tout le son est-il réfléchi à la surface ?
 
 ### acoustique / modes — Tuyaux, cavités et résonateurs  (fiche : cours-modes)
 
@@ -190,8 +196,8 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 
 ### vibrations / sdof — Oscillateur à un degré de liberté  (fiche : cours-sdof)
 
-- 1. · réponse libre : pulsation propre, amortissement réduit, décrément logarithmique — vib-sdof-002, vib-sdof-003, vib-sdof-005, vib-sdof-008
-- 2. · réponse forcée harmonique : amplification, phase, bande passante, facteur de qualité — vib-sdof-001, vib-sdof-003, vib-sdof-009, vib-sdof-010
+- 1. · réponse libre : pulsation propre, amortissement réduit, décrément logarithmique — vib-sdof-002, vib-sdof-003, vib-sdof-005, vib-sdof-008, vib-sdof-011, vib-sdof-012
+- 2. · réponse forcée harmonique : amplification, phase, bande passante, facteur de qualité — vib-sdof-001, vib-sdof-003, vib-sdof-009, vib-sdof-010, vib-sdof-013
 - 3. · amortissement visqueux et structural (hystérétique), facteur de perte — vib-sdof-004
 - 4. · transmissibilité en force et en déplacement, isolation au-dessus de √2·f₀ — vib-sdof-006, vib-sdof-007
   - `vib-sdof-001` qcm n2 [2] : [résonance, pic de réponse, amortissement] À quelle pulsation l'amplitude du **déplacement** est-elle maximale ?
@@ -204,11 +210,14 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `vib-sdof-008` numerique n2 [1] : [identification, masse ajoutée, fréquence propre] Quelle est la masse modale du sous-ensemble ?
   - `vib-sdof-009` code n2 [2] : [phase, FRF, arctan2] Touche la ligne qui contient le bug.
   - `vib-sdof-010` qcm n1 [2] : [phase, résonance, quadrature, identification] Quel est le déphasage du déplacement par rapport à la force ?
+  - `vib-sdof-011` qcm n1 [1] : [compréhension, fréquence propre, masse, raideur] Que fait la fréquence propre ?
+  - `vib-sdof-012` qcm n1 [1] : [compréhension, amortissement critique, réponse libre] Que se passe-t-il ?
+  - `vib-sdof-013` qcm n1 [2] : [compréhension, résonance, amortissement] Qu'est-ce qui limite l'amplitude de la réponse ?
 
 ### vibrations / impedance — Impédance et mobilité  (fiche : cours-impedance-mecanique)
 
 - 1. · impédance mécanique, mobilité, accélérance, réceptance — vib-impedance-002
-- 2. · régimes raideur / amortissement / masse — vib-impedance-001
+- 2. · régimes raideur / amortissement / masse — vib-impedance-001, vib-impedance-006
 - 3. · puissance injectée, mobilité ponctuelle d'une plaque et d'une poutre infinies — vib-impedance-003
 - 4. · analogies électriques, couplage de sous-systèmes par les mobilités — vib-impedance-004, vib-impedance-005
   - `vib-impedance-001` numerique n2 [2] : Calculer le module de l'impédance mécanique $|Z|$ à $f = 150\,\mathrm…
@@ -216,10 +225,11 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `vib-impedance-003` numerique n2 [3] : [mobilité ponctuelle, plaque infinie, puissance injectée] Quelle puissance la force injecte-t-elle dans la plaque ?
   - `vib-impedance-004` qcm n1 [4] : [analogie électrique, analogie impédance, masse] À quel composant électrique correspond une masse ?
   - `vib-impedance-005` numerique n2 [4] : [couplage, mobilité de source, vitesse libre] Quelle vitesse prend le point de liaison ?
+  - `vib-impedance-006` qcm n1 [2] : [compréhension, régime de masse, régime de raideur] Quel élément contrôle surtout la réponse ?
 
 ### vibrations / mdof — Systèmes à plusieurs degrés de liberté  (fiche : cours-mdof)
 
-- 1. · matrices de masse et de raideur, problème aux valeurs propres généralisé — vib-mdof-001, vib-mdof-008
+- 1. · matrices de masse et de raideur, problème aux valeurs propres généralisé — vib-mdof-001, vib-mdof-008, vib-mdof-009
 - 2. · orthogonalité, masses et raideurs modales, normalisation — vib-mdof-002, vib-mdof-005
 - 3. · amortissement de Rayleigh, amortissement modal, hypothèse de Basile — vib-mdof-003, vib-mdof-006
 - 4. · superposition modale, troncature, correction statique — vib-mdof-004, vib-mdof-007
@@ -231,6 +241,7 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `vib-mdof-006` qcm n2 [3] : [amortissement proportionnel à la raideur, Rayleigh, modes élevés] Quel amortissement réduit ce modèle donne-t-il à un mode à $200\,\mat…
   - `vib-mdof-007` qcm n2 [4] : [masse modale effective, troncature, excitation par la base] Quel critère faut-il utiliser pour choisir les modes à garder ?
   - `vib-mdof-008` numerique n2 [1] : [quotient de Rayleigh, vecteur d'essai, borne supérieure] Quelle fréquence le quotient de Rayleigh donne-t-il ?
+  - `vib-mdof-009` qcm n1 [1] : [compréhension, mode propre, déformée modale] Qu'est-ce qu'un mode propre ?
 
 ### vibrations / continus — Milieux continus  (fiche : cours-continus)
 
@@ -268,7 +279,7 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 
 ### vibrations / isolation — Isolation et contrôle des vibrations  (fiche : cours-isolation)
 
-- 1. · suspension simple et double étage, plots élastomères — vib-iso-001, vib-iso-002
+- 1. · suspension simple et double étage, plots élastomères — vib-iso-001, vib-iso-002, vib-iso-007
 - 2. · absorbeur dynamique accordé (Den Hartog), réglage optimal — vib-iso-003, vib-iso-004
 - 3. · traitements amortissants : couche libre, couche contrainte — vib-iso-005
 - 4. · effet des masses de fondation non infinies — vib-iso-006
@@ -278,6 +289,7 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `vib-iso-004` qcm n1 [2] : [absorbeur dynamique, antirésonance, deux pics] Que devient la réponse de la structure autour de $f_0$ ?
   - `vib-iso-005` qcm n2 [3] : [couche contrainte, cisaillement, traitement amortissant] Pourquoi la couche contrainte est-elle efficace malgré sa faible épai…
   - `vib-iso-006` qcm n3 [4] : [fondation souple, mobilité, efficacité d'isolation] Que dire du calcul ?
+  - `vib-iso-007` qcm n1 [1] : [compréhension, suspension, fréquence propre, isolation] Comment choisir la fréquence propre de la pompe sur ses plots ?
 
 ### vibrations / experimental — Mesure et identification  (fiche : cours-experimental)
 

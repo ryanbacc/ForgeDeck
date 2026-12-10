@@ -239,6 +239,9 @@ button { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparen
 .rv-form textarea:focus { outline: none; border-color: var(--gold); }
 .btn-small:disabled { opacity: .5; }
 .actions .btn-main:only-child { flex: 1; }
+.btn-reveal { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: var(--tap); padding: 10px; font-size: 14px; color: var(--text-2); background: transparent; border: 1px dashed var(--line); border-radius: var(--radius); }
+.btn-reveal svg { width: 16px; height: 16px; }
+.btn-reveal:disabled { opacity: .5; }
 [hidden] { display: none !important; }
 
 /* Accueil : nom de domaine cliquable, prévision des revues */

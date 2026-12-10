@@ -46,7 +46,7 @@ Détails : [docs/decisions.md](docs/decisions.md) et [docs/format-carte.md](docs
 
 Tester en local : `python -m http.server -d app`, puis ouvrir `http://localhost:8000/`.
 
-Raccourcis clavier sur PC : 1-4 ou A-D pour choisir, Entrée pour valider et passer, H pour « J'ai hésité ».
+Raccourcis clavier sur PC : 1-4 ou A-D pour choisir, Entrée pour valider et passer, H pour « J'ai hésité », ? pour « Je ne sais pas ».
 
 Aperçu d'une carte précise, sans toucher à la progression : `…/#/carte/<id>` (recto) ou `…/#/carte/<id>/verso`.
 

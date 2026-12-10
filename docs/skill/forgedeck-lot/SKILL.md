@@ -24,7 +24,8 @@ Ryan compte sur Claude pour produire les cartes. Objectif : des cartes justes, b
 
 - 10 à 12 cartes, sur 1 à 3 chapitres voisins. Une fiche de cours par chapitre s'il n'y en a pas.
 - **Couvrir d'abord les notions `○`.** Puis approfondir les notions `·` avec un autre angle (autre type, autre régime, autre piège). Ne jamais reposer une question proche d'une carte du registre.
-- Mélange : 4 à 5 QCM, 3 à 4 calculs (`numerique`), 1 à 2 `ordre-grandeur`, 1 carte `code` si le chapitre s'y prête.
+- Mélange : 6 à 7 QCM, dont au moins 4 **de compréhension** ; 2 à 3 calculs (`numerique` ou `ordre-grandeur`) ; 1 carte `code` si le chapitre s'y prête.
+- **Carte de compréhension** : QCM niveau 1, sans calcul, tag `compréhension`. Elle teste le sens physique : pourquoi, quel effet, quel régime domine, que reste constant. Chaque mauvais choix a un `pourquoi` qui corrige l'idée fausse.
 - Niveaux 1 et 2 surtout ; niveau 3 pour quelques pièges.
 - **Cartes dorées** : `cle: true` pour les notions vraiment centrales (2 à 4 par lot). Une carte dorée reçoit une animation (`widget` ou `widget_verso`) si l'animation aide vraiment à comprendre. Mettre le widget au verso s'il donne la réponse.
 - **Au moins 90 % de cartes de base** : pas de `widget`. Un widget seulement pour un concept majeur qui se montre bien. `build.py` signale si la part de cartes riches dépasse 10 %.
