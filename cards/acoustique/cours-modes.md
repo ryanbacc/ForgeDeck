@@ -53,7 +53,7 @@ $$f_0 = \frac{c}{2\pi}\sqrt{\frac{S}{V L'}}$$
 
 1. Volume 0,75 L, col de 2 cm de diamètre et 7 cm de long.
 2. $S = 3{,}1\cdot10^{-4}\,\mathrm{m^2}$. $L' \approx 0{,}07 + 1{,}7 \times 0{,}01 = 0{,}087$ m.
-3. $f_0 \approx 55 \times \sqrt{3{,}1\cdot10^{-4}/(7{,}5\cdot10^{-4} \times 0{,}087)} \approx 120$ Hz.
+3. $S/(V L') \approx 4{,}8\,\mathrm{m^{-2}}$, donc $f_0 \approx 55 \times \sqrt{4{,}8} \approx 120$ Hz.
 4. On l'entend en soufflant sur le goulot. Remplir à moitié la bouteille divise $V$ par 2 : $f_0$ monte de $\sqrt2$, vers 170 Hz.
 
 ## Densité modale

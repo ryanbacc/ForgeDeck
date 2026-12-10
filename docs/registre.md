@@ -558,13 +558,13 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 
 ### mecanique / rdm — Résistance des matériaux  (fiche : cours-rdm)
 
-- 1. · contrainte, déformation, loi de Hooke, module d'Young, coefficient de Poisson — mec-rdm-001
-- 2. · traction, flexion simple : moment, contrainte de flexion σ = M y / I, module de flexion — mec-rdm-002
-- 3. · moments quadratiques usuels, théorème de Huygens — mec-rdm-003
-- 4. · flèches usuelles de poutres (console, bi-appuyée) — mec-rdm-004
-- 5. · critères de résistance : von Mises, limite élastique, coefficient de sécurité — mec-rdm-005
-- 6. · concentrations de contraintes et fatigue : courbe de Wöhler, limite d'endurance — mec-rdm-006
-- 7. · tenseur des contraintes, contraintes principales, cercle de Mohr — mec-rdm-007
+- 1. · contrainte, déformation, loi de Hooke, module d'Young, coefficient de Poisson — mec-rdm-001, mec-rdm-008
+- 2. · traction, flexion simple : moment, contrainte de flexion σ = M y / I, module de flexion — mec-rdm-002, mec-rdm-009, mec-rdm-019
+- 3. · moments quadratiques usuels, théorème de Huygens — mec-rdm-003, mec-rdm-010, mec-rdm-011
+- 4. · flèches usuelles de poutres (console, bi-appuyée) — mec-rdm-004, mec-rdm-012, mec-rdm-013
+- 5. · critères de résistance : von Mises, limite élastique, coefficient de sécurité — mec-rdm-005, mec-rdm-014, mec-rdm-015
+- 6. · concentrations de contraintes et fatigue : courbe de Wöhler, limite d'endurance — mec-rdm-006, mec-rdm-016, mec-rdm-017
+- 7. · tenseur des contraintes, contraintes principales, cercle de Mohr — mec-rdm-007, mec-rdm-018
   - `mec-rdm-001` numerique n1 [1] : [traction, loi de Hooke, allongement] De combien s'allonge-t-elle ?
   - `mec-rdm-002` numerique n1 [2] : [flexion, contrainte de flexion, console] Quelle est la contrainte maximale de flexion à l'encastrement ?
   - `mec-rdm-003` qcm n1 [3] : [moment quadratique, raideur en flexion, hauteur de section] Comment varie la raideur en flexion $EI$ ?
@@ -572,6 +572,18 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `mec-rdm-005` numerique n2 [5] : [von Mises, contrainte équivalente, coefficient de sécurité] Quelle est la contrainte équivalente de von Mises ?
   - `mec-rdm-006` qcm n2 [6] : [concentration de contrainte, fatigue, trou] Quelle contrainte maximale règne au bord du trou ?
   - `mec-rdm-007` numerique n1 [7] : [cercle de Mohr, contraintes principales, état plan] Quelle est la plus grande contrainte principale $\sigma_1$, en MPa ?
+  - `mec-rdm-008` qcm n2 [1] : [coefficient de Poisson, variation de volume, traction] Que devient son volume ?
+  - `mec-rdm-009` qcm n1 [2] : [flexion, axe neutre, traction et compression] Comment se répartit la contrainte normale dans la section du milieu ?
+  - `mec-rdm-010` qcm n1 [3] : [profilé en I, moment quadratique, Huygens] Pourquoi le profilé en I est-il beaucoup plus raide en flexion ?
+  - `mec-rdm-011` qcm n2 [3] : [moment quadratique, planche, orientation de la section] Sur chant, combien de fois est-elle plus raide en flexion ?
+  - `mec-rdm-012` qcm n1 [4] : [flèche, console, poutre bi-appuyée, conditions aux limites] Combien de fois la flèche de la console dépasse-t-elle celle de la po…
+  - `mec-rdm-013` numerique n1 [4] : [flèche, poutre bi-appuyée, plat en acier] Quelle est la flèche au milieu ?
+  - `mec-rdm-014` qcm n2 [5] : [von Mises, cisaillement pur, limite élastique] Selon von Mises, à quelle contrainte de cisaillement commence-t-il à …
+  - `mec-rdm-015` qcm n1 [5] : [critère de résistance, matériau fragile, fonte] Quel critère utiliser pour vérifier sa résistance ?
+  - `mec-rdm-016` qcm n2 [6] : [fatigue, congé de raccordement, concentration de contrainte] Quelle modification améliore le plus sa tenue en fatigue ?
+  - `mec-rdm-017` qcm n1 [6] : [courbe de Wöhler, limite d'endurance, aluminium] Que signifie cela pour la conception d'une pièce en aluminium ?
+  - `mec-rdm-018` qcm n2 [7] : [cercle de Mohr, cisaillement maximal, traction simple] Quel est le cisaillement maximal dans le matériau, et sur quelles fac…
+  - `mec-rdm-019` ordre-grandeur n1 [2] : [flexion, console, module de flexion, section carrée] Quel est l'ordre de grandeur de la contrainte maximale de flexion, en…
 
 ### mecanique / elements-finis — Méthode des éléments finis  (fiche : cours-elements-finis)
 

@@ -4752,7 +4752,7 @@
    "statut": "brouillon",
    "xp": 10,
    "fichier": "cards/acoustique/cours-modes.md",
-   "hash": "369311efe1",
+   "hash": "b09dc8ae82",
    "chapitre": "Tuyaux, cavités et résonateurs",
    "sections": [
     {
@@ -4777,7 +4777,7 @@
     },
     {
      "titre": "Exemple : bouteille",
-     "texte": "1. Volume 0,75 L, col de 2 cm de diamètre et 7 cm de long.\n2. $S = 3{,}1\\cdot10^{-4}\\,\\mathrm{m^2}$. $L' \\approx 0{,}07 + 1{,}7 \\times 0{,}01 = 0{,}087$ m.\n3. $f_0 \\approx 55 \\times \\sqrt{3{,}1\\cdot10^{-4}/(7{,}5\\cdot10^{-4} \\times 0{,}087)} \\approx 120$ Hz.\n4. On l'entend en soufflant sur le goulot. Remplir à moitié la bouteille divise $V$ par 2 : $f_0$ monte de $\\sqrt2$, vers 170 Hz."
+     "texte": "1. Volume 0,75 L, col de 2 cm de diamètre et 7 cm de long.\n2. $S = 3{,}1\\cdot10^{-4}\\,\\mathrm{m^2}$. $L' \\approx 0{,}07 + 1{,}7 \\times 0{,}01 = 0{,}087$ m.\n3. $S/(V L') \\approx 4{,}8\\,\\mathrm{m^{-2}}$, donc $f_0 \\approx 55 \\times \\sqrt{4{,}8} \\approx 120$ Hz.\n4. On l'entend en soufflant sur le goulot. Remplir à moitié la bouteille divise $V$ par 2 : $f_0$ monte de $\\sqrt2$, vers 170 Hz."
     },
     {
      "titre": "Densité modale",
@@ -10264,7 +10264,7 @@
    "statut": "brouillon",
    "xp": 10,
    "fichier": "cards/mecanique/cours-elements-finis.md",
-   "hash": "09a6c72dab",
+   "hash": "e78c29c534",
    "chapitre": "Méthode des éléments finis",
    "sections": [
     {
@@ -10276,12 +10276,24 @@
      "texte": "1. Fonctions de forme : interpolation du champ entre les nœuds.\n2. Linéaires : champ de contrainte constant par élément. Quadratiques : bien meilleurs en flexion.\n3. Intégration de Gauss : $n$ points intègrent exactement un polynôme de degré $2n - 1$."
     },
     {
+     "titre": "Exemple : points de Gauss",
+     "texte": "1. Élément de barre quadratique : la matrice de raideur contient des produits de dérivées de degré 1, soit un polynôme de degré 2.\n2. 2 points de Gauss suffisent ($2n - 1 = 3 \\geq 2$).\n3. Intégration réduite (1 point de moins que l'exacte) : parfois utilisée contre le verrouillage, mais elle peut créer des modes parasites à énergie nulle (« hourglass »)."
+    },
+    {
      "titre": "Assemblage",
      "texte": "1. On somme les matrices élémentaires dans $K$ et $M$ globales.\n2. Une structure libre a 6 modes de corps rigide : $K$ est singulière.\n3. Masse cohérente : surestime les fréquences. Masse concentrée : les sous-estime en général."
     },
     {
+     "titre": "Exemple : un seul élément de barre",
+     "texte": "1. Barre encastrée-libre, un élément linéaire. $K = EA/L$, une seule inconnue au bout libre.\n2. Masse cohérente : $M = \\rho A L/3$. $\\omega = \\sqrt3\\,c/L \\approx 1{,}732\\,c/L$.\n3. Masse concentrée : $M = \\rho A L/2$. $\\omega = \\sqrt2\\,c/L \\approx 1{,}414\\,c/L$.\n4. Exact : $\\omega = (\\pi/2)\\,c/L \\approx 1{,}571\\,c/L$. La masse cohérente donne +10 %, la masse concentrée −10 %.\n5. Structure libre-libre : les 6 premières « fréquences » sortent proches de 0 Hz (par exemple $10^{-3}$ Hz). C'est normal : ce sont les modes de corps rigide."
+    },
+    {
      "titre": "Qualité",
      "texte": "1. Vérifier la convergence : raffiner et comparer.\n2. Verrouillage : éléments linéaires trop raides en flexion mince ou en quasi-incompressible.\n3. Éviter les éléments très déformés ou très allongés. Raffiner près des gradients."
+    },
+    {
+     "titre": "Exemple : étude de convergence",
+     "texte": "1. On calcule une fréquence propre avec trois maillages, de taille $h$, $h/2$, $h/4$.\n2. Exemple de résultats : 412 Hz, 401 Hz, 398 Hz. Écarts : 11 Hz puis 3 Hz.\n3. L'écart diminue d'environ 4 fois quand $h$ est divisé par 2 : convergence d'ordre 2. On peut estimer la valeur limite (extrapolation de Richardson) : environ 397 Hz.\n4. Règle courante en dynamique : au moins 6 éléments linéaires (ou 3 quadratiques) par longueur d'onde à la plus haute fréquence utile."
     }
    ]
   },
@@ -10296,7 +10308,7 @@
    "statut": "brouillon",
    "xp": 15,
    "fichier": "cards/mecanique/cours-energie.md",
-   "hash": "c07c46339c",
+   "hash": "f97513addc",
    "chapitre": "Méthodes énergétiques et hyperstatisme",
    "sections": [
     {
@@ -10308,12 +10320,24 @@
      "texte": "$$\\delta_i = \\frac{\\partial U}{\\partial F_i}$$\n\n1. Le déplacement au point d'application d'une force, dans sa direction, est la dérivée de $U$ par rapport à cette force.\n2. Pour un déplacement sans force : ajouter une force fictive, dériver, puis l'annuler."
     },
     {
+     "titre": "Exemple : flèche d'une console",
+     "texte": "1. Console de longueur $L$, force $F$ en bout. Moment à la distance $x$ du bout : $M = F x$.\n2. $U = \\int_0^L F^2x^2/(2EI)\\,dx = F^2L^3/(6EI)$.\n3. $\\delta = \\partial U/\\partial F = F L^3/(3EI)$ : on retrouve la formule classique.\n4. Rotation en bout : ajouter un couple fictif $C$, $M = Fx + C$, dériver par rapport à $C$, poser $C = 0$. On obtient $F L^2/(2EI)$."
+    },
+    {
      "titre": "Hyperstatisme",
      "texte": "1. Degré d'hyperstatisme (problème plan) : nombre d'inconnues de liaison moins 3.\n2. On remplace les liaisons en trop par des inconnues. On écrit une équation de compatibilité par inconnue : déplacement nul à l'appui.\n3. Avec Castigliano : $\\partial U/\\partial R = 0$ pour chaque réaction hyperstatique $R$."
     },
     {
+     "titre": "Exemple : poutre encastrée et appuyée",
+     "texte": "1. Poutre encastrée à gauche, appui simple à droite, charge répartie $q$. Inconnues : 3 à l'encastrement, 1 à l'appui. Degré : $4 - 3 = 1$.\n2. On enlève l'appui. On le remplace par une force $R$ vers le haut.\n3. Flèche de la console sous $q$ : $qL^4/(8EI)$. Remontée sous $R$ : $RL^3/(3EI)$.\n4. Compatibilité (flèche nulle à l'appui) : $R = 3qL/8$. L'encastrement reprend les $5qL/8$ restants."
+    },
+    {
      "titre": "Méthode de Rayleigh",
      "texte": "$$\\omega^2 \\approx \\frac{\\int EI\\,(w'')^2\\,dx}{\\int m\\,w^2\\,dx}$$\n\n1. On choisit une forme $w(x)$ qui respecte les conditions aux limites géométriques. La déformée statique est un bon choix.\n2. Le quotient donne toujours une valeur **supérieure ou égale** à la première pulsation propre exacte.\n3. Une forme raisonnable donne une erreur de quelques pour cent."
+    },
+    {
+     "titre": "Exemple : console à masse répartie",
+     "texte": "1. Forme choisie : déformée statique sous force en bout, $w = x^2(3L - x)$.\n2. Le quotient donne $\\omega \\approx 3{,}568\\sqrt{EI/(mL^4)}$.\n3. Valeur exacte : $1{,}875^2 = 3{,}516$. Erreur : +1,5 %, et bien par excès.\n4. Avec une parabole simple $w = x^2$, l'erreur monte à +27 % : la forme doit ressembler au vrai mode."
     }
    ]
   },
@@ -10328,7 +10352,7 @@
    "statut": "brouillon",
    "xp": 10,
    "fichier": "cards/mecanique/cours-materiaux.md",
-   "hash": "14cd102685",
+   "hash": "5bb3793ced",
    "chapitre": "Matériaux et thermique",
    "sections": [
     {
@@ -10336,16 +10360,32 @@
      "texte": "1. $R_e$ : limite élastique. Sans palier net (aluminium, aciers trempés), on prend $R_{p0{,}2}$ : contrainte qui laisse 0,2 % de déformation résiduelle.\n2. $R_m$ : résistance à la traction, contrainte maximale de la courbe.\n3. $A\\,\\%$ : allongement à rupture. Ductile : plusieurs pour cent, avec striction. Fragile : rupture sans striction, $A$ proche de 0.\n4. La déformation élastique reste petite : $R_e/E$ vaut environ 0,1 à 0,5 % pour les métaux."
     },
     {
+     "titre": "Exemple : lire une courbe de traction",
+     "texte": "1. Acier S235 : palier vers 235 MPa, $R_m$ vers 360 à 510 MPa, $A \\approx 25\\,\\%$.\n2. Déformation élastique à la limite : $235/210\\,000 \\approx 0{,}11\\,\\%$. Le domaine plastique est 200 fois plus long.\n3. Verre : rupture vers 50 MPa en traction, sans aucune déformation plastique. Sa rupture dépend surtout des défauts de surface."
+    },
+    {
      "titre": "Ordres de grandeur",
      "texte": "| Matériau | $E$ (GPa) | $\\rho$ (kg/m³) | $R_e$ (MPa) |\n|---|---|---|---|\n| Acier | 210 | 7850 | 235 à 1000 |\n| Aluminium | 70 | 2700 | 100 à 500 |\n| Titane Ti-6Al-4V | 110 | 4430 | 800 à 900 |\n| Carbone-époxy UD (sens fibres) | 120 à 180 | 1550 | — |\n\n1. Acier, aluminium, titane : $E/\\rho \\approx 25\\,\\mathrm{MJ/kg}$ pour les trois.\n2. Le gain des alliages légers vient de $R_e/\\rho$, pas de la rigidité spécifique."
+    },
+    {
+     "titre": "Exemple : choisir un matériau",
+     "texte": "1. Rigidité spécifique $E/\\rho$ : acier 26,8, aluminium 25,9, titane 24,8 MJ/kg. Presque la même.\n2. Une barre en aluminium aussi raide en traction qu'une barre d'acier demande 3 fois plus de section. Elle pèse donc environ le même poids.\n3. L'aluminium gagne quand on peut augmenter l'épaisseur : en flexion d'une plaque, la raideur croît comme $t^3$ et la masse comme $t$.\n4. Le composite carbone gagne en rigidité spécifique (environ 100 MJ/kg dans le sens des fibres), mais seulement dans cette direction."
     },
     {
      "titre": "Dilatation thermique",
      "texte": "1. Dilatation libre : $\\Delta L = \\alpha\\,L\\,\\Delta T$. Acier : $\\alpha \\approx 12\\cdot10^{-6}\\,\\mathrm{K^{-1}}$. Aluminium : $23\\cdot10^{-6}$.\n2. Dilatation empêchée : $\\sigma = E\\,\\alpha\\,\\Delta T$. Elle ne dépend pas de la longueur."
     },
     {
+     "titre": "Exemple : rail soudé",
+     "texte": "1. Rail de 100 m, écart de température de 40 K.\n2. Libre : $\\Delta L = 12\\cdot10^{-6} \\times 100 \\times 40 = 48$ mm.\n3. Bloqué : $\\sigma = 210\\,000 \\times 12\\cdot10^{-6} \\times 40 \\approx 100$ MPa, quelle que soit la longueur.\n4. C'est pourquoi on pose les rails soudés à une température choisie, et on les ancre bien pour éviter le flambement par temps chaud."
+    },
+    {
      "titre": "Assemblages",
      "texte": "1. Boulon préchargé : les pièces serrées sont plus raides que le boulon. Le boulon ne reprend qu'une fraction $\\Phi = k_b/(k_b+k_p)$ de la charge extérieure.\n2. Couple de serrage : $T \\approx K\\,F_0\\,d$, avec $K \\approx 0{,}2$ pour un filetage sec.\n3. Soudures : zone affectée thermiquement, contraintes résiduelles, concentrations de contrainte au pied du cordon. La fatigue y est souvent dimensionnante."
+    },
+    {
+     "titre": "Exemple : boulon préchargé",
+     "texte": "1. Boulon M10 serré à $F_0 = 20$ kN : couple $T \\approx 0{,}2 \\times 20\\,000 \\times 0{,}01 = 40\\,\\mathrm{N{\\cdot}m}$.\n2. Pièces 4 fois plus raides que le boulon : $\\Phi = 1/5 = 0{,}2$.\n3. Une charge extérieure de 10 kN ajoute seulement 2 kN dans le boulon. Le reste décomprime les pièces.\n4. En fatigue, le boulon voit donc une amplitude 5 fois plus faible que la charge. Tant que les pièces ne se décollent pas."
     }
    ]
   },
@@ -10360,7 +10400,7 @@
    "statut": "brouillon",
    "xp": 10,
    "fichier": "cards/mecanique/cours-rdm.md",
-   "hash": "075c57500e",
+   "hash": "868ba16b04",
    "chapitre": "Résistance des matériaux",
    "sections": [
     {
@@ -10368,20 +10408,48 @@
      "texte": "1. $\\sigma = E\\,\\varepsilon$. Acier : $E \\approx 210\\,\\mathrm{GPa}$. Aluminium : $70\\,\\mathrm{GPa}$.\n2. Coefficient de Poisson : $\\varepsilon_t = -\\nu\\,\\varepsilon_l$. Métaux : $\\nu \\approx 0{,}3$. $\\nu = 0{,}5$ : matériau incompressible."
     },
     {
+     "titre": "Exemple : tige en traction",
+     "texte": "1. Tige d'acier de 1 m, diamètre 10 mm ($A = 78{,}5\\,\\mathrm{mm^2}$), effort de 10 kN.\n2. $\\sigma = 10\\,000/78{,}5 \\approx 127$ MPa.\n3. $\\varepsilon = 127/210\\,000 \\approx 6{,}1\\cdot10^{-4}$, soit 0,61 mm d'allongement.\n4. Le diamètre diminue de $\\nu\\,\\varepsilon\\,d \\approx 1{,}8$ µm. Le volume augmente un peu : $\\Delta V/V = \\varepsilon(1-2\\nu)$."
+    },
+    {
      "titre": "Flexion simple",
      "texte": "$$\\sigma = \\frac{M\\, y}{I}$$\n\n1. La contrainte est maximale sur la fibre la plus éloignée de l'axe neutre.\n2. Module de flexion : $W = I/y_\\mathrm{max}$."
+    },
+    {
+     "titre": "Exemple : poutre rectangulaire",
+     "texte": "1. Section 100 × 200 mm (hauteur 200), moment $M = 20\\,\\mathrm{kN{\\cdot}m}$.\n2. $W = b h^2/6 = 0{,}1 \\times 0{,}2^2/6 \\approx 6{,}67\\cdot10^{-4}\\,\\mathrm{m^3}$.\n3. $\\sigma_\\mathrm{max} = M/W = 30$ MPa : compression en haut, traction en bas si la poutre fléchit vers le bas.\n4. Sur l'axe neutre, à mi-hauteur : $\\sigma = 0$. Un trou de passage de câbles y affaiblit peu la flexion."
     },
     {
      "titre": "Moments quadratiques",
      "texte": "1. Rectangle : $I = b h^3/12$. Doubler $h$ multiplie $I$ par 8.\n2. Cercle plein : $I = \\pi d^4/64$.\n3. Huygens : $I_\\Delta = I_G + A\\,d^2$."
     },
     {
+     "titre": "Exemple : profilé en I contre rectangle",
+     "texte": "1. Profilé en I de hauteur 200 mm : semelles 100 × 10 mm, âme 180 × 6 mm. Aire 3080 mm².\n2. Semelles par Huygens : $2\\,(8\\,333 + 1000 \\times 95^2) \\approx 18{,}1\\cdot10^6\\,\\mathrm{mm^4}$. Âme : $2{,}9\\cdot10^6$. Total : $21\\cdot10^6\\,\\mathrm{mm^4}$.\n3. Rectangle de même aire et même hauteur (15,4 × 200 mm) : $10{,}3\\cdot10^6\\,\\mathrm{mm^4}$.\n4. Le profilé est 2 fois plus raide pour la même masse. Le terme $A\\,d^2$ des semelles fait presque tout."
+    },
+    {
      "titre": "Flèches usuelles",
      "texte": "1. Console, force en bout : $\\delta = F L^3/(3EI)$.\n2. Bi-appuyée, force au milieu : $\\delta = F L^3/(48EI)$."
     },
     {
+     "titre": "Exemple : effet de la portée et des appuis",
+     "texte": "1. Une étagère sur deux appuis a une flèche de 4 mm. On écarte les appuis de 2 fois : flèche $\\times 8$, soit 32 mm.\n2. On fixe la même planche en console, de même longueur : flèche $\\times 16$.\n3. On ajoute un appui au milieu de la portée initiale : chaque travée fait $L/2$, la flèche tombe sous 0,5 mm.\n4. Règle courante pour un plancher : flèche admissible environ $L/300$ à $L/500$."
+    },
+    {
      "titre": "Résistance",
      "texte": "1. Von Mises : $\\sigma_\\mathrm{VM} = \\sqrt{\\sigma^2 + 3\\tau^2}$ en traction plus cisaillement.\n2. Coefficient de sécurité : $R_e/\\sigma_\\mathrm{VM}$.\n3. Concentration de contrainte : $\\sigma_\\mathrm{max} = K_t\\,\\sigma_\\mathrm{nom}$. Trou dans une plaque : $K_t \\approx 3$.\n4. Fatigue : courbe de Wöhler. L'acier a une limite d'endurance vers $10^6$ à $10^7$ cycles."
+    },
+    {
+     "titre": "Exemple : arbre en flexion et torsion",
+     "texte": "1. Au point le plus chargé : $\\sigma = 100$ MPa (flexion), $\\tau = 50$ MPa (torsion).\n2. $\\sigma_\\mathrm{VM} = \\sqrt{100^2 + 3 \\times 50^2} \\approx 132$ MPa.\n3. Acier S235 : coefficient de sécurité $235/132 \\approx 1{,}8$ en statique.\n4. Avec un épaulement de $K_t = 2$, la contrainte locale double. En fatigue, il faut comparer avec la limite d'endurance, pas avec $R_e$."
+    },
+    {
+     "titre": "Contraintes principales",
+     "texte": "1. En un point, le tenseur des contraintes est symétrique. Il a trois directions principales, où le cisaillement est nul.\n2. État plan : $\\sigma_{1,2} = c \\pm R$, avec $c = (\\sigma_x + \\sigma_y)/2$.\n\n$$R = \\sqrt{\\Big(\\frac{\\sigma_x - \\sigma_y}{2}\\Big)^2 + \\tau_{xy}^2}$$\n\n3. Cercle de Mohr : centre $c$, rayon $R$. Une rotation $\\theta$ de la facette donne une rotation $2\\theta$ sur le cercle.\n4. Cisaillement maximal dans le plan : $R$, sur des facettes à 45° des directions principales."
+    },
+    {
+     "titre": "Exemple : cercle de Mohr",
+     "texte": "1. $\\sigma_x = 60$ MPa, $\\sigma_y = -20$ MPa, $\\tau_{xy} = 30$ MPa.\n2. Centre $c = 20$ MPa. Rayon $R = \\sqrt{40^2 + 30^2} = 50$ MPa.\n3. $\\sigma_1 = 70$ MPa, $\\sigma_2 = -30$ MPa, $\\tau_\\mathrm{max} = 50$ MPa.\n4. Direction principale : $\\tan 2\\theta = 2\\tau_{xy}/(\\sigma_x - \\sigma_y) = 0{,}75$, soit $\\theta \\approx 18{,}4^\\circ$."
     }
    ]
   },
@@ -10396,7 +10464,7 @@
    "statut": "brouillon",
    "xp": 10,
    "fichier": "cards/mecanique/cours-stabilite.md",
-   "hash": "ca073b12b6",
+   "hash": "18e685cff1",
    "chapitre": "Flambement et stabilité",
    "sections": [
     {
@@ -10408,12 +10476,24 @@
      "texte": "1. Bi-articulée : $L_f = L$.\n2. Encastrée-libre : $L_f = 2L$. Charge critique divisée par 4.\n3. Encastrée-articulée : $L_f \\approx 0{,}7\\,L$.\n4. Bi-encastrée : $L_f = 0{,}5\\,L$. Charge critique multipliée par 4."
     },
     {
+     "titre": "Exemple : tige ronde comprimée",
+     "texte": "1. Tige d'acier pleine, $d = 20$ mm, $L = 1$ m, deux bouts articulés.\n2. $I = \\pi d^4/64 \\approx 7{,}85\\cdot10^{-9}\\,\\mathrm{m^4}$. $P_\\mathrm{cr} = \\pi^2 E I/L^2 \\approx 16{,}3$ kN.\n3. Encastrée en bas, libre en haut : $L_f = 2$ m, $P_\\mathrm{cr} \\approx 4{,}1$ kN.\n4. Pour comparaison, la plastification en compression simple demande $R_e A \\approx 74$ kN. Le flambement arrive bien avant."
+    },
+    {
      "titre": "Élancement",
      "texte": "$$\\lambda = \\frac{L_f}{i}, \\quad i = \\sqrt{I/A}$$\n\n1. Élancement limite : $\\lambda_\\mathrm{lim} = \\pi\\sqrt{E/R_e}$. Acier S235 : environ 94.\n2. Au-dessus de $\\lambda_\\mathrm{lim}$ : flambement élastique, Euler s'applique.\n3. En dessous : la plasticité intervient avant. Euler surestime la charge. On utilise des courbes de flambement (Eurocode 3, Johnson)."
     },
     {
+     "titre": "Exemple : élancement de la tige",
+     "texte": "1. Section ronde : $i = d/4 = 5$ mm.\n2. $\\lambda = 1000/5 = 200$, au-dessus de 94 pour un S235. Euler s'applique.\n3. Même tige de 30 cm : $\\lambda = 60$. Euler donnerait 181 kN, plus que la charge de plastification (74 kN). Il faut une courbe de flambement."
+    },
+    {
      "titre": "Voilement des plaques",
      "texte": "$$\\sigma_\\mathrm{cr} = k\\,\\frac{\\pi^2 E}{12(1-\\nu^2)}\\left(\\frac{t}{b}\\right)^2$$\n\n1. $k$ dépend des bords et du rapport des côtés. Plaque longue, bords appuyés, compression : $k \\approx 4$.\n2. La contrainte critique varie comme $(t/b)^2$. Les raidisseurs réduisent $b$.\n3. Les coques minces sont très sensibles aux défauts : la charge réelle est souvent bien inférieure à la valeur théorique."
+    },
+    {
+     "titre": "Exemple : tôle raidie",
+     "texte": "1. Tôle d'acier de 5 mm, bords appuyés, largeur entre raidisseurs $b = 500$ mm, compression.\n2. $\\sigma_\\mathrm{cr} \\approx 4 \\times 1{,}9\\cdot10^{11} \\times (5/500)^2 \\approx 76$ MPa, bien sous $R_e = 235$ MPa.\n3. Un raidisseur au milieu donne $b = 250$ mm : $\\sigma_\\mathrm{cr}$ est multipliée par 4, environ 300 MPa. C'est au-dessus de $R_e$ : la plastification gouverne alors, pas le voilement.\n4. Le voilement d'une plaque n'est pas une ruine immédiate : la plaque garde une résistance post-critique par ses bords."
     }
    ]
   },
@@ -10428,7 +10508,7 @@
    "statut": "brouillon",
    "xp": 10,
    "fichier": "cards/mecanique/cours-torsion.md",
-   "hash": "972a010fcf",
+   "hash": "c8a30de583",
    "chapitre": "Torsion et cisaillement",
    "sections": [
     {
@@ -10436,12 +10516,24 @@
      "texte": "$$\\tau_\\mathrm{max} = \\frac{T\\,R}{J}, \\quad \\theta = \\frac{T L}{G J}$$\n\n1. Moment quadratique polaire, arbre plein : $J = \\pi d^4/32$.\n2. D'où $\\tau_\\mathrm{max} = 16\\,T/(\\pi d^3)$.\n3. Module de cisaillement : $G = E/(2(1+\\nu))$. Acier : $G \\approx 80\\,\\mathrm{GPa}$.\n4. Doubler $d$ divise $\\tau$ par 8 et $\\theta$ par 16."
     },
     {
+     "titre": "Exemple : arbre de transmission",
+     "texte": "1. Arbre plein en acier, $d = 40$ mm, couple $T = 500\\,\\mathrm{N{\\cdot}m}$.\n2. $\\tau_\\mathrm{max} = 16 \\times 500/(\\pi \\times 0{,}04^3) \\approx 40$ MPa.\n3. $J = \\pi d^4/32 \\approx 2{,}5\\cdot10^{-7}\\,\\mathrm{m^4}$. Angle : $\\theta/L \\approx 0{,}025$ rad/m, soit 1,4° par mètre.\n4. Avec $d = 50$ mm : $\\tau$ tombe à 20 MPa, l'angle à 0,6° par mètre.\n5. Un arbre creux de même masse est plus efficace : la matière près du centre travaille peu."
+    },
+    {
      "titre": "Sections ouvertes et fermées",
      "texte": "1. Tube mince fermé : $J \\approx 2\\pi R^3 t$.\n2. Même tube fendu (section ouverte) : $J \\approx \\tfrac13 (2\\pi R)\\,t^3$.\n3. Rapport : $3(R/t)^2$. Une section ouverte est des centaines à des milliers de fois plus souple en torsion.\n4. Profilés en I, U, cornières : sections ouvertes, mauvaises en torsion."
     },
     {
+     "titre": "Exemple : tube fendu",
+     "texte": "1. Tube de rayon moyen 25 mm, épaisseur 2 mm.\n2. Rapport des rigidités fermé/ouvert : $3 \\times (25/2)^2 \\approx 470$.\n3. Expérience simple : un rouleau de carton se tord difficilement. Fendu sur sa longueur, il se tord à la main.\n4. Un caisson fermé (aile d'avion, châssis) est donc bien meilleur en torsion qu'un profilé en U de même masse."
+    },
+    {
      "titre": "Cisaillement en flexion",
      "texte": "$$\\tau = \\frac{V\\,S(y)}{I\\,b}$$\n\n1. $V$ : effort tranchant. $S(y)$ : moment statique de la partie au-dessus de $y$.\n2. La contrainte est nulle aux fibres extrêmes et maximale sur l'axe neutre.\n3. Rectangle : $\\tau_\\mathrm{max} = 1{,}5\\,V/A$. Cercle plein : $4/3$. Tube mince : $2$."
+    },
+    {
+     "titre": "Exemple : poutre rectangulaire",
+     "texte": "1. Section 50 × 100 mm, effort tranchant $V = 10$ kN.\n2. Contrainte moyenne : $V/A = 2$ MPa. Maximum sur l'axe neutre : $1{,}5 \\times 2 = 3$ MPa.\n3. Comparaison : avec un moment de quelques kN·m, la contrainte de flexion vaut des dizaines de MPa. Le cisaillement compte surtout pour les poutres courtes, le bois et les âmes minces."
     }
    ]
   },
@@ -11358,6 +11450,527 @@
    "explication": "Le centre du cercle de Mohr vaut $C = 30\\,\\mathrm{MPa}$. Le rayon vaut $R = \\sqrt{50^2 + 30^2} = 58{,}3\\,\\mathrm{MPa}$.\n\n$\\sigma_1 = 30 + 58{,}3 = 88{,}3\\,\\mathrm{MPa}$ et $\\sigma_2 = 30 - 58{,}3 = -28{,}3\\,\\mathrm{MPa}$.\n\nLes directions principales font un angle $\\theta_p = \\tfrac{1}{2}\\arctan(2\\tau_{xy}/(\\sigma_x-\\sigma_y)) = 15{,}5{}^\\circ$ avec l'axe $x$.\n\nLe cisaillement maximal dans le plan vaut le rayon : $58{,}3\\,\\mathrm{MPa}$, à $45{}^\\circ$ des directions principales.",
    "pratique": "Une rosette de jauges donne trois déformations. Le cercle de Mohr en déduit les contraintes principales, puis la contrainte de von Mises.",
    "reference": "Timoshenko, Goodier, *Theory of Elasticity*, 3e éd."
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-rdm-008",
+   "type": "qcm",
+   "domaine": "mecanique",
+   "sous_domaine": "rdm",
+   "notions": [
+    1
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-rdm",
+   "tags": [
+    "coefficient de Poisson",
+    "variation de volume",
+    "traction"
+   ],
+   "choix": [
+    {
+     "texte": "Il diminue, car la section se contracte",
+     "pourquoi": "La section se contracte, mais moins que la longueur n'augmente si ν < 0,5."
+    },
+    {
+     "texte": "Il ne change pas",
+     "pourquoi": "C'est le cas seulement pour ν = 0,5 (caoutchouc, métal en plasticité)."
+    },
+    {
+     "texte": "Il augmente légèrement",
+     "detail": "ΔV/V = ε(1 − 2ν) ≈ 0,4 ε",
+     "correct": true
+    },
+    {
+     "texte": "Il augmente de 2ε",
+     "pourquoi": "Ce serait vrai avec ν = −0,5, ce qui n'existe pas pour les matériaux usuels."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/mecanique/mec-rdm-008.md",
+   "hash": "5ac1a2998f",
+   "chapitre": "Résistance des matériaux",
+   "enonce": "Une barre d'acier ($\\nu = 0{,}3$) est tirée dans le domaine élastique. Sa déformation axiale vaut $\\varepsilon$.",
+   "question": "Que devient son volume ?",
+   "formule": "$$\\frac{\\Delta V}{V} = \\varepsilon\\,(1 - 2\\nu)$$",
+   "explication": "La longueur augmente de $\\varepsilon$. Chaque dimension transverse diminue de $\\nu\\varepsilon$. Au premier ordre : $\\Delta V/V = \\varepsilon - 2\\nu\\varepsilon = 0{,}4\\,\\varepsilon$ pour l'acier. Le volume augmente donc un peu. Il reste constant seulement si $\\nu = 0{,}5$ : c'est la définition d'un matériau incompressible.",
+   "pratique": "En plasticité, les métaux se déforment à volume constant. C'est pourquoi on prend $\\nu = 0{,}5$ dans les calculs de mise en forme.",
+   "reference": "J. Salençon, *Mécanique des milieux continus*, Éditions de l'École polytechnique."
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-rdm-009",
+   "type": "qcm",
+   "domaine": "mecanique",
+   "sous_domaine": "rdm",
+   "notions": [
+    2
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-rdm",
+   "tags": [
+    "flexion",
+    "axe neutre",
+    "traction et compression"
+   ],
+   "choix": [
+    {
+     "texte": "Fibre du haut comprimée, fibre du bas tendue, contrainte nulle au milieu",
+     "correct": true
+    },
+    {
+     "texte": "Toute la section est tendue",
+     "pourquoi": "Sans effort normal, la résultante des contraintes est nulle. Il faut donc de la compression d'un côté."
+    },
+    {
+     "texte": "Fibre du haut tendue, fibre du bas comprimée",
+     "pourquoi": "La poutre fléchit vers le bas. Le haut raccourcit (compression), le bas s'allonge (traction)."
+    },
+    {
+     "texte": "Contrainte maximale au milieu de la hauteur",
+     "pourquoi": "Au milieu se trouve l'axe neutre. La contrainte normale y est nulle. Elle est maximale aux fibres extrêmes."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/mecanique/mec-rdm-009.md",
+   "hash": "e4662647d6",
+   "chapitre": "Résistance des matériaux",
+   "enonce": "Une poutre rectangulaire repose sur deux appuis. Une charge verticale vers le bas s'applique au milieu.",
+   "question": "Comment se répartit la contrainte normale dans la section du milieu ?",
+   "formule": "$$\\sigma(y) = -\\frac{M\\,y}{I}$$",
+   "explication": "La poutre se courbe vers le bas. La fibre supérieure raccourcit : elle est comprimée. La fibre inférieure s'allonge : elle est tendue. Entre les deux, la contrainte varie linéairement. Elle s'annule sur l'axe neutre, qui passe par le centre de gravité de la section (flexion simple, matériau homogène).",
+   "pratique": "Le béton résiste mal en traction. On met donc les armatures en acier en bas d'une poutre sur deux appuis, et en haut au-dessus d'un appui de console.",
+   "reference": "S. Timoshenko, *Résistance des matériaux*, Dunod."
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-rdm-010",
+   "type": "qcm",
+   "domaine": "mecanique",
+   "sous_domaine": "rdm",
+   "notions": [
+    3
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-rdm",
+   "tags": [
+    "profilé en I",
+    "moment quadratique",
+    "Huygens"
+   ],
+   "choix": [
+    {
+     "texte": "L'acier d'un profilé en I est plus résistant",
+     "pourquoi": "Le matériau est le même. Seule la forme change."
+    },
+    {
+     "texte": "Le profilé en I a un meilleur coefficient de Poisson",
+     "pourquoi": "Le coefficient de Poisson dépend du matériau, pas de la forme."
+    },
+    {
+     "texte": "Le profilé en I a plus de section",
+     "pourquoi": "Les deux poutres ont la même masse, donc la même aire."
+    },
+    {
+     "texte": "Le profilé en I place la matière loin de l'axe neutre",
+     "detail": "terme A d² de Huygens",
+     "correct": true
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/mecanique/mec-rdm-010.md",
+   "hash": "7ae9947251",
+   "chapitre": "Résistance des matériaux",
+   "enonce": "Deux poutres en acier ont la même masse par mètre et la même hauteur. L'une a une section rectangulaire pleine. L'autre est un profilé en I.",
+   "question": "Pourquoi le profilé en I est-il beaucoup plus raide en flexion ?",
+   "formule": "$$I_\\Delta = I_G + A\\,d^2$$",
+   "explication": "En flexion, la contrainte et la déformation croissent avec la distance à l'axe neutre. La matière proche de l'axe travaille peu. Le théorème de Huygens le montre : chaque semelle contribue par $A\\,d^2$, avec $d$ sa distance à l'axe. Le profilé en I met presque toute sa matière dans les semelles, loin de l'axe. L'âme sert surtout à reprendre l'effort tranchant et à tenir les semelles écartées.",
+   "pratique": "Même idée pour un tube : à masse égale, un tube est bien plus raide en flexion et en torsion qu'une barre pleine. Les os et les tiges des plantes sont creux pour cette raison.",
+   "reference": "M. F. Ashby, *Materials Selection in Mechanical Design*, Butterworth-Heinemann."
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-rdm-011",
+   "type": "qcm",
+   "domaine": "mecanique",
+   "sous_domaine": "rdm",
+   "notions": [
+    3
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-rdm",
+   "tags": [
+    "moment quadratique",
+    "planche",
+    "orientation de la section"
+   ],
+   "choix": [
+    {
+     "texte": "10 fois plus raide",
+     "pourquoi": "C'est le rapport des hauteurs. Mais I varie comme h³, et b diminue en même temps."
+    },
+    {
+     "texte": "100 fois plus raide",
+     "detail": "(b/h)² = (20/2)²",
+     "correct": true
+    },
+    {
+     "texte": "1000 fois plus raide",
+     "pourquoi": "Le facteur h³ donne 1000, mais la largeur passe de 20 à 2 cm, ce qui divise par 10."
+    },
+    {
+     "texte": "Même raideur",
+     "pourquoi": "L'aire est la même, mais le moment quadratique ne dépend pas que de l'aire."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/mecanique/mec-rdm-011.md",
+   "hash": "5d50321349",
+   "chapitre": "Résistance des matériaux",
+   "enonce": "Une planche de $20 \\times 2\\,\\mathrm{cm}$ sert de poutre. On la pose d'abord à plat (hauteur 2 cm), puis sur chant (hauteur 20 cm).",
+   "question": "Sur chant, combien de fois est-elle plus raide en flexion ?",
+   "formule": "$$I = \\frac{b\\,h^3}{12}$$\n\n$$\\frac{I_\\text{chant}}{I_\\text{plat}} = \\Big(\\frac{b}{h}\\Big)^2$$",
+   "explication": "À plat : $I = 20 \\times 2^3/12 \\approx 13{,}3\\,\\mathrm{cm^4}$. Sur chant : $I = 2 \\times 20^3/12 \\approx 1333\\,\\mathrm{cm^4}$. Le rapport vaut $(20/2)^2 = 100$. La flèche est donc divisée par 100. La contrainte maximale est divisée par 10 (le module de flexion varie comme $b h^2$).",
+   "pratique": "C'est pourquoi les solives d'un plancher sont posées sur chant. Il faut alors les empêcher de basculer (déversement), par des entretoises.",
+   "reference": "S. Timoshenko, *Résistance des matériaux*, Dunod."
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-rdm-012",
+   "type": "qcm",
+   "domaine": "mecanique",
+   "sous_domaine": "rdm",
+   "notions": [
+    4
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-rdm",
+   "tags": [
+    "flèche",
+    "console",
+    "poutre bi-appuyée",
+    "conditions aux limites"
+   ],
+   "choix": [
+    {
+     "texte": "2 fois plus",
+     "pourquoi": "Les appuis changent aussi la longueur qui travaille et le moment maximal. L'effet est bien plus fort."
+    },
+    {
+     "texte": "4 fois plus",
+     "pourquoi": "C'est le rapport des moments maximaux (FL contre FL/4). La flèche dépend en plus de la courbure sur toute la longueur."
+    },
+    {
+     "texte": "16 fois plus",
+     "detail": "48/3",
+     "correct": true
+    },
+    {
+     "texte": "48 fois plus",
+     "pourquoi": "48 est le coefficient de la poutre bi-appuyée. Celui de la console vaut 3, pas 1."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/mecanique/mec-rdm-012.md",
+   "hash": "dc11aa6731",
+   "chapitre": "Résistance des matériaux",
+   "enonce": "Même poutre, même longueur $L$, même force $F$. Cas 1 : console, force en bout. Cas 2 : deux appuis simples, force au milieu.",
+   "question": "Combien de fois la flèche de la console dépasse-t-elle celle de la poutre bi-appuyée ?",
+   "formule": "$$\\delta_\\text{console} = \\frac{F L^3}{3EI}$$\n\n$$\\delta_\\text{appuis} = \\frac{F L^3}{48EI}$$",
+   "explication": "Le rapport vaut $48/3 = 16$. On peut le retrouver sans formule : une poutre bi-appuyée chargée au milieu, c'est deux consoles de longueur $L/2$ encastrées au milieu, chacune chargée par $F/2$. Flèche de chaque console : $(F/2)(L/2)^3/(3EI) = FL^3/(48EI)$. La longueur entre au cube : diviser la portée par 2 divise la flèche par 8.",
+   "pratique": "Pour rigidifier une étagère, ajouter un appui au milieu est bien plus efficace qu'épaissir la planche.",
+   "reference": "W. C. Young, R. G. Budynas, *Roark's Formulas for Stress and Strain*, McGraw-Hill."
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-rdm-013",
+   "type": "numerique",
+   "domaine": "mecanique",
+   "sous_domaine": "rdm",
+   "notions": [
+    4
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-rdm",
+   "tags": [
+    "flèche",
+    "poutre bi-appuyée",
+    "plat en acier"
+   ],
+   "reponse": 5.952,
+   "unite": "\\mathrm{mm}",
+   "tolerance": 0.02,
+   "xp": 10,
+   "fichier": "cards/mecanique/mec-rdm-013.md",
+   "hash": "f76863b66d",
+   "chapitre": "Résistance des matériaux",
+   "enonce": "Un plat en acier de $40 \\times 10\\,\\mathrm{mm}$ est posé à plat (hauteur 10 mm) sur deux appuis distants de $1\\,\\mathrm{m}$. Une force de $200\\,\\mathrm{N}$ s'applique au milieu. $E = 210\\,\\mathrm{GPa}$.",
+   "question": "Quelle est la flèche au milieu ?",
+   "formule": "$$I = \\frac{b\\,h^3}{12}$$\n\n$$\\delta = \\frac{F L^3}{48\\,E I}$$",
+   "explication": "$I = 40 \\times 10^3/12 \\approx 3333\\,\\mathrm{mm^4} = 3{,}33\\cdot10^{-9}\\,\\mathrm{m^4}$. Puis $\\delta = 200 \\times 1/(48 \\times 210\\cdot10^9 \\times 3{,}33\\cdot10^{-9}) \\approx 5{,}95\\,\\mathrm{mm}$. Le même plat sur chant ($h = 40$ mm) aurait une flèche 16 fois plus petite, environ 0,37 mm.",
+   "pratique": "Vérifier toujours les unités de $I$ : une erreur de $\\mathrm{mm^4}$ en $\\mathrm{m^4}$ donne un facteur $10^{12}$.",
+   "reference": "W. C. Young, R. G. Budynas, *Roark's Formulas for Stress and Strain*, McGraw-Hill."
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-rdm-014",
+   "type": "qcm",
+   "domaine": "mecanique",
+   "sous_domaine": "rdm",
+   "notions": [
+    5
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-rdm",
+   "tags": [
+    "von Mises",
+    "cisaillement pur",
+    "limite élastique"
+   ],
+   "choix": [
+    {
+     "texte": "300 MPa",
+     "pourquoi": "C'est la limite en traction. En cisaillement pur, von Mises donne une limite plus basse."
+    },
+    {
+     "texte": "150 MPa",
+     "pourquoi": "C'est le critère de Tresca (Re/2), plus prudent que von Mises."
+    },
+    {
+     "texte": "173 MPa",
+     "detail": "Re/√3",
+     "correct": true
+    },
+    {
+     "texte": "212 MPa",
+     "pourquoi": "C'est Re/√2. Le facteur de von Mises en cisaillement est √3."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/mecanique/mec-rdm-014.md",
+   "hash": "926cccb1b2",
+   "chapitre": "Résistance des matériaux",
+   "enonce": "Un arbre en acier travaille en torsion pure. Sa limite élastique en traction vaut $R_e = 300\\,\\mathrm{MPa}$.",
+   "question": "Selon von Mises, à quelle contrainte de cisaillement commence-t-il à plastifier ?",
+   "formule": "$$\\sigma_\\mathrm{VM} = \\sqrt{\\sigma^2 + 3\\tau^2}$$\n\n$$\\tau_e = \\frac{R_e}{\\sqrt3}$$",
+   "explication": "En cisaillement pur, $\\sigma = 0$. Le critère donne $\\sqrt3\\,\\tau = R_e$, soit $\\tau_e = 300/\\sqrt3 \\approx 173\\,\\mathrm{MPa}$. Le critère de Tresca donne $R_e/2 = 150\\,\\mathrm{MPa}$. Les essais sur les métaux ductiles tombent entre les deux, plus près de von Mises.",
+   "pratique": "Pour un arbre qui transmet un couple, on dimensionne avec environ $0{,}58\\,R_e$, divisé par le coefficient de sécurité.",
+   "reference": "J. Lemaitre, J.-L. Chaboche, *Mécanique des matériaux solides*, Dunod."
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-rdm-015",
+   "type": "qcm",
+   "domaine": "mecanique",
+   "sous_domaine": "rdm",
+   "notions": [
+    5
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-rdm",
+   "tags": [
+    "critère de résistance",
+    "matériau fragile",
+    "fonte"
+   ],
+   "choix": [
+    {
+     "texte": "Critère de von Mises, comparé à la limite élastique",
+     "pourquoi": "Von Mises décrit le début de la plasticité des matériaux ductiles. Une fonte grise casse presque sans plasticité."
+    },
+    {
+     "texte": "Plus grande contrainte principale, comparée à la résistance en traction",
+     "detail": "critère de Rankine",
+     "correct": true
+    },
+    {
+     "texte": "Contrainte moyenne de la section",
+     "pourquoi": "La rupture fragile part du point le plus tendu, pas de la moyenne."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/mecanique/mec-rdm-015.md",
+   "hash": "cca758c7a0",
+   "chapitre": "Résistance des matériaux",
+   "enonce": "Une pièce en fonte grise est fragile. Elle résiste environ trois fois mieux en compression qu'en traction.",
+   "question": "Quel critère utiliser pour vérifier sa résistance ?",
+   "explication": "Un matériau fragile casse quand la contrainte de traction maximale atteint sa résistance. On calcule les contraintes principales et on compare la plus grande traction à $R_m$ en traction. Le critère de von Mises ne fait pas de différence entre traction et compression : il ne convient pas ici. Pour les matériaux qui résistent différemment en traction et en compression, on utilise aussi Mohr-Coulomb.",
+   "pratique": "Une craie en torsion casse selon une hélice à 45°. C'est la direction de la contrainte principale de traction. Un métal ductile en torsion casse au contraire selon une section droite.",
+   "reference": "J. Lemaitre, J.-L. Chaboche, *Mécanique des matériaux solides*, Dunod."
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-rdm-016",
+   "type": "qcm",
+   "domaine": "mecanique",
+   "sous_domaine": "rdm",
+   "notions": [
+    6
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-rdm",
+   "tags": [
+    "fatigue",
+    "congé de raccordement",
+    "concentration de contrainte"
+   ],
+   "choix": [
+    {
+     "texte": "Prendre un acier de limite élastique plus élevée, sans changer la forme",
+     "pourquoi": "Les aciers à haute résistance sont plus sensibles à l'entaille. Le gain en fatigue est souvent faible."
+    },
+    {
+     "texte": "Augmenter le rayon du congé à l'épaulement",
+     "detail": "baisse de K_t",
+     "correct": true
+    },
+    {
+     "texte": "Rendre la surface plus rugueuse pour mieux tenir les roulements",
+     "pourquoi": "Une surface rugueuse crée des micro-entailles. Elle réduit la limite d'endurance."
+    },
+    {
+     "texte": "Réduire le diamètre de l'arbre pour l'alléger",
+     "pourquoi": "La contrainte nominale augmente comme 1/d³ en flexion. La durée de vie chute."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/mecanique/mec-rdm-016.md",
+   "hash": "96e3e7570b",
+   "chapitre": "Résistance des matériaux",
+   "enonce": "Un arbre tournant casse en fatigue à un épaulement. Le congé de raccordement a un petit rayon.",
+   "question": "Quelle modification améliore le plus sa tenue en fatigue ?",
+   "explication": "Un petit congé crée une forte concentration de contrainte ($K_t$ de 2 à 3). En fatigue, c'est la contrainte locale qui compte. Un plus grand rayon peut ramener $K_t$ vers 1,3 à 1,5. La contrainte locale baisse alors de moitié, et la durée de vie augmente de plusieurs décades sur la courbe de Wöhler. L'état de surface et les contraintes résiduelles de compression (galetage, grenaillage) aident aussi.",
+   "pratique": "Les fissures de fatigue partent presque toujours d'un détail : congé, trou, filetage, soudure, rayure. Soigner ces détails est plus efficace que changer de matériau.",
+   "reference": "R. E. Peterson, W. D. Pilkey, *Peterson's Stress Concentration Factors*, Wiley."
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-rdm-017",
+   "type": "qcm",
+   "domaine": "mecanique",
+   "sous_domaine": "rdm",
+   "notions": [
+    6
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-rdm",
+   "tags": [
+    "courbe de Wöhler",
+    "limite d'endurance",
+    "aluminium"
+   ],
+   "choix": [
+    {
+     "texte": "Il n'a pas de vraie limite d'endurance. On conçoit pour un nombre de cycles fini",
+     "correct": true
+    },
+    {
+     "texte": "Sa limite d'endurance est égale à sa limite élastique",
+     "pourquoi": "Aucun métal n'a une endurance aussi haute. Elle vaut en général moins de la moitié de R_m."
+    },
+    {
+     "texte": "Sa limite d'endurance est atteinte dès 1000 cycles",
+     "pourquoi": "Sous 1000 cycles, on parle de fatigue oligocyclique. La courbe continue de descendre bien au-delà."
+    }
+   ],
+   "xp": 10,
+   "fichier": "cards/mecanique/mec-rdm-017.md",
+   "hash": "513a6d258b",
+   "chapitre": "Résistance des matériaux",
+   "enonce": "Pour l'acier, la courbe de Wöhler devient presque horizontale vers $10^6$ à $10^7$ cycles. Pour un alliage d'aluminium, elle continue de descendre.",
+   "question": "Que signifie cela pour la conception d'une pièce en aluminium ?",
+   "explication": "L'acier a une limite d'endurance : sous ce niveau, la pièce supporte un nombre de cycles pratiquement illimité. Les alliages d'aluminium n'en ont pas. On donne donc une résistance à un nombre de cycles fixé, souvent $10^7$ ou $5\\cdot10^8$. La pièce a une durée de vie finie, même à faible contrainte. Il faut l'estimer et prévoir des inspections.",
+   "pratique": "C'est la base de la tolérance aux dommages en aéronautique : les structures en aluminium sont inspectées à intervalles fixés pour trouver les fissures avant la rupture.",
+   "reference": "S. Suresh, *Fatigue of Materials*, Cambridge University Press."
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-rdm-018",
+   "type": "qcm",
+   "domaine": "mecanique",
+   "sous_domaine": "rdm",
+   "notions": [
+    7
+   ],
+   "niveau": 2,
+   "statut": "brouillon",
+   "cours": "cours-rdm",
+   "tags": [
+    "cercle de Mohr",
+    "cisaillement maximal",
+    "traction simple"
+   ],
+   "choix": [
+    {
+     "texte": "σ, sur la facette perpendiculaire à l'axe",
+     "pourquoi": "Sur cette facette, la contrainte est purement normale. Le cisaillement y est nul."
+    },
+    {
+     "texte": "σ/2, sur les facettes à 45° de l'axe",
+     "detail": "rayon du cercle de Mohr",
+     "correct": true
+    },
+    {
+     "texte": "Nul partout",
+     "pourquoi": "Il est nul seulement sur les facettes principales. Le cercle de Mohr a un rayon σ/2."
+    },
+    {
+     "texte": "σ/√3, à 30° de l'axe",
+     "pourquoi": "√3 vient de von Mises, pas de la géométrie du cercle de Mohr."
+    }
+   ],
+   "xp": 15,
+   "fichier": "cards/mecanique/mec-rdm-018.md",
+   "hash": "66078ab9f1",
+   "chapitre": "Résistance des matériaux",
+   "enonce": "Une éprouvette est en traction simple, contrainte $\\sigma$ selon son axe.",
+   "question": "Quel est le cisaillement maximal dans le matériau, et sur quelles facettes ?",
+   "formule": "$$\\tau(\\theta) = \\frac{\\sigma}{2}\\sin 2\\theta$$",
+   "explication": "Le cercle de Mohr passe par $(0, 0)$ et $(\\sigma, 0)$. Son centre est en $\\sigma/2$, son rayon vaut $\\sigma/2$. Le cisaillement maximal vaut donc $\\sigma/2$. Il agit sur les facettes à 45° de l'axe : sur le cercle, l'angle est doublé (90°).",
+   "pratique": "La plasticité des métaux vient du glissement, donc du cisaillement. Dans un essai de traction, les bandes de glissement (bandes de Lüders) apparaissent à environ 45°.",
+   "reference": "J. Salençon, *Mécanique des milieux continus*, Éditions de l'École polytechnique."
+  },
+  {
+   "schema_version": 0,
+   "id": "mec-rdm-019",
+   "type": "ordre-grandeur",
+   "domaine": "mecanique",
+   "sous_domaine": "rdm",
+   "notions": [
+    2
+   ],
+   "niveau": 1,
+   "statut": "brouillon",
+   "cours": "cours-rdm",
+   "tags": [
+    "flexion",
+    "console",
+    "module de flexion",
+    "section carrée"
+   ],
+   "reponse": 187.5,
+   "unite": "\\mathrm{MPa}",
+   "facteur": 2,
+   "xp": 10,
+   "fichier": "cards/mecanique/mec-rdm-019.md",
+   "hash": "a4d988748a",
+   "chapitre": "Résistance des matériaux",
+   "enonce": "Une barre carrée en acier de $20\\,\\mathrm{mm}$ de côté est encastrée. Elle dépasse de $0{,}5\\,\\mathrm{m}$. On accroche $500\\,\\mathrm{N}$ à son bout.",
+   "question": "Quel est l'ordre de grandeur de la contrainte maximale de flexion, en MPa ?",
+   "formule": "$$W = \\frac{a^3}{6}$$\n\n$$\\sigma_\\mathrm{max} = \\frac{M}{W}$$",
+   "explication": "Moment à l'encastrement : $M = 500 \\times 0{,}5 = 250\\,\\mathrm{N{\\cdot}m}$. Module de flexion : $W = 0{,}02^3/6 \\approx 1{,}33\\cdot10^{-6}\\,\\mathrm{m^3}$. Contrainte : $\\sigma \\approx 188\\,\\mathrm{MPa}$. C'est proche de la limite élastique d'un acier de construction courant (235 MPa). Le coefficient de sécurité ne serait que de 1,25.",
+   "pratique": "Une force modeste au bout d'un long bras donne vite de grandes contraintes. Vérifier d'abord la section d'encastrement.",
+   "reference": "S. Timoshenko, *Résistance des matériaux*, Dunod."
   },
   {
    "schema_version": 0,
