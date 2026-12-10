@@ -4480,7 +4480,7 @@
    "statut": "brouillon",
    "xp": 15,
    "fichier": "cards/acoustique/cours-aeroacoustique.md",
-   "hash": "0fcdeb4f3f",
+   "hash": "216e939785",
    "chapitre": "Aéroacoustique",
    "sections": [
     {
@@ -4492,8 +4492,20 @@
      "texte": "1. Turbulence libre (quadripôle, Lighthill) : $W \\propto \\rho_0 U^8 L^2/c_0^5$.\n2. Écoulement sur une surface rigide (dipôle, Curle) : $W \\propto \\rho_0 U^6 L^2/c_0^3$.\n3. Débit ou volume variable (monopôle) : $W \\propto \\rho_0 U^4 L^2/c_0$.\n4. Rapport dipôle/quadripôle $\\sim 1/M^2$ : à faible Mach, les surfaces dominent.\n5. Augmentation de niveau quand la vitesse passe de $U_1$ à $U_2$ : $10\\,n\\log_{10}(U_2/U_1)$ avec $n = 4$, 6 ou 8."
     },
     {
+     "titre": "Exemple : effet de la vitesse",
+     "texte": "1. Un ventilateur tourne 20 % plus vite. Son bruit vient des pales (dipôle, $n = 6$) : $60\\log_{10}(1{,}2) \\approx +4{,}8$ dB.\n2. Un jet libre double sa vitesse (quadripôle, $n = 8$) : $80\\log_{10} 2 \\approx +24$ dB.\n3. Même doublement pour une source dipolaire : +18 dB seulement.\n4. Conséquence : réduire la vitesse est le levier le plus fort. −10 % de vitesse de jet donne environ −3,7 dB."
+    },
+    {
+     "titre": "Exemple : qui domine à faible Mach",
+     "texte": "1. Écoulement à $M = 0{,}1$ autour d'un obstacle.\n2. Rapport quadripôle/dipôle $\\sim M^2 = 0{,}01$, soit environ −20 dB.\n3. Le bruit de turbulence libre est donc négligeable. On traite d'abord les surfaces : bord de fuite, grille, obstacle dans le sillage."
+    },
+    {
      "titre": "Surfaces mobiles",
      "texte": "1. L'équation de Ffowcs Williams-Hawkings étend Curle aux surfaces en mouvement (pales, rotors).\n2. Bruit d'épaisseur (monopôle) : déplacement du fluide par le volume de la pale.\n3. Bruit de charge (dipôle) : efforts de la pale sur le fluide, stationnaires et instationnaires.\n4. Terme quadripolaire : turbulence et non-linéarités autour de la pale, important à Mach élevé.\n5. À faible Mach de bout de pale, les sources stationnaires en rotation rayonnent très mal. Les efforts instationnaires dominent."
+    },
+    {
+     "titre": "Exemple : hélice aérienne et hélice marine",
+     "texte": "1. Hélice d'avion, bout de pale à $M \\approx 0{,}7$ : le bruit d'épaisseur et de charge stationnaire domine. On l'entend aux harmoniques de la fréquence de passage des pales.\n2. Hélice marine : vitesse de bout de pale environ 30 m/s, soit $M \\approx 0{,}02$ dans l'eau. Les sources stationnaires en rotation rayonnent très mal.\n3. Le bruit vient alors des efforts instationnaires : sillage non uniforme, turbulence entrante, cavitation."
     }
    ]
   },
@@ -4508,7 +4520,7 @@
    "statut": "brouillon",
    "xp": 10,
    "fichier": "cards/acoustique/cours-decibels.md",
-   "hash": "36994b3648",
+   "hash": "f2e266f8f9",
    "chapitre": "Niveaux en décibels",
    "sections": [
     {
@@ -4520,12 +4532,24 @@
      "texte": "1. Air : $p_\\mathrm{ref} = 20\\,\\mathrm{\\mu Pa}$. 1 Pa efficace donne 94 dB.\n2. Eau : $p_\\mathrm{ref} = 1\\,\\mathrm{\\mu Pa}$. 1 Pa efficace donne 120 dB.\n3. Toujours écrire la référence : « 120 dB re 1 µPa ».\n4. Dans l'air, $\\rho c \\approx 400$ : $L_I \\approx L_p$ pour une onde plane."
     },
     {
+     "titre": "Exemple : de la pression au niveau",
+     "texte": "1. Micro dans l'air, $p_\\mathrm{eff} = 0{,}2$ Pa : $L_p = 20\\log_{10}(0{,}2/20\\cdot10^{-6}) = 80$ dB.\n2. La même pression dans l'eau : $20\\log_{10}(0{,}2/10^{-6}) = 106$ dB re 1 µPa.\n3. L'écart de 26 dB vient seulement de la référence. Il ne dit rien de la puissance de la source."
+    },
+    {
      "titre": "Additionner des niveaux",
      "texte": "1. Sources **incohérentes** : on additionne les énergies. $L = 10\\log_{10}\\sum 10^{L_i/10}$.\n2. Deux niveaux égaux : +3 dB. Écart de 10 dB : le plus faible ajoute 0,4 dB.\n3. Sources **cohérentes en phase** : on additionne les pressions. Deux niveaux égaux : +6 dB.\n4. Cohérentes en opposition de phase : annulation."
     },
     {
+     "titre": "Exemple : trois machines",
+     "texte": "1. Deux machines à 85 dB et une à 88 dB, bruits incohérents.\n2. $L = 10\\log_{10}(2\\cdot10^{8{,}5} + 10^{8{,}8}) \\approx 91$ dB.\n3. Arrêter la machine à 88 dB : il reste 88 dB. Arrêter une machine à 85 dB : il reste 89,8 dB.\n4. Règle pratique : traiter d'abord la source la plus forte.\n5. Contre-exemple : deux haut-parleurs alimentés par le même signal sinusoïdal sont cohérents. Le niveau dépend de la position : +6 dB aux points en phase, un creux profond aux points en opposition."
+    },
+    {
      "titre": "Bandes de fréquence",
      "texte": "1. Octave : $f_\\mathrm{sup} = 2 f_\\mathrm{inf}$, largeur $\\approx 0{,}71\\,f_c$.\n2. Tiers d'octave : $f_\\mathrm{sup} = 2^{1/3} f_\\mathrm{inf}$, largeur $\\approx 0{,}23\\,f_c$.\n3. Bruit blanc : niveau proportionnel à la largeur de bande. Une octave dépasse le tiers central d'environ 4,8 dB.\n4. Niveau spectral (bande de 1 Hz) : $L_\\mathrm{1\\,Hz} = L_\\mathrm{bande} - 10\\log_{10}\\Delta f$."
+    },
+    {
+     "titre": "Exemple : niveau spectral",
+     "texte": "1. Bande tiers d'octave centrée sur 1 kHz : de 891 à 1122 Hz, $\\Delta f \\approx 231$ Hz.\n2. Niveau mesuré dans la bande : 70 dB.\n3. Niveau spectral : $70 - 10\\log_{10} 231 \\approx 46{,}4$ dB/Hz (si le spectre est plat dans la bande).\n4. Le même bruit blanc en octave centrée sur 1 kHz (707 à 1414 Hz) donne environ 74,8 dB."
     },
     {
      "titre": "Pondération A",
@@ -4544,7 +4568,7 @@
    "statut": "brouillon",
    "xp": 15,
    "fichier": "cards/acoustique/cours-fondements.md",
-   "hash": "640a03a21d",
+   "hash": "5b2cbbffa9",
    "chapitre": "Théorèmes fondamentaux",
    "sections": [
     {
@@ -4556,6 +4580,10 @@
      "texte": "1. Source ponctuelle en champ libre, convention $e^{j\\omega t}$ :\n\n$$G(r) = \\frac{e^{-jkr}}{4\\pi r}$$\n\n2. Monopôle de débit $Q$ : $p = j\\omega\\rho\\,Q\\,G(r)$.\n3. Toute source se décompose en sources ponctuelles. Le champ est la somme de leurs contributions."
     },
     {
+     "titre": "Exemple : petit monopôle",
+     "texte": "1. Débit $Q = 10^{-3}\\,\\mathrm{m^3/s}$ (amplitude), $f = 100$ Hz, dans l'air, à $r = 1$ m.\n2. $|p| = \\omega\\rho Q/(4\\pi r) \\approx 628 \\times 1{,}21 \\times 10^{-3}/12{,}6 \\approx 0{,}06$ Pa crête.\n3. Valeur efficace 0,043 Pa, soit environ 67 dB.\n4. À 2 m : la moitié de la pression, −6 dB."
+    },
+    {
      "titre": "Kirchhoff-Helmholtz et Rayleigh",
      "texte": "1. Le champ dans un volume sans source dépend seulement de $p$ et de $\\partial p/\\partial n$ sur sa frontière :\n\n$$p(\\mathbf{x}) = \\oint \\Big(G\\frac{\\partial p}{\\partial n} - p\\frac{\\partial G}{\\partial n}\\Big)dS$$\n\n2. Surface plane dans un baffle rigide infini : le terme en $p$ disparaît avec une fonction de Green adaptée. On obtient l'intégrale de Rayleigh :\n\n$$p = \\frac{j\\omega\\rho}{2\\pi}\\int v_n\\frac{e^{-jkR}}{R}\\,dS$$\n\n3. Le $2\\pi$ (au lieu de $4\\pi$) vient de la source image dans le baffle.\n4. Les éléments de frontière (BEM) discrétisent l'intégrale de Kirchhoff-Helmholtz."
     },
@@ -4564,8 +4592,16 @@
      "texte": "1. Milieu linéaire et au repos : échanger la source et le récepteur ne change pas la fonction de transfert.\n\n$$\\frac{p_B}{Q_A} = \\frac{p_A}{Q_B}$$\n\n2. La relation reste vraie avec des parois, des matériaux absorbants et un milieu hétérogène.\n3. Un écoulement moyen la casse : il faut alors inverser aussi le sens de l'écoulement."
     },
     {
+     "titre": "Exemple : mesure par réciprocité",
+     "texte": "1. On veut la fonction de transfert entre une source cachée (dans un capot moteur) et l'oreille du conducteur.\n2. Mettre une source de débit connu à la place de l'oreille est facile. Mettre un micro dans le capot aussi.\n3. On mesure donc $p_\\text{capot}/Q_\\text{oreille}$. Par réciprocité, c'est la même valeur que $p_\\text{oreille}/Q_\\text{capot}$.\n4. Avantage : pas besoin de source étalonnée dans un endroit étroit."
+    },
+    {
      "titre": "Effet Doppler",
      "texte": "1. Source mobile vers le récepteur à la vitesse $v_s$ : $f = f_0\\,c/(c - v_s)$.\n2. Récepteur mobile vers la source à la vitesse $v_r$ : $f = f_0\\,(c + v_r)/c$.\n3. Les deux cas ne sont pas symétriques : le milieu sert de référence."
+    },
+    {
+     "titre": "Exemple : sirène d'un véhicule",
+     "texte": "1. Sirène à 500 Hz, véhicule à 30 m/s (108 km/h), $c = 343$ m/s.\n2. Le véhicule approche : $500 \\times 343/313 \\approx 548$ Hz.\n3. Il s'éloigne : $500 \\times 343/373 \\approx 460$ Hz. Le saut perçu au passage est d'environ 88 Hz.\n4. Cas inverse : la sirène est fixe et l'auditeur roule vers elle à 30 m/s. Il entend $500 \\times 373/343 \\approx 544$ Hz, pas 548 Hz."
     }
    ]
   },
@@ -4580,7 +4616,7 @@
    "statut": "brouillon",
    "xp": 10,
    "fichier": "cards/acoustique/cours-grandeurs.md",
-   "hash": "36fcd944e8",
+   "hash": "abfdf17496",
    "chapitre": "Grandeurs acoustiques",
    "sections": [
     {
@@ -4592,12 +4628,24 @@
      "texte": "1. Onde plane : $u = p/(\\rho c)$.\n2. En régime harmonique : $\\xi = u/\\omega$.\n3. Dans l'air, $\\rho c \\approx 413\\,\\mathrm{Pa{\\cdot}s/m}$ à $20\\,{}^\\circ\\mathrm{C}$."
     },
     {
+     "titre": "Exemple : ordres de grandeur dans l'air",
+     "texte": "1. Son à 94 dB : $p_\\mathrm{eff} = 1$ Pa, crête 1,41 Pa. C'est $10^{-5}$ fois la pression atmosphérique.\n2. Vitesse particulaire : $u = 1/413 \\approx 2{,}4$ mm/s.\n3. Déplacement à 1 kHz : $\\xi = u/\\omega \\approx 0{,}39$ µm.\n4. Au seuil d'audition (20 µPa, 1 kHz) : $\\xi \\approx 8\\cdot10^{-12}$ m, moins que la taille d'un atome."
+    },
+    {
      "titre": "Énergie et intensité",
      "texte": "1. Densité d'énergie cinétique : $\\tfrac12 \\rho u^2$.\n2. Densité d'énergie potentielle : $p^2/(2\\rho c^2)$.\n3. Onde plane progressive : les deux sont égales à chaque instant.\n4. Intensité : $I = \\langle p u \\rangle$. Onde plane : $I = p_\\mathrm{eff}^2/(\\rho c) = c\\,\\langle w \\rangle$.\n5. Puissance : flux de l'intensité à travers une surface fermée."
     },
     {
+     "titre": "Exemple : intensité d'une onde plane",
+     "texte": "1. $p_\\mathrm{eff} = 1$ Pa dans l'air : $I = 1/413 \\approx 2{,}4\\cdot10^{-3}\\,\\mathrm{W/m^2}$.\n2. Niveau d'intensité : $10\\log_{10}(2{,}4\\cdot10^{-3}/10^{-12}) \\approx 93{,}8$ dB, très proche de $L_p = 94$ dB.\n3. Dans l'eau, la même pression donne $I = 1/(1{,}5\\cdot10^6) \\approx 6{,}7\\cdot10^{-7}\\,\\mathrm{W/m^2}$ : 3600 fois moins d'intensité."
+    },
+    {
      "titre": "Notation complexe",
      "texte": "1. Convention $p(t) = \\mathrm{Re}(\\hat p\\, e^{j\\omega t})$, $\\hat p$ amplitude crête complexe.\n2. Moyenne d'un produit : $\\langle p u \\rangle = \\tfrac12 \\mathrm{Re}(\\hat p\\, \\hat u^*)$.\n3. Avec des amplitudes efficaces, le facteur $\\tfrac12$ disparaît.\n4. $\\tfrac12 |\\hat p\\,\\hat u|$ est l'intensité **apparente**. Elle ignore le déphasage."
+    },
+    {
+     "titre": "Exemple : intensité active et apparente",
+     "texte": "1. Amplitudes crête : $|\\hat p| = 2$ Pa, $|\\hat u| = 2/413$ m/s, $u$ en retard de 60° sur $p$.\n2. Intensité active : $\\tfrac12 \\times 2 \\times (2/413) \\times \\cos 60^\\circ \\approx 2{,}4\\cdot10^{-3}\\,\\mathrm{W/m^2}$.\n3. Intensité apparente : $4{,}8\\cdot10^{-3}\\,\\mathrm{W/m^2}$, deux fois plus.\n4. L'écart vient de l'énergie réactive, qui oscille sans se propager (champ proche, onde stationnaire)."
     }
    ]
   },
@@ -4612,7 +4660,7 @@
    "statut": "brouillon",
    "xp": 15,
    "fichier": "cards/acoustique/cours-guides.md",
-   "hash": "743e6f56be",
+   "hash": "c07a2dd5ee",
    "chapitre": "Guides d'ondes et conduits",
    "sections": [
     {
@@ -4624,8 +4672,16 @@
      "texte": "1. Le mode se propage si $k > k_{mn}$, soit $f > f_{mn} = c\\,k_{mn}/2\\pi$.\n2. Rectangulaire : $f_c = c/2a$ (plus grand côté $a$).\n3. Circulaire : $f_c = 1{,}841\\,c/2\\pi a$, soit environ $0{,}586\\,c/D$.\n4. Le mode plan $(0,0)$ n'a pas de coupure."
     },
     {
+     "titre": "Exemple : gaine de ventilation",
+     "texte": "1. Gaine circulaire de 30 cm de diamètre, air : $f_c \\approx 0{,}586 \\times 343/0{,}3 \\approx 670$ Hz.\n2. Gaine rectangulaire de 50 × 30 cm : $f_c = 343/(2 \\times 0{,}5) \\approx 343$ Hz.\n3. Sous ces fréquences, un modèle 1D (onde plane) suffit. Au-dessus, il faut un modèle 3D ou statistique."
+    },
+    {
      "titre": "Modes évanescents",
      "texte": "1. Sous la coupure, $k_z$ est imaginaire. Le mode décroît en $e^{-|k_z| z}$ sans transporter d'énergie.\n2. Loin de la coupure, il perd plusieurs dizaines de dB par diamètre.\n3. Sous la première coupure, seule l'onde plane reste à quelques diamètres d'une source."
+    },
+    {
+     "titre": "Exemple : décroissance d'un mode coupé",
+     "texte": "1. Gaine circulaire, mode (1,1) excité à la moitié de sa coupure ($f = f_c/2$).\n2. $|k_z| = k_{11}\\sqrt{1 - 1/4} \\approx 0{,}87\\,k_{11}$.\n3. Sur un diamètre ($z = 2a$) : $|k_z| z \\approx 3{,}2$, soit environ −28 dB.\n4. Un micro placé à deux diamètres d'un coude voit donc une onde plane presque pure."
     },
     {
      "titre": "Vitesses",
@@ -4634,6 +4690,10 @@
     {
      "titre": "Matrices de transfert",
      "texte": "1. En onde plane, chaque élément relie $(p, U)$ entrée et sortie par une matrice 2×2.\n2. On enchaîne les éléments par produit de matrices.\n3. Chambre d'expansion de rapport de sections $m$ et de longueur $L$ :\n\n$$TL = 10\\log_{10}(1 + X)$$\n\n$$X = \\tfrac14\\big(m - \\tfrac1m\\big)^2\\sin^2 kL$$\n\n4. Perte en transmission nulle quand $kL = n\\pi$, maximale quand $kL = \\pi/2 + n\\pi$.\n5. Ne pas confondre avec la perte d'insertion, qui dépend de la source et de la terminaison."
+    },
+    {
+     "titre": "Exemple : silencieux à chambre d'expansion",
+     "texte": "1. Tube de 5 cm, chambre de 15 cm de diamètre : $m = 9$. Longueur $L = 0{,}5$ m.\n2. Maximum : $X = \\tfrac14(9 - 1/9)^2 \\approx 19{,}8$, soit $TL \\approx 13{,}2$ dB.\n3. Il apparaît à $f = c/(4L) \\approx 172$ Hz, puis à 515 Hz, 858 Hz…\n4. $TL = 0$ à 343 Hz, 686 Hz… : la chambre est alors transparente.\n5. Pour combler ces trous : deux chambres de longueurs différentes, ou un tube prolongé dans la chambre."
     }
    ]
   },
@@ -4648,7 +4708,7 @@
    "statut": "brouillon",
    "xp": 10,
    "fichier": "cards/acoustique/cours-mesure.md",
-   "hash": "c2ac4a88ea",
+   "hash": "7e9bd5ee6d",
    "chapitre": "Mesures acoustiques",
    "sections": [
     {
@@ -4660,12 +4720,24 @@
      "texte": "1. Classes 1 et 2 (CEI 61672) : tolérances différentes.\n2. Pondérations fréquentielles : A, C, Z. Pondérations temporelles : Fast (125 ms), Slow (1 s).\n3. Bruits impulsionnels : utiliser $L_{Cpeak}$, pas Fast ni Slow.\n4. Étalonnage avant et après chaque série : calibreur à 94 dB (1 Pa) ou 114 dB, à 1 kHz."
     },
     {
+     "titre": "Exemple : de la tension au niveau",
+     "texte": "1. Micro de sensibilité 50 mV/Pa. Tension efficace lue : 0,5 mV.\n2. $p_\\mathrm{eff} = 0{,}5/50 = 0{,}01$ Pa, soit $L_p \\approx 54$ dB.\n3. Avec le calibreur à 94 dB, on doit lire 50 mV. Si on lit 47 mV, la sensibilité réelle est 47 mV/Pa : l'écart de 0,5 dB se corrige."
+    },
+    {
      "titre": "Intensimétrie",
      "texte": "1. Sonde p-p : deux micros à distance $\\Delta r$. $u \\approx -\\frac{1}{\\rho}\\int \\frac{p_2 - p_1}{\\Delta r}\\,dt$.\n2. Erreur de phase entre voies : limite en basse fréquence. Indice résiduel : $\\delta_{pI0} = 10\\log_{10}(k\\Delta r/\\varphi_e)$.\n3. Mesure fiable si l'indice pression-intensité du champ $\\delta_{pI}$ reste sous $\\delta_{pI0} - K$ (K = 7 dB pour ±1 dB).\n4. En haute fréquence : erreur de différence finie quand $k\\Delta r$ n'est plus petit."
     },
     {
+     "titre": "Exemple : limite basse fréquence d'une sonde",
+     "texte": "1. Sonde avec entretoise $\\Delta r = 12$ mm, erreur de phase $\\varphi_e = 0{,}3^\\circ$ (0,0052 rad).\n2. À 100 Hz : $k\\Delta r \\approx 0{,}022$, $\\delta_{pI0} \\approx 6{,}2$ dB. Avec $K = 7$ dB, aucune mesure fiable.\n3. À 1 kHz : $\\delta_{pI0} \\approx 16{,}2$ dB. Mesure à ±1 dB si $\\delta_{pI} < 9{,}2$ dB.\n4. Solution en basse fréquence : une entretoise plus longue (50 mm), ou une meilleure correction de phase."
+    },
+    {
      "titre": "Puissance acoustique",
      "texte": "1. Par la pression (ISO 3744) : $L_W = \\bar L_p + 10\\log_{10}(S/S_0)$, $S_0 = 1\\,\\mathrm{m^2}$, avec corrections de bruit de fond et d'environnement.\n2. Par l'intensité (ISO 9614) : on intègre le flux d'intensité sur une surface fermée. Fonctionne in situ, avec un bruit de fond stationnaire."
+    },
+    {
+     "titre": "Exemple : puissance d'une machine posée au sol",
+     "texte": "1. Surface de mesure : demi-sphère de rayon 2 m. $S = 2\\pi r^2 \\approx 25{,}1\\,\\mathrm{m^2}$, soit $+14$ dB.\n2. Niveau moyen sur la surface (après corrections) : 75 dB.\n3. $L_W \\approx 75 + 14 = 89$ dB.\n4. Ce $L_W$ ne dépend pas de la salle. On peut l'utiliser pour prédire le niveau ailleurs."
     }
    ]
   },
@@ -4680,7 +4752,7 @@
    "statut": "brouillon",
    "xp": 10,
    "fichier": "cards/acoustique/cours-modes.md",
-   "hash": "f440bc562a",
+   "hash": "369311efe1",
    "chapitre": "Tuyaux, cavités et résonateurs",
    "sections": [
     {
@@ -4688,16 +4760,32 @@
      "texte": "1. Ouvert-ouvert : $f_n = n c/(2L')$, toutes les harmoniques.\n2. Fermé-ouvert : $f_n = (2n-1) c/(4L')$, harmoniques impaires seulement.\n3. Correction de bout : $L' = L + \\delta$ par extrémité ouverte.\n4. $\\delta \\approx 0{,}61a$ sans baffle, $\\delta \\approx 0{,}85a$ avec baffle ($a$ : rayon)."
     },
     {
+     "titre": "Exemple : tube fermé d'un côté",
+     "texte": "1. Tube de 50 cm, rayon 1 cm, un bout fermé, un bout ouvert sans baffle.\n2. $L' = 0{,}5 + 0{,}61 \\times 0{,}01 \\approx 0{,}506$ m.\n3. $f_1 = 343/(4 \\times 0{,}506) \\approx 169$ Hz, puis $f_2 = 3f_1 \\approx 508$ Hz, $f_3 = 5f_1$.\n4. Sans correction de bout, on trouverait 171,5 Hz : erreur de 1,2 %."
+    },
+    {
      "titre": "Cavité rectangulaire",
      "texte": "Parois rigides, dimensions $L_x, L_y, L_z$ :\n\n$$f = \\frac{c}{2}\\sqrt{\\sum \\left(\\frac{n_i}{L_i}\\right)^2}$$\n\n1. Modes axiaux : un seul indice non nul.\n2. Modes tangentiels : deux indices non nuls.\n3. Modes obliques : trois indices non nuls."
+    },
+    {
+     "titre": "Exemple : petite salle",
+     "texte": "1. Pièce de 5 × 4 × 2,5 m.\n2. Modes axiaux : (1,0,0) à 34 Hz, (0,1,0) à 43 Hz, (2,0,0) et (0,0,1) à 69 Hz.\n3. Premier mode tangentiel : (1,1,0) à 55 Hz.\n4. Les modes (2,0,0) et (0,0,1) coïncident à 68,6 Hz : ils renforcent la même note. Un mauvais rapport de dimensions (ici 2 entre longueur et hauteur) crée ces coïncidences."
     },
     {
      "titre": "Résonateur de Helmholtz",
      "texte": "Le gaz du col est une masse. Le volume est un ressort.\n\n$$f_0 = \\frac{c}{2\\pi}\\sqrt{\\frac{S}{V L'}}$$\n\n1. Valable si toutes les dimensions sont petites devant $\\lambda$.\n2. $L'$ inclut les corrections de bout des deux côtés du col."
     },
     {
+     "titre": "Exemple : bouteille",
+     "texte": "1. Volume 0,75 L, col de 2 cm de diamètre et 7 cm de long.\n2. $S = 3{,}1\\cdot10^{-4}\\,\\mathrm{m^2}$. $L' \\approx 0{,}07 + 1{,}7 \\times 0{,}01 = 0{,}087$ m.\n3. $f_0 \\approx 55 \\times \\sqrt{3{,}1\\cdot10^{-4}/(7{,}5\\cdot10^{-4} \\times 0{,}087)} \\approx 120$ Hz.\n4. On l'entend en soufflant sur le goulot. Remplir à moitié la bouteille divise $V$ par 2 : $f_0$ monte de $\\sqrt2$, vers 170 Hz."
+    },
+    {
      "titre": "Densité modale",
      "texte": "1. Nombre de modes sous $f$ : $N \\approx 4\\pi V f^3/(3c^3)$.\n2. Densité : $\\mathrm{d}N/\\mathrm{d}f \\approx 4\\pi V f^2/c^3$.\n3. Fréquence de Schroeder : $f_S \\approx 2000\\sqrt{T/V}$ ($T$ en s, $V$ en m³).\n4. Au-dessus de $f_S$, les modes se recouvrent : le champ devient diffus."
+    },
+    {
+     "titre": "Exemple : où le champ devient diffus",
+     "texte": "1. Même pièce : $V = 50\\,\\mathrm{m^3}$, $T = 0{,}5$ s.\n2. $f_S \\approx 2000\\sqrt{0{,}5/50} = 200$ Hz.\n3. Environ 40 modes sous 200 Hz : on les traite un par un (pièges à basses, position de l'écoute).\n4. Au-dessus de 200 Hz : Sabine et les méthodes statistiques sont valables."
     }
    ]
   },
@@ -4712,12 +4800,16 @@
    "statut": "brouillon",
    "xp": 10,
    "fichier": "cards/acoustique/cours-ondes-planes.md",
-   "hash": "48f972af9d",
+   "hash": "75ae5e6920",
    "chapitre": "Ondes planes et impédance",
    "sections": [
     {
      "titre": "Équation des ondes",
      "texte": "$$\\nabla^2 p - \\frac{1}{c^2}\\frac{\\partial^2 p}{\\partial t^2} = 0$$\n\n1. Gaz parfait, compression adiabatique : $c = \\sqrt{\\gamma P_0/\\rho_0} = \\sqrt{\\gamma R T/M}$.\n2. Air à 20 °C : $c \\approx 343\\,\\mathrm{m/s}$, environ $+0{,}6\\,\\mathrm{m/s}$ par degré.\n3. Eau : $c \\approx 1480$ à $1540\\,\\mathrm{m/s}$.\n4. $\\lambda = c/f$, $k = \\omega/c = 2\\pi/\\lambda$."
+    },
+    {
+     "titre": "Exemple : effet de la température",
+     "texte": "1. Air à 0 °C : $c \\approx 331$ m/s. À 30 °C : environ 349 m/s.\n2. Tuyau d'orgue réglé à 440 Hz à 20 °C. À 30 °C, sa fréquence monte d'environ 1,7 %, vers 447 Hz.\n3. Le son voyage environ 3 m par 10 ms, soit 1 km en 3 s. D'où la règle de l'orage : secondes divisées par 3 = distance en km."
     },
     {
      "titre": "Onde plane progressive",
@@ -4728,8 +4820,16 @@
      "texte": "1. Amplitude en $1/r$, intensité en $1/r^2$ : −6 dB par doublement de distance.\n2. Champ libre, source omnidirectionnelle : $I = W/(4\\pi r^2)$.\n3. Dans l'air : $L_p \\approx L_W - 20\\log_{10} r - 11$ (r en mètres).\n4. Champ proche si $kr \\ll 1$ : pression et vitesse ne sont plus en phase."
     },
     {
+     "titre": "Exemple : niveau à distance",
+     "texte": "1. Source omnidirectionnelle, $L_W = 100$ dB, champ libre.\n2. À 10 m : $L_p \\approx 100 - 20 - 11 = 69$ dB.\n3. À 20 m : 63 dB. À 100 m : 49 dB (sans absorption de l'air ni effet de sol)."
+    },
+    {
      "titre": "Réflexion en incidence normale",
      "texte": "$$R = \\frac{Z_2 - Z_1}{Z_2 + Z_1}, \\qquad \\tau = \\frac{4 Z_1 Z_2}{(Z_1 + Z_2)^2}$$\n\n1. $R$ : rapport des pressions. $\\tau$ : rapport des intensités transmise et incidente.\n2. Paroi rigide ($Z_2 \\to \\infty$) : $R = +1$, pression doublée, vitesse nulle.\n3. Surface libre ($Z_2 \\to 0$) : $R = -1$, pression nulle.\n4. Air-eau : $\\tau \\approx 1{,}1\\cdot10^{-3}$, soit environ −30 dB dans les deux sens."
+    },
+    {
+     "titre": "Exemple : son dans l'air entendu sous l'eau",
+     "texte": "1. Une onde de 100 dB dans l'air arrive sur une piscine.\n2. Seulement 0,11 % de l'intensité passe dans l'eau : environ −30 dB.\n3. La pression transmise vaut presque le double de la pression incidente ($1 + R \\approx 2$). Mais la vitesse est 1800 fois plus faible : l'intensité reste minuscule.\n4. C'est pourquoi on entend mal la voix d'une personne hors de l'eau quand on est sous l'eau."
     }
    ]
   },
@@ -4744,7 +4844,7 @@
    "statut": "brouillon",
    "xp": 10,
    "fichier": "cards/acoustique/cours-ondes-spheriques.md",
-   "hash": "83db68ac36",
+   "hash": "410ce9f382",
    "chapitre": "Ondes sphériques et divergence",
    "sections": [
     {
@@ -4756,12 +4856,24 @@
      "texte": "$$\\frac{p}{u} = \\rho c\\,\\frac{jkr}{1 + jkr}$$\n\n1. $kr \\ll 1$ : champ proche, $u$ en quadrature avec $p$, énergie surtout réactive.\n2. $kr = 1$, soit $r = \\lambda/2\\pi$ : déphasage de $45{}^\\circ$.\n3. $kr \\gg 1$ : champ lointain, $p/u \\to \\rho c$, onde localement plane."
     },
     {
+     "titre": "Exemple : où commence le champ lointain",
+     "texte": "1. $kr = 1$ à $r = \\lambda/2\\pi$.\n2. Dans l'air : 55 cm à 100 Hz, 5,5 cm à 1 kHz.\n3. Dans l'eau à 100 Hz : 2,4 m.\n4. Une mesure à 30 cm d'une petite source à 100 Hz est donc en champ proche. La relation $p = \\rho c\\,u$ n'y est pas valable. Le micro surestime alors l'intensité si on la calcule avec $p^2/\\rho c$."
+    },
+    {
      "titre": "Puissance et pression en champ libre",
      "texte": "$$L_p = L_W - 20\\log_{10} r - 11 + 10\\log_{10} Q$$\n\n1. Formule pour l'air, $r$ en mètres.\n2. $Q$ : facteur de directivité ; $Q = 2$ sur un plan réfléchissant."
     },
     {
+     "titre": "Exemple : compresseur posé au sol",
+     "texte": "1. $L_W = 90$ dB, posé sur un sol dur ($Q = 2$), mesure à 5 m.\n2. $L_p \\approx 90 - 20\\log_{10}5 - 11 + 3 \\approx 68$ dB.\n3. Le même compresseur dans un coin de mur ($Q = 8$) donnerait 74 dB."
+    },
+    {
      "titre": "Divergence cylindrique",
      "texte": "1. Source linéique (route, conduite) : amplitude en $1/\\sqrt r$.\n2. Le niveau perd $3\\,\\mathrm{dB}$ par doublement de distance."
+    },
+    {
+     "titre": "Exemple : route et machine",
+     "texte": "1. Route : 70 dB à 10 m. À 40 m : $70 - 3 \\times 2 = 64$ dB.\n2. Machine ponctuelle : 70 dB à 10 m. À 40 m : $70 - 6 \\times 2 = 58$ dB.\n3. Une route de longueur finie se comporte comme une ligne de près, et comme un point de loin (distance grande devant sa longueur)."
     }
    ]
   },
@@ -4776,7 +4888,7 @@
    "statut": "brouillon",
    "xp": 10,
    "fichier": "cards/acoustique/cours-ondes.md",
-   "hash": "a99bcef26d",
+   "hash": "fcd2d5194f",
    "chapitre": "Équation des ondes et célérité",
    "sections": [
     {
@@ -4788,12 +4900,24 @@
      "texte": "$$c = \\sqrt{\\frac{1}{\\rho\\,\\kappa_s}}$$\n\n1. $\\kappa_s$ : compressibilité adiabatique.\n2. Gaz parfait : $c = \\sqrt{\\gamma R T/M}$, soit $343\\,\\mathrm{m/s}$ dans l'air à $20\\,{}^\\circ\\mathrm{C}$.\n3. Newton (isotherme) oublie $\\sqrt\\gamma$ : $-15\\,\\%$ dans l'air, $-0{,}35\\,\\%$ dans l'eau.\n4. Eau de mer : environ $1500\\,\\mathrm{m/s}$.\n5. Acier, milieu infini : environ $6000\\,\\mathrm{m/s}$ ; barre mince : $\\sqrt{E/\\rho} \\approx 5200\\,\\mathrm{m/s}$."
     },
     {
+     "titre": "Exemple : erreur de Newton",
+     "texte": "1. Air à 20 °C, $R/M = 287\\,\\mathrm{J/(kg{\\cdot}K)}$, $\\gamma = 1{,}4$.\n2. Adiabatique : $c = \\sqrt{1{,}4 \\times 287 \\times 293} \\approx 343$ m/s.\n3. Isotherme (Newton) : $\\sqrt{287 \\times 293} \\approx 290$ m/s. Les mesures de l'époque donnaient bien 15 % de plus.\n4. Raison : à 1 kHz, la chaleur n'a pas le temps de diffuser sur une demi-longueur d'onde. La compression est adiabatique."
+    },
+    {
      "titre": "Grandeurs de l'onde",
      "texte": "$$k = \\frac{\\omega}{c} = \\frac{2\\pi}{\\lambda}$$\n\n1. À $1\\,\\mathrm{kHz}$ : $\\lambda = 34\\,\\mathrm{cm}$ dans l'air, $1{,}5\\,\\mathrm{m}$ dans l'eau."
     },
     {
+     "titre": "Exemple : longueurs d'onde utiles",
+     "texte": "1. Air : 17 m à 20 Hz, 1,7 cm à 20 kHz. L'audible couvre trois décades de taille.\n2. Une paroi de 1 m est « grande » à 1 kHz (3 longueurs d'onde) mais « petite » à 50 Hz (0,15 longueur d'onde).\n3. Eau : un sonar à 10 kHz a $\\lambda = 15$ cm. Une antenne de 1,5 m fait donc 10 longueurs d'onde."
+    },
+    {
      "titre": "Absorption",
      "texte": "1. Viscosité et conduction thermique : pertes en $f^2$.\n2. Relaxation moléculaire ($\\mathrm{O_2}$, $\\mathrm{N_2}$ dans l'air ; acide borique et $\\mathrm{MgSO_4}$ dans l'eau de mer) : pertes plus fortes à certaines fréquences."
+    },
+    {
+     "titre": "Exemple : portée et fréquence",
+     "texte": "1. Air (20 °C, humidité moyenne) : environ 5 dB/km à 1 kHz, plus de 100 dB/km à 10 kHz. Le tonnerre lointain n'a plus d'aigus.\n2. Eau de mer : environ 0,06 dB/km à 1 kHz, 1 dB/km à 10 kHz, 30 dB/km à 100 kHz.\n3. Conséquence : un sonar à longue portée travaille en basse fréquence. Un sonar d'imagerie à haute résolution a une portée courte."
     }
    ]
   },
@@ -4808,7 +4932,7 @@
    "statut": "brouillon",
    "xp": 10,
    "fichier": "cards/acoustique/cours-perception.md",
-   "hash": "3481a97b15",
+   "hash": "0bd929fe7e",
    "chapitre": "Perception et pondérations",
    "sections": [
     {
@@ -4816,8 +4940,16 @@
      "texte": "1. Fréquences audibles : 20 Hz à 20 kHz chez un jeune adulte.\n2. Seuil d'audition : environ 0 dB à 1 kHz, minimum vers 3 à 4 kHz (résonance du conduit auditif).\n3. Seuil de douleur : 120 à 130 dB.\n4. En basse fréquence, le seuil remonte fortement : environ 25 dB à 100 Hz, 70 dB à 20 Hz."
     },
     {
+     "titre": "Exemple : même niveau, sensation différente",
+     "texte": "1. Un son pur à 1 kHz et 40 dB s'entend clairement.\n2. Un son pur à 50 Hz et 40 dB est à peine audible : le seuil y est vers 45 dB.\n3. C'est pourquoi un bruit grave mesuré en dB(A) paraît faible, alors que son niveau en dB(Z) est élevé."
+    },
+    {
      "titre": "Sonie",
      "texte": "1. Phone : niveau d'un son de 1 kHz jugé aussi fort. Courbes isosoniques (ISO 226).\n2. Sone : 1 sone = 40 phones. $S = 2^{(P-40)/10}$.\n3. +10 phones double la sonie perçue."
+    },
+    {
+     "titre": "Exemple : phones et sones",
+     "texte": "1. 60 phones : $2^{(60-40)/10} = 4$ sones. 80 phones : 16 sones.\n2. Passer de 60 à 80 phones multiplie l'énergie par 100, mais la sensation par 4 seulement.\n3. Réduire un bruit de 10 dB : les gens disent « deux fois moins fort ». Réduire de 3 dB : à peine perceptible."
     },
     {
      "titre": "Masquage",
@@ -4826,6 +4958,10 @@
     {
      "titre": "Exposition au travail",
      "texte": "1. $L_{EX,8h}$ : niveau équivalent en dB(A) ramené à 8 h.\n2. France (Code du travail) : valeur d'action inférieure 80 dB(A), supérieure 85 dB(A), valeur limite 87 dB(A) en tenant compte des protecteurs.\n3. Règle des 3 dB : +3 dB divise par 2 la durée admissible."
+    },
+    {
+     "titre": "Exemple : journée mixte",
+     "texte": "1. 4 h à 88 dB(A) puis 4 h à 75 dB(A).\n2. $L_{EX,8h} = 10\\log_{10}(0{,}5 \\times 10^{8{,}8} + 0{,}5 \\times 10^{7{,}5}) \\approx 85{,}2$ dB(A).\n3. Les 4 h calmes ne comptent presque pas : la valeur d'action supérieure est dépassée.\n4. Équivalences : 85 dB(A) pendant 8 h = 88 dB(A) pendant 4 h = 91 dB(A) pendant 2 h."
     }
    ]
   },
@@ -4840,12 +4976,16 @@
    "statut": "brouillon",
    "xp": 10,
    "fichier": "cards/acoustique/cours-reflexion.md",
-   "hash": "8227d6fd76",
+   "hash": "689b0bbbd4",
    "chapitre": "Réflexion et transmission",
    "sections": [
     {
      "titre": "Incidence normale",
      "texte": "$$R = \\frac{Z_2 - Z_1}{Z_2 + Z_1}$$\n\n$$\\tau = \\frac{4 Z_1 Z_2}{(Z_1 + Z_2)^2}$$\n\n1. $R$ : rapport des pressions ; $\\tau$ : rapport des intensités.\n2. Paroi rigide : $R = +1$, ventre de pression sur la paroi.\n3. Surface libre (paroi molle) : $R = -1$, nœud de pression sur la surface."
+    },
+    {
+     "titre": "Exemple : eau contre acier",
+     "texte": "1. $Z_\\text{eau} \\approx 1{,}5\\cdot10^6$, $Z_\\text{acier} \\approx 7800 \\times 5900 \\approx 4{,}6\\cdot10^7\\,\\mathrm{Pa{\\cdot}s/m}$.\n2. $R \\approx 0{,}94$ : l'acier est presque une paroi rigide vue de l'eau.\n3. $\\tau \\approx 0{,}12$ : 12 % de l'intensité entre dans l'acier, soit −9 dB.\n4. Comparaison : air contre acier, $\\tau \\approx 4\\cdot10^{-5}$ (−44 dB)."
     },
     {
      "titre": "Interface air-eau",
@@ -4856,8 +4996,16 @@
      "texte": "$$\\frac{\\sin\\theta_1}{c_1} = \\frac{\\sin\\theta_2}{c_2}$$\n\n1. Si $c_2 > c_1$ : angle critique $\\theta_c = \\arcsin(c_1/c_2)$.\n2. Air vers eau : $\\theta_c \\approx 13{}^\\circ$."
     },
     {
+     "titre": "Exemple : avion au-dessus de la mer",
+     "texte": "1. Air vers eau : $\\theta_c = \\arcsin(343/1480) \\approx 13^\\circ$.\n2. Seules les ondes qui arrivent dans un cône de ±13° autour de la verticale entrent dans l'eau.\n3. Un hydrophone entend donc un avion surtout quand il passe presque à la verticale."
+    },
+    {
      "titre": "Ondes stationnaires",
      "texte": "1. Devant une paroi, ondes incidente et réfléchie forment une onde stationnaire.\n2. Taux d'onde stationnaire : $s = p_\\mathrm{max}/p_\\mathrm{min} = (1+|R|)/(1-|R|)$.\n3. Coefficient d'absorption : $\\alpha = 1 - |R|^2$."
+    },
+    {
+     "titre": "Exemple : mesure au tube",
+     "texte": "1. On déplace un micro dans un tube devant un échantillon. On lit $p_\\mathrm{max}/p_\\mathrm{min} = 3$ (9,5 dB d'écart).\n2. $|R| = (s-1)/(s+1) = 0{,}5$.\n3. $\\alpha = 1 - 0{,}25 = 0{,}75$.\n4. Le premier minimum de pression donne en plus la phase de $R$ (sa distance à l'échantillon)."
     }
    ]
   },
@@ -4872,7 +5020,7 @@
    "statut": "brouillon",
    "xp": 10,
    "fichier": "cards/acoustique/cours-salles.md",
-   "hash": "b17938013e",
+   "hash": "425600d780",
    "chapitre": "Acoustique des salles",
    "sections": [
     {
@@ -4884,8 +5032,16 @@
      "texte": "$$T = \\frac{0{,}161\\, V}{A}$$\n\n1. $T$ : durée pour que le niveau baisse de 60 dB.\n2. Valable en champ diffus et pour $\\bar\\alpha$ faible (moins de 0,3 environ).\n3. Pour une salle très absorbante, utiliser Eyring."
     },
     {
+     "titre": "Exemple : salle de classe",
+     "texte": "1. Salle de 10 × 7 × 3 m : $V = 210\\,\\mathrm{m^3}$, parois $S = 242\\,\\mathrm{m^2}$.\n2. Parois nues, $\\bar\\alpha = 0{,}05$ : $A \\approx 12\\,\\mathrm{m^2}$, $T \\approx 2{,}8$ s. La parole est peu intelligible.\n3. On pose un plafond absorbant ($70\\,\\mathrm{m^2}$, $\\alpha = 0{,}8$) : $A \\approx 65\\,\\mathrm{m^2}$, $T \\approx 0{,}52$ s.\n4. Ici $\\bar\\alpha$ passe à 0,27 : Sabine est encore acceptable."
+    },
+    {
      "titre": "Champ direct et champ diffus",
      "texte": "1. Champ direct : décroît de 6 dB par doublement de distance.\n2. Champ diffus : niveau à peu près uniforme dans la salle.\n3. Distance critique : les deux champs ont la même énergie.\n\n$$r_c = \\sqrt{\\frac{Q A}{16\\pi}}$$\n\n4. Au-delà de $r_c$, ajouter de l'absorption baisse le niveau de $10\\log_{10}(A_2/A_1)$."
+    },
+    {
+     "titre": "Exemple : gain du traitement",
+     "texte": "1. Même salle, enseignant ($Q = 2$).\n2. Avant traitement : $r_c \\approx 0{,}7$ m. Presque tous les élèves sont dans le champ diffus.\n3. Après : $r_c \\approx 1{,}6$ m. Le champ diffus baisse de $10\\log_{10}(65/12) \\approx 7$ dB.\n4. Près de l'enseignant, le niveau baisse peu : le champ direct ne change pas."
     }
    ]
   },
@@ -4900,7 +5056,7 @@
    "statut": "brouillon",
    "xp": 10,
    "fichier": "cards/acoustique/cours-sources.md",
-   "hash": "fda104acc9",
+   "hash": "5e3ceaa497",
    "chapitre": "Sources sonores et directivité",
    "sections": [
     {
@@ -4908,12 +5064,24 @@
      "texte": "1. Monopôle : sphère pulsante, rayonne de façon égale dans toutes les directions.\n2. Dipôle : deux monopôles proches en opposition de phase. Directivité en $\\cos\\theta$, nulle dans le plan médian.\n3. Deux monopôles opposés, distants de $d$ : $W = 2W_1\\,(1 - \\sin kd/kd)$.\n4. En basse fréquence ($kd \\ll 1$) : $W \\approx W_1\\,(kd)^2/3$. Le dipôle rayonne très mal : c'est le court-circuit acoustique."
     },
     {
+     "titre": "Exemple : haut-parleur sans enceinte",
+     "texte": "1. Les deux faces de la membrane rayonnent en opposition de phase. Distance effective entre elles : environ 10 cm.\n2. À 100 Hz : $kd \\approx 0{,}18$, $W \\approx W_1 (kd)^2/3 \\approx 0{,}011\\,W_1$, soit environ −20 dB.\n3. En enceinte close, la face arrière ne rayonne plus : on retrouve le monopôle et les basses."
+    },
+    {
      "titre": "Directivité",
      "texte": "1. Facteur de directivité : $Q = I(\\theta)/\\bar I$, rapport à l'intensité moyenne sur la sphère.\n2. Indice de directivité : $DI = 10\\log_{10} Q$.\n3. Source sur un plan rigide : $Q = 2$ (+3 dB). Sur une arête : $Q = 4$ (+6 dB). Dans un coin trièdre : $Q = 8$ (+9 dB)."
     },
     {
+     "titre": "Exemple : position d'une machine",
+     "texte": "1. Machine de $L_W = 90$ dB, mesure à 4 m.\n2. Au milieu de l'atelier, posée au sol ($Q = 2$) : $L_p \\approx 90 - 12 - 11 + 3 = 70$ dB.\n3. Contre un mur ($Q = 4$) : 73 dB. Dans un coin ($Q = 8$) : 76 dB.\n4. Éloigner une machine des murs fait gagner quelques dB sans aucun traitement."
+    },
+    {
      "titre": "Puissance et rendement",
      "texte": "1. Champ libre : $L_p = L_W - 20\\log_{10} r - 11 + DI$.\n2. Rendement acoustique : $\\eta = W_\\mathrm{acoustique}/W_\\mathrm{fournie}$.\n3. Haut-parleur électrodynamique : $\\eta$ de 0,1 à 1 %. Une machine : $10^{-7}$ à $10^{-5}$ de sa puissance mécanique."
+    },
+    {
+     "titre": "Exemple : rendement d'une machine",
+     "texte": "1. Machine de 100 kW mécaniques, rendement acoustique $10^{-6}$.\n2. Puissance acoustique : 0,1 W, soit $L_W = 10\\log_{10}(0{,}1/10^{-12}) = 110$ dB.\n3. 0,1 W suffit pour un niveau très gênant. On ne peut pas réduire le bruit en « récupérant » l'énergie acoustique : elle est négligeable dans le bilan."
     }
    ]
   },
@@ -4928,7 +5096,7 @@
    "statut": "brouillon",
    "xp": 10,
    "fichier": "cards/acoustique/cours-traitements.md",
-   "hash": "bfc32fc819",
+   "hash": "2363f35425",
    "chapitre": "Matériaux et traitements acoustiques",
    "sections": [
     {
@@ -4936,12 +5104,24 @@
      "texte": "1. Laines minérales, mousses à cellules ouvertes. L'énergie se dissipe par frottement visqueux dans les pores.\n2. Résistivité au passage de l'air $\\sigma$ (en $\\mathrm{N{\\cdot}s/m^4}$) : de $5000$ à $50\\,000$ pour les laines usuelles.\n3. Trop faible : peu de frottement. Trop forte : l'onde se réfléchit en surface.\n4. Règle du quart d'onde : sur paroi rigide, la vitesse particulaire est maximale à $\\lambda/4$ de la paroi. Un poreux d'épaisseur $e$ absorbe bien au-dessus de $c/(4e)$."
     },
     {
+     "titre": "Exemple : épaisseur d'une laine",
+     "texte": "1. Laine de 5 cm collée au mur : efficace au-dessus de $343/(4 \\times 0{,}05) \\approx 1700$ Hz.\n2. Laine de 10 cm : au-dessus d'environ 860 Hz.\n3. Astuce : 5 cm de laine décollés du mur par 5 cm d'air se comportent presque comme 10 cm, pour moitié moins de matériau."
+    },
+    {
      "titre": "Absorbants résonants",
      "texte": "1. Membrane ou panneau devant une lame d'air : système masse-ressort.\n\n$$f_0 = \\frac{1}{2\\pi}\\sqrt{\\frac{\\rho c^2}{m\\,d}}$$\n\n2. Panneau perforé : réseau de résonateurs de Helmholtz. Plus de trous ou une lame d'air plus mince : fréquence plus haute.\n3. Ils absorbent dans une bande étroite, en basse fréquence. Un poreux dans la lame d'air élargit la bande."
     },
     {
+     "titre": "Exemple : panneau en contreplaqué",
+     "texte": "1. Panneau de $5\\,\\mathrm{kg/m^2}$ devant une lame d'air de 5 cm.\n2. $f_0 \\approx \\frac{1}{2\\pi}\\sqrt{1{,}21 \\times 343^2/(5 \\times 0{,}05)} \\approx 120$ Hz.\n3. Formule pratique équivalente : $f_0 \\approx 60/\\sqrt{m\\,d}$ (m en kg/m², d en m).\n4. Usage : piège à basses dans un studio, là où une laine devrait faire 70 cm d'épaisseur."
+    },
+    {
      "titre": "Mesure de l'absorption",
      "texte": "1. Tube d'impédance (ISO 10534-2) : incidence normale, petit échantillon, $\\alpha_0$ par la méthode des deux microphones.\n2. Salle réverbérante (ISO 354) : champ diffus, $10\\,\\mathrm{m^2}$ d'échantillon, $\\alpha_s$ par Sabine.\n3. $\\alpha_s$ peut dépasser 1 : effets de bord et de diffraction de l'échantillon."
+    },
+    {
+     "titre": "Exemple : deux valeurs pour le même matériau",
+     "texte": "1. Une mousse de 5 cm donne $\\alpha_0 = 0{,}7$ à 1 kHz au tube.\n2. En salle réverbérante, elle donne $\\alpha_s = 0{,}9$ : le champ diffus contient des incidences rasantes, et les bords absorbent en plus.\n3. Pour un calcul de salle, utiliser $\\alpha_s$. Pour comparer des matériaux ou caler un modèle, utiliser $\\alpha_0$."
     }
    ]
   },

@@ -123,6 +123,8 @@ button { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparen
 .btn-cours { display: flex; align-items: center; justify-content: center; gap: 8px; text-align: left; }
 .cours-title { margin: 0; font-family: var(--font-game); font-size: 22px; line-height: 1.2; }
 .cours section { display: flex; flex-direction: column; gap: 6px; }
+.cours section.ex { background: var(--surface-2); border-left: 3px solid var(--gold); border-radius: 10px; padding: 10px 12px; }
+.cours section.ex .label { color: var(--gold); }
 .formula p { margin: 0; }
 
 @media (max-width: 370px) { .code { font-size: 12px; } .formula { font-size: 16px; } }

@@ -627,7 +627,7 @@ function renderCours(k) {
   <article class="card cours" style="${domStyle(k.domaine)}">
     <div class="card-top"><span class="card-id">${esc(domName(k.domaine))}</span>${k.statut === "brouillon" ? `<span class="badge">brouillon</span>` : ""}</div>
     <h1 class="cours-title">${esc(k.titre)}</h1>
-    ${k.sections.map(s => `<section><p class="label">${esc(s.titre.toUpperCase())}</p><div class="text">${md(s.texte)}</div></section>`).join("")}
+    ${k.sections.map(s => `<section${/^exemple/i.test(s.titre) ? ` class="ex"` : ""}><p class="label">${esc(s.titre.toUpperCase())}</p><div class="text">${md(s.texte)}</div></section>`).join("")}
   </article>
   ${fromSession ? `<div class="actions"><button class="btn-main" id="back">RETOUR À LA CARTE</button></div>`
     : linked.length && !S?.preview ? `<div class="actions"><button class="btn-main" id="train">S'ENTRAÎNER · ${plural(linked.length, "CARTE", "CARTES")}</button></div>` : ""}`;

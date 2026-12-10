@@ -26,11 +26,24 @@ $$k_z^2 = k^2 - k_{mn}^2$$
 3. Circulaire : $f_c = 1{,}841\,c/2\pi a$, soit environ $0{,}586\,c/D$.
 4. Le mode plan $(0,0)$ n'a pas de coupure.
 
+## Exemple : gaine de ventilation
+
+1. Gaine circulaire de 30 cm de diamètre, air : $f_c \approx 0{,}586 \times 343/0{,}3 \approx 670$ Hz.
+2. Gaine rectangulaire de 50 × 30 cm : $f_c = 343/(2 \times 0{,}5) \approx 343$ Hz.
+3. Sous ces fréquences, un modèle 1D (onde plane) suffit. Au-dessus, il faut un modèle 3D ou statistique.
+
 ## Modes évanescents
 
 1. Sous la coupure, $k_z$ est imaginaire. Le mode décroît en $e^{-|k_z| z}$ sans transporter d'énergie.
 2. Loin de la coupure, il perd plusieurs dizaines de dB par diamètre.
 3. Sous la première coupure, seule l'onde plane reste à quelques diamètres d'une source.
+
+## Exemple : décroissance d'un mode coupé
+
+1. Gaine circulaire, mode (1,1) excité à la moitié de sa coupure ($f = f_c/2$).
+2. $|k_z| = k_{11}\sqrt{1 - 1/4} \approx 0{,}87\,k_{11}$.
+3. Sur un diamètre ($z = 2a$) : $|k_z| z \approx 3{,}2$, soit environ −28 dB.
+4. Un micro placé à deux diamètres d'un coude voit donc une onde plane presque pure.
 
 ## Vitesses
 
@@ -50,3 +63,11 @@ $$X = \tfrac14\big(m - \tfrac1m\big)^2\sin^2 kL$$
 
 4. Perte en transmission nulle quand $kL = n\pi$, maximale quand $kL = \pi/2 + n\pi$.
 5. Ne pas confondre avec la perte d'insertion, qui dépend de la source et de la terminaison.
+
+## Exemple : silencieux à chambre d'expansion
+
+1. Tube de 5 cm, chambre de 15 cm de diamètre : $m = 9$. Longueur $L = 0{,}5$ m.
+2. Maximum : $X = \tfrac14(9 - 1/9)^2 \approx 19{,}8$, soit $TL \approx 13{,}2$ dB.
+3. Il apparaît à $f = c/(4L) \approx 172$ Hz, puis à 515 Hz, 858 Hz…
+4. $TL = 0$ à 343 Hz, 686 Hz… : la chambre est alors transparente.
+5. Pour combler ces trous : deux chambres de longueurs différentes, ou un tube prolongé dans la chambre.
