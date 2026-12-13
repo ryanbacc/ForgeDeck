@@ -1,2 +1,3 @@
 tools/.verif-cache.json
 __pycache__/
+dist/

@@ -740,7 +740,7 @@ async function install() {
 }
 
 function registerServiceWorker() {
-  if (!("serviceWorker" in navigator)) return;
+  if (!("serviceWorker" in navigator) || location.protocol === "file:") return;
   let hadController = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener("controllerchange", () => {
     if (!hadController) { hadController = true; return; }   // première installation : rien à recharger
@@ -780,9 +780,13 @@ async function start() {
   registerServiceWorker();
   Store.load();
   try {
-    const r = await fetch("data/cards.json", { cache: "no-cache" });
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    const data = await r.json();
+    // Version PC (fichier unique, tools/build_pc.py) : les cartes sont déjà dans la page.
+    let data = window.FORGEDECK_DATA;
+    if (!data) {
+      const r = await fetch("data/cards.json", { cache: "no-cache" });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      data = await r.json();
+    }
     for (const c of data.cards) (c.type === "cours" ? (COURS[c.id] = c) : DECK.push(c));
     PROG = data.programme || {};
     for (const [d, p] of Object.entries(PROG)) WEIGHTS[d] = p.poids;

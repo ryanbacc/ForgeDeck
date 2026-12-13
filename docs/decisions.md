@@ -150,3 +150,12 @@ Complète D11 et D18.
 3. Revues dues : les plus en retard d'abord. À échéance égale, ordre tiré au sort.
 4. Alternance des domaines : l'ordre des domaines est tiré au sort à chaque session.
 5. Contrôle (simulation 60 jours) : les 12 premières nouvelles cartes d'acoustique couvrent 12 chapitres (avant : 6 décibels). Première carte de session : 8 domaines (avant : acoustique 28 fois sur 60).
+
+## D20 – Version PC sans installation — 2026-12-13
+
+1. `tools/build_pc.py` produit `dist/ForgeDeck.html` : un seul fichier, à ouvrir par double-clic.
+2. Le fichier contient tout : CSS, JS, KaTeX, polices (base64) et `cards.json` (`window.FORGEDECK_DATA`).
+3. `app.js` lit `window.FORGEDECK_DATA` s'il existe, sinon `data/cards.json`. Pas de service worker en `file://`.
+4. La progression reste dans le navigateur du PC. Elle est séparée de celle du téléphone : export/import JSON pour la transférer.
+5. `dist/` n'est pas versionné : on régénère le fichier après chaque lot de cartes.
+6. Autre voie sans fichier : ouvrir le site GitHub Pages dans Edge ou Chrome, puis « Installer l'application » (pas de droits administrateur).
