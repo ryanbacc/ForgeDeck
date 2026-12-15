@@ -33,7 +33,7 @@ Détails : [docs/decisions.md](docs/decisions.md) et [docs/format-carte.md](docs
 | `app/vendor/` | KaTeX 0.16.9 et polices (tout marche hors ligne) |
 | `app/sw.js`, `app/manifest.webmanifest`, `app/icons/` | Mode hors ligne et installation |
 | `cards/` | Cartes en Markdown, un sous-dossier par domaine |
-| `tools/` | `build.py` : validation, couverture, `cards.json`, version hors ligne. `check_render.py` : rendu sur largeurs de téléphone. `review.py` : avis de relecture |
+| `tools/` | `build.py` : validation, couverture, `cards.json`, version hors ligne. `build_pc.py` : version PC en un seul fichier. `check_render.py` : rendu sur largeurs de téléphone. `review.py` : avis de relecture |
 | `docs/skill/` | Skill `forgedeck-lot` : méthode pour produire un lot de cartes |
 | `docs/programme/` | Programme de chaque domaine : poids et chapitres |
 | `docs/` | Format des cartes, décisions techniques |
@@ -59,6 +59,16 @@ En ligne : https://ryanbacc.github.io/ForgeDeck/
 1. Ouvrir l'adresse ci-dessus dans Chrome.
 2. Accueil → « Installer sur l'écran d'accueil ». Sinon : menu ⋮ → « Installer l'application ».
 3. L'appli s'ouvre en plein écran et marche sans réseau.
+
+## Version PC sans installation
+
+1. `python tools/build.py`, puis `python tools/build_pc.py`.
+2. Résultat : `dist/ForgeDeck.html` (environ 2 Mo). Un seul fichier, sans serveur ni réseau.
+3. Double-clic pour l'ouvrir dans Edge, Chrome ou Firefox. Copier le fichier sur une clé USB marche aussi.
+4. La progression reste dans le navigateur du PC. Pour la reprendre du téléphone : Réglages → Exporter sur le téléphone, puis Importer sur le PC.
+5. Garder le fichier au même endroit : le navigateur peut lier la progression à son chemin.
+
+Autre voie : ouvrir l'adresse en ligne dans Edge ou Chrome, puis « Installer l'application » dans la barre d'adresse. Pas de droits administrateur. Marche hors ligne et se met à jour seule.
 
 ## Relire les cartes
 
