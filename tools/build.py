@@ -534,7 +534,7 @@ def export(h: dict, s: dict[str, str], order: list[str], path: Path, variantes=N
 APP = ROOT / "app"
 SW = APP / "sw.js"
 # Fichiers jamais mis en cache hors ligne.
-SW_EXCLUDE = {"sw.js", "prototype.html"}
+SW_EXCLUDE = {"sw.js"}
 SW_EXCLUDE_SUFFIX = {".txt", ".md", ".map"}
 
 
