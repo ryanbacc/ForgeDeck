@@ -5,18 +5,18 @@ description: Produire un lot de 10 à 12 cartes ForgeDeck (dépôt ryanbacc/Forg
 
 # Lot de cartes ForgeDeck
 
-Ryan compte sur Claude pour produire les cartes. Objectif : des cartes justes, bien expliquées, au moindre coût en tokens. Répondre en français, style simple (phrases courtes, voix active).
+Ryan compte sur Claude pour produire les cartes. Objectif : des cartes justes, bien expliquées, sans redite ni oubli majeur, au moindre coût en tokens. Répondre en français, style simple (phrases courtes, voix active).
 
 ## 1. Mise en place (une fois par conversation)
 
 1. Attacher le dépôt `ryanbacc/ForgeDeck` avec accès en écriture (outil `add_repo`, `access: push`), puis le cloner (`git clone --depth 1`).
 2. Vérifier les dépendances en une commande : `python3 -c "import yaml, numpy, scipy"` et `python3 -c "import playwright"`. Installer ce qui manque (`pip install --break-system-packages …`). Si Chromium pour Playwright ne s'installe pas, le dire et sauter le point 2 de l'étape 6.
-3. `python3 tools/build.py --couverture | grep -vE "^  ok"` : couverture et chapitres vides.
+3. `python3 tools/build.py --couverture | grep -vE "^  ok"` : couverture par domaine, chapitre et notion.
 
 ## 2. Choisir la cible
 
 - Si Ryan nomme un domaine ou un chapitre : le prendre.
-- Sinon : **les bases d'abord**. Ordre : acoustique, vibrations, maths, mécanique, vibroacoustique, programmation, puis hydroacoustique et hélices. Dans le domaine, prendre le chapitre de base le moins couvert.
+- Sinon : **les bases d'abord**. Ordre : acoustique, vibrations, maths, mécanique, vibroacoustique, programmation, puis hydroacoustique et hélices. Dans le domaine, prendre le chapitre de base qui a le plus de notions non couvertes.
 - Lire **seulement** la section du chapitre dans `docs/registre.md` (par exemple `sed -n '/^### acoustique \/ modes/,/^### /p' docs/registre.md`). Elle donne les notions numérotées (`·` couverte, `○` non couverte) et les cartes existantes. Ne pas relire `docs/programme/` ni `docs/format-carte.md` : le registre et ce skill suffisent.
 - Les identifiants pris sont dans le registre.
 
@@ -30,6 +30,7 @@ Ryan compte sur Claude pour produire les cartes. Objectif : des cartes justes, b
 - **Cartes dorées** : `cle: true` pour les notions vraiment centrales (2 à 4 par lot). Une carte dorée reçoit une animation (`widget` ou `widget_verso`) si l'animation aide vraiment à comprendre. Mettre le widget au verso s'il donne la réponse.
 - **Au moins 90 % de cartes de base** : pas de `widget`. Un widget seulement pour un concept majeur qui se montre bien. `build.py` signale si la part de cartes riches dépasse 10 %.
 - Identifiants : `<préfixe>-<chapitre court>-NNN`. Préfixes : `aco` acoustique, `vib` vibrations, `vac` vibroacoustique, `mat` maths, `prog` programmation, `hyd` hydroacoustique, `hel` hélices, `mec` mécanique. Fiches : `cours-<sujet>`.
+- QCM : varier la place de la bonne réponse dans le fichier. L'appli mélange les choix, mais l'ordre du fichier reste celui de l'aperçu.
 
 ## 4. Calculer d'abord
 
@@ -119,7 +120,7 @@ mode: bug
 langage: python
 ligne_bug: 7
 
-# cours : pas de Question ; sections libres, titres avec accents
+# cours : pas de Question ni de notions ; sections libres, titres avec accents
 titre: Niveaux en décibels
 ```
 
@@ -128,12 +129,13 @@ titre: Niveaux en décibels
 1. `python3 tools/build.py | grep -E "ERR|^       [^ ]|valide|Notions|riches"`. Corriger toute erreur, relancer.
 2. `python3 tools/check_render.py <ids du lot>`. Il rend chaque carte (recto, verso) et chaque fiche à 360 et 412 px. Corriger : couper les formules trop larges, raccourcir le code, réparer le LaTeX resté brut.
 3. Relire une fois chaque carte pour la physique : hypothèses dites, régime précisé, chiffres cohérents avec le script.
+4. `reponse` : garder assez de chiffres. `build.py` refuse un écart de 0,2 % avec la valeur calculée (écrire 12.73, pas 12.7).
 
 Ne pas écrire de script Playwright à la main. Ne faire de capture d'écran que si un contrôle échoue et que le message ne suffit pas.
 
 ## 7. Publier
 
-1. `python3 tools/build.py` (met aussi à jour `app/sw.js`).
+1. `python3 tools/build.py` (met aussi à jour `app/sw.js` et `docs/registre.md`).
 2. `git add -A`, commit avec un message qui liste les sujets du lot, et les lignes d'attribution demandées par le système.
 3. `git -c push.negotiate=true push`.
 
@@ -151,5 +153,5 @@ Court :
 
 - Une conversation neuve par lot ou par deux lots.
 - Ne pas relire un fichier qu'on vient d'écrire.
-- Filtrer les sorties (`grep`) : jamais la sortie complète de `build.py` ni de longs journaux.
+- Filtrer les sorties (`grep`, `sed -n`) : jamais la sortie complète de `build.py`, du registre ni de longs journaux.
 - Un seul appel pour les calculs, un seul message pour l'écriture, un seul build après l'écriture.
