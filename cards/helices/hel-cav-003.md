@@ -7,6 +7,7 @@ sous_domaine: cavitation
 notions: [4]
 niveau: 2
 statut: brouillon
+symboles: {Delta L: niveau}
 cours: cours-cavitation
 tags: [bruit de cavitation, vitesse critique, large bande]
 choix:

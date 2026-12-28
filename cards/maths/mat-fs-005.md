@@ -7,6 +7,7 @@ sous_domaine: fonctions-speciales
 notions: [2]
 niveau: 2
 statut: brouillon
+symboles: {x: argument-kr, p: pression, k: onde, r: distance, t: temps}
 cours: cours-fonctions-speciales
 tags: [Hankel, source linéique, champ proche, singularité logarithmique]
 graphe: {y: abs(2/pi*ln(x/2)), x: [x, 0.0001, 0.3, kr, log], axe: '|Y₀(kr)|', en: 0.01}

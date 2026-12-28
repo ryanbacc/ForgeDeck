@@ -7,6 +7,7 @@ sous_domaine: antennes
 notions: [3]
 niveau: 2
 statut: brouillon
+symboles: {lambda: onde, L: antenne}
 cours: cours-antennes
 tags: [formation de voies, dépointage, largeur de lobe]
 graphe: {y: w/cos(a*pi/180), x: [a, 0, 80, dépointage (°)], p: [w, 1, 10, 3, lobe au travers (°)], axe: [largeur du lobe (°), 0, 30], en: 60}

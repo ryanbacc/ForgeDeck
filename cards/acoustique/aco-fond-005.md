@@ -7,6 +7,7 @@ sous_domaine: fondements
 notions: [5]
 niveau: 1
 statut: brouillon
+symboles: {Delta f: doppler, f_0: emise, v: cible, c: son}
 cours: cours-fondements
 tags: [compréhension, effet Doppler, ordre de grandeur]
 widget_verso: doppler

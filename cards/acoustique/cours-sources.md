@@ -7,6 +7,7 @@ domaine: acoustique
 sous_domaine: sources
 niveau: 1
 statut: brouillon
+symboles: {theta: axe, d: entraxe, W: puissance, k: onde, Q: directivite, I: intensite, r: distance, eta: rendement}
 ---
 
 ## Monopôle et dipôle

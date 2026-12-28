@@ -7,6 +7,7 @@ sous_domaine: mesure
 notions: [3]
 niveau: 1
 statut: brouillon
+symboles: {k: onde, c: son, K: erreur}
 cours: cours-mesure
 tags: [compréhension, intensimétrie, sonde p-p, erreur de phase]
 graphe: {y: 360*f*d/343000, x: [f, 20, 2000, fréquence (Hz), log], p: [d, 6, 50, 12, écart des micros (mm)], axe: [déphasage (°), log], en: 50}

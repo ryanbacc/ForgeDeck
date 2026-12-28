@@ -7,6 +7,7 @@ domaine: acoustique
 sous_domaine: ondes-spheriques
 niveau: 1
 statut: brouillon
+symboles: {p: pression, A: amplitude, r: distance, t: temps, k: onde, u: vitesse, rho: milieu, c: son, Q: directivite, lambda: onde}
 ---
 
 ## Onde sphérique

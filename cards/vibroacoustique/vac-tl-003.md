@@ -7,6 +7,7 @@ sous_domaine: transmission
 notions: [3]
 niveau: 1
 statut: brouillon
+symboles: {f_0: propre, rho: fluide, c: son, d: lame}
 cours: cours-transmission
 tags: [compréhension, paroi double, masse-air-masse, tendance]
 graphe: {y: sqrt(141000/(d/100)*2/m)/(2*pi), x: [d, 1, 30, lame d'air (cm)], p: [m, 5, 50, 10, masse par plaque (kg/m²)], axe: [résonance (Hz), 0, 400], en: 5}

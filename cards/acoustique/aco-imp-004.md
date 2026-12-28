@@ -7,6 +7,7 @@ sous_domaine: impedance
 notions: [4]
 niveau: 1
 statut: brouillon
+symboles: {rho: fluide, c: son}
 cours: cours-ondes-planes
 tags: [impédance caractéristique, air, eau]
 reponse: 3600

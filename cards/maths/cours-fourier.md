@@ -7,6 +7,7 @@ domaine: maths
 sous_domaine: fourier
 niveau: 1
 statut: brouillon
+symboles: {T: duree, 'n': entier, A: amplitude, x: signal, t: temps, tau: retard, X: spectre, f: frequence, f_s: echantillonnage, k: entier, 'N': nombre, Delta f: pas}
 ---
 
 ## Série de Fourier

@@ -7,6 +7,7 @@ sous_domaine: propagation
 notions: [1]
 niveau: 1
 statut: brouillon
+symboles: {c: son, T: celsius}
 cours: cours-propagation
 tags: [célérité, sensibilité, température]
 graphe: {y: 1449 + 4.6*T - 0.055*T**2 + 0.016*z, x: [T, 0, 30, température (°C)], p: [z, 0, 4000, 100, profondeur (m)], axe: célérité (m/s), en: 10}

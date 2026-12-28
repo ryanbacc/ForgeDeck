@@ -7,6 +7,7 @@ sous_domaine: rdm
 notions: [2]
 niveau: 1
 statut: brouillon
+symboles: {sigma: contrainte, 'y': fibre, M: flechissant, I: quadratique}
 cours: cours-rdm
 tags: [flexion, axe neutre, traction et compression]
 schema: [poutre, appuye-appuye, force, charge]

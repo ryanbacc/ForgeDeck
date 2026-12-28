@@ -7,6 +7,7 @@ sous_domaine: sources
 notions: [1]
 niveau: 1
 statut: brouillon
+symboles: {W: puissance, k: onde, d: entraxe, lambda: onde}
 cours: cours-sources
 tags: [compréhension, dipôle, court-circuit acoustique, analogie]
 widget_verso: dipole

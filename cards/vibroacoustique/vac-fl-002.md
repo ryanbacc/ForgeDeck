@@ -7,6 +7,7 @@ sous_domaine: fluide-lourd
 notions: [3]
 niveau: 1
 statut: brouillon
+symboles: {f_c: coincidence, c: son, D: flexion}
 cours: cours-rayonnement
 tags: [compréhension, fréquence critique, eau, ordre de grandeur]
 schema: [plaque, eau, eau]

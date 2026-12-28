@@ -7,6 +7,7 @@ sous_domaine: continus
 notions: [1]
 niveau: 2
 statut: brouillon
+symboles: {h: epaisseur}
 cours: cours-continus
 tags: [Timoshenko, Euler-Bernoulli, cisaillement, inertie de rotation]
 choix:

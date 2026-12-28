@@ -7,6 +7,7 @@ sous_domaine: coques
 notions: [1, 2]
 niveau: 2
 statut: brouillon
+symboles: {m: coque, 'n': circonferentiel}
 cours: cours-coques
 tags: [modes circonférentiels, courbure, raideur membranaire]
 choix:

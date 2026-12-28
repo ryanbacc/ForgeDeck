@@ -9,6 +9,7 @@ sous_domaine: aleatoire
 notions: [1]
 niveau: 1
 statut: brouillon
+symboles: {S: dsp, f: frequence, Delta f: pas}
 cours: cours-aleatoire
 tags: [DSP, intégration, pas en fréquence]
 ligne_bug: 4

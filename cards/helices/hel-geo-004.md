@@ -7,6 +7,7 @@ sous_domaine: geometrie
 notions: [4]
 niveau: 2
 statut: brouillon
+symboles: {t: succion, w: sillage}
 cours: cours-helice
 tags: [rendement de carène, sillage, succion]
 graphe: {y: (1-t)/(1-w), x: [w, 0, 0.5, coefficient de sillage w], p: [t, 0, 0.4, 0.18, succion t], axe: rendement de carène, en: 0.25}

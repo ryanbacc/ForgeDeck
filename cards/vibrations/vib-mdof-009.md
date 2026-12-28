@@ -7,6 +7,7 @@ sous_domaine: mdof
 notions: [1]
 niveau: 1
 statut: brouillon
+symboles: {K: matrice, M: matrice, phi_i: mode}
 cours: cours-mdof
 tags: [compréhension, mode propre, déformée modale]
 choix:

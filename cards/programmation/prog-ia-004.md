@@ -9,6 +9,7 @@ sous_domaine: ia
 notions: [4]
 niveau: 1
 statut: brouillon
+symboles: {'N': nombre}
 cours: cours-ia
 tags: [code généré, test sur cas connu, spectre d'amplitude]
 ligne_bug: 5

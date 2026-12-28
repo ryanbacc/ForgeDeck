@@ -7,6 +7,7 @@ sous_domaine: rotors
 notions: [2]
 niveau: 1
 statut: brouillon
+symboles: {k: raideur, m: masse}
 cours: cours-rotors
 tags: [compréhension, vitesse critique, balourd, autocentrage]
 schema: [rotor, palier, rotor souple, palier]

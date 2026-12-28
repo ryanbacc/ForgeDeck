@@ -7,6 +7,7 @@ domaine: programmation
 sous_domaine: python
 niveau: 1
 statut: brouillon
+symboles: {'n': taille, varphi: or}
 ---
 
 ## Portée et fermetures

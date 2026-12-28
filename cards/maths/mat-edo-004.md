@@ -7,6 +7,7 @@ sous_domaine: edo
 notions: [4]
 niveau: 2
 statut: brouillon
+symboles: {lambda: propre, x: inconnue, A: matrice, zeta: amortissement}
 cours: cours-edo-analyse
 tags: [système différentiel, valeurs propres, stabilité]
 graphe: {y: exp(-c*t/2)*cos(sqrt(4-c**2/4)*t), x: [t, 0, 12, temps (s)], p: [c, -0.3, 3.9, 1, amortissement (terme en ẋ)], axe: [x(t), -2, 2]}

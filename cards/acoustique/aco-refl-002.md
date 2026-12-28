@@ -7,6 +7,7 @@ sous_domaine: reflexion
 notions: [2]
 niveau: 1
 statut: brouillon
+symboles: {R: reflexion, Z_2: milieu, Z_1: milieu, lambda: onde}
 cours: cours-ondes-planes
 tags: [paroi rigide, réflexion, onde stationnaire]
 graphe: {y: 2*Z/(Z+1), x: [Z, 0.01, 1000, impédance paroi / fluide, log], axe: pression / incidente, en: 1}

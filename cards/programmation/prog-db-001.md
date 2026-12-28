@@ -9,6 +9,7 @@ sous_domaine: traitement-signal
 notions: [4]
 niveau: 1
 statut: brouillon
+symboles: {p: pression}
 tags: [décibels, niveau de pression]
 ligne_bug: 5
 ---

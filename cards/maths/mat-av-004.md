@@ -7,6 +7,7 @@ sous_domaine: analyse-vectorielle
 notions: [4]
 niveau: 2
 statut: brouillon
+symboles: {u: vitesse, t: temps, p: pression, varphi: potentiel, Delta: laplacien}
 cours: cours-analyse-vectorielle
 tags: [rot grad, potentiel des vitesses, équation d'Euler linéarisée, vorticité]
 choix:

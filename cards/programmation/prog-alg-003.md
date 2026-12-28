@@ -7,6 +7,7 @@ sous_domaine: algorithmes
 notions: [3]
 niveau: 1
 statut: brouillon
+symboles: {'N': nombre}
 cours: cours-python
 tags: [recherche dichotomique, logarithme, bisect]
 graphe: {y: log2(N), x: [N, 10, 1000000000.0, nombre d'éléments N, log], axe: comparaisons, en: 1000000}

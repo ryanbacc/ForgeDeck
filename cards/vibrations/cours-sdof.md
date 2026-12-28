@@ -7,6 +7,7 @@ domaine: vibrations
 sous_domaine: sdof
 niveau: 1
 statut: brouillon
+symboles: {m: masse, x: deplacement, c: amortissement, k: raideur, F: force, t: temps, X: deplacement, r: rapport, zeta: amortissement, T: transmissibilite, Q: surtension, eta: pertes, 'n': periodes, delta: decrement, x_i: crete, Delta f: mi-puissance, f_0: propre}
 ---
 
 ## Équation et grandeurs

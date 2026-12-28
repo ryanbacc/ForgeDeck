@@ -32,6 +32,7 @@ Statut : testé sur 7 cartes (dossier `cards/`). Ce document décrit exactement 
 | `widget_params` | non | paramètres des widgets : `{m: 2.0, k: 8.0e5, c: 40, f: 150}` ; `tuyau-modes` : `{bouts: ferme-ouvert, n: 2}` ; `poutre-modes` : `{bouts: appuye-appuye, n: 3}` (bouts : `appuye-appuye`, `encastre-libre`, `encastre-encastre`, `libre-libre` ; n de 1 à 4) |
 | `schema` | non | schéma de situation au recto, en une ligne (voir 2.1) |
 | `graphe` | non | graphe à réglette au verso, en une ligne (voir 2.2) |
+| `symboles` | si un symbole est ambigu | sens des symboles des formules (voir 2.3) |
 
 ### 2.1 `schema` : la situation (recto)
 
@@ -70,6 +71,16 @@ graphe: {y: '20*log10(m*f) - 47', x: [f, 100, 5000, fréquence (Hz), log], p: [m
 - `axe` : légende, ou `[légende, min, max, log]` (bornes et `log` au choix).
 - `en` : valeur de `x` repérée par un point et lue en haut à droite. Obligatoire sans `p` : c'est le point de départ.
 - La courbe suit la formule de la carte. Pas de `graphe` sur une carte qui a déjà un `widget_verso`.
+
+### 2.3 `symboles` : la légende des formules
+
+`symboles: {k: raideur, c: amortissement, V: "vitesse mesurée (m/s)"}`
+
+- L'appli affiche le nom et l'unité de chaque symbole : sous la formule clé, sous l'explication, dans le calcul, au recto s'il pose une formule, et dans les fiches. Un symbole déjà défini plus haut n'est pas répété.
+- Glossaire commun : `docs/symboles.yaml`. Un symbole à un seul sens n'a pas besoin de ce champ.
+- Valeur : un sens du glossaire, un texte libre (au moins deux mots), ou `""` pour ne rien afficher.
+- Clé : `k`, `omega`, `f_c`, `hat p`, `Delta f`, `m''`. `tools/symboles.py` lit les formules.
+- `build.py` refuse un symbole non défini, un sens inconnu et une clé absente des formules. Exceptions : `i` et `j` (indice ou unité imaginaire), et les cartes masquées.
 
 ## 3. En-tête : champs par type
 

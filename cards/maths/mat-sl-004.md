@@ -7,6 +7,7 @@ sous_domaine: systemes-lineaires
 notions: [4]
 niveau: 3
 statut: brouillon
+symboles: {tau: retard, B: bande, S_0: dsp, f: frequence}
 cours: cours-systemes-lineaires
 tags: [Wiener-Khintchine, autocorrélation, bruit à bande limitée]
 schema: [chaine, bruit blanc, passe-bas B, x(t)]

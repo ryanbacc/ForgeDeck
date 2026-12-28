@@ -7,6 +7,7 @@ domaine: acoustique
 sous_domaine: ondes
 niveau: 1
 statut: brouillon
+symboles: {p: pression, c: son, t: temps, rho: milieu, k: onde, lambda: onde, gamma: gaz, R: gaz, T: temperature, M: molaire, E: young, f: frequence}
 ---
 
 ## Équation des ondes

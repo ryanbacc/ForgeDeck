@@ -7,6 +7,7 @@ domaine: programmation
 sous_domaine: outils
 niveau: 1
 statut: brouillon
+symboles: {'N': nombre, p: part, s: facteur}
 ---
 
 ## Git

@@ -7,6 +7,7 @@ sous_domaine: rdm
 notions: [1]
 niveau: 2
 statut: brouillon
+symboles: {V: volume, varepsilon: deformation, nu: poisson}
 cours: cours-rdm
 tags: [coefficient de Poisson, variation de volume, traction]
 schema: [poutre, libre-libre, traction, barre tirée]

@@ -7,6 +7,7 @@ sous_domaine: probabilites
 notions: [4]
 niveau: 2
 statut: brouillon
+symboles: {rho: correlation, x: variable, 'y': variable, sigma_x: ecart, sigma_y: ecart, 'n': bruit, sigma: ecart, gamma: coherence}
 cours: cours-probabilites
 tags: [coefficient de corrélation, bruit additif, rapport signal sur bruit]
 graphe: {y: 1/sqrt(1+r**2), x: [r, 0, 5, bruit / signal (écarts-types)], axe: [corrélation, 0, 1], en: 1}

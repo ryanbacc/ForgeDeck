@@ -6,6 +6,7 @@ domaine: maths
 sous_domaine: probabilites
 niveau: 1
 statut: brouillon
+symboles: {f: fonction, x_i: mesure, varepsilon: statistique, mu: moyenne, sigma: ecart, 'y': resultat, L: niveau, p: pression, p_0: reference, 'N': nombre, rho: correlation, X: aleatoire, 'Y': aleatoire}
 titre: Probabilités et statistiques
 ---
 

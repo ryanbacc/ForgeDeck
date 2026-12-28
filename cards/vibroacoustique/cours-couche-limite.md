@@ -7,6 +7,7 @@ domaine: vibroacoustique
 sous_domaine: couche-limite
 niveau: 2
 statut: brouillon
+symboles: {Gamma: coherence, L_x: correlation, L_y: correlation, k: onde}
 ---
 
 ## Pression pariétale

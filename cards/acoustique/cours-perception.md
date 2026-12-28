@@ -7,6 +7,7 @@ domaine: acoustique
 sous_domaine: perception
 niveau: 1
 statut: brouillon
+symboles: {S: sonie, P: phones}
 ---
 
 ## Champ auditif

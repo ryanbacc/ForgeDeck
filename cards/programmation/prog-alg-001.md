@@ -7,6 +7,7 @@ sous_domaine: algorithmes
 notions: [1, 2]
 niveau: 1
 statut: brouillon
+symboles: {'n': taille}
 cours: cours-python
 tags: [complexité, liste, ensemble]
 graphe: {y: N**e, x: [N, 10, 1000000, taille n, log], p: [e, 1, 2, 2, '1 : set, 2 : liste', entier], axe: [opérations, log], en: 1000}

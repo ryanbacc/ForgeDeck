@@ -7,6 +7,7 @@ sous_domaine: ondes-spheriques
 notions: [2]
 niveau: 2
 statut: brouillon
+symboles: {p: pression, u: vitesse, rho: fluide, c: son, k: onde, r: distance}
 cours: cours-ondes-spheriques
 tags: [champ proche, impédance de rayonnement, onde sphérique]
 schema: [source, source pulsante, toi, 'kr = 0,1']

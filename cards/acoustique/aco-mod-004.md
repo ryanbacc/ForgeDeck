@@ -7,6 +7,7 @@ sous_domaine: modes
 notions: [3]
 niveau: 1
 statut: brouillon
+symboles: {f_0: propre, c: son, S: col, V: volume, a: rayon}
 cours: cours-modes
 tags: [compréhension, résonateur de Helmholtz, masse-ressort, tendance]
 widget_verso: helmholtz

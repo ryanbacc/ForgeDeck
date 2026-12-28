@@ -7,6 +7,7 @@ domaine: vibrations
 sous_domaine: isolation
 niveau: 1
 statut: brouillon
+symboles: {mu: rapport, f_0: propre, m_a: absorbeur, M: masse, f_a: absorbeur}
 ---
 
 ## Suspensions

@@ -7,6 +7,7 @@ sous_domaine: fonctions-speciales
 notions: [2]
 niveau: 2
 statut: brouillon
+symboles: {k: onde, r: distance, t: temps, L: longueur}
 cours: cours-fonctions-speciales
 tags: [Hankel, onde cylindrique, convention temporelle, champ lointain]
 graphe: {y: sqrt(2/(pi*x)), x: [x, 1, 100, kr, log], axe: [amplitude, log], en: 10}

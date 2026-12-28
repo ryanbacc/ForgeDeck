@@ -7,6 +7,7 @@ domaine: acoustique
 sous_domaine: guides
 niveau: 2
 statut: brouillon
+symboles: {k: onde, X: chambre, m: guide, L: longueur, 'n': entier, a: cote, b: cote, f: frequence, c: son, f_c: coupure, D: diametre, z: axe, p: pression, U: debit}
 ---
 
 ## Modes d'un conduit

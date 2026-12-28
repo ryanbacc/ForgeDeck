@@ -7,6 +7,7 @@ sous_domaine: grandeurs
 notions: [2]
 niveau: 1
 statut: brouillon
+symboles: {xi: deplacement, p: pression, rho: fluide, c: son, u: vitesse}
 cours: cours-grandeurs
 tags: [compréhension, seuil d'audition, déplacement particulaire, ordre de grandeur]
 graphe: {y: 20e-6*10**(L/20)/(413*2*pi*f)*1e12, x: [f, 20, 20000, fréquence (Hz), log], p: [L, 0, 100, 0, niveau (dB)], axe: [déplacement (pm), log], en: 1000}

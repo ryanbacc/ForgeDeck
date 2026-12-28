@@ -7,6 +7,7 @@ sous_domaine: cavitation
 notions: [3]
 niveau: 2
 statut: brouillon
+symboles: {J: avance, sigma: cavitation}
 cours: cours-cavitation
 tags: [inception, effets d'échelle, teneur en gaz, Reynolds]
 graphe: {y: r**0.4, x: [r, 1, 100, Reynolds réel / modèle, log], axe: σ inception réel / modèle, en: 30}

@@ -7,6 +7,7 @@ sous_domaine: modes
 notions: [2]
 niveau: 1
 statut: brouillon
+symboles: {f: frequence, c: son, L_x: cote, L_y: cote}
 cours: cours-modes
 tags: [compréhension, modes de salle, cavité rectangulaire, sens physique]
 widget_verso: cavite-modes

@@ -7,6 +7,7 @@ sous_domaine: mdof
 notions: [4]
 niveau: 2
 statut: brouillon
+symboles: {phi_i: mode, M: matrice, r: direction}
 cours: cours-mdof
 tags: [masse modale effective, troncature, excitation par la base]
 schema: [masse-ressort, équipement, support, ↕base]

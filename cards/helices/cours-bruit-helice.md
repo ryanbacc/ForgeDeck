@@ -7,6 +7,7 @@ domaine: helices
 sous_domaine: bruit
 niveau: 1
 statut: brouillon
+symboles: {Z: pales, 'n': rotation, m: ordre, f: frequence, V: avance, t: bord}
 ---
 
 ## Raies

@@ -7,6 +7,7 @@ sous_domaine: aleatoire
 notions: [3]
 niveau: 1
 statut: brouillon
+symboles: {Q: surtension, S: dsp}
 cours: cours-aleatoire
 tags: [compréhension, Miles, bruit aléatoire, facteur de qualité]
 schema: [masse-ressort, équipement, 'k, c', ↕base secouée]

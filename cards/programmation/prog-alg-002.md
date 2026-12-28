@@ -9,6 +9,7 @@ sous_domaine: algorithmes
 notions: [2]
 niveau: 1
 statut: brouillon
+symboles: {h: tas}
 cours: cours-python
 tags: [tas, heapq, file de priorité]
 sortie: '1 2'

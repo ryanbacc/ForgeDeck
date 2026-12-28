@@ -7,6 +7,7 @@ sous_domaine: ondes
 notions: [2]
 niveau: 2
 statut: brouillon
+symboles: {gamma: gaz}
 cours: cours-ondes
 tags: [Newton, Laplace, adiabatique, eau, rapport des capacités thermiques]
 choix:

@@ -7,6 +7,7 @@ sous_domaine: mesure
 notions: [4]
 niveau: 1
 statut: brouillon
+symboles: {S: aire, S_0: reference, r: distance}
 cours: cours-mesure
 tags: [compréhension, puissance acoustique, surface de mesure, méthode]
 graphe: {y: 10*log10(S), x: [S, 1, 100, surface de mesure (m²)], axe: à ajouter (dB), en: 6.3}

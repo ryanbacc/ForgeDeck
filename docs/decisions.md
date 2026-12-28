@@ -187,3 +187,11 @@ Complète D11 et D18.
 3. Verso : `graphe`, un seul modèle de courbe avec réglette (`app/js/graphes.js`). Il montre l'effet d'un paramètre.
 4. Une carte appelle chaque modèle en une ligne. Ces modèles ne comptent pas dans la limite de 10 % de cartes riches.
 5. Contrôles : `build.py` valide les légendes et la formule ; `check_render.py` signale une légende coupée ou deux légendes qui se chevauchent.
+
+## D24 – Légende des symboles — 2026-12-28
+
+1. Constat de Ryan : une formule dont les termes ne sont pas définis ne se comprend pas.
+2. Glossaire commun `docs/symboles.yaml` : nom et unité de chaque symbole. L'appli affiche une légende sous chaque formule des cartes jouées et des fiches.
+3. Un symbole à plusieurs sens (k : raideur ou nombre d'onde) est fixé par la carte, dans le champ `symboles`. Pas de sens par défaut selon le domaine : une erreur passerait inaperçue.
+4. `build.py` refuse une carte dont un symbole n'est pas défini.
+5. Les lignes `symboles:` ne comptent pas dans l'empreinte de la carte : les relectures déjà faites restent valables.

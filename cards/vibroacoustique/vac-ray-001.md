@@ -7,6 +7,7 @@ sous_domaine: rayonnement-plaques
 notions: [2]
 niveau: 1
 statut: brouillon
+symboles: {sigma: rayonnement, f_c: coincidence, f: frequence}
 cours: cours-rayonnement
 tags: [facteur de rayonnement, fréquence critique]
 graphe: {y: 1/sqrt(1-1/r), x: [r, 1, 5, fréquence / fréq. critique], axe: [facteur σ, 0, 6], en: 1.1}

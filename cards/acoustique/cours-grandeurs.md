@@ -7,6 +7,7 @@ domaine: acoustique
 sous_domaine: grandeurs
 niveau: 1
 statut: brouillon
+symboles: {p: pression, u: vitesse, rho: fluide, c: son, xi: deplacement, I: intensite, w: energie, t: temps}
 ---
 
 ## Pression

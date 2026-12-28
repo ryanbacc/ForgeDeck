@@ -7,6 +7,7 @@ sous_domaine: coques
 notions: [2]
 niveau: 2
 statut: brouillon
+symboles: {f_r: anneau, a: rayon}
 cours: cours-coques
 tags: [fréquence d'anneau, isolation, creux de transmission]
 graphe: {y: c/(2*pi*a), x: [a, 0.05, 5, rayon (m), log], p: [c, 1500, 5500, 5400, célérité dans la paroi (m/s)], axe: [fréquence d'anneau (Hz), log], en: 1}

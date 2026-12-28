@@ -7,6 +7,7 @@ sous_domaine: rayonnement-plaques
 notions: [1]
 niveau: 1
 statut: brouillon
+symboles: {f_c: coincidence, h: epaisseur, E: young, rho: solide, nu: poisson}
 cours: cours-rayonnement
 tags: [compréhension, fréquence critique, ondes de flexion, tendance]
 schema: [plaque, air, air]

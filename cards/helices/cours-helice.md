@@ -7,6 +7,7 @@ domaine: helices
 sous_domaine: geometrie
 niveau: 1
 statut: brouillon
+symboles: {J: avance, 'n': rotation, D: diametre, T: poussee, rho: fluide, Q: couple, Z: pales, P: pas, V: avance, w: sillage, t: succion}
 ---
 
 ## Géométrie

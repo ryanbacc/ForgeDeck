@@ -7,6 +7,7 @@ sous_domaine: sea
 notions: [3]
 niveau: 1
 statut: brouillon
+symboles: {'n': densite, S: aire, h: epaisseur, E: young, rho: solide, nu: poisson, 'N': modes, f: frequence}
 cours: cours-sea
 tags: [compréhension, densité modale, plaque, tendance]
 graphe: {y: S*sqrt(3)/(5422*h/1000), x: [h, 1, 30, épaisseur (mm)], p: [S, 0.5, 10, 2, surface (m²)], axe: [modes par hertz, 0, 1], en: 2}

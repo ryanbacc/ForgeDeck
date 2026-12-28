@@ -7,6 +7,7 @@ domaine: vibrations
 sous_domaine: continus
 niveau: 1
 statut: brouillon
+symboles: {rho: solide, A: section, E: young, I: quadratique, L: longueur, c: son, T: corde, mu: lineique, x: position, w: fleche, t: temps, 'n': continus, f: frequence, S: aire, h: epaisseur, D: flexion}
 ---
 
 ## Modèles

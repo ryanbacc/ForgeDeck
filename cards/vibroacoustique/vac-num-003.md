@@ -7,6 +7,7 @@ sous_domaine: numerique
 notions: [3]
 niveau: 2
 statut: brouillon
+symboles: {e: couche, sigma: pml, x: profondeur}
 cours: cours-simulation
 tags: [PML, couche absorbante, réflexions parasites]
 schema: [chaine, source, domaine, 'PML, λ/10']

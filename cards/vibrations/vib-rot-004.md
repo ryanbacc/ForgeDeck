@@ -7,6 +7,7 @@ sous_domaine: rotors
 notions: [3]
 niveau: 2
 statut: brouillon
+symboles: {Omega: rotation}
 cours: cours-rotors
 tags: [effet gyroscopique, Campbell, précession directe et rétrograde]
 schema: [rotor, palier, "", palier, disque]

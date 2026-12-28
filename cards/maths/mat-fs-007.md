@@ -7,6 +7,7 @@ sous_domaine: fonctions-speciales
 notions: [3]
 niveau: 3
 statut: brouillon
+symboles: {x: argument, k: onde, a: rayon, D: directivite, theta: axe}
 cours: cours-fonctions-speciales
 tags: [piston bafflé, basse fréquence, lobes secondaires, zéro de J1]
 graphe: {y: abs(2*J1(a*sin(t*pi/180))/(a*sin(t*pi/180))), x: [t, 0.1, 90, angle à l'axe (°)], p: [a, 0.5, 15, 2, ka], axe: [directivité, 0, 1]}

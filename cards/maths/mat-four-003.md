@@ -7,6 +7,7 @@ sous_domaine: fourier
 notions: [3]
 niveau: 1
 statut: brouillon
+symboles: {f_a: repliee, f: frequence, k: entier, f_s: echantillonnage}
 cours: cours-fourier
 tags: [repliement, Shannon, échantillonnage]
 reponse: 300

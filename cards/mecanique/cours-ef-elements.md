@@ -7,6 +7,7 @@ domaine: mecanique
 sous_domaine: elements-finis
 niveau: 2
 statut: brouillon
+symboles: {w: fleche, theta: rotation, nu: poisson}
 ---
 
 ## Familles

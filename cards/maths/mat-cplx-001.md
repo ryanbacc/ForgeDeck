@@ -7,6 +7,7 @@ sous_domaine: complexes
 notions: [1]
 niveau: 1
 statut: brouillon
+symboles: {varphi: phase, z: complexe}
 cours: cours-complexes
 tags: [argument, quadrant, atan2]
 reponse: 135

@@ -7,6 +7,7 @@ sous_domaine: guides
 notions: [3]
 niveau: 1
 statut: brouillon
+symboles: {c: son, f_c: coupure, f: frequence}
 cours: cours-guides
 tags: [compréhension, vitesse de groupe, mode guidé, coupure]
 schema: [conduit, mode non plan, '', 'vitesse ?']

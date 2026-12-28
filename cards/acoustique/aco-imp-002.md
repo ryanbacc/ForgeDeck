@@ -7,6 +7,7 @@ sous_domaine: impedance
 notions: [3]
 niveau: 1
 statut: brouillon
+symboles: {I: intensite, rho: fluide, c: son, P: puissance, U: tension, R: resistance}
 cours: cours-ondes-planes
 tags: [compréhension, intensité, décibels, onde plane]
 graphe: {y: 10**(G/10), x: [G, 0, 20, hausse du niveau (dB)], axe: [intensité (× départ), log], en: 10}

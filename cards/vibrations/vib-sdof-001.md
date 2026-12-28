@@ -7,6 +7,7 @@ sous_domaine: sdof
 notions: [2]
 niveau: 2
 statut: brouillon
+symboles: {X: deplacement, F: force, k: raideur, r: rapport, zeta: amortissement, D: denominateur, m: masse, c: amortissement}
 cours: cours-sdof
 tags: [résonance, pic de réponse, amortissement]
 graphe: {y: "1/sqrt((1-r**2)**2+(2*z*r)**2)", x: [r, 0, 2.5, fréquence / fréquence propre], p: [z, 0.05, 1, 0.2, amortissement ζ], axe: [déplacement (× statique), 0, 6]}

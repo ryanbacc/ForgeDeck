@@ -9,6 +9,7 @@ sous_domaine: traitement-signal
 notions: [3]
 niveau: 1
 statut: brouillon
+symboles: {f_c: coupure, f_s: echantillonnage}
 cours: cours-traitement-signal
 tags: [butter, fréquence normalisée, scipy]
 ligne_bug: 5

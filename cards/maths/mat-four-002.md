@@ -7,6 +7,7 @@ sous_domaine: fourier
 notions: [2]
 niveau: 2
 statut: brouillon
+symboles: {'Y': spectre, f: frequence, X: spectre, tau: retard, x: signal, t: temps, 'y': sortie, u: variable}
 cours: cours-fourier
 tags: [transformée de Fourier, retard, phase linéaire]
 schema: [signal, demi-sinus-court, x(t), impulsion-tard, retard τ]

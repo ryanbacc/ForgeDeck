@@ -7,6 +7,7 @@ sous_domaine: aeroacoustique
 notions: [2]
 niveau: 1
 statut: brouillon
+symboles: {W: puissance, U: ecoulement}
 cours: cours-aeroacoustique
 tags: [compréhension, loi en U puissance 6, dipôle, tendance]
 graphe: {y: 60*log10(U/10), x: [U, 5, 40, vitesse (m/s)], axe: gain (dB), en: 10}

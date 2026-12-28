@@ -7,6 +7,7 @@ domaine: acoustique
 sous_domaine: mesure
 niveau: 1
 statut: brouillon
+symboles: {u: vitesse, rho: fluide, p_2: micro, p_1: micro, t: temps, k: onde, K: erreur, S: aire, S_0: reference, r: distance}
 ---
 
 ## Microphones

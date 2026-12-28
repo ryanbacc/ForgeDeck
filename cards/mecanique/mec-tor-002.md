@@ -7,6 +7,7 @@ sous_domaine: torsion-cisaillement
 notions: [1]
 niveau: 1
 statut: brouillon
+symboles: {theta: torsion, T: torsion, L: longueur, G: cisaillement, J: torsion, d: diametre}
 cours: cours-torsion
 tags: [angle de torsion, diamètre, moment polaire]
 graphe: {y: d**(-n), x: [d, 1, 3, diamètre (× départ)], p: [n, 3, 4, 3, '3 : contrainte, 4 : angle', entier], axe: [valeur (× départ), 0.01, 1, log], en: 2}

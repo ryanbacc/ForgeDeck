@@ -7,6 +7,7 @@ domaine: vibrations
 sous_domaine: impedance
 niveau: 1
 statut: brouillon
+symboles: {Z: impedance, F: force, v: vitesse, c: amortissement, m: masse, k: raideur, t: temps, 'Y': mobilite, P: puissance, L: inductance, C: capacite, R: resistance}
 ---
 
 ## Définition

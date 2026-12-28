@@ -7,6 +7,7 @@ sous_domaine: materiaux
 notions: [1]
 niveau: 2
 statut: brouillon
+symboles: {sigma: passage, e: epaisseur, rho: fluide, c: son}
 cours: cours-traitements
 tags: [résistivité, impédance de surface, matériau poreux]
 schema: [absorbant, laine dense, épaisseur égale]

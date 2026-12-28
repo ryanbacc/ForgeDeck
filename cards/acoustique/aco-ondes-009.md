@@ -7,6 +7,7 @@ sous_domaine: ondes
 notions: [3]
 niveau: 1
 statut: brouillon
+symboles: {c: son, K: compressibilite, rho: milieu, gamma: gaz}
 cours: cours-ondes
 tags: [compréhension, célérité, compressibilité, eau]
 graphe: {y: sqrt(K*1e9/rho), x: [rho, 500, 3000, masse volumique (kg/m³)], p: [K, 0.5, 10, 2.2, rigidité K (GPa)], axe: célérité (m/s), en: 1000}

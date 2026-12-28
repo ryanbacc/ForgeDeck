@@ -7,6 +7,7 @@ domaine: vibrations
 sous_domaine: rotors
 niveau: 1
 statut: brouillon
+symboles: {k: raideur, m: masse, F: force, e: excentricite, Omega: rotation, Z: dents, f_r: rotation}
 ---
 
 ## Balourd

@@ -7,6 +7,7 @@ sous_domaine: fondements
 notions: [1]
 niveau: 2
 statut: brouillon
+symboles: {I: intensite, 'n': normale, S: aire}
 cours: cours-fondements
 tags: [conservation de l'énergie, intensité active, flux, intensimétrie]
 schema: [surface, machine, ventilateur]

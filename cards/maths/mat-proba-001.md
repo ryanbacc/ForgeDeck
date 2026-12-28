@@ -7,6 +7,7 @@ sous_domaine: probabilites
 notions: [3]
 niveau: 2
 statut: brouillon
+symboles: {sigma: ecart, 'N': nombre, Delta: variation}
 tags: [moyennage synchrone, rapport signal sur bruit, racine de N]
 reponse: 100
 unite: ''

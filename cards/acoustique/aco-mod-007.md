@@ -7,6 +7,7 @@ sous_domaine: modes
 notions: [1]
 niveau: 2
 statut: brouillon
+symboles: {p: pression, x: position, L: longueur, f_1: mode, u: vitesse, lambda: onde}
 cle: true
 cours: cours-modes
 tags: [onde stationnaire, nœud de pression, tuyau fermé-ouvert]

@@ -7,6 +7,7 @@ domaine: maths
 sous_domaine: fonctions-speciales
 niveau: 1
 statut: brouillon
+symboles: {c: son, a: rayon, k: onde, r: distance, D: directivite, theta: axe, x: argument, 'n': entier, t: temps}
 ---
 
 ## Équation de Bessel

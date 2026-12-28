@@ -7,6 +7,7 @@ sous_domaine: numpy
 notions: [4]
 niveau: 2
 statut: brouillon
+symboles: {'N': nombre}
 cours: cours-numpy
 tags: [vectorisation, np.vectorize, performance]
 choix:

@@ -7,6 +7,7 @@ domaine: vibroacoustique
 sous_domaine: transmission
 niveau: 1
 statut: brouillon
+symboles: {f_0: propre, rho: fluide, c: son, d: lame, R_0: masse, f: frequence, R: affaiblissement, f_c: coincidence, eta: pertes, S_i: aire, tau: transmission}
 ---
 
 ## Loi de masse

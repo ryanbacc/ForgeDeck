@@ -7,6 +7,7 @@ domaine: hydroacoustique
 sous_domaine: propagation
 niveau: 1
 statut: brouillon
+symboles: {theta: rasance, c: son, r: distance, H: profondeur, alpha: attenuation, R: reflexion}
 ---
 
 ## Célérité

@@ -7,6 +7,7 @@ sous_domaine: impedance
 notions: [2]
 niveau: 2
 statut: brouillon
+symboles: {p: pression, U: debit, u: vitesse, S: aire}
 cours: cours-ondes-planes
 tags: [impédance acoustique, impédance spécifique, unités]
 choix:

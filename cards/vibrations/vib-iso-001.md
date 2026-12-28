@@ -7,6 +7,7 @@ sous_domaine: isolation
 notions: [1]
 niveau: 1
 statut: brouillon
+symboles: {T: transmissibilite, f_1: etage, f_2: etage, f: frequence}
 cours: cours-isolation
 tags: [double étage, transmissibilité, pente]
 graphe: {y: "-40*n*log10(r)", x: [r, 2, 20, fréquence / fréquence propre, log], p: [n, 1, 2, 2, étages, entier], axe: force transmise (dB), en: 4}

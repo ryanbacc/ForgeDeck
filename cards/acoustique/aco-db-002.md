@@ -7,6 +7,7 @@ sous_domaine: decibels
 notions: [2]
 niveau: 1
 statut: brouillon
+symboles: {p: pression, p_1: source, p_2: source, L: niveau}
 cours: cours-decibels
 tags: [cohérence, interférences, addition de niveaux]
 choix:

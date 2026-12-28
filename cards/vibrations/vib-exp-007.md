@@ -7,6 +7,7 @@ sous_domaine: experimental
 notions: [3]
 niveau: 2
 statut: brouillon
+symboles: {'Y': mobilite, c: amortissement, m: masse, k: raideur, V: "vitesse mesurée (m/s)", F: force, f_0: propre, Z: impedance, zeta: amortissement}
 cours: cours-experimental
 tags: [diagramme de Nyquist, mobilité, cercle modal, identification]
 widget_verso: nyquist

@@ -7,6 +7,7 @@ sous_domaine: ondes
 notions: [5]
 niveau: 1
 statut: brouillon
+symboles: {A: attenuation, alpha: attenuation, d: distance, f: frequence}
 cours: cours-ondes
 tags: [compréhension, absorption atmosphérique, relaxation, fréquence]
 schema: [source, éclair, toi, près ou loin]

@@ -7,6 +7,7 @@ sous_domaine: salles
 notions: [1, 2]
 niveau: 1
 statut: brouillon
+symboles: {A: absorption, S: aire, T: reverberation, V: volume}
 cours: cours-salles
 tags: [compréhension, Sabine, temps de réverbération, tendance]
 graphe: {y: 0.161*V/A, x: [A, 5, 200, aire d'absorption (m²)], p: [V, 50, 1000, 200, volume (m³)], axe: [réverbération (s), 0, 8], en: 20}

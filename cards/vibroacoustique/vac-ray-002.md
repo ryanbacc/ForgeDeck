@@ -7,6 +7,7 @@ sous_domaine: rayonnement-plaques
 notions: [3]
 niveau: 2
 statut: brouillon
+symboles: {f: frequence, f_c: coincidence}
 cours: cours-rayonnement
 tags: [court-circuit acoustique, modes de coin, modes de bord]
 graphe: {y: sqrt(1/r), x: [r, 0.05, 4, fréquence / fréq. critique, log], axe: 'nombre d’onde : plaque / air', en: 0.25}

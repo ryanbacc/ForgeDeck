@@ -7,6 +7,7 @@ domaine: maths
 sous_domaine: complexes
 niveau: 1
 statut: brouillon
+symboles: {z: complexe, a: reel, b: imaginaire, varphi: phase, x: signal, t: temps, X: amplitude, A: complexe, B: complexe}
 ---
 
 ## Formes

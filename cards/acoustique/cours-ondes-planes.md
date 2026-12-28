@@ -7,6 +7,7 @@ domaine: acoustique
 sous_domaine: impedance
 niveau: 1
 statut: brouillon
+symboles: {p: pression, c: son, t: temps, R: gaz-reflexion, Z_2: milieu, Z_1: milieu, tau: transmission, gamma: gaz, T: temperature, M: molaire, lambda: onde, f: frequence, k: onde, rho: milieu, u: vitesse, I: intensite, r: distance, W: puissance}
 ---
 
 ## Équation des ondes

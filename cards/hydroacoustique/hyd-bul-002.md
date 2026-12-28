@@ -7,6 +7,7 @@ sous_domaine: bulles
 notions: [1, 2]
 niveau: 3
 statut: brouillon
+symboles: {a: rayon, gamma: gaz, p_0: statique, rho: fluide, f: frequence}
 cours: cours-bulles
 tags: [Minnaert, équation de Wood, domaine de validité, sonar]
 graphe: {y: sqrt(3*1.4*101325*(1+z/10)/1000)/(2*pi*a/1000)/1000, x: [a, 0.05, 10, rayon de bulle (mm), log], p: [z, 0, 200, 0, profondeur (m)], axe: [résonance (kHz), log], en: 1}

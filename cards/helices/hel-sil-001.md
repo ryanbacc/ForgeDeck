@@ -7,6 +7,7 @@ sous_domaine: sillage
 notions: [1]
 niveau: 2
 statut: brouillon
+symboles: {w: sillage, V: avance}
 cours: cours-sillage
 tags: [sillage nominal, sillage effectif, égalité de poussée]
 schema: [helice, maquette, hélice, sillage]
