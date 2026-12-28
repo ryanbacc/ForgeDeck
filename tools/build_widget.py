@@ -1,0 +1,89 @@
+"""Questions du widget Android : valide widget/questions.yaml et écrit app/data/widget.json.
+
+Le widget lit ce fichier sur la branche main. Une question fusionnée arrive donc sur le téléphone
+sans republier le widget.
+
+Usage : python tools/build.py && python tools/build_widget.py [--check]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+SOURCE = ROOT / "widget" / "questions.yaml"
+CARDS = ROOT / "app" / "data" / "cards.json"
+OUT = ROOT / "app" / "data" / "widget.json"
+
+LIMITES = {"q": 64, "r": 38, "p": 155}   # au-delà, le texte ne tient pas dans le petit format
+MAX_OCTETS = 40_000                      # l'état du widget est limité à 64 Ko, progression comprise
+
+
+def valider(questions: list[dict], cartes: dict[str, dict]) -> list[str]:
+    erreurs, vus = [], set()
+    for n, e in enumerate(questions, 1):
+        nom = e.get("id", f"entrée {n}")
+        if set(e) != {"id", *LIMITES}:
+            erreurs.append(f"{nom} : champs attendus id, q, r, p")
+            continue
+        if nom in vus:
+            erreurs.append(f"{nom} : en double")
+        vus.add(nom)
+        if nom not in cartes:
+            erreurs.append(f"{nom} : carte inconnue")
+        for champ, limite in LIMITES.items():
+            texte = e[champ]
+            if not isinstance(texte, str) or not texte.strip():
+                erreurs.append(f"{nom} : {champ} vide")
+            elif len(texte) > limite:
+                erreurs.append(f"{nom} : {champ} fait {len(texte)} caractères, maximum {limite}")
+            elif "$" in texte or "\\" in texte:
+                erreurs.append(f"{nom} : {champ} contient du LaTeX")
+    return erreurs
+
+
+def alterner(questions: list[dict], cartes: dict[str, dict]) -> list[dict]:
+    """Répartit chaque domaine sur tout le paquet : deux questions voisines changent de domaine."""
+    rang: dict[str, int] = {}
+    total: dict[str, int] = {}
+    for e in questions:
+        d = cartes[e["id"]]["domaine"]
+        total[d] = total.get(d, 0) + 1
+    cles = []
+    for e in questions:
+        d = cartes[e["id"]]["domaine"]
+        rang[d] = rang.get(d, 0) + 1
+        cles.append((rang[d] - 0.5) / total[d])
+    return [e for _, e in sorted(zip(cles, questions), key=lambda x: x[0])]
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--check", action="store_true", help="valide sans écrire")
+    args = ap.parse_args()
+
+    cartes = {c["id"]: c for c in json.loads(CARDS.read_text(encoding="utf-8"))["cards"]}
+    questions = yaml.safe_load(SOURCE.read_text(encoding="utf-8")) or []
+    erreurs = valider(questions, cartes)
+    if erreurs:
+        print("\n".join("ERR " + e for e in erreurs))
+        return 1
+
+    paquet = [[e["id"], cartes[e["id"]]["domaine"], e["q"], e["r"], e["p"]] for e in alterner(questions, cartes)]
+    texte = json.dumps({"version": 1, "cards": paquet}, ensure_ascii=False, separators=(",", ":"))
+    texte = texte.replace("],[", "],\n[") + "\n"
+    if len(texte.encode()) > MAX_OCTETS:
+        print(f"ERR widget.json dépasse {MAX_OCTETS} octets")
+        return 1
+    if not args.check:
+        OUT.write_text(texte, encoding="utf-8")
+    print(f"{len(paquet)} questions valides, {len(texte.encode())} octets")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

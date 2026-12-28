@@ -34,6 +34,7 @@ Détails : [docs/decisions.md](docs/decisions.md) et [docs/format-carte.md](docs
 | `app/sw.js`, `app/manifest.webmanifest`, `app/icons/` | Mode hors ligne et installation |
 | `cards/` | Cartes en Markdown, un sous-dossier par domaine |
 | `tools/` | `build.py` : validation, couverture, `cards.json`, version hors ligne. `build_pc.py` : version PC en un seul fichier. `check_render.py` : rendu sur largeurs de téléphone. `review.py` : avis de relecture |
+| `widget/` | Widget Android : `questions.yaml` (questions de tête), code du widget. Export : `tools/build_widget.py` |
 | `docs/skill/` | Skill `forgedeck-lot` : méthode pour produire un lot de cartes |
 | `docs/programme/` | Programme de chaque domaine : poids et chapitres |
 | `docs/` | Format des cartes, décisions techniques |
@@ -59,6 +60,12 @@ En ligne : https://ryanbacc.github.io/ForgeDeck/
 1. Ouvrir l'adresse ci-dessus dans Chrome.
 2. Accueil → « Installer sur l'écran d'accueil ». Sinon : menu ⋮ → « Installer l'application ».
 3. L'appli s'ouvre en plein écran et marche sans réseau.
+
+## Widget Android
+
+1. Ajouter une question : une ligne dans `widget/questions.yaml`, liée à une carte existante.
+2. `python tools/build_widget.py` valide et écrit `app/data/widget.json`. Commit et push.
+3. Après fusion dans `main`, le widget prend la nouvelle liste à sa prochaine mise à jour (environ 3 heures).
 
 ## Version PC sans installation
 

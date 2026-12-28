@@ -159,3 +159,12 @@ Complète D11 et D18.
 4. La progression reste dans le navigateur du PC. Elle est séparée de celle du téléphone : export/import JSON pour la transférer.
 5. `dist/` n'est pas versionné : on régénère le fichier après chaque lot de cartes.
 6. Autre voie sans fichier : ouvrir le site GitHub Pages dans Edge ou Chrome, puis « Installer l'application » (pas de droits administrateur).
+
+## D21 – Widget Android « Questions ForgeDeck » — 2026-12-28
+
+1. Le widget passe par l'appli Claude (artifact « Android widget »). Une PWA ne peut pas poser de widget sur l'écran d'accueil Android.
+2. Questions de tête, sans calcul : `widget/questions.yaml`. Chaque question pointe vers une carte existante. Texte simple, sans LaTeX, longueurs limitées.
+3. `tools/build_widget.py` valide ces questions et écrit `app/data/widget.json`. Le widget lit ce fichier sur `main` toutes les 3 heures environ. Une question fusionnée arrive donc sans republier le widget.
+4. La question affichée change toutes les 3 heures. « À revoir » et « Je savais » suivent les mêmes intervalles de Leitner que l'appli. Une révision en avance ne fait pas monter la boîte.
+5. La progression du widget est séparée de celle de l'appli : le widget n'a pas accès au `localStorage` de la PWA.
+6. `widget/widget.js` et `widget/widget.json` sont la copie de référence du code publié dans l'artifact. Une modification du code demande une nouvelle version de l'artifact.

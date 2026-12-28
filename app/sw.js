@@ -3,10 +3,11 @@
    La version change dès qu'un fichier de l'appli change, ce qui déclenche la mise à jour sur le téléphone. */
 
 // <build>
-const VERSION = "b3f7aac15661";
+const VERSION = "6c34c7c207e9";
 const PRECACHE = [
   "./",
   "data/cards.json",
+  "data/widget.json",
   "icons/apple-touch-icon.png",
   "icons/icon-192.png",
   "icons/icon-512.png",
