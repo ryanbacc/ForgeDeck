@@ -16,6 +16,13 @@
 - {id: aco-mat-002, q: "Une laine trop comprimée absorbe moins. Pourquoi ?", r: "L'onde rebondit sans entrer", p: "Pour absorber, il faut d'abord laisser entrer. Trop résistive, la laine se comporte presque comme un mur."}
 - {id: aco-imp-006, q: "Le ρc d'une onde plane dépend-il de la fréquence ?", r: "Non, du milieu seulement", p: "C'est la carte d'identité du fluide. Air : environ 413 Pa·s/m. Eau : environ 1,5 million."}
 - {id: aco-src-002, q: "Petite source dans un coin : quel gain en champ direct ?", r: "+9 dB", p: "À puissance fixe, l'énergie part dans un huitième d'espace. Chacun des trois plans rigides ajoute 3 dB."}
+- {id: aco-aero-002, q: "Petit appendice dans un courant : la vitesse double. Le bruit ?", r: "+18 dB", p: "L'effort varie en U², sa fréquence en U : pression en U³, puissance en U⁶. Un drapeau claque plus fort et plus vite."}
+- {id: aco-gr-003, q: "Son juste audible à 1 kHz : de combien l'air bouge-t-il ?", r: "D'une fraction d'atome", p: "Environ 8 picomètres, un dixième d'atome. À pression égale, un grave déplace plus d'air : ω est au dénominateur."}
+- {id: aco-mes-005, q: "De la pression moyenne à la puissance : que faut-il ajouter ?", r: "10 log de la surface de mesure", p: "Un arroseur : pluie par m² × surface = débit. Rayon ×2 : la pression perd 6 dB, la surface en rend 6."}
+- {id: aco-mod-004, q: "Tu verses de l'eau dans une bouteille sifflante. La note ?", r: "Plus aiguë", p: "L'air du goulot est la masse, l'air de la bouteille le ressort. Moins d'air : ressort plus raide. Air ÷2 : f × √2."}
+- {id: aco-sph-005, q: "Très près d'une petite source, que fait surtout l'air ?", r: "Il va et vient en bloc", p: "Sous λ/6, l'inertie domine : l'air s'écarte et revient, comme une masse accrochée à la source. Peu d'énergie part."}
+- {id: aco-src-001, q: "Pourquoi un haut-parleur sans caisse n'a-t-il pas de basses ?", r: "L'air contourne le bord", p: "Une rame agitée lentement : l'eau en fait le tour, sans vague. Seul compte le trajet comparé à la longueur d'onde."}
+- {id: aco-gr-008, q: "Dans un son, l'air voyage-t-il avec l'onde ?", r: "Non, il oscille sur place", p: "Comme une ola dans un stade : la vague avance, chacun reste à sa place. L'onde transporte l'énergie, pas l'air."}
 
 # vibrations
 - {id: vib-sdof-011, q: "Même raideur, masse ×4. Que fait la fréquence propre ?", r: "Elle est divisée par 2", p: "La raideur rappelle, la masse résiste. La fréquence propre varie comme la racine de k/m."}
@@ -30,6 +37,7 @@
 - {id: vib-cont-005, q: "Plaque en flexion : la densité modale change-t-elle avec f ?", r: "Non, elle est constante", p: "Le nombre de modes croît comme f, donc sa pente est fixe. Dans une salle, la densité croît comme f²."}
 - {id: vib-iso-004, q: "Un absorbeur accordé supprime-t-il la résonance ?", r: "Non, il la coupe en deux", p: "À f₀, l'absorbeur annule le mouvement. Mais le système a gagné un mode : un pic de chaque côté."}
 - {id: vib-impedance-004, q: "Quel composant électrique ressemble à une masse ?", r: "Une inductance", p: "La masse s'oppose aux variations de vitesse, la bobine aux variations de courant. Le ressort est un condensateur."}
+- {id: vib-sdof-012, q: "Amortissement critique (ζ = 1) : que fait le système lâché ?", r: "Il revient sans osciller", p: "C'est le retour le plus rapide sans dépassement, comme un bon ferme-porte. Plus amorti, il revient plus lentement."}
 
 # vibroacoustique
 - {id: vac-tl-001, q: "Loi de masse : la fréquence double. Que fait l'isolement ?", r: "+6 dB", p: "L'inertie domine : plus tu secoues vite une masse, moins elle suit. Doubler la masse donne aussi +6 dB."}
@@ -39,6 +47,9 @@
 - {id: vac-coincidence-001, q: "Plaque 2 fois plus épaisse. Que fait sa fréquence critique ?", r: "Elle est divisée par 2", p: "Plus raide, la plaque porte des ondes de flexion plus rapides. Elles rattrapent plus tôt la vitesse du son."}
 - {id: vac-coq-005, q: "Coque plongée dans l'eau : quels modes baissent le plus ?", r: "Ceux à faible n", p: "Leur déformée est large, donc beaucoup d'eau suit la paroi. À grand n, l'eau bouge seulement près de la coque."}
 - {id: vac-num-004, q: "Calculer la coque à vide, puis l'eau : pourquoi est-ce faux ?", r: "L'eau change les modes", p: "La masse d'eau entraînée est du même ordre que celle de la coque. Il faut résoudre les deux ensemble."}
+- {id: vac-fl-001, q: "Tôle dans l'eau : quelle épaisseur d'eau entraîne-t-elle ?", r: "Environ λ/6 de la flexion", p: "Comme une main agitée dans un bain : seule l'eau proche suit. Onde plus longue, manteau d'eau plus lourd."}
+- {id: vac-coq-001, q: "Cylindre mince : le rayon double. Sa fréquence d'anneau ?", r: "Divisée par 2", p: "L'onde de compression fait un tour par période. Tour deux fois plus long, fréquence moitié. L'épaisseur ne joue pas."}
+- {id: vac-num-005, q: "Mailler une tôle : quelle longueur fixe la taille des éléments ?", r: "L'onde de flexion la plus courte", p: "La maille d'un filet se règle sur le plus petit poisson. Fréquence ×4 : onde ÷2, donc 4 fois plus d'éléments."}
 
 # hydroacoustique
 - {id: hyd-tl-003, q: "Vu de l'eau, à quoi ressemble la surface de la mer pour le son ?", r: "Un miroir qui inverse le signe", p: "L'air ne résiste pas : la pression s'annule à la surface. Coefficient de réflexion en pression : −1."}

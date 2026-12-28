@@ -81,6 +81,10 @@ def main() -> int:
         return 1
     if not args.check:
         OUT.write_text(texte, encoding="utf-8")
+    prevues = {e["id"] for e in questions}
+    manquantes = [c["id"] for c in cartes.values() if "compréhension" in c.get("tags", []) and c["id"] not in prevues]
+    if manquantes:
+        print("À AJOUTER : cartes de compréhension sans question dans le widget : " + ", ".join(manquantes))
     print(f"{len(paquet)} questions valides, {len(texte.encode())} octets")
     return 0
 
