@@ -9,6 +9,8 @@ niveau: 2
 statut: brouillon
 cours: cours-ondes-spheriques
 tags: [champ proche, impédance de rayonnement, onde sphérique]
+schema: [source, source pulsante, toi, 'kr = 0,1']
+graphe: {y: x/sqrt(1+x**2), x: [x, 0.01, 100, kr, log], axe: ['|p/u| / ρc', log], en: 0.1}
 choix:
   - texte: Environ 0,1 ρc, presque en quadrature
     correct: true

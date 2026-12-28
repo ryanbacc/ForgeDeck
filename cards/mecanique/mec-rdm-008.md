@@ -9,6 +9,8 @@ niveau: 2
 statut: brouillon
 cours: cours-rdm
 tags: [coefficient de Poisson, variation de volume, traction]
+schema: [poutre, libre-libre, traction, barre tirée]
+graphe: {y: e*(1-2*n), x: [n, 0, 0.5, coefficient de Poisson ν], p: [e, 0.2, 2, 1, déformation ε (‰)], axe: ΔV/V (‰), en: 0.3}
 choix:
   - texte: Il diminue, car la section se contracte
     pourquoi: La section se contracte, mais moins que la longueur n'augmente si ν < 0,5.

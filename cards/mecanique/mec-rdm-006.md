@@ -9,6 +9,8 @@ niveau: 2
 statut: brouillon
 cours: cours-rdm
 tags: [concentration de contrainte, fatigue, trou]
+schema: [section, trou, 50 MPa au loin]
+graphe: {y: s/2*(2+1/r**2+3/r**4), x: [r, 1, 5, distance / rayon du trou], p: [s, 10, 100, 50, contrainte loin (MPa)], axe: contrainte (MPa), en: 1}
 choix:
   - texte: Environ 150 MPa
     correct: true

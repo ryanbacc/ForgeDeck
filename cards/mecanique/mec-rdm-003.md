@@ -9,6 +9,8 @@ niveau: 1
 statut: brouillon
 cours: cours-rdm
 tags: [moment quadratique, raideur en flexion, hauteur de section]
+schema: [section, chant, hauteur h, demi, h / 2]
+graphe: {y: 100*h**3, x: [h, 0.25, 2, hauteur (× départ)], axe: raideur (%), en: 1}
 choix:
   - texte: Divisée par 8
     correct: true

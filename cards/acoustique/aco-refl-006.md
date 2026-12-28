@@ -9,6 +9,8 @@ niveau: 1
 statut: brouillon
 cours: cours-reflexion
 tags: [compréhension, interface air-eau, désadaptation d'impédance]
+schema: [interface, air, eau]
+graphe: {y: 4*z/(1+z)**2*100, x: [z, 1, 10000, rapport d'impédances, log], axe: [énergie transmise (%), log], en: 3600}
 choix:
   - texte: Leurs impédances caractéristiques sont très différentes
     correct: true

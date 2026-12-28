@@ -613,6 +613,20 @@
     "dipôle",
     "tendance"
    ],
+   "graphe": {
+    "y": "60*log10(U/10)",
+    "x": [
+     "U",
+     5,
+     40,
+     "vitesse (m/s)"
+    ],
+    "axe": [
+     "gain (dB)"
+    ],
+    "en": 10,
+    "js": "(60*log10((U/10)))"
+   },
    "choix": [
     {
      "texte": "+6 dB",
@@ -633,7 +647,7 @@
    ],
    "xp": 10,
    "fichier": "cards/acoustique/aco-aero-002.md",
-   "hash": "c139808545",
+   "hash": "3d0de3d853",
    "chapitre": "Aéroacoustique",
    "enonce": "Un petit appendice rigide est placé dans un écoulement lent devant la vitesse du son. Son bruit vient des efforts fluctuants sur sa surface. La vitesse de l'écoulement **double**.",
    "question": "De combien monte le bruit rayonné ?",
@@ -661,6 +675,12 @@
     "bruit d'épaisseur",
     "hélice marine"
    ],
+   "schema": [
+    "helice",
+    "coque",
+    "hélice",
+    "sillage"
+   ],
    "choix": [
     {
      "texte": "Le bruit d'épaisseur (monopôle)",
@@ -681,7 +701,7 @@
    ],
    "xp": 20,
    "fichier": "cards/acoustique/aco-aero-003.md",
-   "hash": "f92bbaa0cd",
+   "hash": "adc4e335a2",
    "chapitre": "Aéroacoustique",
    "enonce": "Une hélice marine non cavitante tourne dans le sillage d'une coque. Le Mach de bout de pale dans l'eau vaut environ $0{,}02$. On s'intéresse aux raies à la fréquence de passage de pale et à ses harmoniques.",
    "question": "Quel terme de l'équation de Ffowcs Williams-Hawkings domine ces raies ?",
@@ -859,6 +879,25 @@
     "tiers d'octave",
     "bruit blanc"
    ],
+   "schema": [
+    "signal",
+    "spectre-blanc",
+    "bruit blanc"
+   ],
+   "graphe": {
+    "y": "60 + 10*log10(B)",
+    "x": [
+     "B",
+     1,
+     10,
+     "largeur de bande (× 1/3 oct.)"
+    ],
+    "axe": [
+     "niveau (dB)"
+    ],
+    "en": 1,
+    "js": "(60+(10*log10(B)))"
+   },
    "choix": [
     {
      "texte": "60 dB",
@@ -879,7 +918,7 @@
    ],
    "xp": 15,
    "fichier": "cards/acoustique/aco-db-004.md",
-   "hash": "92af730d4e",
+   "hash": "35e972ff49",
    "chapitre": "Niveaux en décibels",
    "enonce": "Un bruit blanc donne $60\\,\\mathrm{dB}$ dans la bande de tiers d'octave centrée sur $1\\,\\mathrm{kHz}$.",
    "question": "Quel niveau donne-t-il dans la bande d'octave centrée sur $1\\,\\mathrm{kHz}$ ?",
@@ -1100,6 +1139,21 @@
     "niveau de pression",
     "logarithme"
    ],
+   "graphe": {
+    "y": "20*log10(p)",
+    "x": [
+     "p",
+     1,
+     100,
+     "pression (× départ)",
+     "log"
+    ],
+    "axe": [
+     "gain (dB)"
+    ],
+    "en": 1,
+    "js": "(20*log10(p))"
+   },
    "choix": [
     {
      "texte": "Multipliée par 10",
@@ -1120,7 +1174,7 @@
    ],
    "xp": 10,
    "fichier": "cards/acoustique/aco-db-009.md",
-   "hash": "afae2d833b",
+   "hash": "fdfd0106b3",
    "chapitre": "Niveaux en décibels",
    "enonce": "Le niveau de pression d'une source passe de $60\\,\\mathrm{dB}$ à $80\\,\\mathrm{dB}$.",
    "question": "Que devient la pression efficace ?",
@@ -1147,6 +1201,11 @@
     "flux",
     "intensimétrie"
    ],
+   "schema": [
+    "surface",
+    "machine",
+    "ventilateur"
+   ],
    "choix": [
     {
      "texte": "La puissance de la machine plus une part de celle du ventilateur",
@@ -1167,7 +1226,7 @@
    ],
    "xp": 15,
    "fichier": "cards/acoustique/aco-fond-001.md",
-   "hash": "bc3aaf252d",
+   "hash": "994a647bf6",
    "chapitre": "Théorèmes fondamentaux",
    "enonce": "On mesure l'intensité active sur une surface fermée qui entoure une machine. Un ventilateur bruyant fonctionne à l'extérieur de la surface. Le régime est stationnaire. L'air entre la machine et la surface n'absorbe rien.",
    "question": "Que donne le flux net de l'intensité active sur la surface ?",
@@ -1194,6 +1253,21 @@
     "débit volumique",
     "tendance"
    ],
+   "graphe": {
+    "y": "20*log10(f/100)",
+    "x": [
+     "f",
+     50,
+     800,
+     "fréquence (Hz)",
+     "log"
+    ],
+    "axe": [
+     "pression (dB, relatif)"
+    ],
+    "en": 100,
+    "js": "(20*log10((f/100)))"
+   },
    "choix": [
     {
      "texte": "Elle ne change pas",
@@ -1214,7 +1288,7 @@
    ],
    "xp": 10,
    "fichier": "cards/acoustique/aco-fond-002.md",
-   "hash": "4877710d39",
+   "hash": "7f85cc3556",
    "chapitre": "Théorèmes fondamentaux",
    "enonce": "Une petite source pulse dans l'air. Son débit volumique reste le même, mais la fréquence **double**.",
    "question": "Que fait la pression rayonnée ?",
@@ -1288,6 +1362,11 @@
     "mesure indirecte",
     "écoulement"
    ],
+   "schema": [
+    "source",
+    "source en A",
+    "micro en B"
+   ],
    "choix": [
     {
      "texte": "Des parois très absorbantes dans la salle",
@@ -1308,7 +1387,7 @@
    ],
    "xp": 15,
    "fichier": "cards/acoustique/aco-fond-004.md",
-   "hash": "0443dddb98",
+   "hash": "0ed8d528eb",
    "chapitre": "Théorèmes fondamentaux",
    "enonce": "On veut connaître la pression en $B$ due à une source de débit $Q_A$ placée en $A$. La mesure directe est difficile. On place donc une source calibrée en $B$, et on mesure la pression en $A$. On utilise ensuite la réciprocité.",
    "question": "Quelle condition rend cette méthode fausse ?",
@@ -1382,6 +1461,21 @@
     "valeur crête",
     "sinus"
    ],
+   "graphe": {
+    "y": "sqrt(2)*20e-6*10**(L/20)",
+    "x": [
+     "L",
+     40,
+     140,
+     "niveau (dB)"
+    ],
+    "axe": [
+     "crête (Pa)",
+     "log"
+    ],
+    "en": 94,
+    "js": "((sqrt(2)*2e-05)*pow(10,(L/20)))"
+   },
    "choix": [
     {
      "texte": "1,41 Pa",
@@ -1402,7 +1496,7 @@
    ],
    "xp": 10,
    "fichier": "cards/acoustique/aco-gr-001.md",
-   "hash": "f24d550ddf",
+   "hash": "c6b23c9848",
    "chapitre": "Grandeurs acoustiques",
    "enonce": "Un son pur sinusoïdal donne $94\\,\\mathrm{dB}$ re $20\\,\\mathrm{\\mu Pa}$ dans l'air.",
    "question": "Quelle est l'amplitude crête de la pression ?",
@@ -1493,6 +1587,29 @@
     "déplacement particulaire",
     "ordre de grandeur"
    ],
+   "graphe": {
+    "y": "20e-6*10**(L/20)/(413*2*pi*f)*1e12",
+    "x": [
+     "f",
+     20,
+     20000,
+     "fréquence (Hz)",
+     "log"
+    ],
+    "p": [
+     "L",
+     0,
+     100,
+     0,
+     "niveau (dB)"
+    ],
+    "axe": [
+     "déplacement (pm)",
+     "log"
+    ],
+    "en": 1000,
+    "js": "(((2e-05*pow(10,(L/20)))/(((413*2)*pi)*f))*1000000000000.0)"
+   },
    "choix": [
     {
      "texte": "L'épaisseur d'un cheveu",
@@ -1513,7 +1630,7 @@
    ],
    "xp": 10,
    "fichier": "cards/acoustique/aco-gr-003.md",
-   "hash": "17cc7383e5",
+   "hash": "e7cbc75816",
    "chapitre": "Grandeurs acoustiques",
    "enonce": "Un son à $1\\,\\mathrm{kHz}$ est juste audible : $0\\,\\mathrm{dB}$ dans l'air. L'air oscille autour de sa position.",
    "question": "Quelle est la taille de ce mouvement ?",
@@ -1714,6 +1831,29 @@
     "vitesse particulaire",
     "célérité"
    ],
+   "graphe": {
+    "y": "20e-6*10**(L/20)/Z*1000",
+    "x": [
+     "L",
+     40,
+     140,
+     "niveau (dB, réf. 20 µPa)"
+    ],
+    "p": [
+     "Z",
+     413,
+     1500000.0,
+     413,
+     "ρc (Pa·s/m)",
+     "log"
+    ],
+    "axe": [
+     "vitesse (mm/s)",
+     "log"
+    ],
+    "en": 94,
+    "js": "(((2e-05*pow(10,(L/20)))/Z)*1000)"
+   },
    "choix": [
     {
      "texte": "La vitesse d'oscillation des particules autour de leur position moyenne",
@@ -1734,7 +1874,7 @@
    ],
    "xp": 10,
    "fichier": "cards/acoustique/aco-gr-008.md",
-   "hash": "07060a3d53",
+   "hash": "293342e8c7",
    "chapitre": "Grandeurs acoustiques",
    "enonce": "Une onde plane de niveau $94\\,\\mathrm{dB}$ ($p_\\mathrm{eff} = 1\\,\\mathrm{Pa}$) se propage dans l'air à $343\\,\\mathrm{m/s}$.",
    "question": "Que désigne la vitesse particulaire $u$ ?",
@@ -1761,6 +1901,26 @@
     "conduit",
     "sens physique"
    ],
+   "schema": [
+    "conduit",
+    "gaine",
+    "",
+    "onde plane"
+   ],
+   "graphe": {
+    "y": "1.841*343/(pi*d)",
+    "x": [
+     "d",
+     0.1,
+     1,
+     "diamètre (m)"
+    ],
+    "axe": [
+     "coupure (Hz)"
+    ],
+    "en": 0.3,
+    "js": "((1.841*343)/(pi*d))"
+   },
    "choix": [
     {
      "texte": "Quand la gaine est plus longue que la longueur d'onde",
@@ -1781,7 +1941,7 @@
    ],
    "xp": 10,
    "fichier": "cards/acoustique/aco-guide-001.md",
-   "hash": "087bb1f59c",
+   "hash": "50841cb44f",
    "chapitre": "Guides d'ondes et conduits",
    "enonce": "Une gaine de ventilation a des parois rigides. En basse fréquence, seule l'onde plane y passe.",
    "question": "Quand un autre mode peut-il se propager ?",
@@ -1808,6 +1968,12 @@
     "onde plane",
     "conduit"
    ],
+   "schema": [
+    "conduit",
+    "ventilateur",
+    "",
+    "mode ?"
+   ],
    "choix": [
     {
      "texte": "Il se propage, mais plus lentement que l'onde plane",
@@ -1833,7 +1999,7 @@
    },
    "xp": 15,
    "fichier": "cards/acoustique/aco-guide-002.md",
-   "hash": "4556553715",
+   "hash": "336d1ea0c4",
    "chapitre": "Guides d'ondes et conduits",
    "enonce": "Un ventilateur excite le mode $(1,1)$ dans un conduit circulaire rigide de $0{,}30\\,\\mathrm{m}$ de diamètre. La fréquence vaut la moitié de la fréquence de coupure de ce mode.",
    "question": "Que devient ce mode le long du conduit ?",
@@ -1860,6 +2026,28 @@
     "mode guidé",
     "coupure"
    ],
+   "schema": [
+    "conduit",
+    "mode non plan",
+    "",
+    "vitesse ?"
+   ],
+   "graphe": {
+    "y": "sqrt(1-1/r**2)",
+    "x": [
+     "r",
+     1,
+     4,
+     "fréquence / coupure"
+    ],
+    "axe": [
+     "vitesse énergie / c",
+     0,
+     1
+    ],
+    "en": 1.05,
+    "js": "sqrt((1-(1/pow(r,2))))"
+   },
    "choix": [
     {
      "texte": "À la célérité du son, c",
@@ -1880,7 +2068,7 @@
    ],
    "xp": 10,
    "fichier": "cards/acoustique/aco-guide-003.md",
-   "hash": "d63442e643",
+   "hash": "3b797513fa",
    "chapitre": "Guides d'ondes et conduits",
    "enonce": "Un mode non plan se propage dans un conduit. Sa fréquence est **juste au-dessus** de sa coupure.",
    "question": "À quelle vitesse son énergie avance-t-elle ?",
@@ -1908,6 +2096,33 @@
     "chambre d'expansion",
     "rapport de sections"
    ],
+   "graphe": {
+    "y": "10*log10(1+0.25*(m-1/m)**2*sin(2*pi*f*0.5/343)**2)",
+    "x": [
+     "f",
+     0,
+     700,
+     "fréquence (Hz)"
+    ],
+    "p": [
+     "m",
+     2,
+     20,
+     9,
+     "rapport des sections"
+    ],
+    "axe": [
+     "perte (dB)"
+    ],
+    "en": 171.5,
+    "js": "(10*log10((1+((0.25*pow((m-(1/m)),2))*pow(sin(((((2*pi)*f)*0.5)/343)),2)))))"
+   },
+   "schema": [
+    "conduit",
+    "entrée",
+    "chambre vide",
+    "sortie"
+   ],
    "choix": [
     {
      "texte": "Le rapport des sections",
@@ -1928,7 +2143,7 @@
    ],
    "xp": 10,
    "fichier": "cards/acoustique/aco-guide-004.md",
-   "hash": "694181e37a",
+   "hash": "f0dd7437bc",
    "chapitre": "Guides d'ondes et conduits",
    "enonce": "Un silencieux simple est une chambre large entre deux tuyaux étroits. Il est vide, sans absorbant.",
    "question": "Qu'est-ce qui fixe sa perte **maximale** ?",
@@ -2019,6 +2234,21 @@
     "décibels",
     "onde plane"
    ],
+   "graphe": {
+    "y": "10**(G/10)",
+    "x": [
+     "G",
+     0,
+     20,
+     "hausse du niveau (dB)"
+    ],
+    "axe": [
+     "intensité (× départ)",
+     "log"
+    ],
+    "en": 10,
+    "js": "pow(10,(G/10))"
+   },
    "choix": [
     {
      "texte": "Elle est multipliée par 10",
@@ -2039,7 +2269,7 @@
    ],
    "xp": 10,
    "fichier": "cards/acoustique/aco-imp-002.md",
-   "hash": "9bfe244a5e",
+   "hash": "300b595055",
    "chapitre": "Ondes planes et impédance",
    "enonce": "Une onde plane se propage dans l'air. Son niveau monte de **10 dB**.",
    "question": "Que fait son intensité ?",
@@ -2237,6 +2467,34 @@
     "quart d'onde",
     "vitesse particulaire"
    ],
+   "graphe": {
+    "y": "abs(sin(2*pi*f*e/34300))",
+    "x": [
+     "f",
+     50,
+     3000,
+     "fréquence (Hz)"
+    ],
+    "p": [
+     "e",
+     2,
+     30,
+     5,
+     "épaisseur (cm)"
+    ],
+    "axe": [
+     "vitesse d'air (relatif)",
+     0,
+     1
+    ],
+    "en": 100,
+    "js": "abs(sin(((((2*pi)*f)*e)/34300)))"
+   },
+   "schema": [
+    "absorbant",
+    "mousse",
+    "5 cm"
+   ],
    "choix": [
     {
      "texte": "Les graves portent trop d'énergie pour elle",
@@ -2257,7 +2515,7 @@
    ],
    "xp": 10,
    "fichier": "cards/acoustique/aco-mat-001.md",
-   "hash": "3e2dd3a05d",
+   "hash": "6ecc78e2e1",
    "chapitre": "Matériaux et traitements acoustiques",
    "enonce": "Une mousse de 5 cm est collée sur un mur rigide. Elle absorbe bien les aigus, mais presque rien à 100 Hz.",
    "question": "Pourquoi laisse-t-elle passer les graves ?",
@@ -2284,6 +2542,11 @@
     "impédance de surface",
     "matériau poreux"
    ],
+   "schema": [
+    "absorbant",
+    "laine dense",
+    "épaisseur égale"
+   ],
    "choix": [
     {
      "texte": "L'impédance de surface est trop forte, l'onde se réfléchit avant d'entrer",
@@ -2304,7 +2567,7 @@
    ],
    "xp": 15,
    "fichier": "cards/acoustique/aco-mat-002.md",
-   "hash": "886c4e1884",
+   "hash": "53b65024eb",
    "chapitre": "Matériaux et traitements acoustiques",
    "enonce": "On remplace une laine légère par une laine très comprimée, de résistivité dix fois plus forte, à épaisseur égale. Le coefficient d'absorption baisse.",
    "question": "Quelle est la cause principale ?",
@@ -2394,6 +2657,33 @@
     "Helmholtz",
     "taux de perforation"
    ],
+   "schema": [
+    "absorbant",
+    "panneau percé",
+    "",
+    "lame d'air"
+   ],
+   "graphe": {
+    "y": "343/(2*pi)*sqrt(e/100/(d/100*0.01))",
+    "x": [
+     "e",
+     0.5,
+     20,
+     "taux de perforation (%)"
+    ],
+    "p": [
+     "d",
+     2,
+     20,
+     5,
+     "lame d'air (cm)"
+    ],
+    "axe": [
+     "résonance (Hz)"
+    ],
+    "en": 2,
+    "js": "((343/(2*pi))*sqrt(((e/100)/((d/100)*0.01))))"
+   },
    "choix": [
     {
      "texte": "Elle baisse",
@@ -2414,7 +2704,7 @@
    ],
    "xp": 15,
    "fichier": "cards/acoustique/aco-mat-004.md",
-   "hash": "4f25145365",
+   "hash": "165127353a",
    "chapitre": "Matériaux et traitements acoustiques",
    "enonce": "Un panneau perforé est posé devant une lame d'air d'épaisseur fixe. On double son taux de perforation, à épaisseur et diamètre de trous égaux.",
    "question": "Comment varie sa fréquence de résonance ?",
@@ -2486,6 +2776,12 @@
     "champ libre",
     "incidence"
    ],
+   "schema": [
+    "source",
+    "équipement",
+    "micro",
+    "1 m"
+   ],
    "choix": [
     {
      "texte": "Un micro à incidence aléatoire (champ diffus)",
@@ -2506,7 +2802,7 @@
    ],
    "xp": 10,
    "fichier": "cards/acoustique/aco-mes-001.md",
-   "hash": "44f56548df",
+   "hash": "8a120ef773",
    "chapitre": "Mesures acoustiques",
    "enonce": "On mesure en chambre anéchoïque le bruit d'un équipement jusqu'à $16\\,\\mathrm{kHz}$. Le micro est à $1\\,\\mathrm{m}$, dans l'axe de la source.",
    "question": "Quel microphone choisir, et comment l'orienter ?",
@@ -2601,6 +2897,11 @@
     "bruit impulsionnel",
     "niveau crête"
    ],
+   "schema": [
+    "signal",
+    "choc",
+    "coup de marteau"
+   ],
    "choix": [
     {
      "texte": "Le niveau Fast maximal, L_AFmax",
@@ -2621,7 +2922,7 @@
    ],
    "xp": 15,
    "fichier": "cards/acoustique/aco-mes-003.md",
-   "hash": "c1495f3c12",
+   "hash": "86b6e71567",
    "chapitre": "Mesures acoustiques",
    "enonce": "Dans un atelier, un marteau frappe une tôle. Chaque coup dure quelques millisecondes. On veut comparer ce bruit à la valeur limite de pression crête.",
    "question": "Quelle grandeur faut-il lire sur le sonomètre ?",
@@ -2647,6 +2948,29 @@
     "sonde p-p",
     "erreur de phase"
    ],
+   "graphe": {
+    "y": "360*f*d/343000",
+    "x": [
+     "f",
+     20,
+     2000,
+     "fréquence (Hz)",
+     "log"
+    ],
+    "p": [
+     "d",
+     6,
+     50,
+     12,
+     "écart des micros (mm)"
+    ],
+    "axe": [
+     "déphasage (°)",
+     "log"
+    ],
+    "en": 50,
+    "js": "(((360*f)*d)/343000)"
+   },
    "choix": [
     {
      "texte": "Les micros n'entendent plus les graves",
@@ -2667,7 +2991,7 @@
    ],
    "xp": 10,
    "fichier": "cards/acoustique/aco-mes-004.md",
-   "hash": "b3769e9f94",
+   "hash": "f0751a352e",
    "chapitre": "Mesures acoustiques",
    "enonce": "Une sonde d'intensité utilise deux micros proches. Elle devient peu fiable en **basse fréquence**.",
    "question": "Pourquoi ?",
@@ -2695,6 +3019,26 @@
     "surface de mesure",
     "méthode"
    ],
+   "graphe": {
+    "y": "10*log10(S)",
+    "x": [
+     "S",
+     1,
+     100,
+     "surface de mesure (m²)"
+    ],
+    "axe": [
+     "à ajouter (dB)"
+    ],
+    "en": 6.3,
+    "js": "(10*log10(S))"
+   },
+   "schema": [
+    "surface",
+    "machine",
+    "",
+    "sol réfléchissant"
+   ],
    "choix": [
     {
      "texte": "Rien, les deux niveaux sont égaux",
@@ -2715,7 +3059,7 @@
    ],
    "xp": 10,
    "fichier": "cards/acoustique/aco-mes-005.md",
-   "hash": "3157795d35",
+   "hash": "be0c37cb15",
    "chapitre": "Mesures acoustiques",
    "enonce": "Une machine est posée sur un sol réfléchissant. Tu as mesuré le niveau de pression moyen sur un hémisphère autour d'elle. Tu veux son niveau de puissance.",
    "question": "Que faut-il ajouter au niveau moyen ?",
@@ -2974,6 +3318,30 @@
     "densité modale",
     "tiers d'octave"
    ],
+   "graphe": {
+    "y": "4*pi*V*f**3*0.2316/343**3",
+    "x": [
+     "f",
+     50,
+     2000,
+     "fréquence (Hz)",
+     "log"
+    ],
+    "p": [
+     "V",
+     50,
+     5000,
+     500,
+     "volume (m³)",
+     "log"
+    ],
+    "axe": [
+     "modes par bande 1/3 oct.",
+     "log"
+    ],
+    "en": 100,
+    "js": "(((((4*pi)*V)*pow(f,3))*0.2316)/pow(343,3))"
+   },
    "choix": [
     {
      "texte": "Environ 1000 fois plus",
@@ -2994,7 +3362,7 @@
    ],
    "xp": 20,
    "fichier": "cards/acoustique/aco-mod-006.md",
-   "hash": "cbf5f0b62f",
+   "hash": "95e49bd2cc",
    "chapitre": "Tuyaux, cavités et résonateurs",
    "enonce": "Dans une grande salle rectangulaire, on compte les modes dans deux bandes de tiers d'octave. L'une est centrée sur $100\\,\\mathrm{Hz}$, l'autre sur $1\\,\\mathrm{kHz}$. On utilise l'approximation asymptotique de la densité modale.",
    "question": "Combien de modes la bande à 1 kHz contient-elle, par rapport à celle à 100 Hz ?",
@@ -3149,12 +3517,35 @@
     "longueur d'onde",
     "eau"
    ],
+   "graphe": {
+    "y": "c/f",
+    "x": [
+     "f",
+     20,
+     100000,
+     "fréquence (Hz)",
+     "log"
+    ],
+    "p": [
+     "c",
+     340,
+     5000,
+     1500,
+     "célérité (m/s)"
+    ],
+    "axe": [
+     "longueur d'onde (m)",
+     "log"
+    ],
+    "en": 1000,
+    "js": "(c/f)"
+   },
    "reponse": 1.5,
    "unite": "\\mathrm{m}",
    "facteur": 1.5,
    "xp": 10,
    "fichier": "cards/acoustique/aco-ondes-003.md",
-   "hash": "dd233554c7",
+   "hash": "2605201d95",
    "chapitre": "Équation des ondes et célérité",
    "enonce": "Un sonar émet à $1\\,\\mathrm{kHz}$ dans l'eau de mer.",
    "question": "Ordre de grandeur de la longueur d'onde ?",
@@ -3259,6 +3650,35 @@
     "relaxation",
     "fréquence"
    ],
+   "schema": [
+    "source",
+    "éclair",
+    "toi",
+    "près ou loin"
+   ],
+   "graphe": {
+    "y": "d*f**2",
+    "x": [
+     "f",
+     0.1,
+     4,
+     "fréquence (kHz)"
+    ],
+    "p": [
+     "d",
+     0.1,
+     10,
+     1,
+     "distance (km)"
+    ],
+    "axe": [
+     "perte (relatif)",
+     0,
+     20
+    ],
+    "en": 2,
+    "js": "(d*pow(f,2))"
+   },
    "choix": [
     {
      "texte": "Ils vont moins vite et arrivent après",
@@ -3279,7 +3699,7 @@
    ],
    "xp": 10,
    "fichier": "cards/acoustique/aco-ondes-006.md",
-   "hash": "eddd6d97b0",
+   "hash": "0ef8bfb36b",
    "chapitre": "Équation des ondes et célérité",
    "enonce": "Un éclair proche claque. Un éclair lointain gronde.",
    "question": "Où sont passés les aigus ?",
@@ -3388,6 +3808,27 @@
     "compressibilité",
     "eau"
    ],
+   "graphe": {
+    "y": "sqrt(K*1e9/rho)",
+    "x": [
+     "rho",
+     500,
+     3000,
+     "masse volumique (kg/m³)"
+    ],
+    "p": [
+     "K",
+     0.5,
+     10,
+     2.2,
+     "rigidité K (GPa)"
+    ],
+    "axe": [
+     "célérité (m/s)"
+    ],
+    "en": 1000,
+    "js": "sqrt(((K*1000000000.0)/rho))"
+   },
    "choix": [
     {
      "texte": "L'eau est beaucoup moins compressible que l'air",
@@ -3408,7 +3849,7 @@
    ],
    "xp": 10,
    "fichier": "cards/acoustique/aco-ondes-009.md",
-   "hash": "07ba0e5bbd",
+   "hash": "b1d2190be6",
    "chapitre": "Équation des ondes et célérité",
    "enonce": "Le son va à environ $343\\,\\mathrm{m/s}$ dans l'air et $1480\\,\\mathrm{m/s}$ dans l'eau. Pourtant l'eau est environ 800 fois plus dense que l'air.",
    "question": "Pourquoi le son va-t-il plus vite dans l'eau ?",
@@ -3435,6 +3876,34 @@
     "longueur d'onde",
     "changement de milieu"
    ],
+   "schema": [
+    "interface",
+    "air",
+    "eau"
+   ],
+   "graphe": {
+    "y": "c/f",
+    "x": [
+     "f",
+     100,
+     10000,
+     "fréquence (Hz)",
+     "log"
+    ],
+    "p": [
+     "c",
+     340,
+     1500,
+     343,
+     "célérité (m/s)"
+    ],
+    "axe": [
+     "longueur d'onde (m)",
+     "log"
+    ],
+    "en": 1000,
+    "js": "(c/f)"
+   },
    "choix": [
     {
      "texte": "La fréquence",
@@ -3455,7 +3924,7 @@
    ],
    "xp": 10,
    "fichier": "cards/acoustique/aco-ondes-010.md",
-   "hash": "b00987e241",
+   "hash": "5d594b70ae",
    "chapitre": "Équation des ondes et célérité",
    "enonce": "Une onde sonore de $1\\,\\mathrm{kHz}$ passe de l'air dans l'eau.",
    "question": "Quelle grandeur reste la même des deux côtés de l'interface ?",
@@ -3526,12 +3995,26 @@
     "sones",
     "phones"
    ],
+   "graphe": {
+    "y": "2**((P-40)/10)",
+    "x": [
+     "P",
+     40,
+     100,
+     "niveau d'isosonie (phones)"
+    ],
+    "axe": [
+     "sonie (sones)"
+    ],
+    "en": 60,
+    "js": "pow(2,((P-40)/10))"
+   },
    "reponse": 4,
    "unite": "",
    "tolerance": 0.02,
    "xp": 10,
    "fichier": "cards/acoustique/aco-perc-002.md",
-   "hash": "5c6c325988",
+   "hash": "b3498f30b2",
    "chapitre": "Perception et pondérations",
    "enonce": "Un bruit passe d'un niveau d'isosonie de $60$ phones à $80$ phones.",
    "question": "Par quel facteur sa sonie perçue, en sones, est-elle multipliée ?",
@@ -3603,6 +4086,20 @@
     "dose",
     "règle des 3 dB"
    ],
+   "graphe": {
+    "y": "8/2**((L-85)/3)",
+    "x": [
+     "L",
+     80,
+     100,
+     "niveau au poste (dB(A))"
+    ],
+    "axe": [
+     "durée à dose égale (h)"
+    ],
+    "en": 85,
+    "js": "(8/pow(2,((L-85)/3)))"
+   },
    "choix": [
     {
      "texte": "La diviser par 2",
@@ -3623,7 +4120,7 @@
    ],
    "xp": 10,
    "fichier": "cards/acoustique/aco-perc-004.md",
-   "hash": "219f7de828",
+   "hash": "f94fa66da2",
    "chapitre": "Perception et pondérations",
    "enonce": "Un poste de travail devient plus bruyant de **3 dB**. On veut garder la même dose de bruit sur la journée.",
    "question": "Que faut-il faire de la durée d'exposition ?",
@@ -3683,6 +4180,21 @@
     "réflexion",
     "onde stationnaire"
    ],
+   "graphe": {
+    "y": "2*Z/(Z+1)",
+    "x": [
+     "Z",
+     0.01,
+     1000,
+     "impédance paroi / fluide",
+     "log"
+    ],
+    "axe": [
+     "pression / incidente"
+    ],
+    "en": 1,
+    "js": "((2*Z)/(Z+1))"
+   },
    "choix": [
     {
      "texte": "Elle est nulle",
@@ -3703,7 +4215,7 @@
    ],
    "xp": 10,
    "fichier": "cards/acoustique/aco-refl-002.md",
-   "hash": "869b8a095c",
+   "hash": "60b4476757",
    "chapitre": "Réflexion et transmission",
    "enonce": "Une onde plane arrive en incidence normale sur une paroi parfaitement rigide.",
    "question": "Que vaut l'amplitude de la pression **sur la paroi** ?",
@@ -3730,6 +4242,35 @@
     "réfraction",
     "interface air-eau"
    ],
+   "graphe": {
+    "y": "asin(n*sin(a*pi/180))*180/pi",
+    "x": [
+     "a",
+     0,
+     90,
+     "angle incident (°)"
+    ],
+    "p": [
+     "n",
+     0.5,
+     5,
+     4.3,
+     "célérité 2 / célérité 1"
+    ],
+    "axe": [
+     "angle transmis (°)",
+     0,
+     90
+    ],
+    "en": 10,
+    "js": "((asin((n*sin(((a*pi)/180))))*180)/pi)"
+   },
+   "schema": [
+    "interface",
+    "air",
+    "eau",
+    "45°"
+   ],
    "choix": [
     {
      "texte": "Il entre en se rapprochant de la verticale",
@@ -3750,7 +4291,7 @@
    ],
    "xp": 10,
    "fichier": "cards/acoustique/aco-refl-003.md",
-   "hash": "7f5abc9ec9",
+   "hash": "39c8ce7898",
    "chapitre": "Réflexion et transmission",
    "enonce": "Un son arrive de l'air sur l'eau, avec un angle de 45° par rapport à la verticale.",
    "question": "Que fait-il ?",
@@ -3876,6 +4417,27 @@
     "interface air-eau",
     "désadaptation d'impédance"
    ],
+   "schema": [
+    "interface",
+    "air",
+    "eau"
+   ],
+   "graphe": {
+    "y": "4*z/(1+z)**2*100",
+    "x": [
+     "z",
+     1,
+     10000,
+     "rapport d'impédances",
+     "log"
+    ],
+    "axe": [
+     "énergie transmise (%)",
+     "log"
+    ],
+    "en": 3600,
+    "js": "(((4*z)/pow((1+z),2))*100)"
+   },
    "choix": [
     {
      "texte": "Leurs impédances caractéristiques sont très différentes",
@@ -3896,7 +4458,7 @@
    ],
    "xp": 10,
    "fichier": "cards/acoustique/aco-refl-006.md",
-   "hash": "655fa003c9",
+   "hash": "998c39079d",
    "chapitre": "Réflexion et transmission",
    "enonce": "Une personne parle au bord d'une piscine. Un plongeur sous l'eau l'entend très mal.",
    "question": "Pourquoi presque tout le son est-il réfléchi à la surface ?",
@@ -3924,6 +4486,29 @@
     "temps de réverbération",
     "tendance"
    ],
+   "graphe": {
+    "y": "0.161*V/A",
+    "x": [
+     "A",
+     5,
+     200,
+     "aire d'absorption (m²)"
+    ],
+    "p": [
+     "V",
+     50,
+     1000,
+     200,
+     "volume (m³)"
+    ],
+    "axe": [
+     "réverbération (s)",
+     0,
+     8
+    ],
+    "en": 20,
+    "js": "((0.161*V)/A)"
+   },
    "choix": [
     {
      "texte": "Il ne change pas, seul le niveau baisse",
@@ -3944,7 +4529,7 @@
    ],
    "xp": 10,
    "fichier": "cards/acoustique/aco-sal-001.md",
-   "hash": "5338d64a09",
+   "hash": "66733a68d1",
    "chapitre": "Acoustique des salles",
    "enonce": "Une salle résonne trop. Tu **doubles** son aire d'absorption, sans changer son volume.",
    "question": "Que fait le temps de réverbération ?",
@@ -3971,6 +4556,29 @@
     "similitude",
     "temps de réverbération"
    ],
+   "graphe": {
+    "y": "0.161*a/(6*al)",
+    "x": [
+     "a",
+     2,
+     20,
+     "côté d'une salle cubique (m)"
+    ],
+    "p": [
+     "al",
+     0.05,
+     0.8,
+     0.2,
+     "absorption α"
+    ],
+    "axe": [
+     "réverbération (s)",
+     0,
+     8
+    ],
+    "en": 5,
+    "js": "((0.161*a)/(6*al))"
+   },
    "choix": [
     {
      "texte": "Il double",
@@ -3991,7 +4599,7 @@
    ],
    "xp": 15,
    "fichier": "cards/acoustique/aco-sal-002.md",
-   "hash": "6a966f763d",
+   "hash": "764f687e59",
    "chapitre": "Acoustique des salles",
    "enonce": "On construit une salle homothétique d'une salle existante : toutes les dimensions sont doublées. Les matériaux des parois sont les mêmes. On applique la formule de Sabine.",
    "question": "Comment varie le temps de réverbération ?",
@@ -4018,6 +4626,35 @@
     "champ diffus",
     "ordre de grandeur"
    ],
+   "schema": [
+    "source",
+    "personne",
+    "toi",
+    "distance ?"
+   ],
+   "graphe": {
+    "y": "10*log10(1/(4*pi*r**2)+4/A)",
+    "x": [
+     "r",
+     0.1,
+     10,
+     "distance (m)",
+     "log"
+    ],
+    "p": [
+     "A",
+     5,
+     200,
+     50,
+     "aire d'absorption (m²)",
+     "log"
+    ],
+    "axe": [
+     "niveau − puissance (dB)"
+    ],
+    "en": 1,
+    "js": "(10*log10(((1/((4*pi)*pow(r,2)))+(4/A))))"
+   },
    "choix": [
     {
      "texte": "Environ 10 cm",
@@ -4038,7 +4675,7 @@
    ],
    "xp": 10,
    "fichier": "cards/acoustique/aco-sal-003.md",
-   "hash": "a38a00e9d9",
+   "hash": "5978008214",
    "chapitre": "Acoustique des salles",
    "enonce": "Une personne parle dans une salle de réunion ordinaire. Tu t'éloignes d'elle.",
    "question": "À partir de quelle distance entends-tu surtout la salle, et non la personne ?",
@@ -4064,6 +4701,12 @@
     "divergence sphérique",
     "champ libre"
    ],
+   "schema": [
+    "source",
+    "source",
+    "toi",
+    "2 m, puis 8 m"
+   ],
    "choix": [
     {
      "texte": "−6 dB",
@@ -4085,7 +4728,7 @@
    "widget_verso": "onde-spherique",
    "xp": 10,
    "fichier": "cards/acoustique/aco-sph-001.md",
-   "hash": "6001970864",
+   "hash": "fa0ec7ebaa",
    "chapitre": "Ondes sphériques et divergence",
    "enonce": "Une petite source rayonne en champ libre. On s'éloigne de $2\\,\\mathrm{m}$ à $8\\,\\mathrm{m}$, toujours en champ lointain.",
    "question": "Comment varie le niveau de pression ?",
@@ -4111,12 +4754,40 @@
     "champ libre",
     "Lw"
    ],
+   "graphe": {
+    "y": "W - 20*log10(r) - 11",
+    "x": [
+     "r",
+     1,
+     100,
+     "distance (m)",
+     "log"
+    ],
+    "p": [
+     "W",
+     80,
+     120,
+     100,
+     "puissance L_W (dB)"
+    ],
+    "axe": [
+     "niveau (dB)"
+    ],
+    "en": 10,
+    "js": "((W-(20*log10(r)))-11)"
+   },
+   "schema": [
+    "source",
+    "100 dB",
+    "micro",
+    "10 m"
+   ],
    "reponse": 69.1,
    "unite": "\\mathrm{dB}",
    "tolerance": 0.01,
    "xp": 15,
    "fichier": "cards/acoustique/aco-sph-002.md",
-   "hash": "3ff1ea0da2",
+   "hash": "11b7883e3d",
    "chapitre": "Ondes sphériques et divergence",
    "enonce": "Une source omnidirectionnelle a un niveau de puissance $L_W = 100\\,\\mathrm{dB}$ re 1 pW. Elle rayonne dans l'air en champ libre ($\\rho c = 413\\,\\mathrm{Pa{\\cdot}s/m}$).",
    "question": "Quel niveau de pression mesure-t-on à $10\\,\\mathrm{m}$ ?",
@@ -4142,6 +4813,28 @@
     "impédance de rayonnement",
     "onde sphérique"
    ],
+   "schema": [
+    "source",
+    "source pulsante",
+    "toi",
+    "kr = 0,1"
+   ],
+   "graphe": {
+    "y": "x/sqrt(1+x**2)",
+    "x": [
+     "x",
+     0.01,
+     100,
+     "kr",
+     "log"
+    ],
+    "axe": [
+     "|p/u| / ρc",
+     "log"
+    ],
+    "en": 0.1,
+    "js": "(x/sqrt((1+pow(x,2))))"
+   },
    "choix": [
     {
      "texte": "Environ 0,1 ρc, presque en quadrature",
@@ -4162,7 +4855,7 @@
    ],
    "xp": 15,
    "fichier": "cards/acoustique/aco-sph-003.md",
-   "hash": "c941a75895",
+   "hash": "cde04d1b13",
    "chapitre": "Ondes sphériques et divergence",
    "enonce": "Une petite source pulsante rayonne une onde sphérique harmonique. On se place à une distance $r$ telle que $kr = 0{,}1$.",
    "question": "Que vaut l'impédance spécifique $p/u$ ?",
@@ -4188,6 +4881,28 @@
     "source linéique",
     "bruit routier"
    ],
+   "graphe": {
+    "y": "70 - n*log10(r/10)",
+    "x": [
+     "r",
+     10,
+     1000,
+     "distance (m)",
+     "log"
+    ],
+    "p": [
+     "n",
+     10,
+     20,
+     10,
+     "10 : route, 20 : point"
+    ],
+    "axe": [
+     "niveau (dB)"
+    ],
+    "en": 80,
+    "js": "(70-(n*log10((r/10))))"
+   },
    "choix": [
     {
      "texte": "61 dB",
@@ -4208,7 +4923,7 @@
    ],
    "xp": 10,
    "fichier": "cards/acoustique/aco-sph-004.md",
-   "hash": "b6e9b80ca7",
+   "hash": "57ba4279e2",
    "chapitre": "Ondes sphériques et divergence",
    "enonce": "Une route droite et très longue porte un trafic dense et continu. À $10\\,\\mathrm{m}$ de la route, on mesure $70\\,\\mathrm{dB}$. On néglige le sol et l'absorption de l'air.",
    "question": "Quel niveau attend-on à $80\\,\\mathrm{m}$ ?",
@@ -4237,6 +4952,28 @@
     "kr",
     "analogie"
    ],
+   "graphe": {
+    "y": "sqrt(1+1/(2*pi*x)**2)",
+    "x": [
+     "x",
+     0.01,
+     2,
+     "distance / longueur d'onde",
+     "log"
+    ],
+    "axe": [
+     "vitesse × ρc / pression",
+     "log"
+    ],
+    "en": 0.16,
+    "js": "sqrt((1+(1/pow(((2*pi)*x),2))))"
+   },
+   "schema": [
+    "source",
+    "petite source",
+    "toi",
+    "bien moins que λ/6"
+   ],
    "choix": [
     {
      "texte": "Il se comprime et emporte l'énergie au loin",
@@ -4257,7 +4994,7 @@
    ],
    "xp": 10,
    "fichier": "cards/acoustique/aco-sph-005.md",
-   "hash": "38491e0f0a",
+   "hash": "aa8b36d02d",
    "chapitre": "Ondes sphériques et divergence",
    "enonce": "Une petite source pulse dans l'air. Tu t'en approches, beaucoup plus près qu'un sixième de longueur d'onde.",
    "question": "Cherche d'abord ta propre image. Puis choisis : que fait surtout l'air à cet endroit ?",
@@ -4333,6 +5070,20 @@
     "coin",
     "source image"
    ],
+   "graphe": {
+    "y": "10*log10(Q)",
+    "x": [
+     "Q",
+     1,
+     8,
+     "facteur de directivité Q"
+    ],
+    "axe": [
+     "gain (dB)"
+    ],
+    "en": 1,
+    "js": "(10*log10(Q))"
+   },
    "choix": [
     {
      "texte": "+3 dB",
@@ -4354,7 +5105,7 @@
    ],
    "xp": 10,
    "fichier": "cards/acoustique/aco-src-002.md",
-   "hash": "b46b681e7d",
+   "hash": "5a086245aa",
    "chapitre": "Sources sonores et directivité",
    "enonce": "Une petite source omnidirectionnelle, de puissance fixée, est placée dans le coin d'une pièce : à l'intersection de trois plans rigides. On écoute loin d'elle, en champ direct, en basse fréquence.",
    "question": "Quel gain de niveau de pression obtient-on par rapport au champ libre ?",
@@ -5267,12 +6018,34 @@
     "fréquence de passage de pale",
     "raies"
    ],
+   "graphe": {
+    "y": "Z*N/60",
+    "x": [
+     "N",
+     30,
+     300,
+     "rotation (tr/min)"
+    ],
+    "p": [
+     "Z",
+     3,
+     9,
+     5,
+     "nombre de pales",
+     "entier"
+    ],
+    "axe": [
+     "fréquence de pale (Hz)"
+    ],
+    "en": 120,
+    "js": "((Z*N)/60)"
+   },
    "reponse": 10,
    "unite": "\\mathrm{Hz}",
    "tolerance": 0.01,
    "xp": 10,
    "fichier": "cards/helices/hel-bruit-001.md",
-   "hash": "f01f211b06",
+   "hash": "7521ebee8d",
    "chapitre": "Bruit d'hélice",
    "enonce": "Une hélice à 5 pales tourne à $120\\,\\mathrm{tr/min}$.",
    "question": "Quelle est la fréquence de passage de pale ?",
@@ -5376,6 +6149,12 @@
     "turbulence incidente",
     "bord d'attaque"
    ],
+   "schema": [
+    "helice",
+    "coque",
+    "hélice",
+    "couche limite"
+   ],
    "choix": [
     {
      "texte": "Le bruit de bord de fuite",
@@ -5396,7 +6175,7 @@
    ],
    "xp": 15,
    "fichier": "cards/helices/hel-bruit-004.md",
-   "hash": "c708c9de70",
+   "hash": "60be1eaf04",
    "chapitre": "Bruit d'hélice",
    "enonce": "Un sous-marin navigue sans cavitation. Son hélice tourne dans l'épaisse couche limite turbulente de la coque. Le spectre rayonné montre des bosses larges autour des multiples de la fréquence de pale.",
    "question": "Quel mécanisme domine ce bruit large bande en basse fréquence ?",
@@ -5546,6 +6325,21 @@
     "teneur en gaz",
     "Reynolds"
    ],
+   "graphe": {
+    "y": "r**0.4",
+    "x": [
+     "r",
+     1,
+     100,
+     "Reynolds réel / modèle",
+     "log"
+    ],
+    "axe": [
+     "σ inception réel / modèle"
+    ],
+    "en": 30,
+    "js": "pow(r,0.4)"
+   },
    "choix": [
     {
      "texte": "Le modèle cavite au même nombre de cavitation que le réel",
@@ -5566,7 +6360,7 @@
    ],
    "xp": 15,
    "fichier": "cards/helices/hel-cav-004.md",
-   "hash": "b9041ef401",
+   "hash": "917d62e298",
    "chapitre": "Cavitation",
    "enonce": "On essaie une maquette d'hélice au tunnel de cavitation, à même $J$ et même $\\sigma$ que le réel. Le Reynolds du modèle est 30 fois plus faible. L'eau du tunnel est désaérée.",
    "question": "Comment se compare l'inception de la cavitation de tourbillon sur le modèle ?",
@@ -5592,6 +6386,12 @@
     "hull pressure",
     "cavitation de poche"
    ],
+   "schema": [
+    "helice",
+    "coque",
+    "hélice",
+    "pic de sillage"
+   ],
    "choix": [
     {
      "texte": "Elles baissent, car la poche décharge la pale",
@@ -5612,7 +6412,7 @@
    ],
    "xp": 15,
    "fichier": "cards/helices/hel-eff-001.md",
-   "hash": "ee905f6e93",
+   "hash": "b1389becf1",
    "chapitre": "Efforts instationnaires",
    "enonce": "Un navire à hélice unique navigue d'abord sans cavitation. En accélérant, une poche de cavitation apparaît sur le dos des pales à chaque passage dans le pic de sillage, en haut.",
    "question": "Comment évoluent les pressions sur la coque au-dessus de l'hélice, à la fréquence de pale ?",
@@ -5671,6 +6471,12 @@
     "résonance axiale",
     "resonance changer"
    ],
+   "schema": [
+    "helice",
+    "coque",
+    "hélice",
+    "sillage"
+   ],
    "choix": [
     {
      "texte": "Rigidifier les paliers transverses",
@@ -5691,7 +6497,7 @@
    ],
    "xp": 15,
    "fichier": "cards/helices/hel-eff-003.md",
-   "hash": "590f06d945",
+   "hash": "1ddbc18db8",
    "chapitre": "Efforts instationnaires",
    "enonce": "Sur un sous-marin, une raie forte apparaît à la fréquence de pale dans le bruit rayonné. Elle est proche de la résonance axiale du système ligne d'arbres, butée et coque.",
    "question": "Quel remède agit sur la cause de cette raie ?",
@@ -5717,6 +6523,12 @@
     "efforts aux paliers",
     "fréquence de pale"
    ],
+   "schema": [
+    "helice",
+    "coque",
+    "hélice",
+    "sillage"
+   ],
    "choix": [
     {
      "texte": "Les harmoniques d'ordre Z et ses multiples",
@@ -5737,7 +6549,7 @@
    ],
    "xp": 20,
    "fichier": "cards/helices/hel-efforts-paliers-001.md",
-   "hash": "edd1e61f01",
+   "hash": "0f1a73e782",
    "chapitre": "Efforts instationnaires",
    "enonce": "Une hélice à $Z$ pales tourne dans le sillage non uniforme d'une coque. On décompose la vitesse axiale du sillage en harmoniques circonférentielles d'ordre $q$.",
    "question": "Quelles harmoniques du sillage créent la fluctuation de poussée sur l'arbre, à la fréquence de passage de pale et ses multiples ?",
@@ -5858,6 +6670,27 @@
     "sillage",
     "succion"
    ],
+   "graphe": {
+    "y": "(1-t)/(1-w)",
+    "x": [
+     "w",
+     0,
+     0.5,
+     "coefficient de sillage w"
+    ],
+    "p": [
+     "t",
+     0,
+     0.4,
+     0.18,
+     "succion t"
+    ],
+    "axe": [
+     "rendement de carène"
+    ],
+    "en": 0.25,
+    "js": "((1-t)/(1-w))"
+   },
    "choix": [
     {
      "texte": "Oui, car l'hélice récupère une partie de l'énergie du sillage",
@@ -5878,7 +6711,7 @@
    ],
    "xp": 15,
    "fichier": "cards/helices/hel-geo-004.md",
-   "hash": "a9f0a196a0",
+   "hash": "bdf3633ca2",
    "chapitre": "Géométrie et performances",
    "enonce": "Un navire a un coefficient de sillage $w = 0{,}25$ et un coefficient de succion $t = 0{,}18$.",
    "question": "Le rendement de carène $\\eta_H = (1 - t)/(1 - w)$ peut-il dépasser 1 ?",
@@ -5968,6 +6801,12 @@
     "sillage effectif",
     "égalité de poussée"
    ],
+   "schema": [
+    "helice",
+    "maquette",
+    "hélice",
+    "sillage"
+   ],
    "choix": [
     {
      "texte": "L'hélice aspire et accélère la couche limite de la coque",
@@ -5988,7 +6827,7 @@
    ],
    "xp": 15,
    "fichier": "cards/helices/hel-sil-001.md",
-   "hash": "2336b3481e",
+   "hash": "b9dec68e5b",
    "chapitre": "Sillage",
    "enonce": "Un essai de maquette donne un sillage nominal $w_n = 0{,}25$, mesuré sans hélice. L'essai d'autopropulsion, par égalité de poussée, donne $w_e = 0{,}20$.",
    "question": "Pourquoi le sillage effectif est-il plus faible ?",
@@ -6542,6 +7381,29 @@
     "dépointage",
     "largeur de lobe"
    ],
+   "graphe": {
+    "y": "w/cos(a*pi/180)",
+    "x": [
+     "a",
+     0,
+     80,
+     "dépointage (°)"
+    ],
+    "p": [
+     "w",
+     1,
+     10,
+     3,
+     "lobe au travers (°)"
+    ],
+    "axe": [
+     "largeur du lobe (°)",
+     0,
+     30
+    ],
+    "en": 60,
+    "js": "(w/cos(((a*pi)/180)))"
+   },
    "choix": [
     {
      "texte": "Elle ne change pas",
@@ -6562,7 +7424,7 @@
    ],
    "xp": 15,
    "fichier": "cards/hydroacoustique/hyd-ant-003.md",
-   "hash": "fb38727450",
+   "hash": "92cefd2e56",
    "chapitre": "Antennes",
    "enonce": "Une antenne linéaire forme une voie au travers avec un lobe de $3{}^\\circ$. On dépointe la voie de $60{}^\\circ$ par rapport au travers, par retards. Capteurs au pas $\\lambda/2$, pondération uniforme.",
    "question": "Comment évolue la largeur du lobe principal ?",
@@ -6620,6 +7482,11 @@
     "trafic maritime",
     "bruit ambiant"
    ],
+   "schema": [
+    "mer",
+    "?",
+    "hydrophone"
+   ],
    "choix": [
     {
      "texte": "Le vent et l'état de mer",
@@ -6640,7 +7507,7 @@
    ],
    "xp": 10,
    "fichier": "cards/hydroacoustique/hyd-bruit-001.md",
-   "hash": "e2a9979241",
+   "hash": "28031a3801",
    "chapitre": "Bruit ambiant et bruit propre",
    "enonce": "Un hydrophone est posé en eau profonde, dans une zone de trafic modéré. On analyse le bruit ambiant vers $50\\,\\mathrm{Hz}$. Mer calme.",
    "question": "Quelle source domine le bruit ambiant à cette fréquence ?",
@@ -6811,6 +7678,29 @@
     "domaine de validité",
     "sonar"
    ],
+   "graphe": {
+    "y": "sqrt(3*1.4*101325*(1+z/10)/1000)/(2*pi*a/1000)/1000",
+    "x": [
+     "a",
+     0.05,
+     10,
+     "rayon de bulle (mm)",
+     "log"
+    ],
+    "p": [
+     "z",
+     0,
+     200,
+     0,
+     "profondeur (m)"
+    ],
+    "axe": [
+     "résonance (kHz)",
+     "log"
+    ],
+    "en": 1,
+    "js": "((sqrt(((((3*1.4)*101325)*(1+(z/10)))/1000))/(((2*pi)*a)/1000))/1000)"
+   },
    "choix": [
     {
      "texte": "Oui, car l'équation de Wood ne dépend pas de la fréquence",
@@ -6832,7 +7722,7 @@
    ],
    "xp": 20,
    "fichier": "cards/hydroacoustique/hyd-bul-002.md",
-   "hash": "ab8e72b571",
+   "hash": "57e2dc6d92",
    "chapitre": "Acoustique des bulles",
    "enonce": "Un sonar émet à $10\\,\\mathrm{kHz}$ à travers un rideau de bulles d'air près de la surface. Les bulles ont un rayon $a = 1\\,\\mathrm{mm}$. La fraction d'air vaut $10^{-3}$. L'équation de Wood donne une célérité de $362\\,\\mathrm{m/s}$.",
    "question": "Cette valeur est-elle valable pour le signal du sonar ?",
@@ -6974,6 +7864,27 @@
     "sensibilité",
     "température"
    ],
+   "graphe": {
+    "y": "1449 + 4.6*T - 0.055*T**2 + 0.016*z",
+    "x": [
+     "T",
+     0,
+     30,
+     "température (°C)"
+    ],
+    "p": [
+     "z",
+     0,
+     4000,
+     100,
+     "profondeur (m)"
+    ],
+    "axe": [
+     "célérité (m/s)"
+    ],
+    "en": 10,
+    "js": "(((1449+(4.6*T))-(0.055*pow(T,2)))+(0.016*z))"
+   },
    "choix": [
     {
      "texte": "+1 °C de température",
@@ -6995,7 +7906,7 @@
    ],
    "xp": 10,
    "fichier": "cards/hydroacoustique/hyd-prop-002.md",
-   "hash": "81b2504d18",
+   "hash": "6de1ef2b96",
    "chapitre": "Propagation dans l'océan",
    "enonce": "Dans une eau à $10\\,{}^\\circ\\mathrm{C}$, $35\\,\\mathrm{psu}$, à $100\\,\\mathrm{m}$ de profondeur, on compare trois variations.",
    "question": "Laquelle change le plus la célérité du son ?",
@@ -7021,6 +7932,11 @@
     "gradient de célérité",
     "zone d'ombre"
    ],
+   "schema": [
+    "mer",
+    "source",
+    "récepteur"
+   ],
    "choix": [
     {
      "texte": "Vers le fond, avec une zone d'ombre près de la surface au loin",
@@ -7041,7 +7957,7 @@
    ],
    "xp": 10,
    "fichier": "cards/hydroacoustique/hyd-prop-003.md",
-   "hash": "a7690920ad",
+   "hash": "b846f40898",
    "chapitre": "Propagation dans l'océan",
    "enonce": "En été, l'eau de surface est chaude. La célérité décroît avec la profondeur dans les 100 premiers mètres. Une source est placée à 10 m de profondeur.",
    "question": "Comment se courbent les rayons émis presque horizontalement ?",
@@ -7099,6 +8015,12 @@
     "modes normaux",
     "eau peu profonde"
    ],
+   "schema": [
+    "mer",
+    "source",
+    "récepteur",
+    "fond à 100 m"
+   ],
    "choix": [
     {
      "texte": "La théorie des rayons",
@@ -7119,7 +8041,7 @@
    ],
    "xp": 15,
    "fichier": "cards/hydroacoustique/hyd-prop-005.md",
-   "hash": "d3788a4bb8",
+   "hash": "3d97faadfb",
    "chapitre": "Propagation dans l'océan",
    "enonce": "On veut prédire la perte de propagation à $50\\,\\mathrm{Hz}$, jusqu'à $20\\,\\mathrm{km}$. Le fond est plat, à $100\\,\\mathrm{m}$ de profondeur. Le milieu varie peu avec la distance. $c \\approx 1500\\,\\mathrm{m/s}$.",
    "question": "Quelle méthode convient le mieux ?",
@@ -7209,6 +8131,35 @@
     "surface libre",
     "source image"
    ],
+   "schema": [
+    "mer",
+    "source",
+    "hydrophone"
+   ],
+   "graphe": {
+    "y": "2*abs(sin(2*pi*20/1500*d*sin(a*pi/180)))",
+    "x": [
+     "a",
+     0,
+     90,
+     "angle de rasance (°)"
+    ],
+    "p": [
+     "d",
+     1,
+     100,
+     5,
+     "profondeur source (m)",
+     "log"
+    ],
+    "axe": [
+     "pression / source seule",
+     0,
+     2
+    ],
+    "en": 10,
+    "js": "(2*abs(sin((((((2*pi)*20)/1500)*d)*sin(((a*pi)/180))))))"
+   },
    "choix": [
     {
      "texte": "Elle double la pression reçue (+6 dB)",
@@ -7229,7 +8180,7 @@
    ],
    "xp": 15,
    "fichier": "cards/hydroacoustique/hyd-ray-003.md",
-   "hash": "386881b1b4",
+   "hash": "0bda06ca65",
    "chapitre": "Sources et rayonnement",
    "enonce": "Une source ponctuelle émet à $20\\,\\mathrm{Hz}$ à $5\\,\\mathrm{m}$ sous une mer calme. Un hydrophone lointain la reçoit sous une rasance faible, environ $10{}^\\circ$. $c = 1500\\,\\mathrm{m/s}$.",
    "question": "Quel effet a la surface libre sur le niveau reçu ?",
@@ -7288,6 +8239,33 @@
     "réverbération",
     "niveau d'émission"
    ],
+   "schema": [
+    "mer",
+    "sonar",
+    "cible",
+    "fond"
+   ],
+   "graphe": {
+    "y": "S - 10*log10(10**(N/10)+10**((S-10)/10))",
+    "x": [
+     "S",
+     0,
+     60,
+     "niveau d'émission (dB, rel.)"
+    ],
+    "p": [
+     "N",
+     0,
+     60,
+     10,
+     "bruit ambiant (dB, rel.)"
+    ],
+    "axe": [
+     "écho / gêne (dB)"
+    ],
+    "en": 40,
+    "js": "(S-(10*log10((pow(10,(N/10))+pow(10,((S-10)/10))))))"
+   },
    "choix": [
     {
      "texte": "Il ne change pas",
@@ -7308,7 +8286,7 @@
    ],
    "xp": 15,
    "fichier": "cards/hydroacoustique/hyd-sonar-002.md",
-   "hash": "3f54d643b6",
+   "hash": "ae515dacce",
    "chapitre": "Équation du sonar",
    "enonce": "Un sonar actif travaille en petits fonds. Au moment où l'écho de la cible arrive, la réverbération du fond dépasse le bruit ambiant de 20 dB. On augmente le niveau d'émission de 6 dB.",
    "question": "Comment évolue le rapport signal sur bruit de l'écho ?",
@@ -7398,12 +8376,41 @@
     "transition",
     "guide d'onde"
    ],
+   "schema": [
+    "mer",
+    "source",
+    "récepteur",
+    "fond à 100 m"
+   ],
+   "graphe": {
+    "y": "20*log10(H)+10*log10(r*1000/H)",
+    "x": [
+     "r",
+     1,
+     100,
+     "distance (km)",
+     "log"
+    ],
+    "p": [
+     "H",
+     20,
+     1000,
+     100,
+     "hauteur d'eau (m)",
+     "log"
+    ],
+    "axe": [
+     "perte (dB)"
+    ],
+    "en": 10,
+    "js": "((20*log10(H))+(10*log10(((r*1000)/H))))"
+   },
    "reponse": 60,
    "unite": "\\mathrm{dB}",
    "tolerance": 0.01,
    "xp": 10,
    "fichier": "cards/hydroacoustique/hyd-tl-001.md",
-   "hash": "f76fa84a35",
+   "hash": "a6e7dd2bb2",
    "chapitre": "Pertes de propagation",
    "enonce": "Une source est dans un océan peu profond de hauteur $H = 100\\,\\mathrm{m}$. On modélise la divergence par une loi sphérique jusqu'à $H$, puis cylindrique. On néglige l'absorption et les pertes au fond.",
    "question": "Quelle est la perte de propagation à $10\\,\\mathrm{km}$ ?",
@@ -7461,6 +8468,28 @@
     "coefficient de réflexion",
     "paroi molle"
    ],
+   "schema": [
+    "interface",
+    "air",
+    "eau",
+    "",
+    "bas"
+   ],
+   "graphe": {
+    "y": "(z-1)/(z+1)",
+    "x": [
+     "z",
+     0.0001,
+     10000,
+     "impédance 2 / impédance 1",
+     "log"
+    ],
+    "axe": [
+     "coefficient R"
+    ],
+    "en": 0.0003,
+    "js": "((z-1)/(z+1))"
+   },
    "choix": [
     {
      "texte": "−1",
@@ -7481,7 +8510,7 @@
    ],
    "xp": 10,
    "fichier": "cards/hydroacoustique/hyd-tl-003.md",
-   "hash": "36005749bc",
+   "hash": "626de254cd",
    "chapitre": "Pertes de propagation",
    "enonce": "Une onde plane se propage dans l'eau et frappe la surface de la mer. La surface est calme. L'air au-dessus a une impédance environ 3600 fois plus faible que l'eau.",
    "question": "Que vaut le coefficient de réflexion en pression ?",
@@ -8206,12 +9235,27 @@
     "calcul mental",
     "décibels"
    ],
+   "graphe": {
+    "y": "10*log10(x)",
+    "x": [
+     "x",
+     1,
+     100,
+     "puissance (×)",
+     "log"
+    ],
+    "axe": [
+     "gain (dB)"
+    ],
+    "en": 50,
+    "js": "(10*log10(x))"
+   },
    "reponse": 17,
    "unite": "\\mathrm{dB}",
    "tolerance": 0.01,
    "xp": 10,
    "fichier": "cards/maths/mat-ana-004.md",
-   "hash": "e085946aa6",
+   "hash": "f5a3c96cae",
    "chapitre": "Analyse pour le physicien",
    "enonce": "Une puissance est multipliée par 50. On veut le gain en décibels de tête, avec $\\log_{10}2 \\approx 0{,}3$.",
    "question": "Quel est ce gain ?",
@@ -8690,6 +9734,12 @@
     "solution particulière",
     "régime permanent"
    ],
+   "schema": [
+    "masse-ressort",
+    "↕masse",
+    "k, c",
+    "bâti"
+   ],
    "choix": [
     {
      "texte": "Une solution libre amortie, plus la réponse forcée à la fréquence d'excitation",
@@ -8710,7 +9760,7 @@
    ],
    "xp": 10,
    "fichier": "cards/maths/mat-edo-003.md",
-   "hash": "1fe01b2b62",
+   "hash": "33467f3545",
    "chapitre": "Équations différentielles linéaires",
    "enonce": "Un oscillateur amorti, au repos, reçoit à $t = 0$ une force sinusoïdale de pulsation $\\omega$ différente de $\\omega_0$.",
    "question": "Que contient sa réponse pendant les premières oscillations ?",
@@ -8736,6 +9786,28 @@
     "valeurs propres",
     "stabilité"
    ],
+   "graphe": {
+    "y": "exp(-c*t/2)*cos(sqrt(4-c**2/4)*t)",
+    "x": [
+     "t",
+     0,
+     12,
+     "temps (s)"
+    ],
+    "p": [
+     "c",
+     -0.3,
+     3.9,
+     1,
+     "amortissement (terme en ẋ)"
+    ],
+    "axe": [
+     "x(t)",
+     -2,
+     2
+    ],
+    "js": "(exp((((-c)*t)/2))*cos((sqrt((4-(pow(c,2)/4)))*t)))"
+   },
    "choix": [
     {
      "texte": "Stable, avec des oscillations amorties",
@@ -8756,7 +9828,7 @@
    ],
    "xp": 15,
    "fichier": "cards/maths/mat-edo-004.md",
-   "hash": "b1425127ef",
+   "hash": "a12db031e1",
    "chapitre": "Équations différentielles linéaires",
    "enonce": "On étudie $\\dot{\\mathbf{x}} = A\\mathbf{x}$ avec $A = \\begin{pmatrix} 0 & 1 \\\\ -4 & -1 \\end{pmatrix}$.",
    "question": "Quel est le comportement des solutions ?",
@@ -8839,6 +9911,34 @@
     "terme séculaire",
     "sans amortissement"
    ],
+   "schema": [
+    "masse-ressort",
+    "↕masse",
+    "ressort",
+    "bâti"
+   ],
+   "graphe": {
+    "y": "t/(2*w)*sin(w*t)",
+    "x": [
+     "t",
+     0,
+     40,
+     "temps (s)"
+    ],
+    "p": [
+     "w",
+     0.8,
+     3,
+     1,
+     "pulsation ω₀ (rad/s)"
+    ],
+    "axe": [
+     "x(t)",
+     -25,
+     25
+    ],
+    "js": "((t/(2*w))*sin((w*t)))"
+   },
    "choix": [
     {
      "texte": "Elle croît linéairement avec le temps",
@@ -8860,7 +9960,7 @@
    ],
    "xp": 15,
    "fichier": "cards/maths/mat-edo-006.md",
-   "hash": "a06bb4cc39",
+   "hash": "126d39b77c",
    "chapitre": "Équations différentielles linéaires",
    "enonce": "On résout $\\ddot{x} + \\omega_0^2 x = \\cos(\\omega_0 t)$, sans amortissement. Le forçage est exactement à la pulsation propre.",
    "question": "Comment se comporte la solution particulière ?",
@@ -8976,6 +10076,26 @@
     "onde progressive",
     "sens de propagation"
    ],
+   "graphe": {
+    "y": "exp(-(x-2-t)**2)",
+    "x": [
+     "x",
+     0,
+     12,
+     "position x"
+    ],
+    "p": [
+     "t",
+     0,
+     8,
+     0,
+     "temps t (c = 1)"
+    ],
+    "axe": [
+     "profil f"
+    ],
+    "js": "exp((-pow(((x-2)-t),2)))"
+   },
    "choix": [
     {
      "texte": "Vers les x croissants, sans changer de forme",
@@ -8996,7 +10116,7 @@
    ],
    "xp": 10,
    "fichier": "cards/maths/mat-edp-001.md",
-   "hash": "f8f785d2b4",
+   "hash": "2e2cee5cfe",
    "chapitre": "Équation des ondes",
    "enonce": "Une solution de l'équation des ondes 1D s'écrit $p(x, t) = f(x - ct)$, avec $c > 0$ et $f$ une fonction quelconque.",
    "question": "Comment évolue le profil $f$ au cours du temps ?",
@@ -9145,6 +10265,11 @@
     "signal carré",
     "harmoniques"
    ],
+   "schema": [
+    "signal",
+    "carre",
+    "100 Hz"
+   ],
    "choix": [
     {
      "texte": "1/3",
@@ -9169,7 +10294,7 @@
    },
    "xp": 10,
    "fichier": "cards/maths/mat-four-001.md",
-   "hash": "9eca4b5f30",
+   "hash": "8a3a75c343",
    "chapitre": "Séries et transformée de Fourier",
    "enonce": "Un signal carré symétrique (valeur moyenne nulle, rapport cyclique 50 %) a une fréquence de $100\\,\\mathrm{Hz}$.",
    "question": "Quel est le rapport entre l'amplitude de la raie à $300\\,\\mathrm{Hz}$ et celle de la raie à $100\\,\\mathrm{Hz}$ ?",
@@ -9195,6 +10320,34 @@
     "retard",
     "phase linéaire"
    ],
+   "schema": [
+    "signal",
+    "demi-sinus-court",
+    "x(t)",
+    "impulsion-tard",
+    "retard τ"
+   ],
+   "graphe": {
+    "y": "-0.36*f*T",
+    "x": [
+     "f",
+     0,
+     200,
+     "fréquence (Hz)"
+    ],
+    "p": [
+     "T",
+     0.5,
+     10,
+     2,
+     "retard τ (ms)"
+    ],
+    "axe": [
+     "phase ajoutée (°)"
+    ],
+    "en": 100,
+    "js": "(((-0.36)*f)*T)"
+   },
    "choix": [
     {
      "texte": "Module inchangé, phase qui décroît linéairement avec f",
@@ -9215,7 +10368,7 @@
    ],
    "xp": 15,
    "fichier": "cards/maths/mat-four-002.md",
-   "hash": "8a224edf82",
+   "hash": "d7a467026c",
    "chapitre": "Séries et transformée de Fourier",
    "enonce": "Un signal $x(t)$ a pour transformée de Fourier $X(f)$. On le retarde d'une durée $\\tau$ : $y(t) = x(t - \\tau)$.",
    "question": "Comment le spectre de $y$ se déduit-il de celui de $x$ ?",
@@ -9466,6 +10619,22 @@
     "convention temporelle",
     "champ lointain"
    ],
+   "graphe": {
+    "y": "sqrt(2/(pi*x))",
+    "x": [
+     "x",
+     1,
+     100,
+     "kr",
+     "log"
+    ],
+    "axe": [
+     "amplitude",
+     "log"
+    ],
+    "en": 10,
+    "js": "sqrt((2/(pi*x)))"
+   },
    "choix": [
     {
      "texte": "$J_0(kr)$, amplitude en $1/\\sqrt{r}$",
@@ -9487,7 +10656,7 @@
    ],
    "xp": 15,
    "fichier": "cards/maths/mat-fs-002.md",
-   "hash": "329b35af36",
+   "hash": "4bc72a1464",
    "chapitre": "Fonctions spéciales",
    "enonce": "Une source linéique infinie rayonne à la pulsation $\\omega$ dans un fluide au repos. On utilise la convention temporelle $e^{j\\omega t}$.",
    "question": "Quelle fonction décrit la pression rayonnée, et comment décroît son amplitude pour $kr \\gg 1$ ?",
@@ -9581,6 +10750,21 @@
     "champ proche",
     "singularité logarithmique"
    ],
+   "graphe": {
+    "y": "abs(2/pi*ln(x/2))",
+    "x": [
+     "x",
+     0.0001,
+     0.3,
+     "kr",
+     "log"
+    ],
+    "axe": [
+     "|Y₀(kr)|"
+    ],
+    "en": 0.01,
+    "js": "abs(((2/pi)*ln((x/2))))"
+   },
    "choix": [
     {
      "texte": "En $1/\\sqrt{r}$",
@@ -9601,7 +10785,7 @@
    ],
    "xp": 15,
    "fichier": "cards/maths/mat-fs-005.md",
-   "hash": "9d506047a8",
+   "hash": "b5fd5aba28",
    "chapitre": "Fonctions spéciales",
    "enonce": "Une source linéique infinie pulse dans un fluide. Le champ de pression vaut $p \\propto H_0^{(2)}(kr)$, convention $e^{j\\omega t}$. On regarde le champ très près de l'axe, avec $kr \\ll 1$.",
    "question": "Comment varie l'amplitude de la pression avec $r$ dans cette zone ?",
@@ -9683,6 +10867,28 @@
     "lobes secondaires",
     "zéro de J1"
    ],
+   "graphe": {
+    "y": "abs(2*J1(a*sin(t*pi/180))/(a*sin(t*pi/180)))",
+    "x": [
+     "t",
+     0.1,
+     90,
+     "angle à l'axe (°)"
+    ],
+    "p": [
+     "a",
+     0.5,
+     15,
+     2,
+     "ka"
+    ],
+    "axe": [
+     "directivité",
+     0,
+     1
+    ],
+    "js": "abs(((2*J1((a*sin(((t*pi)/180)))))/(a*sin(((t*pi)/180)))))"
+   },
    "choix": [
     {
      "texte": "Un zéro, vers $60{}^\\circ$",
@@ -9703,7 +10909,7 @@
    ],
    "xp": 20,
    "fichier": "cards/maths/mat-fs-007.md",
-   "hash": "7334e04d08",
+   "hash": "1da4d3e34a",
    "chapitre": "Fonctions spéciales",
    "enonce": "Un piston circulaire bafflé rayonne avec $ka = 2$. Sa directivité vaut $D(\\theta) = 2J_1(x)/x$ avec $x = ka\\sin\\theta$, pour $0 \\le \\theta \\le 90{}^\\circ$.",
    "question": "Combien de zéros présente le diagramme de directivité ?",
@@ -9804,12 +11010,33 @@
     "somme de variables indépendantes",
     "écart-type"
    ],
+   "graphe": {
+    "y": "sqrt(a**2+b**2)",
+    "x": [
+     "b",
+     0,
+     10,
+     "deuxième écart-type"
+    ],
+    "p": [
+     "a",
+     0,
+     10,
+     3,
+     "premier écart-type"
+    ],
+    "axe": [
+     "écart-type somme"
+    ],
+    "en": 4,
+    "js": "sqrt((pow(a,2)+pow(b,2)))"
+   },
    "reponse": 5,
    "unite": "",
    "tolerance": 0.01,
    "xp": 10,
    "fichier": "cards/maths/mat-proba-002.md",
-   "hash": "99bf5a4985",
+   "hash": "4865661163",
    "chapitre": "Probabilités et statistiques",
    "enonce": "Deux erreurs aléatoires indépendantes s'ajoutent. Leurs écarts-types valent 3 et 4 (même unité).",
    "question": "Quel est l'écart-type de leur somme ?",
@@ -10031,6 +11258,22 @@
     "bruit additif",
     "rapport signal sur bruit"
    ],
+   "graphe": {
+    "y": "1/sqrt(1+r**2)",
+    "x": [
+     "r",
+     0,
+     5,
+     "bruit / signal (écarts-types)"
+    ],
+    "axe": [
+     "corrélation",
+     0,
+     1
+    ],
+    "en": 1,
+    "js": "(1/sqrt((1+pow(r,2))))"
+   },
    "choix": [
     {
      "texte": "$\\rho = 0{,}5$",
@@ -10052,7 +11295,7 @@
    ],
    "xp": 15,
    "fichier": "cards/maths/mat-proba-008.md",
-   "hash": "35fa12eff2",
+   "hash": "fdb23fdaec",
    "chapitre": "Probabilités et statistiques",
    "enonce": "Deux voies mesurent $x$ et $y = x + n$. Le signal $x$ et le bruit $n$ sont indépendants, de moyenne nulle et de même variance $\\sigma^2$.",
    "question": "Que vaut le coefficient de corrélation entre $x$ et $y$ ?",
@@ -10189,6 +11432,32 @@
     "autocorrélation",
     "bruit à bande limitée"
    ],
+   "schema": [
+    "chaine",
+    "bruit blanc",
+    "passe-bas B",
+    "x(t)"
+   ],
+   "graphe": {
+    "y": "sin(2*pi*B*t)/(2*pi*B*t)",
+    "x": [
+     "t",
+     -2,
+     2,
+     "décalage τ (ms)"
+    ],
+    "p": [
+     "B",
+     0.3,
+     4,
+     1,
+     "bande B (kHz)"
+    ],
+    "axe": [
+     "autocorrélation"
+    ],
+    "js": "(sin((((2*pi)*B)*t))/(((2*pi)*B)*t))"
+   },
    "choix": [
     {
      "texte": "Un sinus cardinal, premier zéro à 1 ms",
@@ -10209,7 +11478,7 @@
    ],
    "xp": 20,
    "fichier": "cards/maths/mat-sl-004.md",
-   "hash": "b916e26002",
+   "hash": "bf95ea2d5a",
    "chapitre": "Systèmes linéaires et transformées",
    "enonce": "Un bruit blanc passe dans un filtre passe-bas idéal de bande $B = 1\\,\\mathrm{kHz}$. Sa DSP est donc constante entre $0$ et $B$, nulle au-delà.",
    "question": "Quelle est la forme de son autocorrélation $R_{xx}(\\tau)$ ?",
@@ -10894,6 +12163,13 @@
     "éléments linéaires",
     "flexion"
    ],
+   "schema": [
+    "poutre",
+    "encastre-libre",
+    "force",
+    "charge",
+    "poutre mince"
+   ],
    "choix": [
     {
      "texte": "Trop raide, à cause du verrouillage en cisaillement",
@@ -10914,7 +12190,7 @@
    ],
    "xp": 15,
    "fichier": "cards/mecanique/mec-ef-005.md",
-   "hash": "846a1810ca",
+   "hash": "9317cb8e6d",
    "chapitre": "Méthode des éléments finis",
    "enonce": "On maille une poutre mince en flexion avec une seule couche d'hexaèdres linéaires (8 nœuds), en intégration complète.",
    "question": "Que donne le modèle pour la flèche ?",
@@ -10941,6 +12217,31 @@
     "raffinement local",
     "singularité"
    ],
+   "graphe": {
+    "y": "200*h**(-n)",
+    "x": [
+     "h",
+     0.05,
+     1,
+     "taille de maille (relatif)",
+     "log"
+    ],
+    "p": [
+     "n",
+     0,
+     0.6,
+     0.5,
+     "singularité (0 = congé)"
+    ],
+    "axe": [
+     "contrainte (MPa)",
+     100,
+     1000,
+     "log"
+    ],
+    "en": 0.25,
+    "js": "(200*pow(h,(-n)))"
+   },
    "choix": [
     {
      "texte": "Le pic est une singularité et n'a pas de valeur physique",
@@ -10961,7 +12262,7 @@
    ],
    "xp": 10,
    "fichier": "cards/mecanique/mec-ef-006.md",
-   "hash": "df5fa71d74",
+   "hash": "affe44c486",
    "chapitre": "Méthode des éléments finis",
    "enonce": "Un modèle élastique a un angle rentrant vif (sans congé). On raffine le maillage dans le coin : la contrainte maximale passe de 200 à 300, puis 450 MPa, sans se stabiliser.",
    "question": "Que conclure ?",
@@ -11158,6 +12459,22 @@
     "Euler-Bernoulli",
     "cisaillement"
    ],
+   "graphe": {
+    "y": "312/r**2",
+    "x": [
+     "r",
+     2,
+     20,
+     "portée / hauteur"
+    ],
+    "axe": [
+     "cisaillement (% flexion)",
+     0,
+     80
+    ],
+    "en": 3,
+    "js": "(312/pow(r,2))"
+   },
    "choix": [
     {
      "texte": "Euler-Bernoulli, car il est plus précis",
@@ -11175,7 +12492,7 @@
    ],
    "xp": 15,
    "fichier": "cards/mecanique/mec-ef-011.md",
-   "hash": "c4ca71d417",
+   "hash": "07d130309b",
    "chapitre": "Méthode des éléments finis",
    "enonce": "On modélise une poutre en acier épaisse : portée environ 3 fois sa hauteur. On veut sa flèche et ses premiers modes de flexion.",
    "question": "Quel élément de poutre choisir ?",
@@ -11383,6 +12700,12 @@
     "poutre continue",
     "appuis"
    ],
+   "schema": [
+    "poutre",
+    "quatre-appuis",
+    "aucune",
+    "un appui articulé, trois à rouleau"
+   ],
    "choix": [
     {
      "texte": "1",
@@ -11403,7 +12726,7 @@
    ],
    "xp": 10,
    "fichier": "cards/mecanique/mec-ener-004.md",
-   "hash": "44e998655a",
+   "hash": "c1f2324862",
    "chapitre": "Méthodes énergétiques et hyperstatisme",
    "enonce": "Une poutre continue, dans un plan, repose sur quatre appuis : une articulation à gauche et trois appuis simples à rouleau.",
    "question": "Quel est son degré d'hyperstatisme ?",
@@ -11587,6 +12910,34 @@
     "longueur",
     "dilatation empêchée"
    ],
+   "schema": [
+    "poutre",
+    "encastre-encastre",
+    "aucune",
+    "barre chauffée de ΔT",
+    "longueur L"
+   ],
+   "graphe": {
+    "y": "E*1000*12e-6*T",
+    "x": [
+     "T",
+     0,
+     100,
+     "échauffement (°C)"
+    ],
+    "p": [
+     "E",
+     70,
+     210,
+     210,
+     "module E (GPa)"
+    ],
+    "axe": [
+     "contrainte (MPa)"
+    ],
+    "en": 50,
+    "js": "(((E*1000)*1.2e-05)*T)"
+   },
    "choix": [
     {
      "texte": "Elle double",
@@ -11607,7 +12958,7 @@
    ],
    "xp": 15,
    "fichier": "cards/mecanique/mec-mat-005.md",
-   "hash": "9e5ce78920",
+   "hash": "b9e1aefe0b",
    "chapitre": "Matériaux et thermique",
    "enonce": "Une barre est bloquée entre deux appuis rigides et chauffée de $\\Delta T$. On refait l'essai avec une barre identique, mais deux fois plus longue. On néglige le flambement.",
    "question": "Comment varie la contrainte d'origine thermique ?",
@@ -11633,6 +12984,22 @@
     "précharge",
     "fatigue"
    ],
+   "graphe": {
+    "y": "100/(1+r)",
+    "x": [
+     "r",
+     0,
+     10,
+     "raideur pièces / boulon"
+    ],
+    "axe": [
+     "part au boulon (%)",
+     0,
+     100
+    ],
+    "en": 5,
+    "js": "(100/(1+r))"
+   },
    "choix": [
     {
      "texte": "Le boulon ne voit qu'une petite fraction de l'effort variable",
@@ -11654,7 +13021,7 @@
    ],
    "xp": 15,
    "fichier": "cards/mecanique/mec-mat-006.md",
-   "hash": "dccc9ab773",
+   "hash": "e57fc3bb04",
    "chapitre": "Matériaux et thermique",
    "enonce": "Une bride est assemblée par des boulons fortement préchargés. Elle subit un effort de traction qui varie de façon cyclique, sans jamais décoller les pièces.",
    "question": "Pourquoi la précharge protège-t-elle le boulon en fatigue ?",
@@ -11776,6 +13143,27 @@
     "raideur en flexion",
     "hauteur de section"
    ],
+   "schema": [
+    "section",
+    "chant",
+    "hauteur h",
+    "demi",
+    "h / 2"
+   ],
+   "graphe": {
+    "y": "100*h**3",
+    "x": [
+     "h",
+     0.25,
+     2,
+     "hauteur (× départ)"
+    ],
+    "axe": [
+     "raideur (%)"
+    ],
+    "en": 1,
+    "js": "(100*pow(h,3))"
+   },
    "choix": [
     {
      "texte": "Divisée par 8",
@@ -11796,7 +13184,7 @@
    ],
    "xp": 10,
    "fichier": "cards/mecanique/mec-rdm-003.md",
-   "hash": "61f7c568b0",
+   "hash": "52eb5eab52",
    "chapitre": "Résistance des matériaux",
    "enonce": "Une poutre rectangulaire fléchit dans le sens de sa hauteur $h$. On divise $h$ par 2, à largeur égale. Même chargement, même portée.",
    "question": "Comment varie la raideur en flexion $EI$ ?",
@@ -11886,6 +13274,32 @@
     "fatigue",
     "trou"
    ],
+   "schema": [
+    "section",
+    "trou",
+    "50 MPa au loin"
+   ],
+   "graphe": {
+    "y": "s/2*(2+1/r**2+3/r**4)",
+    "x": [
+     "r",
+     1,
+     5,
+     "distance / rayon du trou"
+    ],
+    "p": [
+     "s",
+     10,
+     100,
+     50,
+     "contrainte loin (MPa)"
+    ],
+    "axe": [
+     "contrainte (MPa)"
+    ],
+    "en": 1,
+    "js": "((s/2)*((2+(1/pow(r,2)))+(3/pow(r,4))))"
+   },
    "choix": [
     {
      "texte": "Environ 150 MPa",
@@ -11906,7 +13320,7 @@
    ],
    "xp": 15,
    "fichier": "cards/mecanique/mec-rdm-006.md",
-   "hash": "262bb05aaf",
+   "hash": "d083f592db",
    "chapitre": "Résistance des matériaux",
    "enonce": "Une large plaque est tendue à $50\\,\\mathrm{MPa}$ loin de toute singularité. On y perce un petit trou circulaire. On reste en régime élastique.",
    "question": "Quelle contrainte maximale règne au bord du trou ?",
@@ -11964,6 +13378,33 @@
     "variation de volume",
     "traction"
    ],
+   "schema": [
+    "poutre",
+    "libre-libre",
+    "traction",
+    "barre tirée"
+   ],
+   "graphe": {
+    "y": "e*(1-2*n)",
+    "x": [
+     "n",
+     0,
+     0.5,
+     "coefficient de Poisson ν"
+    ],
+    "p": [
+     "e",
+     0.2,
+     2,
+     1,
+     "déformation ε (‰)"
+    ],
+    "axe": [
+     "ΔV/V (‰)"
+    ],
+    "en": 0.3,
+    "js": "(e*(1-(2*n)))"
+   },
    "choix": [
     {
      "texte": "Il diminue, car la section se contracte",
@@ -11985,7 +13426,7 @@
    ],
    "xp": 15,
    "fichier": "cards/mecanique/mec-rdm-008.md",
-   "hash": "5ac1a2998f",
+   "hash": "ea005ddbc0",
    "chapitre": "Résistance des matériaux",
    "enonce": "Une barre d'acier ($\\nu = 0{,}3$) est tirée dans le domaine élastique. Sa déformation axiale vaut $\\varepsilon$.",
    "question": "Que devient son volume ?",
@@ -12011,6 +13452,33 @@
     "axe neutre",
     "traction et compression"
    ],
+   "schema": [
+    "poutre",
+    "appuye-appuye",
+    "force",
+    "charge"
+   ],
+   "graphe": {
+    "y": "-2*M*y",
+    "x": [
+     "y",
+     -0.5,
+     0.5,
+     "hauteur (bas −0,5, haut 0,5)"
+    ],
+    "p": [
+     "M",
+     0.2,
+     3,
+     1,
+     "moment (relatif)"
+    ],
+    "axe": [
+     "contrainte (relatif)"
+    ],
+    "en": 0.5,
+    "js": "(((-2)*M)*y)"
+   },
    "choix": [
     {
      "texte": "Fibre du haut comprimée, fibre du bas tendue, contrainte nulle au milieu",
@@ -12031,7 +13499,7 @@
    ],
    "xp": 10,
    "fichier": "cards/mecanique/mec-rdm-009.md",
-   "hash": "e4662647d6",
+   "hash": "a0686c2f83",
    "chapitre": "Résistance des matériaux",
    "enonce": "Une poutre rectangulaire repose sur deux appuis. Une charge verticale vers le bas s'applique au milieu.",
    "question": "Comment se répartit la contrainte normale dans la section du milieu ?",
@@ -12057,6 +13525,27 @@
     "moment quadratique",
     "Huygens"
    ],
+   "schema": [
+    "section",
+    "plein",
+    "pleine",
+    "i",
+    "en I"
+   ],
+   "graphe": {
+    "y": "1+12*d**2",
+    "x": [
+     "d",
+     0,
+     3,
+     "distance à l'axe / épaisseur"
+    ],
+    "axe": [
+     "inertie (× au centre)"
+    ],
+    "en": 0,
+    "js": "(1+(12*pow(d,2)))"
+   },
    "choix": [
     {
      "texte": "L'acier d'un profilé en I est plus résistant",
@@ -12078,7 +13567,7 @@
    ],
    "xp": 10,
    "fichier": "cards/mecanique/mec-rdm-010.md",
-   "hash": "7ae9947251",
+   "hash": "42123ffd45",
    "chapitre": "Résistance des matériaux",
    "enonce": "Deux poutres en acier ont la même masse par mètre et la même hauteur. L'une a une section rectangulaire pleine. L'autre est un profilé en I.",
    "question": "Pourquoi le profilé en I est-il beaucoup plus raide en flexion ?",
@@ -12104,6 +13593,27 @@
     "planche",
     "orientation de la section"
    ],
+   "graphe": {
+    "y": "r**2",
+    "x": [
+     "r",
+     1,
+     20,
+     "rapport largeur / hauteur"
+    ],
+    "axe": [
+     "raideur (× à plat)"
+    ],
+    "en": 10,
+    "js": "pow(r,2)"
+   },
+   "schema": [
+    "section",
+    "plat",
+    "à plat",
+    "chant",
+    "sur chant"
+   ],
    "choix": [
     {
      "texte": "10 fois plus raide",
@@ -12125,7 +13635,7 @@
    ],
    "xp": 15,
    "fichier": "cards/mecanique/mec-rdm-011.md",
-   "hash": "5d50321349",
+   "hash": "af5a0c4ab7",
    "chapitre": "Résistance des matériaux",
    "enonce": "Une planche de $20 \\times 2\\,\\mathrm{cm}$ sert de poutre. On la pose d'abord à plat (hauteur 2 cm), puis sur chant (hauteur 20 cm).",
    "question": "Sur chant, combien de fois est-elle plus raide en flexion ?",
@@ -12409,6 +13919,33 @@
     "cisaillement maximal",
     "traction simple"
    ],
+   "schema": [
+    "poutre",
+    "libre-libre",
+    "traction",
+    "contrainte σ"
+   ],
+   "graphe": {
+    "y": "s/2*sin(2*a*pi/180)",
+    "x": [
+     "a",
+     0,
+     90,
+     "angle de la facette (°)"
+    ],
+    "p": [
+     "s",
+     10,
+     200,
+     100,
+     "traction σ (MPa)"
+    ],
+    "axe": [
+     "cisaillement (MPa)"
+    ],
+    "en": 45,
+    "js": "((s/2)*sin((((2*a)*pi)/180)))"
+   },
    "choix": [
     {
      "texte": "σ, sur la facette perpendiculaire à l'axe",
@@ -12430,7 +13967,7 @@
    ],
    "xp": 15,
    "fichier": "cards/mecanique/mec-rdm-018.md",
-   "hash": "66078ab9f1",
+   "hash": "d89c252a6a",
    "chapitre": "Résistance des matériaux",
    "enonce": "Une éprouvette est en traction simple, contrainte $\\sigma$ selon son axe.",
    "question": "Quel est le cisaillement maximal dans le matériau, et sur quelles facettes ?",
@@ -12521,6 +14058,29 @@
     "conditions d'appui",
     "console"
    ],
+   "schema": [
+    "poutre",
+    "encastre-libre",
+    "compression",
+    "charge centrée",
+    "L"
+   ],
+   "graphe": {
+    "y": "1/k**2",
+    "x": [
+     "k",
+     0.5,
+     2,
+     "longueur de flambement / L"
+    ],
+    "axe": [
+     "charge critique (×)",
+     0,
+     4
+    ],
+    "en": 1,
+    "js": "(1/pow(k,2))"
+   },
    "choix": [
     {
      "texte": "Divisée par 2",
@@ -12541,7 +14101,7 @@
    ],
    "xp": 10,
    "fichier": "cards/mecanique/mec-stab-002.md",
-   "hash": "2466819779",
+   "hash": "a5e8d8f1bf",
    "chapitre": "Flambement et stabilité",
    "enonce": "Un poteau est d'abord articulé à ses deux extrémités. On le remplace par le même poteau, de même longueur, encastré en pied et libre en tête. La charge reste centrée.",
    "question": "Comment varie la charge critique d'Euler ?",
@@ -12599,6 +14159,20 @@
     "plaque mince",
     "épaisseur"
    ],
+   "graphe": {
+    "y": "r**2",
+    "x": [
+     "r",
+     0.5,
+     3,
+     "épaisseur (× départ)"
+    ],
+    "axe": [
+     "contrainte critique (×)"
+    ],
+    "en": 1,
+    "js": "pow(r,2)"
+   },
    "choix": [
     {
      "texte": "Multipliée par 8",
@@ -12619,7 +14193,7 @@
    ],
    "xp": 15,
    "fichier": "cards/mecanique/mec-stab-004.md",
-   "hash": "a931be535f",
+   "hash": "0654033d47",
    "chapitre": "Flambement et stabilité",
    "enonce": "Un panneau de bordé, appuyé sur ses quatre bords, est comprimé dans son plan. On double son épaisseur $t$. La largeur $b$ entre raidisseurs ne change pas.",
    "question": "Comment varie la contrainte critique de voilement ?",
@@ -12677,6 +14251,31 @@
     "diamètre",
     "moment polaire"
    ],
+   "graphe": {
+    "y": "d**(-n)",
+    "x": [
+     "d",
+     1,
+     3,
+     "diamètre (× départ)"
+    ],
+    "p": [
+     "n",
+     3,
+     4,
+     3,
+     "3 : contrainte, 4 : angle",
+     "entier"
+    ],
+    "axe": [
+     "valeur (× départ)",
+     0.01,
+     1,
+     "log"
+    ],
+    "en": 2,
+    "js": "pow(d,(-n))"
+   },
    "choix": [
     {
      "texte": "Angle divisé par 16, contrainte divisée par 8",
@@ -12697,7 +14296,7 @@
    ],
    "xp": 10,
    "fichier": "cards/mecanique/mec-tor-002.md",
-   "hash": "b7db669ea4",
+   "hash": "37fc62b87d",
    "chapitre": "Torsion et cisaillement",
    "enonce": "Un arbre plein transmet un couple constant. On double son diamètre. Longueur et matériau ne changent pas.",
    "question": "Comment varient l'angle de torsion et la contrainte maximale ?",
@@ -12755,6 +14354,25 @@
     "cisaillement en flexion",
     "section rectangulaire"
    ],
+   "schema": [
+    "section",
+    "plein",
+    "aire A, effort V"
+   ],
+   "graphe": {
+    "y": "1.5*(1-4*y**2)",
+    "x": [
+     "y",
+     -0.5,
+     0.5,
+     "hauteur dans la section"
+    ],
+    "axe": [
+     "cisaillement (× V/A)"
+    ],
+    "en": 0,
+    "js": "(1.5*(1-(4*pow(y,2))))"
+   },
    "choix": [
     {
      "texte": "V/A, uniforme sur la section",
@@ -12775,7 +14393,7 @@
    ],
    "xp": 10,
    "fichier": "cards/mecanique/mec-tor-004.md",
-   "hash": "08062e4cd9",
+   "hash": "97e8c4dca7",
    "chapitre": "Torsion et cisaillement",
    "enonce": "Une poutre de section rectangulaire pleine, d'aire $A$, subit un effort tranchant $V$.",
    "question": "Quelle est la contrainte de cisaillement maximale, et où se trouve-t-elle ?",
@@ -12990,6 +14608,30 @@
     "liste",
     "ensemble"
    ],
+   "graphe": {
+    "y": "N**e",
+    "x": [
+     "N",
+     10,
+     1000000,
+     "taille n",
+     "log"
+    ],
+    "p": [
+     "e",
+     1,
+     2,
+     2,
+     "1 : set, 2 : liste",
+     "entier"
+    ],
+    "axe": [
+     "opérations",
+     "log"
+    ],
+    "en": 1000,
+    "js": "pow(N,e)"
+   },
    "choix": [
     {
      "texte": "Convertir ref en set",
@@ -13011,7 +14653,7 @@
    ],
    "xp": 10,
    "fichier": "cards/programmation/prog-alg-001.md",
-   "hash": "1f9ca34dcc",
+   "hash": "307e5eb436",
    "chapitre": "Algorithmes",
    "enonce": "On filtre 100 000 identifiants de capteurs : on garde ceux présents dans une liste de référence `ref` de 100 000 éléments. Le code est `[x for x in ids if x in ref]`. Il prend plusieurs minutes.",
    "question": "Quelle modification change l'ordre de complexité ?",
@@ -13069,12 +14711,27 @@
     "logarithme",
     "bisect"
    ],
+   "graphe": {
+    "y": "log2(N)",
+    "x": [
+     "N",
+     10,
+     1000000000.0,
+     "nombre d'éléments N",
+     "log"
+    ],
+    "axe": [
+     "comparaisons"
+    ],
+    "en": 1000000,
+    "js": "log2(N)"
+   },
    "reponse": 20,
    "unite": "",
    "tolerance": 0.01,
    "xp": 10,
    "fichier": "cards/programmation/prog-alg-003.md",
-   "hash": "b001ca88bb",
+   "hash": "1de7e56948",
    "chapitre": "Algorithmes",
    "enonce": "On cherche une valeur dans une liste triée d'un million d'éléments, par dichotomie (`bisect`).",
    "question": "Combien de comparaisons faut-il au plus ?",
@@ -13613,6 +15270,21 @@
     "système linéaire",
     "chiffres significatifs"
    ],
+   "graphe": {
+    "y": "16 - log10(k)",
+    "x": [
+     "k",
+     1,
+     1e+16,
+     "conditionnement κ",
+     "log"
+    ],
+    "axe": [
+     "chiffres justes"
+    ],
+    "en": 10000000000.0,
+    "js": "(16-log10(k))"
+   },
    "choix": [
     {
      "texte": "Environ 6",
@@ -13633,7 +15305,7 @@
    ],
    "xp": 15,
    "fichier": "cards/programmation/prog-num-003.md",
-   "hash": "a43edb8637",
+   "hash": "ad20e0cf83",
    "chapitre": "Calcul numérique",
    "enonce": "On résout $Ax = b$ en double précision avec `np.linalg.solve`. Le conditionnement de $A$ vaut $\\kappa(A) = 10^{10}$. Les données $A$ et $b$ sont exactes au dernier bit.",
    "question": "Combien de chiffres significatifs de $x$ peut-on espérer justes ?",
@@ -13768,12 +15440,27 @@
     "dichotomie",
     "régression"
    ],
+   "graphe": {
+    "y": "log2(N)",
+    "x": [
+     "N",
+     2,
+     10000,
+     "nombre de commits N",
+     "log"
+    ],
+    "axe": [
+     "essais"
+    ],
+    "en": 200,
+    "js": "log2(N)"
+   },
    "reponse": 8,
    "unite": "",
    "tolerance": 0.02,
    "xp": 10,
    "fichier": "cards/programmation/prog-out-002.md",
-   "hash": "335312d533",
+   "hash": "8ff9670590",
    "chapitre": "Outils du développeur",
    "enonce": "Un test de non-régression passait il y a 200 commits. Il échoue aujourd'hui. On lance `git bisect` entre ces deux commits.",
    "question": "Combien de commits faut-il tester au plus pour trouver le fautif ?",
@@ -14061,6 +15748,29 @@
     "résolution",
     "variance"
    ],
+   "graphe": {
+    "y": "100*sqrt(M/N)",
+    "x": [
+     "M",
+     256,
+     16384,
+     "taille de bloc (points)",
+     "log"
+    ],
+    "p": [
+     "N",
+     20000,
+     1000000,
+     100000,
+     "signal (points)",
+     "log"
+    ],
+    "axe": [
+     "erreur du spectre (%)"
+    ],
+    "en": 1024,
+    "js": "(100*sqrt((M/N)))"
+   },
    "choix": [
     {
      "texte": "Meilleure résolution, mais estimation plus bruitée",
@@ -14081,7 +15791,7 @@
    ],
    "xp": 10,
    "fichier": "cards/programmation/prog-sig-001.md",
-   "hash": "5354ef759e",
+   "hash": "2eba2dd694",
    "chapitre": "Traitement du signal",
    "enonce": "On estime une densité spectrale de puissance avec `scipy.signal.welch`, sur un enregistrement de durée fixe. On passe `nperseg` de 1024 à 8192 points. Le recouvrement reste à 50 %.",
    "question": "Quel est l'effet sur la DSP ?",
@@ -14596,6 +16306,38 @@
     "fonction de transfert",
     "DSP de sortie"
    ],
+   "schema": [
+    "chaine",
+    "DSP S(f)",
+    "H(f)",
+    "DSP ?"
+   ],
+   "graphe": {
+    "y": "1/((1-r**2)**2+(2*z*r)**2)",
+    "x": [
+     "r",
+     0.1,
+     10,
+     "fréquence / fréquence propre",
+     "log"
+    ],
+    "p": [
+     "z",
+     0.01,
+     0.5,
+     0.05,
+     "amortissement ζ",
+     "log"
+    ],
+    "axe": [
+     "|H|²",
+     0.0001,
+     1000,
+     "log"
+    ],
+    "en": 1,
+    "js": "(1/(pow((1-pow(r,2)),2)+pow(((2*z)*r),2)))"
+   },
    "choix": [
     {
      "texte": "$S_y = |H|^2\\, S_x$",
@@ -14616,7 +16358,7 @@
    ],
    "xp": 10,
    "fichier": "cards/vibrations/vib-ale-003.md",
-   "hash": "d738ae49dc",
+   "hash": "fe7a3dec95",
    "chapitre": "Vibrations aléatoires",
    "enonce": "Un système linéaire de fonction de transfert $H(f)$ reçoit une excitation aléatoire stationnaire de DSP $S_x(f)$.",
    "question": "Quelle est la DSP de la réponse ?",
@@ -14643,6 +16385,33 @@
     "bruit aléatoire",
     "facteur de qualité"
    ],
+   "schema": [
+    "masse-ressort",
+    "équipement",
+    "k, c",
+    "↕base secouée"
+   ],
+   "graphe": {
+    "y": "sqrt(pi/2*f*Q*0.01)",
+    "x": [
+     "Q",
+     2,
+     100,
+     "facteur Q"
+    ],
+    "p": [
+     "f",
+     20,
+     500,
+     100,
+     "fréquence propre (Hz)"
+    ],
+    "axe": [
+     "valeur efficace (g)"
+    ],
+    "en": 10,
+    "js": "sqrt(((((pi/2)*f)*Q)*0.01))"
+   },
    "choix": [
     {
      "texte": "Elle double",
@@ -14663,7 +16432,7 @@
    ],
    "xp": 10,
    "fichier": "cards/vibrations/vib-ale-004.md",
-   "hash": "6c96316813",
+   "hash": "fd7e67ef8c",
    "chapitre": "Vibrations aléatoires",
    "enonce": "Un équipement résonant est secoué par un bruit aléatoire large bande. On réduit son amortissement : son facteur $Q$ **double**.",
    "question": "Que fait la valeur efficace de sa réponse ?",
@@ -14691,6 +16460,28 @@
     "3 sigma",
     "ordre de grandeur"
    ],
+   "schema": [
+    "signal",
+    "bruit",
+    "bruit gaussien"
+   ],
+   "graphe": {
+    "y": "360000*exp(-a**2/2)",
+    "x": [
+     "a",
+     0,
+     5,
+     "seuil / valeur efficace"
+    ],
+    "axe": [
+     "dépassements en 1 h",
+     1,
+     1000000.0,
+     "log"
+    ],
+    "en": 3,
+    "js": "(360000*exp(((-pow(a,2))/2)))"
+   },
    "choix": [
     {
      "texte": "Jamais, 3σ est le maximum",
@@ -14711,7 +16502,7 @@
    ],
    "xp": 10,
    "fichier": "cards/vibrations/vib-ale-005.md",
-   "hash": "fef3e6906c",
+   "hash": "0a84316330",
    "chapitre": "Vibrations aléatoires",
    "enonce": "Une structure vibre à environ 100 Hz sous un bruit aléatoire gaussien, pendant une heure.",
    "question": "Son niveau dépasse-t-il 3 fois sa valeur efficace ?",
@@ -14738,6 +16529,13 @@
     "DSP moyenne",
     "essai routier"
    ],
+   "schema": [
+    "signal",
+    "bruit-fort",
+    "pavés, 5 min",
+    "bruit",
+    "route, 55 min"
+   ],
    "choix": [
     {
      "texte": "Elle dilue les phases sévères et sous-estime leur effet",
@@ -14758,7 +16556,7 @@
    ],
    "xp": 15,
    "fichier": "cards/vibrations/vib-ale-006.md",
-   "hash": "38cd1cf735",
+   "hash": "6547693fd1",
    "chapitre": "Vibrations aléatoires",
    "enonce": "Un enregistrement d'accélération sur véhicule dure une heure. Il comprend 5 minutes de piste pavée très sévère et 55 minutes de route lisse. On calcule une seule DSP moyenne sur toute l'heure pour spécifier un essai.",
    "question": "Que vaut cette DSP comme spécification ?",
@@ -14785,6 +16583,35 @@
     "impulsion",
     "réponse libre"
    ],
+   "schema": [
+    "masse-ressort",
+    "↕masse",
+    "ressort",
+    "bâti"
+   ],
+   "graphe": {
+    "y": "I/m",
+    "x": [
+     "m",
+     0.5,
+     10,
+     "masse (kg)"
+    ],
+    "p": [
+     "I",
+     1,
+     10,
+     5,
+     "impulsion (N·s)"
+    ],
+    "axe": [
+     "vitesse (m/s)",
+     0,
+     20
+    ],
+    "en": 2,
+    "js": "(I/m)"
+   },
    "choix": [
     {
      "texte": "La force maximale divisée par la raideur",
@@ -14805,7 +16632,7 @@
    ],
    "xp": 10,
    "fichier": "cards/vibrations/vib-choc-001.md",
-   "hash": "3835de8dec",
+   "hash": "7c2780909f",
    "chapitre": "Chocs et transitoires",
    "enonce": "Un choc très bref frappe une masse sur ressort. Il est bien plus court que la période propre.",
    "question": "Qu'est-ce qui fixe la vitesse de la masse juste après le choc ?",
@@ -14832,6 +16659,11 @@
     "spectre de réponse au choc",
     "haute fréquence"
    ],
+   "schema": [
+    "signal",
+    "demi-sinus",
+    "choc de durée T"
+   ],
    "choix": [
     {
      "texte": "Vers zéro, l'oscillateur raide ne bouge plus",
@@ -14852,7 +16684,7 @@
    ],
    "xp": 15,
    "fichier": "cards/vibrations/vib-choc-002.md",
-   "hash": "b590a4d2b8",
+   "hash": "47f5646cba",
    "chapitre": "Chocs et transitoires",
    "enonce": "On calcule le spectre de réponse au choc (SRS) en accélération absolue maximale d'un choc demi-sinus de durée $T$. Amortissement : $Q = 10$.",
    "question": "Vers quoi tend le SRS pour des fréquences propres très supérieures à $1/T$ ?",
@@ -14878,6 +16710,33 @@
     "spectre",
     "tendance"
    ],
+   "graphe": {
+    "y": "abs(cos(pi*f*T/1000)/(1-4*(f*T/1000)**2))",
+    "x": [
+     "f",
+     0,
+     500,
+     "fréquence (Hz)"
+    ],
+    "p": [
+     "T",
+     2,
+     20,
+     10,
+     "durée T (ms)"
+    ],
+    "axe": [
+     "spectre du choc"
+    ],
+    "js": "abs((cos((((pi*f)*T)/1000))/(1-(4*pow(((f*T)/1000),2)))))"
+   },
+   "schema": [
+    "signal",
+    "demi-sinus",
+    "avant",
+    "demi-sinus-court",
+    "après"
+   ],
    "choix": [
     {
      "texte": "Elle s'arrête deux fois plus bas",
@@ -14898,7 +16757,7 @@
    ],
    "xp": 10,
    "fichier": "cards/vibrations/vib-choc-003.md",
-   "hash": "49bd1ba2bc",
+   "hash": "1aff42fca0",
    "chapitre": "Chocs et transitoires",
    "enonce": "Tu refais un essai de choc avec la même forme, mais **deux fois plus court**.",
    "question": "Que devient la plage de fréquences excitée ?",
@@ -15036,6 +16895,12 @@
     "conditions aux limites",
     "rapport de fréquences"
    ],
+   "schema": [
+    "poutre",
+    "encastre-libre",
+    "aucune",
+    "console"
+   ],
    "choix": [
     {
      "texte": "Environ 6,3",
@@ -15056,7 +16921,7 @@
    ],
    "xp": 15,
    "fichier": "cards/vibrations/vib-cont-004.md",
-   "hash": "b8d68da0c2",
+   "hash": "2834cee3a1",
    "chapitre": "Milieux continus",
    "enonce": "Une poutre d'Euler-Bernoulli est encastrée à un bout et libre à l'autre (console).",
    "question": "Que vaut le rapport $f_2/f_1$ de ses deux premières fréquences de flexion ?",
@@ -15082,6 +16947,27 @@
     "plaque",
     "flexion"
    ],
+   "graphe": {
+    "y": "sqrt(3)*f/(5422*h/1000)",
+    "x": [
+     "f",
+     0,
+     2000,
+     "fréquence (Hz)"
+    ],
+    "p": [
+     "h",
+     1,
+     20,
+     5,
+     "épaisseur (mm)"
+    ],
+    "axe": [
+     "modes sous f"
+    ],
+    "en": 1000,
+    "js": "((sqrt(3)*f)/((5422*h)/1000))"
+   },
    "choix": [
     {
      "texte": "Elle ne dépend pas de la fréquence",
@@ -15102,7 +16988,7 @@
    ],
    "xp": 15,
    "fichier": "cards/vibrations/vib-cont-005.md",
-   "hash": "5e4f1822cb",
+   "hash": "f4d5eb8aad",
    "chapitre": "Milieux continus",
    "enonce": "On considère une plaque mince en flexion, de grande surface. On utilise l'expression asymptotique de la densité modale (nombre de modes par hertz).",
    "question": "Comment varie la densité modale avec la fréquence ?",
@@ -15176,6 +17062,13 @@
     "nœuds",
     "déformée modale"
    ],
+   "schema": [
+    "poutre",
+    "appuye-appuye",
+    "aucune",
+    "",
+    "L"
+   ],
    "widget_verso": "poutre-modes",
    "widget_params": {
     "bouts": "appuye-appuye",
@@ -15201,7 +17094,7 @@
    ],
    "xp": 10,
    "fichier": "cards/vibrations/vib-cont-007.md",
-   "hash": "7b56ddf954",
+   "hash": "148220f575",
    "chapitre": "Milieux continus",
    "enonce": "Une poutre d'Euler-Bernoulli de longueur $L$ repose sur deux appuis simples. On regarde son troisième mode de flexion.",
    "question": "Où sont les nœuds de ce mode, entre les deux appuis ?",
@@ -15338,6 +17231,12 @@
     "bi-encastrée",
     "modes de corps rigide"
    ],
+   "schema": [
+    "poutre",
+    "libre-libre",
+    "aucune",
+    "cas 1 : bouts libres"
+   ],
    "choix": [
     {
      "texte": "Elles sont égales",
@@ -15358,7 +17257,7 @@
    ],
    "xp": 20,
    "fichier": "cards/vibrations/vib-cont-011.md",
-   "hash": "6b5c9c740f",
+   "hash": "cae4cafd32",
    "chapitre": "Milieux continus",
    "enonce": "Une même poutre d'Euler-Bernoulli est étudiée dans deux cas : libre aux deux bouts, puis encastrée aux deux bouts.",
    "question": "Comment se compare la première fréquence propre **élastique** du cas libre-libre à celle du cas bi-encastré ?",
@@ -15418,10 +17317,17 @@
     "pulsation",
     "fréquence"
    ],
+   "schema": [
+    "poutre",
+    "appuye-appuye",
+    "aucune",
+    "poutre en acier",
+    "2 m"
+   ],
    "ligne_bug": 11,
    "xp": 15,
    "fichier": "cards/vibrations/vib-cont-013.md",
-   "hash": "e66542369b",
+   "hash": "760f64f7d8",
    "chapitre": "Milieux continus",
    "enonce": "Ce code calcule la première fréquence propre, en hertz, d'une poutre en acier bi-appuyée de $2\\,\\mathrm{m}$. Il affiche `37.0`. Un essai au marteau mesure $5{,}9\\,\\mathrm{Hz}$.",
    "question": "Touche la ligne qui contient le bug.",
@@ -15557,6 +17463,33 @@
     "amortissement apparent",
     "marteau"
    ],
+   "schema": [
+    "signal",
+    "tronque",
+    "réponse non éteinte"
+   ],
+   "graphe": {
+    "y": "exp(-(2+w)*t)*cos(20*pi*t)",
+    "x": [
+     "t",
+     0,
+     1.5,
+     "temps (s)"
+    ],
+    "p": [
+     "w",
+     0,
+     8,
+     2,
+     "fenêtre 1/τ (1/s)"
+    ],
+    "axe": [
+     "réponse",
+     -1,
+     1
+    ],
+    "js": "(exp(((-(2+w))*t))*cos(((20*pi)*t)))"
+   },
    "choix": [
     {
      "texte": "Il est surestimé, car la fenêtre ajoute un amortissement apparent",
@@ -15577,7 +17510,7 @@
    ],
    "xp": 15,
    "fichier": "cards/vibrations/vib-exp-004.md",
-   "hash": "b3378a3764",
+   "hash": "5135196946",
    "chapitre": "Mesure et identification",
    "enonce": "On mesure une structure peu amortie au marteau. La réponse ne s'éteint pas dans la fenêtre d'acquisition. On applique une fenêtre exponentielle sur la réponse, puis on identifie les modes.",
    "question": "Que dire de l'amortissement identifié ?",
@@ -15636,6 +17569,26 @@
     "accéléromètre",
     "ordre de grandeur"
    ],
+   "schema": [
+    "mesure",
+    "marteau",
+    "accéléromètre",
+    "panneau léger"
+   ],
+   "graphe": {
+    "y": "100*(1/sqrt(1+m/100)-1)",
+    "x": [
+     "m",
+     0,
+     50,
+     "masse ajoutée (%)"
+    ],
+    "axe": [
+     "écart de fréquence (%)"
+    ],
+    "en": 5,
+    "js": "(100*((1/sqrt((1+(m/100))))-1))"
+   },
    "choix": [
     {
      "texte": "D'environ 5 %",
@@ -15656,7 +17609,7 @@
    ],
    "xp": 10,
    "fichier": "cards/vibrations/vib-exp-006.md",
-   "hash": "41c1bc1987",
+   "hash": "6a382b0a44",
    "chapitre": "Mesure et identification",
    "enonce": "Tu colles un accéléromètre sur un panneau léger. Il pèse **5 %** de la masse modale au point de mesure.",
    "question": "De combien la fréquence mesurée baisse-t-elle ?",
@@ -15779,6 +17732,12 @@
     "réciprocité",
     "gyroscopique"
    ],
+   "schema": [
+    "mesure",
+    "marteau en A",
+    "capteur en B",
+    "structure"
+   ],
    "choix": [
     {
      "texte": "Toujours, même sur un rotor en rotation",
@@ -15799,7 +17758,7 @@
    ],
    "xp": 15,
    "fichier": "cards/vibrations/vib-fond-002.md",
-   "hash": "933dfb4fa3",
+   "hash": "bebe4abf21",
    "chapitre": "Principes de la dynamique",
    "enonce": "On mesure une FRF sur une structure : marteau au point A, accéléromètre au point B. Le point A est difficile d'accès pour le capteur. On veut taper en B et mesurer en A.",
    "question": "Quand obtient-on la même FRF ?",
@@ -15858,6 +17817,29 @@
     "antirésonance",
     "point direct"
    ],
+   "graphe": {
+    "y": "abs(1/(1-r**2)+a/(4-r**2))",
+    "x": [
+     "r",
+     0,
+     3,
+     "fréquence / 1re résonance"
+    ],
+    "p": [
+     "a",
+     -1,
+     1,
+     1,
+     "mode 2 (point direct : > 0)"
+    ],
+    "axe": [
+     "|H| (relatif)",
+     0.01,
+     100,
+     "log"
+    ],
+    "js": "abs(((1/(1-pow(r,2)))+(a/(4-pow(r,2)))))"
+   },
    "choix": [
     {
      "texte": "Une antirésonance, ou un minimum, selon la position du point",
@@ -15879,7 +17861,7 @@
    ],
    "xp": 15,
    "fichier": "cards/vibrations/vib-fond-004.md",
-   "hash": "00ac046e3f",
+   "hash": "3c4fe57ccd",
    "chapitre": "Principes de la dynamique",
    "enonce": "On mesure la réceptance au point direct d'une structure peu amortie : force et réponse au même point, même direction.",
    "question": "Que trouve-t-on entre deux résonances successives ?",
@@ -15974,6 +17956,20 @@
     "réceptance",
     "phase"
    ],
+   "graphe": {
+    "y": "-r**2/(1-r**2)",
+    "x": [
+     "r",
+     0,
+     0.9,
+     "fréquence / fréquence propre"
+    ],
+    "axe": [
+     "accélération / force"
+    ],
+    "en": 0.3,
+    "js": "((-pow(r,2))/(1-pow(r,2)))"
+   },
    "choix": [
     {
      "texte": "En phase avec la force",
@@ -15994,7 +17990,7 @@
    ],
    "xp": 10,
    "fichier": "cards/vibrations/vib-impedance-002.md",
-   "hash": "aa2b138b80",
+   "hash": "b92f74d3f9",
    "chapitre": "Impédance et mobilité",
    "enonce": "Tu pousses une structure bien **sous** sa résonance. Son déplacement suit la force, en phase.",
    "question": "Et son accélération ?",
@@ -16022,6 +18018,29 @@
     "plaque infinie",
     "puissance injectée"
    ],
+   "graphe": {
+    "y": "1000/(8*sqrt(210e9*(h/1000)**3/10.92*rho*h/1000))",
+    "x": [
+     "h",
+     1,
+     30,
+     "épaisseur (mm)",
+     "log"
+    ],
+    "p": [
+     "rho",
+     2700,
+     11000,
+     7850,
+     "masse volumique (kg/m³)"
+    ],
+    "axe": [
+     "mobilité (mm/s/N)",
+     "log"
+    ],
+    "en": 10,
+    "js": "(1000/(8*sqrt((((((210000000000.0*pow((h/1000),3))/10.92)*rho)*h)/1000))))"
+   },
    "choix": [
     {
      "texte": "À une masse",
@@ -16042,7 +18061,7 @@
    ],
    "xp": 10,
    "fichier": "cards/vibrations/vib-impedance-003.md",
-   "hash": "a5a86dd4ec",
+   "hash": "ad0b66d664",
    "chapitre": "Impédance et mobilité",
    "enonce": "Tu secoues en un point une plaque immense, dont aucune onde ne revient.",
    "question": "Vue du point d'excitation, à quoi ressemble cette plaque ?",
@@ -16147,6 +18166,38 @@
     "régime de masse",
     "régime de raideur"
    ],
+   "schema": [
+    "masse-ressort",
+    "↕masse",
+    "k, c",
+    "bâti"
+   ],
+   "graphe": {
+    "y": "sqrt(4*z**2+(r-1/r)**2)",
+    "x": [
+     "r",
+     0.03,
+     30,
+     "fréquence / fréquence propre",
+     "log"
+    ],
+    "p": [
+     "z",
+     0.02,
+     1,
+     0.05,
+     "amortissement ζ",
+     "log"
+    ],
+    "axe": [
+     "impédance / √(km)",
+     0.03,
+     100,
+     "log"
+    ],
+    "en": 25,
+    "js": "sqrt(((4*pow(z,2))+pow((r-(1/r)),2)))"
+   },
    "choix": [
     {
      "texte": "La masse",
@@ -16163,7 +18214,7 @@
    ],
    "xp": 10,
    "fichier": "cards/vibrations/vib-impedance-006.md",
-   "hash": "9b23b5f6d1",
+   "hash": "1fc1e25092",
    "chapitre": "Impédance et mobilité",
    "enonce": "Un oscillateur masse-ressort a une fréquence propre de $20\\,\\mathrm{Hz}$. On l'excite à $500\\,\\mathrm{Hz}$.",
    "question": "Quel élément contrôle surtout la réponse ?",
@@ -16189,6 +18240,37 @@
     "transmissibilité",
     "pente"
    ],
+   "graphe": {
+    "y": "-40*n*log10(r)",
+    "x": [
+     "r",
+     2,
+     20,
+     "fréquence / fréquence propre",
+     "log"
+    ],
+    "p": [
+     "n",
+     1,
+     2,
+     2,
+     "étages",
+     "entier"
+    ],
+    "axe": [
+     "force transmise (dB)"
+    ],
+    "en": 4,
+    "js": "(((-40)*n)*log10(r))"
+   },
+   "schema": [
+    "masse-ressort",
+    "↕machine",
+    "plots",
+    "massif",
+    "ressorts",
+    "sol"
+   ],
    "choix": [
     {
      "texte": "24 dB par octave",
@@ -16209,7 +18291,7 @@
    ],
    "xp": 10,
    "fichier": "cards/vibrations/vib-iso-001.md",
-   "hash": "1fff54df05",
+   "hash": "e475fd3d9a",
    "chapitre": "Isolation et contrôle des vibrations",
    "enonce": "Une machine repose sur des plots, eux-mêmes posés sur un massif intermédiaire, lui-même suspendu. On néglige l'amortissement. On regarde la force transmise bien au-dessus des deux fréquences propres.",
    "question": "De combien la transmissibilité décroît-elle par octave ?",
@@ -16299,6 +18381,14 @@
     "antirésonance",
     "deux pics"
    ],
+   "schema": [
+    "masse-ressort",
+    "absorbeur",
+    "ressort",
+    "↕structure",
+    "k, c",
+    "sol"
+   ],
    "choix": [
     {
      "texte": "Deux pics apparaissent, de part et d'autre de l'ancienne résonance",
@@ -16325,7 +18415,7 @@
    },
    "xp": 10,
    "fichier": "cards/vibrations/vib-iso-004.md",
-   "hash": "80c3a84a6d",
+   "hash": "58192d0cd7",
    "chapitre": "Isolation et contrôle des vibrations",
    "enonce": "Une structure a une résonance gênante à $f_0$. On fixe dessus un absorbeur **sans amortissement**, accordé exactement sur $f_0$.",
    "question": "Que devient la réponse de la structure autour de $f_0$ ?",
@@ -16397,6 +18487,35 @@
     "mobilité",
     "efficacité d'isolation"
    ],
+   "schema": [
+    "masse-ressort",
+    "↕pompe",
+    "plots",
+    "pont léger"
+   ],
+   "graphe": {
+    "y": "20*log10((1+i+f)/(1+f))",
+    "x": [
+     "f",
+     0.01,
+     100,
+     "souplesse pont / machine",
+     "log"
+    ],
+    "p": [
+     "i",
+     1,
+     1000,
+     100,
+     "souplesse plots / machine",
+     "log"
+    ],
+    "axe": [
+     "isolation (dB)"
+    ],
+    "en": 1,
+    "js": "(20*log10((((1+i)+f)/(1+f))))"
+   },
    "choix": [
     {
      "texte": "Elle surestime l'isolation obtenue",
@@ -16417,7 +18536,7 @@
    ],
    "xp": 20,
    "fichier": "cards/vibrations/vib-iso-006.md",
-   "hash": "f0f5f68cfd",
+   "hash": "775a4fff20",
    "chapitre": "Isolation et contrôle des vibrations",
    "enonce": "Une pompe repose sur des plots. On calcule l'isolation par la transmissibilité classique, qui suppose une fondation infiniment raide. En réalité, la fondation est un pont léger en tôle, avec de nombreux modes.",
    "question": "Que dire du calcul ?",
@@ -16444,6 +18563,36 @@
     "fréquence propre",
     "isolation"
    ],
+   "schema": [
+    "masse-ressort",
+    "↕pompe 50 Hz",
+    "plots",
+    "sol"
+   ],
+   "graphe": {
+    "y": "100*sqrt((1+(100*z/f)**2)/((1-(50/f)**2)**2+(100*z/f)**2))",
+    "x": [
+     "f",
+     2,
+     100,
+     "fréquence propre sur plots (Hz)",
+     "log"
+    ],
+    "p": [
+     "z",
+     0.01,
+     0.3,
+     0.05,
+     "amortissement ζ"
+    ],
+    "axe": [
+     "force transmise (%)",
+     0,
+     300
+    ],
+    "en": 10,
+    "js": "(100*sqrt(((1+pow(((100*z)/f),2))/(pow((1-pow((50/f),2)),2)+pow(((100*z)/f),2)))))"
+   },
    "choix": [
     {
      "texte": "Nettement plus basse que la fréquence d'excitation",
@@ -16460,7 +18609,7 @@
    ],
    "xp": 10,
    "fichier": "cards/vibrations/vib-iso-007.md",
-   "hash": "8cca894d38",
+   "hash": "f7858a2c1a",
    "chapitre": "Isolation et contrôle des vibrations",
    "enonce": "On pose une pompe qui tourne à $50\\,\\mathrm{Hz}$ sur des plots élastiques. On veut réduire la force transmise au sol.",
    "question": "Comment choisir la fréquence propre de la pompe sur ses plots ?",
@@ -16674,6 +18823,27 @@
     "Rayleigh",
     "modes élevés"
    ],
+   "graphe": {
+    "y": "z*f/10",
+    "x": [
+     "f",
+     0,
+     500,
+     "fréquence (Hz)"
+    ],
+    "p": [
+     "z",
+     0.5,
+     5,
+     2,
+     "ζ calé à 10 Hz (%)"
+    ],
+    "axe": [
+     "amortissement (%)"
+    ],
+    "en": 200,
+    "js": "((z*f)/10)"
+   },
    "choix": [
     {
      "texte": "2 %",
@@ -16695,7 +18865,7 @@
    ],
    "xp": 15,
    "fichier": "cards/vibrations/vib-mdof-006.md",
-   "hash": "c558d3097e",
+   "hash": "73f03afc54",
    "chapitre": "Systèmes à plusieurs degrés de liberté",
    "enonce": "Un modèle éléments finis utilise un amortissement proportionnel à la raideur seule : $\\mathbf{C} = \\beta\\mathbf{K}$. On règle $\\beta$ pour obtenir $\\zeta = 2\\,\\%$ sur le premier mode, à $10\\,\\mathrm{Hz}$.",
    "question": "Quel amortissement réduit ce modèle donne-t-il à un mode à $200\\,\\mathrm{Hz}$ ?",
@@ -16721,6 +18891,12 @@
     "troncature",
     "excitation par la base"
    ],
+   "schema": [
+    "masse-ressort",
+    "équipement",
+    "support",
+    "↕base"
+   ],
    "choix": [
     {
      "texte": "Garder les 10 premiers modes",
@@ -16741,7 +18917,7 @@
    ],
    "xp": 15,
    "fichier": "cards/vibrations/vib-mdof-007.md",
-   "hash": "2e1475074e",
+   "hash": "6467b23cb8",
    "chapitre": "Systèmes à plusieurs degrés de liberté",
    "enonce": "On calcule par superposition modale la réponse d'un support d'équipement à un choc vertical transmis par sa base. Le modèle éléments finis compte 200 modes sous $2\\,\\mathrm{kHz}$.",
    "question": "Quel critère faut-il utiliser pour choisir les modes à garder ?",
@@ -16877,6 +19053,12 @@
     "balourd de couple",
     "plans de correction"
    ],
+   "schema": [
+    "rotor",
+    "palier",
+    "rotor long",
+    "palier"
+   ],
    "choix": [
     {
      "texte": "Le rotor est équilibré, il ne vibrera pas",
@@ -16897,7 +19079,7 @@
    ],
    "xp": 10,
    "fichier": "cards/vibrations/vib-rot-002.md",
-   "hash": "611e9d88c1",
+   "hash": "387361f8ca",
    "chapitre": "Dynamique des machines tournantes",
    "enonce": "Un rotor long ($L/D = 4$) reste immobile dans toutes les positions sur un banc à couteaux. On le monte et il vibre fort à $1\\times$, avec des paliers en opposition de phase.",
    "question": "Que conclure ?",
@@ -16923,6 +19105,12 @@
     "balourd",
     "autocentrage"
    ],
+   "schema": [
+    "rotor",
+    "palier",
+    "rotor souple",
+    "palier"
+   ],
    "widget_verso": "jeffcott",
    "choix": [
     {
@@ -16944,7 +19132,7 @@
    ],
    "xp": 10,
    "fichier": "cards/vibrations/vib-rot-003.md",
-   "hash": "0ee10b7a07",
+   "hash": "c7be08ceb4",
    "chapitre": "Dynamique des machines tournantes",
    "enonce": "Un rotor souple a un léger balourd. Tu le fais tourner **bien au-dessus** de sa vitesse critique.",
    "question": "Que fait sa vibration ?",
@@ -16971,6 +19159,13 @@
     "Campbell",
     "précession directe et rétrograde"
    ],
+   "schema": [
+    "rotor",
+    "palier",
+    "",
+    "palier",
+    "disque"
+   ],
    "choix": [
     {
      "texte": "L'assouplissement centrifuge de l'arbre",
@@ -16992,7 +19187,7 @@
    ],
    "xp": 15,
    "fichier": "cards/vibrations/vib-rot-004.md",
-   "hash": "5335bc93ac",
+   "hash": "924cf00359",
    "chapitre": "Dynamique des machines tournantes",
    "enonce": "Un rotor porte un disque en porte-à-faux, sur paliers isotropes. Sur le diagramme de Campbell, le premier mode de flexion a une seule fréquence à l'arrêt. Quand la vitesse monte, il se sépare en deux branches : l'une monte, l'autre descend.",
    "question": "Quel phénomène cause cette séparation ?",
@@ -17018,6 +19213,27 @@
     "raie",
     "dents"
    ],
+   "graphe": {
+    "y": "Z*n/60",
+    "x": [
+     "Z",
+     10,
+     100,
+     "nombre de dents"
+    ],
+    "p": [
+     "n",
+     100,
+     3000,
+     1500,
+     "rotation (tr/min)"
+    ],
+    "axe": [
+     "fréquence (Hz)"
+    ],
+    "en": 20,
+    "js": "((Z*n)/60)"
+   },
    "choix": [
     {
      "texte": "Sa fréquence est divisée par 2",
@@ -17038,7 +19254,7 @@
    ],
    "xp": 10,
    "fichier": "cards/vibrations/vib-rot-005.md",
-   "hash": "c6e734cc0c",
+   "hash": "de660d8769",
    "chapitre": "Dynamique des machines tournantes",
    "enonce": "Un pignon tourne à vitesse constante. Tu le remplaces par un pignon qui a **deux fois plus de dents**, à la même vitesse.",
    "question": "Que fait la raie d'engrènement ?",
@@ -17065,6 +19281,34 @@
     "pic de réponse",
     "amortissement"
    ],
+   "graphe": {
+    "y": "1/sqrt((1-r**2)**2+(2*z*r)**2)",
+    "x": [
+     "r",
+     0,
+     2.5,
+     "fréquence / fréquence propre"
+    ],
+    "p": [
+     "z",
+     0.05,
+     1,
+     0.2,
+     "amortissement ζ"
+    ],
+    "axe": [
+     "déplacement (× statique)",
+     0,
+     6
+    ],
+    "js": "(1/sqrt((pow((1-pow(r,2)),2)+pow(((2*z)*r),2))))"
+   },
+   "schema": [
+    "masse-ressort",
+    "↕masse m",
+    "k, c",
+    "bâti"
+   ],
    "choix": [
     {
      "texte": "$\\omega_0$",
@@ -17085,7 +19329,7 @@
    ],
    "xp": 15,
    "fichier": "cards/vibrations/vib-sdof-001.md",
-   "hash": "fea13c3cb3",
+   "hash": "5522b308a4",
    "chapitre": "Oscillateur à un degré de liberté",
    "enonce": "Un oscillateur $(m, k, c)$ est excité par une force harmonique d'amplitude constante. L'amortissement réduit vaut $\\zeta = 0{,}2$.",
    "question": "À quelle pulsation l'amplitude du **déplacement** est-elle maximale ?",
@@ -17176,6 +19420,28 @@
     "hystérétique",
     "causalité"
    ],
+   "graphe": {
+    "y": "w**n",
+    "x": [
+     "w",
+     0.2,
+     3,
+     "pulsation (relatif)"
+    ],
+    "p": [
+     "n",
+     0,
+     1,
+     1,
+     "0 : structural, 1 : visqueux",
+     "entier"
+    ],
+    "axe": [
+     "énergie par cycle"
+    ],
+    "en": 2,
+    "js": "pow(w,n)"
+   },
    "choix": [
     {
      "texte": "Il est valable aussi pour une réponse temporelle quelconque",
@@ -17196,7 +19462,7 @@
    ],
    "xp": 20,
    "fichier": "cards/vibrations/vib-sdof-004.md",
-   "hash": "7de4a0ca4c",
+   "hash": "c82cf52f02",
    "chapitre": "Oscillateur à un degré de liberté",
    "enonce": "On modélise l'amortissement d'un matériau par une raideur complexe $k(1 + j\\eta)$, avec un facteur de perte $\\eta$ constant en fréquence.",
    "question": "Quelle affirmation est juste ?",
@@ -17223,6 +19489,28 @@
     "fréquence propre",
     "suspension"
    ],
+   "schema": [
+    "masse-ressort",
+    "machine",
+    "−5 mm",
+    "sol"
+   ],
+   "graphe": {
+    "y": "sqrt(9.81/(d/1000))/(2*pi)",
+    "x": [
+     "d",
+     0.1,
+     100,
+     "enfoncement (mm)",
+     "log"
+    ],
+    "axe": [
+     "fréquence propre (Hz)",
+     "log"
+    ],
+    "en": 5,
+    "js": "(sqrt((9.81/(d/1000)))/(2*pi))"
+   },
    "choix": [
     {
      "texte": "La plus lourde",
@@ -17243,7 +19531,7 @@
    ],
    "xp": 10,
    "fichier": "cards/vibrations/vib-sdof-005.md",
-   "hash": "4beca5b307",
+   "hash": "0165a046fb",
    "chapitre": "Oscillateur à un degré de liberté",
    "enonce": "Deux machines reposent sur leurs plots. L'une pèse 10 fois plus que l'autre. Les deux s'enfoncent de 5 mm sous leur poids.",
    "question": "Laquelle a la fréquence propre la plus basse ?",
@@ -17351,6 +19639,12 @@
     "amortissement",
     "isolation"
    ],
+   "schema": [
+    "masse-ressort",
+    "↕machine",
+    "plots k, c",
+    "sol"
+   ],
    "choix": [
     {
      "texte": "Elle baisse nettement",
@@ -17372,7 +19666,7 @@
    ],
    "xp": 15,
    "fichier": "cards/vibrations/vib-sdof-007.md",
-   "hash": "6fe237b220",
+   "hash": "65a25b7a67",
    "chapitre": "Oscillateur à un degré de liberté",
    "enonce": "Une machine tourne à $r = f/f_0 = 3{,}6$ sur des plots à $\\zeta = 0{,}05$. La force transmise au sol vaut $9\\,\\%$ de la force de balourd. Pour « mieux isoler », on remplace les plots par des plots deux fois plus amortis ($\\zeta = 0{,}10$), de même raideur.",
    "question": "Comment évolue la force transmise au sol à la vitesse de service ?",
@@ -17463,6 +19757,12 @@
     "quadrature",
     "identification"
    ],
+   "schema": [
+    "masse-ressort",
+    "↕masse m",
+    "k, c",
+    "bâti"
+   ],
    "widget_verso": "bode-sdof",
    "widget_params": {
     "z": 0.1
@@ -17487,7 +19787,7 @@
    ],
    "xp": 10,
    "fichier": "cards/vibrations/vib-sdof-010.md",
-   "hash": "28e40a2735",
+   "hash": "9facdb78be",
    "chapitre": "Oscillateur à un degré de liberté",
    "enonce": "Un oscillateur masse-ressort-amortisseur visqueux est forcé par $F\\cos(\\omega t)$. La pulsation vaut exactement la pulsation propre non amortie, $\\omega = \\omega_0 = \\sqrt{k/m}$.",
    "question": "Quel est le déphasage du déplacement par rapport à la force ?",
@@ -17514,6 +19814,35 @@
     "masse",
     "raideur"
    ],
+   "schema": [
+    "masse-ressort",
+    "capteur",
+    "raideur",
+    "tôle"
+   ],
+   "graphe": {
+    "y": "sqrt(k*1000/m)/(2*pi)",
+    "x": [
+     "m",
+     0.1,
+     5,
+     "masse du capteur (kg)"
+    ],
+    "p": [
+     "k",
+     10,
+     500,
+     100,
+     "raideur (kN/m)"
+    ],
+    "axe": [
+     "fréquence propre (Hz)",
+     0,
+     200
+    ],
+    "en": 1,
+    "js": "(sqrt(((k*1000)/m))/(2*pi))"
+   },
    "choix": [
     {
      "texte": "Elle baisse",
@@ -17530,7 +19859,7 @@
    ],
    "xp": 10,
    "fichier": "cards/vibrations/vib-sdof-011.md",
-   "hash": "dba78bb56a",
+   "hash": "585331194f",
    "chapitre": "Oscillateur à un degré de liberté",
    "enonce": "Un capteur fixé sur une tôle forme un système masse-ressort. On remplace ce capteur par un modèle plus lourd. La raideur ne change pas.",
    "question": "Que fait la fréquence propre ?",
@@ -17556,6 +19885,10 @@
     "amortissement critique",
     "réponse libre"
    ],
+   "widget_verso": "regimes",
+   "widget_params": {
+    "z": 1
+   },
    "choix": [
     {
      "texte": "Le système revient à l'équilibre sans osciller, le plus vite possible",
@@ -17576,7 +19909,7 @@
    ],
    "xp": 10,
    "fichier": "cards/vibrations/vib-sdof-012.md",
-   "hash": "98bcf207ff",
+   "hash": "6f023696ce",
    "chapitre": "Oscillateur à un degré de liberté",
    "enonce": "Un oscillateur a un amortissement réduit $\\zeta = 1$. On l'écarte de sa position d'équilibre puis on le lâche.",
    "question": "Que se passe-t-il ?",
@@ -17602,6 +19935,28 @@
     "résonance",
     "amortissement"
    ],
+   "schema": [
+    "masse-ressort",
+    "↕masse",
+    "k, c",
+    "bâti"
+   ],
+   "graphe": {
+    "y": "1/(2*z)",
+    "x": [
+     "z",
+     0.005,
+     0.5,
+     "amortissement ζ",
+     "log"
+    ],
+    "axe": [
+     "amplification",
+     "log"
+    ],
+    "en": 0.05,
+    "js": "(1/(2*z))"
+   },
    "choix": [
     {
      "texte": "L'amortissement",
@@ -17622,7 +19977,7 @@
    ],
    "xp": 10,
    "fichier": "cards/vibrations/vib-sdof-013.md",
-   "hash": "0e4d1156e5",
+   "hash": "bd4dd08faf",
    "chapitre": "Oscillateur à un degré de liberté",
    "enonce": "Un oscillateur masse-ressort-amortisseur est excité par une force sinusoïdale à sa fréquence propre.",
    "question": "Qu'est-ce qui limite l'amplitude de la réponse ?",
@@ -17846,6 +20201,35 @@
     "longueur de corrélation",
     "tendance"
    ],
+   "graphe": {
+    "y": "U/(0.12*2*pi*f)*100",
+    "x": [
+     "f",
+     50,
+     5000,
+     "fréquence (Hz)",
+     "log"
+    ],
+    "p": [
+     "U",
+     1,
+     20,
+     7,
+     "vitesse U_c (m/s)"
+    ],
+    "axe": [
+     "taille (cm)",
+     "log"
+    ],
+    "en": 500,
+    "js": "((U/(((0.12*2)*pi)*f))*100)"
+   },
+   "schema": [
+    "ecoulement",
+    "écoulement",
+    "taille ?",
+    "coque"
+   ],
    "choix": [
     {
      "texte": "Elle est divisée par 2",
@@ -17866,7 +20250,7 @@
    ],
    "xp": 10,
    "fichier": "cards/vibroacoustique/vac-cl-001.md",
-   "hash": "5a866debd6",
+   "hash": "21e52d9395",
    "chapitre": "Excitation par écoulement turbulent",
    "enonce": "Un écoulement turbulent longe une coque. À la même vitesse, tu regardes une fréquence **deux fois plus haute**.",
    "question": "Que devient la taille des tourbillons concernés ?",
@@ -17895,6 +20279,12 @@
     "filtrage en nombre d'onde",
     "Corcos"
    ],
+   "schema": [
+    "ecoulement",
+    "eau, 7 m/s",
+    "",
+    "plaque 10 mm"
+   ],
    "choix": [
     {
      "texte": "Corcos surestime le niveau du domaine sous-convectif, seul domaine que la plaque filtre",
@@ -17915,7 +20305,7 @@
    ],
    "xp": 20,
    "fichier": "cards/vibroacoustique/vac-cl-002.md",
-   "hash": "cfd623d619",
+   "hash": "3dbe5f478c",
    "chapitre": "Excitation par écoulement turbulent",
    "enonce": "Une plaque d'acier de $10\\,\\mathrm{mm}$ est soumise à une couche limite turbulente dans l'eau. On a $U_c = 7\\,\\mathrm{m/s}$ et $f = 500\\,\\mathrm{Hz}$. Le nombre d'onde convectif vaut $k_c \\approx 450\\,\\mathrm{rad/m}$. Le nombre d'onde de flexion de la plaque vaut environ $14\\,\\mathrm{rad/m}$.\n\nUn calcul avec le modèle de Corcos prédit une vibration de 10 à 20 dB au-dessus de la mesure.",
    "question": "Quelle est la cause la plus probable de cet écart ?",
@@ -17943,6 +20333,12 @@
     "moyennage spatial",
     "bruit d'écoulement"
    ],
+   "schema": [
+    "ecoulement",
+    "écoulement",
+    "",
+    "coque et hydrophone"
+   ],
    "widget_verso": "hydrophone",
    "choix": [
     {
@@ -17964,7 +20360,7 @@
    ],
    "xp": 10,
    "fichier": "cards/vibroacoustique/vac-cl-003.md",
-   "hash": "dce8d945fe",
+   "hash": "09cd744c45",
    "chapitre": "Excitation par écoulement turbulent",
    "enonce": "Un hydrophone affleure sur une coque. On le remplace par un modèle plus large, de même sensibilité. Le bruit d'écoulement baisse, mais pas le son lointain.",
    "question": "Pourquoi ?",
@@ -17992,6 +20388,34 @@
     "ondes de flexion",
     "tendance"
    ],
+   "schema": [
+    "plaque",
+    "air",
+    "air"
+   ],
+   "graphe": {
+    "y": "c**2*sqrt(3)/(pi*5422*h/1000)",
+    "x": [
+     "h",
+     1,
+     30,
+     "épaisseur (mm)",
+     "log"
+    ],
+    "p": [
+     "c",
+     343,
+     1500,
+     343,
+     "célérité du fluide (m/s)"
+    ],
+    "axe": [
+     "fréquence critique (Hz)",
+     "log"
+    ],
+    "en": 10,
+    "js": "((pow(c,2)*sqrt(3))/(((pi*5422)*h)/1000))"
+   },
    "choix": [
     {
      "texte": "Elle double",
@@ -18012,7 +20436,7 @@
    ],
    "xp": 10,
    "fichier": "cards/vibroacoustique/vac-coincidence-001.md",
-   "hash": "fe816ec81a",
+   "hash": "ca9e2c80b1",
    "chapitre": "Rayonnement des structures",
    "enonce": "Une plaque mince en acier rayonne dans l'air. On **double son épaisseur**.",
    "question": "Que devient sa fréquence critique ?",
@@ -18040,6 +20464,29 @@
     "cylindre",
     "sens physique"
    ],
+   "graphe": {
+    "y": "c/(2*pi*a)",
+    "x": [
+     "a",
+     0.05,
+     5,
+     "rayon (m)",
+     "log"
+    ],
+    "p": [
+     "c",
+     1500,
+     5500,
+     5400,
+     "célérité dans la paroi (m/s)"
+    ],
+    "axe": [
+     "fréquence d'anneau (Hz)",
+     "log"
+    ],
+    "en": 1,
+    "js": "(c/((2*pi)*a))"
+   },
    "choix": [
     {
      "texte": "La flexion de la paroi va aussi vite que le son dans l'air",
@@ -18060,7 +20507,7 @@
    ],
    "xp": 10,
    "fichier": "cards/vibroacoustique/vac-coq-001.md",
-   "hash": "7521ca0556",
+   "hash": "ae8e7c9431",
    "chapitre": "Coques cylindriques",
    "enonce": "Un cylindre mince en acier a une fréquence particulière, dite **fréquence d'anneau**.",
    "question": "Que se passe-t-il à cette fréquence ?",
@@ -18133,6 +20580,29 @@
     "isolation",
     "creux de transmission"
    ],
+   "graphe": {
+    "y": "c/(2*pi*a)",
+    "x": [
+     "a",
+     0.05,
+     5,
+     "rayon (m)",
+     "log"
+    ],
+    "p": [
+     "c",
+     1500,
+     5500,
+     5400,
+     "célérité dans la paroi (m/s)"
+    ],
+    "axe": [
+     "fréquence d'anneau (Hz)",
+     "log"
+    ],
+    "en": 1,
+    "js": "(c/((2*pi)*a))"
+   },
    "choix": [
     {
      "texte": "À la fréquence de coïncidence seulement",
@@ -18153,7 +20623,7 @@
    ],
    "xp": 15,
    "fichier": "cards/vibroacoustique/vac-coq-003.md",
-   "hash": "df1468e0c5",
+   "hash": "ce50a08276",
    "chapitre": "Coques cylindriques",
    "enonce": "On mesure l'indice d'affaiblissement d'un tuyau à paroi simple, de rayon $a$. Outre le creux de coïncidence, on voit un second creux large, plus bas en fréquence.",
    "question": "À quelle fréquence se trouve ce second creux ?",
@@ -18180,6 +20650,34 @@
     "modes de panneau",
     "tendance"
    ],
+   "graphe": {
+    "y": "1.814*5422*h/1000/L**2",
+    "x": [
+     "L",
+     0.2,
+     1.5,
+     "espacement (m)"
+    ],
+    "p": [
+     "h",
+     3,
+     20,
+     8,
+     "épaisseur (mm)"
+    ],
+    "axe": [
+     "fréquence (Hz)",
+     0,
+     2000
+    ],
+    "en": 0.6,
+    "js": "((((1.814*5422)*h)/1000)/pow(L,2))"
+   },
+   "schema": [
+    "coque",
+    "couples",
+    "espacement"
+   ],
    "choix": [
     {
      "texte": "Elle est divisée par 2",
@@ -18200,7 +20698,7 @@
    ],
    "xp": 10,
    "fichier": "cards/vibroacoustique/vac-coq-004.md",
-   "hash": "d45c914efc",
+   "hash": "65f1eba617",
    "chapitre": "Coques cylindriques",
    "enonce": "Des couples raidissent une coque. Au-dessus d'une certaine fréquence, la tôle entre deux couples vibre comme un panneau isolé. On **double l'espacement** des couples.",
    "question": "Que devient cette fréquence ?",
@@ -18227,6 +20725,28 @@
     "masse ajoutée",
     "ordre circonférentiel"
    ],
+   "graphe": {
+    "y": "1025*a/n",
+    "x": [
+     "n",
+     1,
+     20,
+     "ordre circonférentiel n"
+    ],
+    "p": [
+     "a",
+     0.5,
+     5,
+     3,
+     "rayon (m)"
+    ],
+    "axe": [
+     "eau entraînée (kg/m²)",
+     "log"
+    ],
+    "en": 2,
+    "js": "((1025*a)/n)"
+   },
    "choix": [
     {
      "texte": "Les modes à fort n circonférentiel",
@@ -18248,7 +20768,7 @@
    ],
    "xp": 15,
    "fichier": "cards/vibroacoustique/vac-coq-005.md",
-   "hash": "1244bb0f9a",
+   "hash": "7fc7ec05de",
    "chapitre": "Coques cylindriques",
    "enonce": "On compare les fréquences propres d'une coque cylindrique dans l'air puis immergée dans l'eau.",
    "question": "Quels modes voient leur fréquence baisser le plus ?",
@@ -18275,6 +20795,26 @@
     "immersion",
     "ordre de grandeur"
    ],
+   "graphe": {
+    "y": "100*x/(2*pi)",
+    "x": [
+     "x",
+     0.1,
+     3,
+     "longueur d'onde (m)"
+    ],
+    "axe": [
+     "eau entraînée (cm)"
+    ],
+    "en": 1,
+    "js": "((100*x)/(2*pi))"
+   },
+   "schema": [
+    "plaque",
+    "air",
+    "eau",
+    "λ = 1 m"
+   ],
    "choix": [
     {
      "texte": "Environ 1 cm",
@@ -18295,7 +20835,7 @@
    ],
    "xp": 10,
    "fichier": "cards/vibroacoustique/vac-fl-001.md",
-   "hash": "e1ea13903a",
+   "hash": "236c77f144",
    "chapitre": "Couplage avec un fluide lourd",
    "enonce": "Une tôle de coque vibre avec une longueur d'onde de flexion de $1\\,\\mathrm{m}$. Un de ses côtés touche l'eau. La flexion est bien plus lente que le son dans l'eau.",
    "question": "Quelle épaisseur d'eau la tôle entraîne-t-elle avec elle ?",
@@ -18323,6 +20863,33 @@
     "eau",
     "ordre de grandeur"
    ],
+   "schema": [
+    "plaque",
+    "eau",
+    "eau"
+   ],
+   "graphe": {
+    "y": "c**2*sqrt(3)/(pi*5422*h/1000)",
+    "x": [
+     "c",
+     300,
+     1600,
+     "célérité du fluide (m/s)"
+    ],
+    "p": [
+     "h",
+     2,
+     30,
+     10,
+     "épaisseur (mm)"
+    ],
+    "axe": [
+     "fréquence critique (Hz)",
+     "log"
+    ],
+    "en": 343,
+    "js": "((pow(c,2)*sqrt(3))/(((pi*5422)*h)/1000))"
+   },
    "choix": [
     {
      "texte": "Environ 4 fois plus haut",
@@ -18343,7 +20910,7 @@
    ],
    "xp": 10,
    "fichier": "cards/vibroacoustique/vac-fl-002.md",
-   "hash": "b49f5ee0c1",
+   "hash": "68557f3e99",
    "chapitre": "Couplage avec un fluide lourd",
    "enonce": "Une tôle a sa fréquence critique vers 1,2 kHz dans l'air. On la plonge dans l'eau, où le son va environ 4 fois plus vite.",
    "question": "Où se retrouve sa fréquence critique ?",
@@ -18369,6 +20936,23 @@
     "masse ajoutée",
     "résistance de rayonnement"
    ],
+   "widget": "piston",
+   "graphe": {
+    "y": "16/(3*pi*x)",
+    "x": [
+     "x",
+     0.01,
+     0.5,
+     "ka",
+     "log"
+    ],
+    "axe": [
+     "masse / rayonnement",
+     "log"
+    ],
+    "en": 0.1,
+    "js": "(16/((3*pi)*x))"
+   },
    "choix": [
     {
      "texte": "Surtout réactive, de type masse",
@@ -18390,7 +20974,7 @@
    ],
    "xp": 15,
    "fichier": "cards/vibroacoustique/vac-fl-003.md",
-   "hash": "eba697d980",
+   "hash": "bf4b2d90a4",
    "chapitre": "Couplage avec un fluide lourd",
    "enonce": "Un piston circulaire de rayon $a$, monté dans un baffle rigide, vibre dans l'eau. À la fréquence étudiée, $ka = 0{,}1$.",
    "question": "Comment est son impédance de rayonnement ?",
@@ -18417,6 +21001,28 @@
     "longueur d'onde",
     "coût de calcul"
    ],
+   "graphe": {
+    "y": "r**n",
+    "x": [
+     "r",
+     1,
+     4,
+     "fréquence max (× départ)"
+    ],
+    "p": [
+     "n",
+     1,
+     3,
+     3,
+     "dimensions du maillage",
+     "entier"
+    ],
+    "axe": [
+     "éléments (× départ)"
+    ],
+    "en": 2,
+    "js": "pow(r,n)"
+   },
    "choix": [
     {
      "texte": "Il est multiplié par 8",
@@ -18437,7 +21043,7 @@
    ],
    "xp": 10,
    "fichier": "cards/vibroacoustique/vac-num-001.md",
-   "hash": "d7dfd06749",
+   "hash": "3de81f4ae1",
    "chapitre": "Méthodes numériques",
    "enonce": "Tu mailles un volume d'eau avec 6 éléments par longueur d'onde. Tu **doubles la fréquence maximale**.",
    "question": "Que devient le nombre d'éléments ?",
@@ -18510,6 +21116,12 @@
     "couche absorbante",
     "réflexions parasites"
    ],
+   "schema": [
+    "chaine",
+    "source",
+    "domaine",
+    "PML, λ/10"
+   ],
    "choix": [
     {
      "texte": "La PML est trop mince : l'onde n'y est pas assez atténuée et se réfléchit",
@@ -18530,7 +21142,7 @@
    ],
    "xp": 15,
    "fichier": "cards/vibroacoustique/vac-num-003.md",
-   "hash": "c4bf46bd4e",
+   "hash": "0a8eb0f338",
    "chapitre": "Méthodes numériques",
    "enonce": "On simule le rayonnement d'une source dans un domaine fini, entouré d'une couche absorbante (PML). Elle fait un dixième de longueur d'onde d'épaisseur, avec une seule couche d'éléments. Le champ calculé montre des ondes stationnaires.",
    "question": "Quelle est la cause la plus probable ?",
@@ -18603,6 +21215,30 @@
     "longueur d'onde de flexion",
     "méthode"
    ],
+   "graphe": {
+    "y": "100*sqrt(1.814*5422*h/1000/f)",
+    "x": [
+     "f",
+     50,
+     5000,
+     "fréquence (Hz)",
+     "log"
+    ],
+    "p": [
+     "h",
+     0.5,
+     20,
+     2,
+     "épaisseur (mm)",
+     "log"
+    ],
+    "axe": [
+     "longueur d'onde (cm)",
+     "log"
+    ],
+    "en": 1000,
+    "js": "(100*sqrt(((((1.814*5422)*h)/1000)/f)))"
+   },
    "choix": [
     {
      "texte": "La longueur d'onde du son dans l'air à 1 kHz",
@@ -18623,7 +21259,7 @@
    ],
    "xp": 10,
    "fichier": "cards/vibroacoustique/vac-num-005.md",
-   "hash": "2b7e967f53",
+   "hash": "18c52d4673",
    "chapitre": "Méthodes numériques",
    "enonce": "Tu mailles une tôle d'acier de $2\\,\\mathrm{mm}$ entourée d'air. Le calcul vibratoire monte jusqu'à $1\\,\\mathrm{kHz}$.",
    "question": "Que calcules-tu d'abord pour choisir la taille des éléments ?",
@@ -18696,12 +21332,33 @@
     "pas en fréquence",
     "résonance manquée"
    ],
+   "graphe": {
+    "y": "2*z/100*f",
+    "x": [
+     "f",
+     50,
+     2000,
+     "fréquence du mode (Hz)"
+    ],
+    "p": [
+     "z",
+     0.1,
+     3,
+     0.5,
+     "amortissement ζ (%)"
+    ],
+    "axe": [
+     "largeur à −3 dB (Hz)"
+    ],
+    "en": 1000,
+    "js": "(((2*z)/100)*f)"
+   },
    "reponse": 10,
    "unite": "\\mathrm{Hz}",
    "tolerance": 0.01,
    "xp": 15,
    "fichier": "cards/vibroacoustique/vac-num-007.md",
-   "hash": "52a65a2da6",
+   "hash": "d5e726398c",
    "chapitre": "Méthodes numériques",
    "enonce": "Un calcul harmonique balaie de 0 à 2 kHz par pas de $20\\,\\mathrm{Hz}$. Un mode est vers $1\\,\\mathrm{kHz}$, avec un amortissement réduit $\\zeta = 0{,}5\\,\\%$.",
    "question": "Quelle est la largeur de bande à −3 dB de ce mode ?",
@@ -18728,6 +21385,22 @@
     "calcul explicite",
     "pas de temps"
    ],
+   "graphe": {
+    "y": "h/1000/5172*1e6",
+    "x": [
+     "h",
+     0.1,
+     20,
+     "plus petite maille (mm)",
+     "log"
+    ],
+    "axe": [
+     "pas de temps max (µs)",
+     "log"
+    ],
+    "en": 10,
+    "js": "(((h/1000)/5172)*1000000.0)"
+   },
    "choix": [
     {
      "texte": "Il est divisé par 10, pour tout le modèle",
@@ -18748,7 +21421,7 @@
    ],
    "xp": 10,
    "fichier": "cards/vibroacoustique/vac-num-008.md",
-   "hash": "62ac964ced",
+   "hash": "5df21ca00a",
    "chapitre": "Méthodes numériques",
    "enonce": "Un calcul explicite tourne bien. Tu ajoutes un petit congé, maillé **10 fois plus fin** que le reste.",
    "question": "Que devient le pas de temps stable ?",
@@ -18774,6 +21447,22 @@
     "facteur de rayonnement",
     "fréquence critique"
    ],
+   "graphe": {
+    "y": "1/sqrt(1-1/r)",
+    "x": [
+     "r",
+     1,
+     5,
+     "fréquence / fréq. critique"
+    ],
+    "axe": [
+     "facteur σ",
+     0,
+     6
+    ],
+    "en": 1.1,
+    "js": "(1/sqrt((1-(1/r))))"
+   },
    "choix": [
     {
      "texte": "Au voisinage de la fréquence critique",
@@ -18794,7 +21483,7 @@
    ],
    "xp": 10,
    "fichier": "cards/vibroacoustique/vac-ray-001.md",
-   "hash": "c7774b0ccd",
+   "hash": "316f7c27f5",
    "chapitre": "Rayonnement des structures",
    "enonce": "Une plaque finie, bafflée, est excitée en champ réverbérant de vibration. On trace son facteur de rayonnement $\\sigma$ en fonction de la fréquence.",
    "question": "Où $\\sigma$ dépasse-t-il nettement 1 ?",
@@ -18820,6 +21509,21 @@
     "modes de coin",
     "modes de bord"
    ],
+   "graphe": {
+    "y": "sqrt(1/r)",
+    "x": [
+     "r",
+     0.05,
+     4,
+     "fréquence / fréq. critique",
+     "log"
+    ],
+    "axe": [
+     "nombre d’onde : plaque / air"
+    ],
+    "en": 0.25,
+    "js": "sqrt((1/r))"
+   },
    "choix": [
     {
      "texte": "Par ses coins, puis ses bords",
@@ -18840,7 +21544,7 @@
    ],
    "xp": 15,
    "fichier": "cards/vibroacoustique/vac-ray-002.md",
-   "hash": "e4f3a99017",
+   "hash": "1cdc2e455e",
    "chapitre": "Rayonnement des structures",
    "enonce": "Une plaque rectangulaire bafflée vibre sur un mode résonant. La fréquence est bien inférieure à la fréquence critique.",
    "question": "Par où la plaque rayonne-t-elle surtout ?",
@@ -18867,6 +21571,26 @@
     "plaque",
     "masse surfacique"
    ],
+   "schema": [
+    "plaque",
+    "air",
+    "air"
+   ],
+   "graphe": {
+    "y": "-20*log10(m/10)",
+    "x": [
+     "m",
+     5,
+     200,
+     "masse (kg/m²)",
+     "log"
+    ],
+    "axe": [
+     "rayonnement (dB, relatif)"
+    ],
+    "en": 10,
+    "js": "((-20)*log10((m/10)))"
+   },
    "choix": [
     {
      "texte": "Sa raideur",
@@ -18887,7 +21611,7 @@
    ],
    "xp": 10,
    "fichier": "cards/vibroacoustique/vac-ray-003.md",
-   "hash": "2415fa59d0",
+   "hash": "44847c2a24",
    "chapitre": "Rayonnement des structures",
    "enonce": "Une force ponctuelle excite une très grande tôle, sous sa fréquence critique. Seule la zone autour du point rayonne.",
    "question": "Quelle propriété de la tôle règle ce rayonnement ?",
@@ -19009,6 +21733,12 @@
     "facteur de couplage",
     "réciprocité"
    ],
+   "schema": [
+    "chaine",
+    "pièce",
+    "couplage",
+    "panneau"
+   ],
    "choix": [
     {
      "texte": "Du panneau vers la pièce",
@@ -19029,7 +21759,7 @@
    ],
    "xp": 10,
    "fichier": "cards/vibroacoustique/vac-sea-002.md",
-   "hash": "3e51bd1e45",
+   "hash": "6b1efb8746",
    "chapitre": "Analyse statistique de l'énergie",
    "enonce": "En SEA, une petite pièce rigide a peu de modes. Elle est couplée à un grand panneau qui en a beaucoup.",
    "question": "Dans quel sens le facteur de couplage est-il le plus grand ?",
@@ -19057,6 +21787,29 @@
     "plaque",
     "tendance"
    ],
+   "graphe": {
+    "y": "S*sqrt(3)/(5422*h/1000)",
+    "x": [
+     "h",
+     1,
+     30,
+     "épaisseur (mm)"
+    ],
+    "p": [
+     "S",
+     0.5,
+     10,
+     2,
+     "surface (m²)"
+    ],
+    "axe": [
+     "modes par hertz",
+     0,
+     1
+    ],
+    "en": 2,
+    "js": "((S*sqrt(3))/((5422*h)/1000))"
+   },
    "choix": [
     {
      "texte": "Il est divisé par 2",
@@ -19077,7 +21830,7 @@
    ],
    "xp": 10,
    "fichier": "cards/vibroacoustique/vac-sea-003.md",
-   "hash": "c9dcca660e",
+   "hash": "fd276b0219",
    "chapitre": "Analyse statistique de l'énergie",
    "enonce": "Une tôle vibre en flexion. On **double son épaisseur**, à surface égale.",
    "question": "Que devient le nombre de modes par hertz ?",
@@ -19169,6 +21922,34 @@
     "indice d'affaiblissement",
     "tendance"
    ],
+   "graphe": {
+    "y": "20*log10(m*f) - 47",
+    "x": [
+     "f",
+     100,
+     5000,
+     "fréquence (Hz)",
+     "log"
+    ],
+    "p": [
+     "m",
+     5,
+     80,
+     20,
+     "masse (kg/m²)"
+    ],
+    "axe": [
+     "R (dB)"
+    ],
+    "en": 1000,
+    "js": "((20*log10((m*f)))-47)"
+   },
+   "schema": [
+    "paroi",
+    "bruit",
+    "tôle",
+    "calme"
+   ],
    "choix": [
     {
      "texte": "Il baisse de 6 dB",
@@ -19189,7 +21970,7 @@
    ],
    "xp": 10,
    "fichier": "cards/vibroacoustique/vac-tl-001.md",
-   "hash": "ad536ff6f9",
+   "hash": "568a8eff16",
    "chapitre": "Transmission sonore",
    "enonce": "Une tôle simple sépare deux locaux. On reste sous sa fréquence critique. La fréquence du son **double**.",
    "question": "Que fait l'indice d'affaiblissement $R$ ?",
@@ -19216,6 +21997,35 @@
     "amortissement",
     "revêtement amortissant"
    ],
+   "schema": [
+    "paroi",
+    "bruit",
+    "paroi et revêtement",
+    "calme"
+   ],
+   "graphe": {
+    "y": "10*log10(2*n*r/pi)",
+    "x": [
+     "r",
+     1.2,
+     10,
+     "fréquence / fréq. critique",
+     "log"
+    ],
+    "p": [
+     "n",
+     0.001,
+     0.3,
+     0.01,
+     "facteur de perte η",
+     "log"
+    ],
+    "axe": [
+     "écart à la loi de masse (dB)"
+    ],
+    "en": 2,
+    "js": "(10*log10((((2*n)*r)/pi)))"
+   },
    "choix": [
     {
      "texte": "Autour et au-dessus de la fréquence critique",
@@ -19236,7 +22046,7 @@
    ],
    "xp": 15,
    "fichier": "cards/vibroacoustique/vac-tl-002.md",
-   "hash": "251d883976",
+   "hash": "b75b275792",
    "chapitre": "Transmission sonore",
    "enonce": "On colle un revêtement viscoélastique très léger sur une paroi simple. Il multiplie le facteur de perte par 10. La masse surfacique ne change presque pas.",
    "question": "Dans quelle zone l'indice d'affaiblissement s'améliore-t-il ?",
@@ -19263,6 +22073,37 @@
     "masse-air-masse",
     "tendance"
    ],
+   "graphe": {
+    "y": "sqrt(141000/(d/100)*2/m)/(2*pi)",
+    "x": [
+     "d",
+     1,
+     30,
+     "lame d'air (cm)"
+    ],
+    "p": [
+     "m",
+     5,
+     50,
+     10,
+     "masse par plaque (kg/m²)"
+    ],
+    "axe": [
+     "résonance (Hz)",
+     0,
+     400
+    ],
+    "en": 5,
+    "js": "(sqrt((((141000/(d/100))*2)/m))/(2*pi))"
+   },
+   "schema": [
+    "paroi",
+    "bruit",
+    "plaque",
+    "air",
+    "plaque",
+    "calme"
+   ],
    "choix": [
     {
      "texte": "Je rétrécis la lame d'air",
@@ -19283,7 +22124,7 @@
    ],
    "xp": 10,
    "fichier": "cards/vibroacoustique/vac-tl-003.md",
-   "hash": "90cc0c241a",
+   "hash": "c31a22b750",
    "chapitre": "Transmission sonore",
    "enonce": "Une cloison double isole mal vers 100 Hz, à sa résonance masse-air-masse. Tu veux descendre cette résonance **sans alourdir** les plaques.",
    "question": "Que fais-tu ?",
@@ -19310,12 +22151,40 @@
     "ouverture",
     "fuite"
    ],
+   "schema": [
+    "paroi",
+    "bruit",
+    "paroi percée (1 %)",
+    "calme"
+   ],
+   "graphe": {
+    "y": "-10*log10(s/100+(1-s/100)*10**(-R/10))",
+    "x": [
+     "s",
+     0.001,
+     10,
+     "part de l'ouverture (%)",
+     "log"
+    ],
+    "p": [
+     "R",
+     20,
+     70,
+     50,
+     "isolement paroi (dB)"
+    ],
+    "axe": [
+     "isolement total (dB)"
+    ],
+    "en": 1,
+    "js": "((-10)*log10(((s/100)+((1-(s/100))*pow(10,((-R)/10))))))"
+   },
    "reponse": 20.0,
    "unite": "\\mathrm{dB}",
    "tolerance": 0.02,
    "xp": 15,
    "fichier": "cards/vibroacoustique/vac-tl-004.md",
-   "hash": "b39e1fa9a6",
+   "hash": "87d2e50151",
    "chapitre": "Transmission sonore",
    "enonce": "Une paroi a un indice $R = 50\\,\\mathrm{dB}$. Une ouverture occupe $1\\,\\%$ de sa surface. On suppose que l'ouverture transmet toute l'énergie incidente ($\\tau = 1$).",
    "question": "Quel est l'indice d'affaiblissement de l'ensemble ?",

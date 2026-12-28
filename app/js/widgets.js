@@ -846,9 +846,10 @@ ${T(160, 190, "○ centre du disque · pointillé : orbite", 'text-anchor="middl
     moyennage: { k: "N", label: "N", min: 1, max: 256, step: 1, v: 100, f: v => String(v) },
   };
   const esc = s => s.replace(/&/g, "&amp;").replace(/'/g, "&#39;");
+  const reglette = (name, p) => typeof SL[name] === "function" ? SL[name](p) : SL[name];
   window.widgetHTML = (name, params = {}) => {
     const fn = W[name]; if (!fn) return "";
-    const s = SL[name];
+    const s = reglette(name, params);
     if (!s) return `<div class="figure">${fn(params)}</div>`;
     const p = Object.assign({}, params); if (p[s.k] == null) p[s.k] = s.v;
     return `<div class="figure fig-live" data-w="${name}" data-p='${esc(JSON.stringify(p))}'><div class="fig-svg">${fn(p)}</div>
@@ -857,7 +858,7 @@ ${T(160, 190, "○ centre du disque · pointillé : orbite", 'text-anchor="middl
   document.addEventListener("input", ev => {
     const inp = ev.target;
     if (!inp.matches || !inp.matches(".fig-ctl input")) return;
-    const fig = inp.closest(".fig-live"), s = SL[fig.dataset.w], p = JSON.parse(fig.dataset.p);
+    const fig = inp.closest(".fig-live"), p = JSON.parse(fig.dataset.p), s = reglette(fig.dataset.w, p);
     p[s.k] = +inp.value; fig.dataset.p = JSON.stringify(p);
     fig.querySelector(".fig-svg").innerHTML = W[fig.dataset.w](p);
     fig.querySelector("output").textContent = s.f(+inp.value);

@@ -10,6 +10,7 @@ statut: brouillon
 cle: true
 cours: cours-couche-limite
 tags: [compréhension, hydrophone, moyennage spatial, bruit d'écoulement]
+schema: [ecoulement, écoulement, '', coque et hydrophone]
 widget_verso: hydrophone
 choix:
   - texte: 'Les tourbillons sont petits devant lui, le son est large'

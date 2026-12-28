@@ -9,6 +9,8 @@ niveau: 2
 statut: brouillon
 cours: cours-ondes-planes
 tags: [puissance acoustique, champ libre, Lw]
+graphe: {y: "W - 20*log10(r) - 11", x: [r, 1, 100, distance (m), log], p: [W, 80, 120, 100, puissance L_W (dB)], axe: niveau (dB), en: 10}
+schema: [source, 100 dB, micro, 10 m]
 reponse: 69.1
 unite: '\mathrm{dB}'
 tolerance: 1%

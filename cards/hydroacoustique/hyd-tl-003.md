@@ -9,6 +9,8 @@ niveau: 1
 statut: brouillon
 cours: cours-propagation
 tags: [surface libre, coefficient de réflexion, paroi molle]
+schema: [interface, air, eau, '', bas]
+graphe: {y: (z-1)/(z+1), x: [z, 0.0001, 10000, impédance 2 / impédance 1, log], axe: coefficient R, en: 0.0003}
 choix:
   - texte: '−1'
     correct: true

@@ -9,6 +9,8 @@ niveau: 2
 statut: brouillon
 cours: cours-rdm
 tags: [cercle de Mohr, cisaillement maximal, traction simple]
+schema: [poutre, libre-libre, traction, contrainte σ]
+graphe: {y: s/2*sin(2*a*pi/180), x: [a, 0, 90, angle de la facette (°)], p: [s, 10, 200, 100, traction σ (MPa)], axe: cisaillement (MPa), en: 45}
 choix:
   - texte: σ, sur la facette perpendiculaire à l'axe
     pourquoi: Sur cette facette, la contrainte est purement normale. Le cisaillement y est nul.

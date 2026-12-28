@@ -9,6 +9,8 @@ niveau: 1
 statut: brouillon
 cours: cours-salles
 tags: [compréhension, distance critique, champ diffus, ordre de grandeur]
+schema: [source, personne, toi, 'distance ?']
+graphe: {y: 10*log10(1/(4*pi*r**2)+4/A), x: [r, 0.1, 10, distance (m), log], p: [A, 5, 200, 50, aire d'absorption (m²), log], axe: niveau − puissance (dB), en: 1}
 choix:
   - texte: 'Environ 10 cm'
     pourquoi: 'Il faudrait une salle presque sans absorption, comme une chambre réverbérante.'

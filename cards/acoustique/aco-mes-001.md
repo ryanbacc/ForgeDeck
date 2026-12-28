@@ -9,6 +9,7 @@ niveau: 1
 statut: brouillon
 cours: cours-mesure
 tags: [microphone, champ libre, incidence]
+schema: [source, équipement, micro, 1 m]
 choix:
   - texte: Un micro à incidence aléatoire (champ diffus)
     pourquoi: "Il est corrigé pour des ondes venant de toutes les directions, comme en salle réverbérante."

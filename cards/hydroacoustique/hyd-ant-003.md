@@ -9,6 +9,7 @@ niveau: 2
 statut: brouillon
 cours: cours-antennes
 tags: [formation de voies, dépointage, largeur de lobe]
+graphe: {y: w/cos(a*pi/180), x: [a, 0, 80, dépointage (°)], p: [w, 1, 10, 3, lobe au travers (°)], axe: [largeur du lobe (°), 0, 30], en: 60}
 choix:
   - texte: Elle ne change pas
     pourquoi: "La longueur projetée de l'antenne vue depuis la voie diminue."

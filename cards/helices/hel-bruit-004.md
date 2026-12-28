@@ -9,6 +9,7 @@ niveau: 2
 statut: brouillon
 cours: cours-bruit-helice
 tags: [bruit large bande, turbulence incidente, bord d'attaque]
+schema: [helice, coque, hélice, couche limite]
 choix:
   - texte: Le bruit de bord de fuite
     pourquoi: "Il existe, mais il domine plutôt en haute fréquence et en écoulement incident peu turbulent."

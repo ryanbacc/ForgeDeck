@@ -9,6 +9,7 @@ niveau: 1
 statut: brouillon
 cours: cours-continus
 tags: [poutre bi-appuyée, nœuds, déformée modale]
+schema: [poutre, appuye-appuye, aucune, '', L]
 widget_verso: poutre-modes
 widget_params: {bouts: appuye-appuye, n: 3}
 choix:

@@ -9,6 +9,8 @@ niveau: 3
 statut: brouillon
 cours: cours-systemes-lineaires
 tags: [Wiener-Khintchine, autocorrélation, bruit à bande limitée]
+schema: [chaine, bruit blanc, passe-bas B, x(t)]
+graphe: {y: sin(2*pi*B*t)/(2*pi*B*t), x: [t, -2, 2, décalage τ (ms)], p: [B, 0.3, 4, 1, bande B (kHz)], axe: autocorrélation}
 choix:
   - texte: "Un sinus cardinal, premier zéro à 1 ms"
     pourquoi: "On oublie que la DSP bilatérale s'étend de −B à +B : largeur 2B, premier zéro en 1/(2B)."

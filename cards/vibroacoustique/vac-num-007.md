@@ -9,6 +9,7 @@ niveau: 2
 statut: brouillon
 cours: cours-simulation
 tags: [calcul harmonique, pas en fréquence, résonance manquée]
+graphe: {y: 2*z/100*f, x: [f, 50, 2000, fréquence du mode (Hz)], p: [z, 0.1, 3, 0.5, amortissement ζ (%)], axe: largeur à −3 dB (Hz), en: 1000}
 reponse: 10
 unite: '\mathrm{Hz}'
 tolerance: 1%

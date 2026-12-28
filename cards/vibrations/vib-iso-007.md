@@ -9,6 +9,8 @@ niveau: 1
 statut: brouillon
 cours: cours-isolation
 tags: [compréhension, suspension, fréquence propre, isolation]
+schema: [masse-ressort, ↕pompe 50 Hz, plots, sol]
+graphe: {y: 100*sqrt((1+(100*z/f)**2)/((1-(50/f)**2)**2+(100*z/f)**2)), x: [f, 2, 100, fréquence propre sur plots (Hz), log], p: [z, 0.01, 0.3, 0.05, amortissement ζ], axe: [force transmise (%), 0, 300], en: 10}
 choix:
   - texte: Nettement plus basse que la fréquence d'excitation
     correct: true

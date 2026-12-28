@@ -8,6 +8,7 @@ notions: [1]
 niveau: 3
 statut: brouillon
 tags: [sillage, harmoniques, efforts aux paliers, fréquence de pale]
+schema: [helice, coque, hélice, sillage]
 choix:
   - texte: Les harmoniques d'ordre Z et ses multiples
     correct: true

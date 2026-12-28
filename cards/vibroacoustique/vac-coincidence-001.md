@@ -9,6 +9,8 @@ niveau: 1
 statut: brouillon
 cours: cours-rayonnement
 tags: [compréhension, fréquence critique, ondes de flexion, tendance]
+schema: [plaque, air, air]
+graphe: {y: c**2*sqrt(3)/(pi*5422*h/1000), x: [h, 1, 30, épaisseur (mm), log], p: [c, 343, 1500, 343, célérité du fluide (m/s)], axe: [fréquence critique (Hz), log], en: 10}
 choix:
   - texte: 'Elle double'
     pourquoi: 'Une plaque épaisse est plus raide. Son onde de flexion va plus vite et rattrape le son plus tôt, pas plus tard.'

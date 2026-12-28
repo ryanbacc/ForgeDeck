@@ -9,6 +9,7 @@ niveau: 3
 statut: brouillon
 cours: cours-fonctions-speciales
 tags: [piston bafflé, basse fréquence, lobes secondaires, zéro de J1]
+graphe: {y: abs(2*J1(a*sin(t*pi/180))/(a*sin(t*pi/180))), x: [t, 0.1, 90, angle à l'axe (°)], p: [a, 0.5, 15, 2, ka], axe: [directivité, 0, 1]}
 choix:
   - texte: Un zéro, vers $60{}^\circ$
     pourquoi: "Il faudrait $ka\\sin\\theta = 3{,}832$, donc $\\sin\\theta = 1{,}92$ : impossible."

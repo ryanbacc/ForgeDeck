@@ -9,6 +9,7 @@ niveau: 1
 statut: brouillon
 cours: cours-aeroacoustique
 tags: [compréhension, loi en U puissance 6, dipôle, tendance]
+graphe: {y: 60*log10(U/10), x: [U, 5, 40, vitesse (m/s)], axe: gain (dB), en: 10}
 choix:
   - texte: "+6 dB"
     pourquoi: "Ce serait une pression simplement proportionnelle à U. Ici, elle croît comme U³."

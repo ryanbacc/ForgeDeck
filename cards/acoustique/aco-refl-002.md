@@ -9,6 +9,7 @@ niveau: 1
 statut: brouillon
 cours: cours-ondes-planes
 tags: [paroi rigide, réflexion, onde stationnaire]
+graphe: {y: 2*Z/(Z+1), x: [Z, 0.01, 1000, impédance paroi / fluide, log], axe: pression / incidente, en: 1}
 choix:
   - texte: Elle est nulle
     pourquoi: C'est le cas d'une surface libre (paroi molle), où R = −1.

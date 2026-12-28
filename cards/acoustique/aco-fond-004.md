@@ -9,6 +9,7 @@ niveau: 2
 statut: brouillon
 cours: cours-fondements
 tags: [réciprocité, mesure indirecte, écoulement]
+schema: [source, source en A, micro en B]
 choix:
   - texte: Des parois très absorbantes dans la salle
     pourquoi: "La réciprocité reste vraie avec des pertes, tant que le milieu est linéaire et au repos."

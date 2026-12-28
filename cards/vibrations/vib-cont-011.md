@@ -9,6 +9,7 @@ niveau: 3
 statut: brouillon
 cours: cours-continus
 tags: [poutre libre-libre, bi-encastrée, modes de corps rigide]
+schema: [poutre, libre-libre, aucune, 'cas 1 : bouts libres']
 choix:
   - texte: Elles sont égales
     correct: true

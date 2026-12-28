@@ -9,6 +9,7 @@ niveau: 2
 statut: brouillon
 cours: cours-rotors
 tags: [effet gyroscopique, Campbell, précession directe et rétrograde]
+schema: [rotor, palier, "", palier, disque]
 choix:
   - texte: L'assouplissement centrifuge de l'arbre
     pourquoi: "Cet effet existe pour les aubes, et il raidit plutôt. Il ne sépare pas un mode en deux."

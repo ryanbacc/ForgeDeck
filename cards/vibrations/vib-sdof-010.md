@@ -9,6 +9,7 @@ niveau: 1
 statut: brouillon
 cours: cours-sdof
 tags: [phase, résonance, quadrature, identification]
+schema: [masse-ressort, ↕masse m, 'k, c', bâti]
 widget_verso: bode-sdof
 widget_params: {z: 0.1}
 choix:

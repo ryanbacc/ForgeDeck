@@ -9,6 +9,7 @@ niveau: 1
 statut: brouillon
 cours: cours-simulation
 tags: [compréhension, maillage, longueur d'onde de flexion, méthode]
+graphe: {y: 100*sqrt(1.814*5422*h/1000/f), x: [f, 50, 5000, fréquence (Hz), log], p: [h, 0.5, 20, 2, épaisseur (mm), log], axe: [longueur d'onde (cm), log], en: 1000}
 choix:
   - texte: "La longueur d'onde du son dans l'air à 1 kHz"
     pourquoi: "Elle vaut 343 mm, contre 140 mm pour la flexion. Le maillage de la tôle serait 2,5 fois trop grossier."

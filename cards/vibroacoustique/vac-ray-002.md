@@ -9,6 +9,7 @@ niveau: 2
 statut: brouillon
 cours: cours-rayonnement
 tags: [court-circuit acoustique, modes de coin, modes de bord]
+graphe: {y: sqrt(1/r), x: [r, 0.05, 4, fréquence / fréq. critique, log], axe: 'nombre d’onde : plaque / air', en: 0.25}
 choix:
   - texte: Par ses coins, puis ses bords
     correct: true

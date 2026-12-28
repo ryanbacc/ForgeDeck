@@ -9,6 +9,7 @@ niveau: 1
 statut: brouillon
 cours: cours-python
 tags: [complexité, liste, ensemble]
+graphe: {y: N**e, x: [N, 10, 1000000, taille n, log], p: [e, 1, 2, 2, '1 : set, 2 : liste', entier], axe: [opérations, log], en: 1000}
 choix:
   - texte: Convertir ref en set
     detail: O(n) au lieu de O(n²)

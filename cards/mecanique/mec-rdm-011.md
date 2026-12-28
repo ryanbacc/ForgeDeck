@@ -9,6 +9,8 @@ niveau: 2
 statut: brouillon
 cours: cours-rdm
 tags: [moment quadratique, planche, orientation de la section]
+graphe: {y: "r**2", x: [r, 1, 20, rapport largeur / hauteur], axe: raideur (× à plat), en: 10}
+schema: [section, plat, à plat, chant, sur chant]
 choix:
   - texte: 10 fois plus raide
     pourquoi: C'est le rapport des hauteurs. Mais I varie comme h³, et b diminue en même temps.

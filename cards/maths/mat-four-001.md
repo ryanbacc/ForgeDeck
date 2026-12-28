@@ -9,6 +9,7 @@ niveau: 1
 statut: brouillon
 cours: cours-fourier
 tags: [série de Fourier, signal carré, harmoniques]
+schema: [signal, carre, 100 Hz]
 choix:
   - texte: 1/3
     correct: true

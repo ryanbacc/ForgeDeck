@@ -9,6 +9,7 @@ niveau: 2
 statut: brouillon
 cours: cours-salles
 tags: [Sabine, similitude, temps de réverbération]
+graphe: {y: 0.161*a/(6*al), x: [a, 2, 20, côté d'une salle cubique (m)], p: [al, 0.05, 0.8, 0.2, absorption α], axe: [réverbération (s), 0, 8], en: 5}
 choix:
   - texte: Il double
     correct: true

@@ -9,6 +9,8 @@ niveau: 2
 statut: brouillon
 cours: cours-transmission
 tags: [indice composite, ouverture, fuite]
+schema: [paroi, bruit, paroi percée (1 %), calme]
+graphe: {y: -10*log10(s/100+(1-s/100)*10**(-R/10)), x: [s, 0.001, 10, part de l'ouverture (%), log], p: [R, 20, 70, 50, isolement paroi (dB)], axe: isolement total (dB), en: 1}
 reponse: 20.0
 unite: '\mathrm{dB}'
 tolerance: 2%

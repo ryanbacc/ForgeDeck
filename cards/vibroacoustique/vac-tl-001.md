@@ -9,6 +9,8 @@ niveau: 1
 statut: brouillon
 cours: cours-transmission
 tags: [compréhension, loi de masse, indice d'affaiblissement, tendance]
+graphe: {y: "20*log10(m*f) - 47", x: [f, 100, 5000, fréquence (Hz), log], p: [m, 5, 80, 20, masse (kg/m²)], axe: R (dB), en: 1000}
+schema: [paroi, bruit, tôle, calme]
 choix:
   - texte: "Il baisse de 6 dB"
     pourquoi: "C'est l'inverse. Une masse suit moins bien une secousse rapide, donc elle transmet moins."

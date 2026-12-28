@@ -9,6 +9,8 @@ niveau: 2
 statut: brouillon
 cours: cours-experimental
 tags: [fenêtre exponentielle, amortissement apparent, marteau]
+schema: [signal, tronque, réponse non éteinte]
+graphe: {y: exp(-(2+w)*t)*cos(20*pi*t), x: [t, 0, 1.5, temps (s)], p: [w, 0, 8, 2, fenêtre 1/τ (1/s)], axe: [réponse, -1, 1]}
 choix:
   - texte: Il est surestimé, car la fenêtre ajoute un amortissement apparent
     correct: true

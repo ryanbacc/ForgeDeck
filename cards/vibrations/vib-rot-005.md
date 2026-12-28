@@ -9,6 +9,7 @@ niveau: 1
 statut: brouillon
 cours: cours-rotors
 tags: [compréhension, engrènement, raie, dents]
+graphe: {y: Z*n/60, x: [Z, 10, 100, nombre de dents], p: [n, 100, 3000, 1500, rotation (tr/min)], axe: fréquence (Hz), en: 20}
 choix:
   - texte: 'Sa fréquence est divisée par 2'
     pourquoi: 'Il y a plus de contacts par tour, pas moins.'

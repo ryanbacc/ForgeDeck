@@ -9,6 +9,8 @@ niveau: 1
 statut: brouillon
 cours: cours-aleatoire
 tags: [compréhension, Miles, bruit aléatoire, facteur de qualité]
+schema: [masse-ressort, équipement, 'k, c', ↕base secouée]
+graphe: {y: sqrt(pi/2*f*Q*0.01), x: [Q, 2, 100, facteur Q], p: [f, 20, 500, 100, fréquence propre (Hz)], axe: valeur efficace (g), en: 10}
 choix:
   - texte: 'Elle double'
     pourquoi: 'C''est vrai pour un sinus calé sur la résonance. En bruit large bande, le pic plus haut est aussi plus étroit.'

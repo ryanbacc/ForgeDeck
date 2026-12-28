@@ -9,6 +9,7 @@ niveau: 2
 statut: brouillon
 cours: cours-mdof
 tags: [masse modale effective, troncature, excitation par la base]
+schema: [masse-ressort, équipement, support, ↕base]
 choix:
   - texte: Garder les 10 premiers modes
     pourquoi: "Un nombre fixe ne garantit rien. Un mode local très participant peut se trouver au rang 30."

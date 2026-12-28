@@ -9,6 +9,8 @@ niveau: 2
 statut: brouillon
 cours: cours-sonar
 tags: [sonar actif, réverbération, niveau d'émission]
+schema: [mer, sonar, cible, fond]
+graphe: {y: S - 10*log10(10**(N/10)+10**((S-10)/10)), x: [S, 0, 60, 'niveau d''émission (dB, rel.)'], p: [N, 0, 60, 10, 'bruit ambiant (dB, rel.)'], axe: écho / gêne (dB), en: 40}
 choix:
   - texte: Il ne change pas
     correct: true

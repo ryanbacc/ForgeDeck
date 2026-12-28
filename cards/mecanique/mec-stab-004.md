@@ -9,6 +9,7 @@ niveau: 2
 statut: brouillon
 cours: cours-stabilite
 tags: [voilement, plaque mince, épaisseur]
+graphe: {y: r**2, x: [r, 0.5, 3, épaisseur (× départ)], axe: contrainte critique (×), en: 1}
 choix:
   - texte: Multipliée par 8
     pourquoi: "C'est l'effort critique par unité de largeur, σ t, qui varie en t³. La contrainte varie en t²."

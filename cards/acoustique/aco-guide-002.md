@@ -9,6 +9,7 @@ niveau: 2
 statut: brouillon
 cours: cours-guides
 tags: [mode évanescent, onde plane, conduit]
+schema: [conduit, ventilateur, '', 'mode ?']
 choix:
   - texte: Il se propage, mais plus lentement que l'onde plane
     pourquoi: "Sous la coupure, le nombre d'onde axial est imaginaire : il n'y a pas de propagation."

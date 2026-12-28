@@ -9,6 +9,8 @@ niveau: 1
 statut: brouillon
 cours: cours-sdof
 tags: [compréhension, fréquence propre, masse, raideur]
+schema: [masse-ressort, capteur, raideur, tôle]
+graphe: {y: sqrt(k*1000/m)/(2*pi), x: [m, 0.1, 5, masse du capteur (kg)], p: [k, 10, 500, 100, raideur (kN/m)], axe: [fréquence propre (Hz), 0, 200], en: 1}
 choix:
   - texte: Elle baisse
     correct: true

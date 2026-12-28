@@ -9,6 +9,8 @@ niveau: 1
 statut: brouillon
 cours: cours-coques
 tags: [compréhension, coque raidie, modes de panneau, tendance]
+graphe: {y: 1.814*5422*h/1000/L**2, x: [L, 0.2, 1.5, espacement (m)], p: [h, 3, 20, 8, épaisseur (mm)], axe: [fréquence (Hz), 0, 2000], en: 0.6}
+schema: [coque, couples, espacement]
 choix:
   - texte: 'Elle est divisée par 2'
     pourquoi: 'Ce serait vrai pour une onde de vitesse fixe. L''onde de flexion ralentit aussi quand elle s''allonge.'

@@ -9,6 +9,8 @@ niveau: 2
 statut: brouillon
 cours: cours-decibels
 tags: [bande d'octave, tiers d'octave, bruit blanc]
+schema: [signal, spectre-blanc, bruit blanc]
+graphe: {y: 60 + 10*log10(B), x: [B, 1, 10, largeur de bande (× 1/3 oct.)], axe: niveau (dB), en: 1}
 choix:
   - texte: 60 dB
     pourquoi: L'octave contient plus d'énergie que le seul tiers central.

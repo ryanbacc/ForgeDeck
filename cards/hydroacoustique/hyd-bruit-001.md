@@ -9,6 +9,7 @@ niveau: 1
 statut: brouillon
 cours: cours-bruit-ambiant
 tags: [courbes de Wenz, trafic maritime, bruit ambiant]
+schema: [mer, '?', hydrophone]
 choix:
   - texte: Le vent et l'état de mer
     pourquoi: "Ils dominent surtout de 500 Hz à quelques dizaines de kHz."

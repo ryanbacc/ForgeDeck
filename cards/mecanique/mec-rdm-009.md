@@ -9,6 +9,8 @@ niveau: 1
 statut: brouillon
 cours: cours-rdm
 tags: [flexion, axe neutre, traction et compression]
+schema: [poutre, appuye-appuye, force, charge]
+graphe: {y: -2*M*y, x: [y, -0.5, 0.5, 'hauteur (bas −0,5, haut 0,5)'], p: [M, 0.2, 3, 1, moment (relatif)], axe: contrainte (relatif), en: 0.5}
 choix:
   - texte: Fibre du haut comprimée, fibre du bas tendue, contrainte nulle au milieu
     correct: true

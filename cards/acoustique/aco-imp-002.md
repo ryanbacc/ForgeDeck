@@ -9,6 +9,7 @@ niveau: 1
 statut: brouillon
 cours: cours-ondes-planes
 tags: [compréhension, intensité, décibels, onde plane]
+graphe: {y: 10**(G/10), x: [G, 0, 20, hausse du niveau (dB)], axe: [intensité (× départ), log], en: 10}
 choix:
   - texte: 'Elle est multipliée par 10'
     correct: true
