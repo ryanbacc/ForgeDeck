@@ -196,16 +196,16 @@ Complète D11 et D18.
 4. `build.py` refuse une carte dont un symbole n'est pas défini.
 5. Les lignes `symboles:` ne comptent pas dans l'empreinte de la carte : les relectures déjà faites restent valables.
 
-## D25 – Schémas et graphes dans le widget Android — 2026-12-28
+## D25 – Le widget Android devient une porte d'entrée — 2026-12-28
 
-1. Grand format seulement (au moins 250 × 280 dp). Le schéma accompagne la question, le graphe accompagne la réponse. Les petits formats gardent le texte seul.
-2. L'écran garde l'essentiel : question, figure, choix, réponse, pourquoi. Ni compteur ni liste de domaines. « Suivante » est toujours en bas à gauche.
-3. `tools/widget_figures.mjs` exécute les dessins de l'appli (D23) et les réduit à des traits simples. Aucun dessin n'est refait. `build_widget.py` le lance : Node est nécessaire.
-4. Les schémas (`widget/schemas.json`) sont recopiés dans `widget.js` : ils s'affichent sans réseau. Un nouveau schéma demande donc une nouvelle version du widget. Les graphes (`widget/graphes.json`) sont lus sur `main` et gardés sur le téléphone.
-5. Aucun toucher n'attend le réseau.
-6. Un widget n'a pas de réglette. Les boutons − et + changent le paramètre par crans, le plus souvent ×2 ou ÷2. La courbe de départ reste en pointillé.
-7. Certains téléphones noircissent les fonds. Les textes et les traits sont donc clairs sur fond sombre, et aucun dessin ne repose sur un aplat.
-8. Le numéro de version, en haut à droite, dit quelle version le téléphone montre. L'augmenter à chaque publication (`VERSION` dans `widget.js`).
-9. Un champ `schema` dans `widget/questions.yaml` remplace le schéma de la carte, ou en donne un.
-10. Toucher la question, la figure ou le corrigé ouvre la carte complète dans l'appli (`#/carte/<id>`, puis `/verso` après la réponse). Le bouton « Carte » fait la même chose quand la place est libre. Les choix et « Suivante » gardent leur rôle.
-11. Le widget reprend les couleurs et le cadre de figure de la carte. Des choix courts tiennent côte à côte, sous le schéma.
+Demande de Ryan : « juste la question et quand je clique dessus j'arrive sur l'appli ». Remplace les points 2, 4, 5, 7 et 9 de D21.
+
+1. Le widget montre une question et « Suivante ». Pas de choix, de corrigé, de figure ni de révision dans le widget.
+2. Toucher la question ouvre `…/?jouer#/carte/<id>`. L'appli joue la carte pour de vrai : une seule progression, celle de l'appli. `#/carte/<id>` sans `?jouer` reste un aperçu qui n'enregistre rien.
+3. La session continue ensuite. Session du jour déjà commencée : la carte s'y insère. Sinon : la carte, puis la session du jour.
+4. Le widget ne connaît pas la progression. Il peut donc proposer une carte avant sa date. Une réussite en avance ne fait pas monter la boîte.
+5. Tirage pseudo-aléatoire, mêlé par domaine, rebattu toutes les 4 semaines. La question change toutes les 3 heures ou avec « Suivante ».
+6. `widget/questions.yaml` donne une question courte (64 caractères). Les autres QCM actifs entrent avec leur énoncé et leur question, si le tout passe en texte simple et tient en 200 caractères. Cartes de code et de calcul écartées. `build_widget.py` liste les cartes absentes.
+7. Seules les questions qui tiennent entières dans la case entrent dans la file.
+8. Certains téléphones noircissent les fonds : textes et traits clairs, aucun texte ne repose sur un aplat.
+9. Le numéro de version, en haut à droite, dit quelle version le téléphone montre. L'augmenter à chaque publication (`VERSION` dans `widget.js`).

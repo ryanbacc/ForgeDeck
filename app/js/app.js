@@ -331,6 +331,29 @@ function startSession(built, domaine = null, relecture = false) {
   go("#/session");
 }
 
+/** Lien du widget (?jouer#/carte/<id>) : la carte est jouée pour de vrai, puis la session continue.
+    Session déjà commencée aujourd'hui : la carte s'y insère. Sinon : la carte, puis la session du jour. */
+function playFromLink(id) {
+  const c = DECK.find(x => x.id === id);
+  if (!c) return false;
+  const s = resumable();
+  if (s) {
+    if (s.cards[s.i].id !== id) {
+      const rest = s.cards.slice(s.i).filter(x => x.id !== id || x.rejeu);
+      s.cards = [...s.cards.slice(0, s.i), shuffleChoices(c), ...rest];
+      s.total = s.cards.filter(x => !x.rejeu).length;
+    }
+  } else {
+    const suite = buildSession(DECK, { weights: WEIGHTS, limit: true }).cards.filter(x => x.id !== id);
+    const cards = [c, ...suite].slice(0, Math.max(1, Store.get().settings.size));
+    S = { cards: cards.map(shuffleChoices), i: 0, answered: false, correct: false, sel: null,
+          gains: {}, won: 0, levelups: [], domaine: null, relecture: false, total: cards.length, done: false };
+  }
+  S.link = id;
+  persist();
+  return true;
+}
+
 function hud() {
   const done = S.i + (S.answered ? 1 : 0);
   const pct = Math.round(100 * done / S.cards.length);
@@ -448,7 +471,9 @@ function answer(c, giveUp = false) {
   if (!c.rejeu) {
     // Progression enregistrée tout de suite : quitter la session ne perd rien.
     S.snap = snapshot(c.id);
-    review(c.id, S.correct ? "ok" : "ko");
+    // Carte ouverte par le widget avant sa date : une réussite ne fait pas monter la boîte.
+    const early = S.link === c.id && S.snap.card && S.snap.card.due > Progress.today();
+    review(c.id, S.correct ? (early ? "hesite" : "ok") : "ko");
     if (S.correct) {
       S.won++;
       S.gains[c.domaine] = (S.gains[c.domaine] || 0) + c.xp;
@@ -811,6 +836,11 @@ async function start() {
   // Une session ne survit pas à un rechargement : on repart de l'accueil.
   if (location.hash && !["#/", "#/cours", "#/reglages"].includes(location.hash) && !/^#\/(cours|carte|domaine)\//.test(location.hash))
     location.replace("#/");
+  if (new URLSearchParams(location.search).has("jouer")) {
+    const m = location.hash.match(/^#\/carte\/([^/]+)$/);
+    const ok = m && playFromLink(decodeURIComponent(m[1]));
+    history.replaceState(null, "", location.pathname + (ok ? "#/session" : location.hash));   // recharger la page ne rejoue pas la carte
+  }
   stack.push(location.hash || "#/");
   window.addEventListener("hashchange", onRoute);
   route(location.hash || "#/");

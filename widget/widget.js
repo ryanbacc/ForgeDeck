@@ -1,231 +1,232 @@
-// ForgeDeck : une question de tête sur l'écran d'accueil, avec 3 choix, « pourquoi » et répétition espacée.
-// Produits par tools/build_widget.py. main d'abord, puis la branche de travail si le fichier n'y est pas encore.
-const RAW = "https://raw.githubusercontent.com/ryanbacc/ForgeDeck/", BRANCH = "claude/project-thread-hfp9bc";
-const read = async path => { let r = await fetch(RAW + "main/" + path); if (r.status === 404) r = await fetch(RAW + BRANCH + "/" + path); if (r.status === 404) return null; if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); };
-const SITE = "https://ryanbacc.github.io/ForgeDeck/#/carte/";   // + id, + /verso après la réponse
-const VERSION = "v10";                             // affiché en haut à droite : dit quelle version le téléphone montre
-const TURN = 3 * 3600000;                          // une nouvelle question toutes les 3 heures
-const INTERVALS = [1, 3, 7, 16, 35, 90, 180];   // boîtes de Leitner, comme dans l'appli (progress.js)
-// Paquet de départ : sert tant que le dépôt n'a pas répondu.
+// ForgeDeck : une question sur l'écran d'accueil. La toucher ouvre la carte dans l'appli, où la réponse compte.
+// Le paquet vient de tools/build_widget.py (app/data/widget.json, branche main).
+const DECK_URL = "https://raw.githubusercontent.com/ryanbacc/ForgeDeck/main/app/data/widget.json";
+const cardUrl = id => "https://ryanbacc.github.io/ForgeDeck/?jouer#/carte/" + id;
+const VERSION = "v11";      // en haut à droite : dit quelle version le téléphone montre
+const TURN = 3 * 3600000;   // une nouvelle question toutes les 3 heures
+// Copie du paquet, pour afficher une question avant la première lecture du dépôt : id, domaine, question.
 const START = [
-  ["vib-sdof-011","vibrations","Même raideur, masse ×4. Que fait la fréquence propre ?","Elle est divisée par 2","La raideur rappelle, la masse résiste. La fréquence propre varie comme la racine de k/m.","Elle est divisée par 4","Elle ne change pas"],
-  ["vac-tl-001","vibroacoustique","Loi de masse : la fréquence double. Que fait l'isolement ?","+6 dB","L'inertie domine : plus tu secoues vite une masse, moins elle suit. Doubler la masse donne aussi +6 dB.","+3 dB","+12 dB"],
-  ["vib-sdof-013","vibrations","À la résonance, qu'est-ce qui limite l'amplitude ?","Amortissement","Raideur et inertie se compensent. Seul l'amortisseur équilibre la force. Amplification : environ 1/(2ζ).","Raideur","Masse"],
-  ["aco-ondes-010","acoustique","Le son passe de l'air à l'eau. Qu'est-ce qui ne change pas ?","La fréquence","L'interface impose son rythme aux deux milieux. À 1 kHz, la longueur d'onde passe de 34 cm à 1,5 m.","La longueur d'onde","La célérité"],
-  ["mec-rdm-003","mecanique","Hauteur d'une poutre divisée par 2. Sa raideur en flexion ?","Divisée par 8","L'inertie de section varie comme la hauteur au cube. La masse, elle, baisse seulement de moitié.","Divisée par 2","Divisée par 4"],
-  ["vac-ray-002","vibroacoustique","Sous la fréquence critique, par où rayonne une plaque ?","Par ses coins, puis ses bords","Au centre, les zones voisines en opposition échangent du fluide sans rayonner. Au bord, rien ne les compense.","Par son centre","Par toute sa surface"],
-  ["hyd-tl-003","hydroacoustique","Vu de l'eau, à quoi ressemble la surface de la mer pour le son ?","Un miroir qui inverse le signe","L'air ne résiste pas : la pression s'annule à la surface. Coefficient de réflexion en pression : −1.","Un mur rigide, même signe","Une fenêtre transparente"],
-  ["aco-refl-006","acoustique","Pourquoi un plongeur entend-il si mal une voix du bord ?","Impédances trop différentes","Le ρc de l'eau est 3600 fois celui de l'air. L'onde rebondit : 99,9 % de l'énergie est réfléchie.","L'eau absorbe vite la voix","Le son va trop vite dans l'eau"],
-  ["vib-sdof-010","vibrations","À la fréquence propre, quel retard du déplacement sur la force ?","Un quart de période (90°)","La force pousse dans le sens de la vitesse, comme sur une balançoire. C'est vrai pour tout amortissement.","Aucun, ils sont en phase","Une demi-période (180°)"],
-  ["vac-tl-004","vibroacoustique","Mur à 50 dB, trou de 1 % de la surface. Isolement total ?","Environ 20 dB","Le trou laisse passer 1 % de l'énergie, soit 20 dB. Le mur ne compte plus : la fuite fixe le résultat.","Environ 49 dB","Environ 40 dB"],
-  ["hel-cav-003","helices","La cavitation apparaît : que fait le spectre rayonné ?","Le large bande monte d'un coup","Chaque bulle qui implose claque brièvement. Un choc bref contient toutes les fréquences, surtout les hautes.","Seules les raies de pale montent","Il baisse, les bulles l'absorbent"],
-  ["mat-four-002","maths","Retarder un signal : que devient son spectre ?","Seule la phase change","Le module reste le même : décaler n'ajoute aucune fréquence. La phase décroît linéairement avec f.","Il se décale en fréquence","Son module baisse"],
-  ["aco-sph-001","acoustique","Petite source, champ libre : la distance double. Le niveau ?","Il baisse de 6 dB","L'énergie s'étale sur une sphère 4 fois plus grande. Comme la même peinture étalée sur un plus gros ballon.","Il baisse de 3 dB","Il baisse de 12 dB"],
-  ["vib-impedance-006","vibrations","Loin au-dessus de f₀, quel élément contrôle la réponse ?","Masse","Raideur sous f₀, amortissement autour, masse au-dessus. Secoue vite un objet lourd : il ne suit plus.","Raideur","Amortissement"],
-  ["vac-tl-002","vibroacoustique","Amortir une paroi : dans quelle zone cela isole-t-il mieux ?","Dès la fréquence critique","Au-dessous, la masse décide seule. À partir de la coïncidence, la plaque résonne et l'amortissement compte.","Sous la fréquence critique","Partout de la même façon"],
-  ["vib-iso-007","vibrations","Pour isoler une pompe : plots souples ou raides ?","Souples","La fréquence propre doit être bien plus basse que l'excitation. L'isolation commence à √2 fois f₀.","Raides","Peu importe, s'ils amortissent bien"],
-  ["aco-refl-002","acoustique","Onde sur un mur rigide : que fait la pression au mur ?","Elle double (+6 dB)","Le mur bloque la vitesse. L'onde réfléchie repart en phase et s'ajoute à l'onde incidente.","Elle s'annule","Elle ne change pas"],
-  ["mec-rdm-010","mecanique","Pourquoi un profil en I est-il si raide en flexion ?","Sa matière est loin de l'axe","Près de l'axe neutre, la matière travaille peu. Les semelles portent la flexion, l'âme les tient écartées.","Son acier est plus résistant","Il a plus de matière"],
-  ["vib-sdof-007","vibrations","Bien au-dessus de f₀, amortir plus aide-t-il à isoler ?","Non, la force transmise monte","L'amortisseur devient un chemin vers le sol. Il aide à passer la résonance, il gêne l'isolation.","Oui, la force transmise baisse","Non, cela ne change rien"],
-  ["hyd-prop-002","hydroacoustique","+1 °C, +1 psu ou +100 m : quoi change le plus la célérité ?","+1 °C : environ +3,6 m/s","+100 m donne environ +1,6 m/s, +1 psu environ +1,2 m/s. La température façonne la couche de surface.","+1 psu : environ +12 m/s","+100 m : environ +16 m/s"],
-  ["vib-iso-001","vibrations","Deux étages de suspension en série : quelle pente d'isolation ?","24 dB par octave","Chaque étage filtre à 12 dB par octave. En série, les pentes s'ajoutent, au-dessus des résonances.","12 dB par octave","18 dB par octave"],
-  ["aco-mat-002","acoustique","Une laine trop comprimée absorbe moins. Pourquoi ?","L'onde rebondit sans entrer","Pour absorber, il faut d'abord laisser entrer. Trop résistive, la laine se comporte presque comme un mur.","Elle est devenue trop mince","Ses pores laissent tout passer"],
-  ["vac-fl-001","vibroacoustique","Tôle dans l'eau : quelle épaisseur d'eau entraîne-t-elle ?","Environ λ/6 de la flexion","Comme une main agitée dans un bain : seule l'eau proche suit. Onde plus longue, manteau d'eau plus lourd.","Environ 1 cm, toujours","Toute l'eau autour"],
-  ["vib-cont-002","vibrations","Onde de flexion : l'énergie va-t-elle plus vite que la phase ?","Oui, 2 fois plus vite","La flexion est dispersive : les aigus vont plus vite. La vitesse de groupe vaut deux fois la vitesse de phase.","Non, à la même vitesse","Non, 2 fois moins vite"],
-];   // id, domaine, question, réponse, pourquoi, 2 mauvais choix
-const M = Modifier, { Normal, Medium, SemiBold, Bold } = FontWeight, MID = { verticalAlignment: Alignment.CenterVertically };
-// Fond presque noir, textes et traits clairs, en thème clair comme en thème sombre : si le téléphone noircit les fonds, rien ne disparaît.
-const K = { ground: "#1C1E52", panel: "#0B0D2A", rim: "#5D60A8", ink: "#FFFFFF", soft: "#DAD8F7", line: "#A9ACF0", accent: "#FFD166", good: "#9BE36B", bad: "#FFB09A" };
-const DOMAINS = { acoustique: ["Acoustique", "#EDE86A", "Acou."], vibrations: ["Vibrations", "#FFB86B", "Vibr."], vibroacoustique: ["Vibroacoustique", "#6FE0E0", "Vibro"], hydroacoustique: ["Hydroacoustique", "#7FB7FF", "Hydro"], helices: ["Hélices", "#9BE36B", "Hél."], mecanique: ["Mécanique", "#FF8F6B", "Méca"], maths: ["Maths", "#F7A8D8"], programmation: ["Programmation", "#C9A2FF", "Code"] };
-const domainOf = d => DOMAINS[d] ?? [d, "#C9C7F0"];
-
-const say = (text, size, weight, color, m = M, more) => Text(String(text), m, { fontSize: size, fontWeight: weight, color, letterSpacing: 0, maxLines: 1, overflow: TextOverflow.Ellipsis, ...(more?.maxLines > 1 ? { lineHeight: size * LEAD } : {}), ...more });
-const LEAD = 1.22;
-// Le mode sombre forcé de certains téléphones (Xiaomi) noircit les grands aplats, mais garde les textes et les traits.
-// Règle : aucun texte ne compte sur un aplat. Boutons = contour et texte clairs sur le fond.
-const plate = (onClick, m, high, main, child) => Box(m.height(high).border(main ? 2 : 1, main ? K.accent : K.line, CircleShape).clip(CircleShape).clickable(onClick), { contentAlignment: Alignment.Center }, child);
-const pill = (text, onClick, m, high, main, size = 15) => plate(onClick, m, high, main, say(text, size, SemiBold, main ? K.accent : K.ink));
-const round = (icon, says, onClick, m, high, main) => plate(onClick, m, high, main, Icon(icon, M.size(20), { bold: true, tint: main ? K.accent : K.ink, contentDescription: says }));
+  ["aco-aero-002","acoustique","Petit appendice dans un courant : la vitesse double. Le bruit ?"],
+  ["aco-db-002","acoustique","Deux ondes égales arrivent en phase. Combien de dB en plus ?"],
+  ["aco-db-004","acoustique","Un bruit blanc donne 60 dB dans la bande de tiers d'octave centrée sur 1 kHz. Quel niveau donne-t-il dans la bande d'octave centrée sur 1 kHz ?"],
+  ["aco-db-009","acoustique","+20 dB de niveau : par combien la pression est-elle multipliée ?"],
+  ["aco-fond-002","acoustique","Petite source, même débit, fréquence ×2 : la pression ?"],
+  ["aco-fond-005","acoustique","Voiture à 72 km/h : de combien chute la note au passage ?"],
+  ["aco-gr-001","acoustique","Un son pur sinusoïdal donne 94 dB re 20 µ Pa dans l'air. Quelle est l'amplitude crête de la pression ?"],
+  ["aco-gr-003","acoustique","Son juste audible à 1 kHz : de combien l'air bouge-t-il ?"],
+  ["aco-gr-004","acoustique","On considère une onde plane progressive dans un fluide parfait. On compare la densité d'énergie cinétique et la densité d'énergie potentielle. Quelle relation les lie ?"],
+  ["aco-gr-007","acoustique","Une onde plane sinusoïdale progresse dans l'air. On regarde l'onde à un instant donné. Où le déplacement particulaire est-il maximal ?"],
+  ["aco-gr-008","acoustique","Dans un son, l'air voyage-t-il avec l'onde ?"],
+  ["aco-guide-001","acoustique","Conduit : quand un mode non plan peut-il se propager ?"],
+  ["aco-guide-002","acoustique","Un ventilateur excite le mode (1,1) dans un conduit circulaire rigide de 0,30 m de diamètre. La fréquence vaut la moitié de la fréquence de coupure de ce mode. Que devient ce mode le long du conduit ?"],
+  ["aco-guide-003","acoustique","Mode juste au-dessus de sa coupure : vitesse de l'énergie ?"],
+  ["aco-guide-004","acoustique","Chambre d'expansion : qu'est-ce qui fixe la perte maximale ?"],
+  ["aco-imp-002","acoustique","Onde plane, niveau +10 dB : que fait l'intensité ?"],
+  ["aco-imp-006","acoustique","Le ρc d'une onde plane dépend-il de la fréquence ?"],
+  ["aco-mat-001","acoustique","Mousse collée au mur : pourquoi laisse-t-elle les graves ?"],
+  ["aco-mat-002","acoustique","Une laine trop comprimée absorbe moins. Pourquoi ?"],
+  ["aco-mat-004","acoustique","Un panneau perforé est posé devant une lame d'air d'épaisseur fixe. On double son taux de perforation, à épaisseur et diamètre de trous égaux. Comment varie sa fréquence de résonance ?"],
+  ["aco-mes-001","acoustique","On mesure en chambre anéchoïque le bruit d'un équipement jusqu'à 16 kHz. Le micro est à 1 m, dans l'axe de la source. Quel microphone choisir, et comment l'orienter ?"],
+  ["aco-mes-003","acoustique","Dans un atelier, un marteau frappe une tôle. Chaque coup dure quelques millisecondes. On veut comparer ce bruit à la valeur limite de pression crête. Quelle grandeur faut-il lire sur le sonomètre ?"],
+  ["aco-mes-004","acoustique","Sonde d'intensité p-p : pourquoi échoue-t-elle en grave ?"],
+  ["aco-mes-005","acoustique","De la pression moyenne à la puissance : que faut-il ajouter ?"],
+  ["aco-mod-002","acoustique","Un tuyau fermé à un bout et ouvert à l'autre a son premier mode à 100 Hz. On néglige la dispersion de la correction de bout. Quelles sont les fréquences des deux modes suivants ?"],
+  ["aco-mod-003","acoustique","Salle rectangulaire : quel est le mode le plus grave ?"],
+  ["aco-mod-004","acoustique","Tu verses de l'eau dans une bouteille sifflante. La note ?"],
+  ["aco-ondes-006","acoustique","Pourquoi un tonnerre lointain gronde-t-il sans claquer ?"],
+  ["aco-ondes-008","acoustique","Dans l'air, la formule de Newton (compression isotherme) sous-estime la célérité d'environ 15 %. On applique la même démarche à l'eau à 20 °C. L'erreur de Newton est-elle aussi forte dans l'eau ?"],
+  ["aco-ondes-009","acoustique","Pourquoi le son va-t-il plus vite dans l'eau que dans l'air ?"],
+  ["aco-ondes-010","acoustique","Le son passe de l'air à l'eau. Qu'est-ce qui ne change pas ?"],
+  ["aco-perc-001","acoustique","On trace le seuil d'audition d'un jeune adulte en fonction de la fréquence, en dB SPL. Où l'oreille est-elle la plus sensible ?"],
+  ["aco-perc-003","acoustique","On compare deux situations à 80 dB : un son pur à 500 Hz en présence d'un son faible à 1 kHz, puis l'inverse. Quelle situation donne le plus fort masquage ?"],
+  ["aco-perc-004","acoustique","Bruit +3 dB, même dose : que devient la durée permise ?"],
+  ["aco-refl-002","acoustique","Onde sur un mur rigide : que fait la pression au mur ?"],
+  ["aco-refl-003","acoustique","Son venu de l'air, à 45° sur l'eau : que fait-il ?"],
+  ["aco-refl-004","acoustique","Tube, matériau qui absorbe tout : que voit la sonde ?"],
+  ["aco-refl-006","acoustique","Pourquoi un plongeur entend-il si mal une voix du bord ?"],
+  ["aco-sal-001","acoustique","Absorption d'une salle ×2 : le temps de réverbération ?"],
+  ["aco-sal-002","acoustique","Dimensions d'une salle ×2, mêmes parois. La réverbération ?"],
+  ["aco-sal-003","acoustique","Salle de réunion : où la salle couvre-t-elle le son direct ?"],
+  ["aco-sph-001","acoustique","Petite source, champ libre : la distance double. Le niveau ?"],
+  ["aco-sph-003","acoustique","Une petite source pulsante rayonne une onde sphérique harmonique. On se place à une distance r telle que kr = 0,1. Que vaut l'impédance spécifique p/u ?"],
+  ["aco-sph-004","acoustique","Longue route au trafic dense : la distance double. Le niveau ?"],
+  ["aco-sph-005","acoustique","Très près d'une petite source, que fait surtout l'air ?"],
+  ["aco-src-001","acoustique","Pourquoi un haut-parleur sans caisse n'a-t-il pas de basses ?"],
+  ["aco-src-002","acoustique","Petite source dans un coin : quel gain en champ direct ?"],
+  ["aco-src-003","acoustique","Haut-parleur courant : quelle part d'énergie devient du son ?"],
+  ["hel-bruit-003","helices","À quoi sert surtout le dévers des pales ?"],
+  ["hel-cav-002","helices","Où la cavitation d'hélice apparaît-elle souvent en premier ?"],
+  ["hel-cav-003","helices","La cavitation apparaît : que fait le spectre rayonné ?"],
+  ["hel-sil-003","helices","4 barres devant l'hélice : 7 ou 8 pales ?"],
+  ["hel-sim-003","helices","On veut trouver le nombre de cavitation d'inception d'une hélice, à plusieurs rapports d'avance J. On veut aussi mesurer le bruit associé. Quelle installation convient ?"],
+  ["hyd-bruit-001","hydroacoustique","Mer calme, 50 Hz : quelle source domine le bruit ambiant ?"],
+  ["hyd-piston-001","hydroacoustique","Petit piston à vitesse fixe : f divisée par 2. La puissance ?"],
+  ["hyd-prop-002","hydroacoustique","+1 °C, +1 psu ou +100 m : quoi change le plus la célérité ?"],
+  ["hyd-prop-003","hydroacoustique","Vers où se courbent les rayons sonores dans la mer ?"],
+  ["hyd-prop-005","hydroacoustique","On veut prédire la perte de propagation à 50 Hz, jusqu'à 20 km. Le fond est plat, à 100 m de profondeur. Le milieu varie peu avec la distance. c ≈ 1500 m/s. Quelle méthode convient le mieux ?"],
+  ["hyd-ray-003","hydroacoustique","Une source ponctuelle émet à 20 Hz à 5 m sous une mer calme. Un hydrophone lointain la reçoit sous une rasance faible, environ 10°. c = 1500 m/s. Quel effet a la surface libre sur le niveau reçu ?"],
+  ["hyd-sonar-002","hydroacoustique","Fond réverbérant : émettre plus fort aide-t-il à voir l'écho ?"],
+  ["hyd-tl-003","hydroacoustique","Vu de l'eau, à quoi ressemble la surface de la mer pour le son ?"],
+  ["mat-av-004","maths","Un fluide parfait est au repos, sans vorticité. Une perturbation acoustique y naît. On utilise l'équation d'Euler linéarisée. Pourquoi peut-on écrire la vitesse acoustique sous la forme u = grad φ ?"],
+  ["mat-edo-003","maths","Un oscillateur amorti, au repos, reçoit à t = 0 une force sinusoïdale de pulsation ω différente de ω₀. Que contient sa réponse pendant les premières oscillations ?"],
+  ["mat-edo-006","maths","Résonance sans amortissement : comment croît l'amplitude ?"],
+  ["mat-edp-001","maths","Une solution de l'équation des ondes 1D s'écrit p(x, t) = f(x - ct), avec c > 0 et f une fonction quelconque. Comment évolue le profil f au cours du temps ?"],
+  ["mat-edp-004","maths","On résout l'équation de Helmholtz dans une cavité. Une paroi est rigide et immobile. Quelle condition impose-t-on sur cette paroi ?"],
+  ["mat-four-001","maths","Signal carré symétrique : quelles harmoniques contient-il ?"],
+  ["mat-four-002","maths","Retarder un signal : que devient son spectre ?"],
+  ["mat-four-006","maths","On calcule la TFD de N = 64 échantillons d'un sinus pur, sans fenêtre (fenêtre rectangulaire). Le bloc contient exactement 10,5 périodes du sinus. Que montre le module du spectre ?"],
+  ["mat-fs-007","maths","Un piston circulaire bafflé rayonne avec ka = 2. Sa directivité vaut D(θ) = 2J₁(x)/x avec x = ka sinθ, pour 0 ≤ θ ≤ 90°. Combien de zéros présente le diagramme de directivité ?"],
+  ["mat-proba-005","maths","Loi normale : quelle part sort de ±3σ ?"],
+  ["mat-proba-008","maths","Deux voies mesurent x et y = x + n. Le signal x et le bruit n sont indépendants, de moyenne nulle et de même variance σ². Que vaut le coefficient de corrélation entre x et y ?"],
+  ["mat-sl-001","maths","Le temps t est exprimé en secondes. On note δ(t) la distribution de Dirac. Quelle est l'unité de δ(t) ?"],
+  ["mec-ef-003","mecanique","Pièce 3D libre : combien de modes à fréquence nulle ?"],
+  ["mec-ef-005","mecanique","On maille une poutre mince en flexion avec une seule couche d'hexaèdres linéaires (8 nœuds), en intégration complète. Que donne le modèle pour la flèche ?"],
+  ["mec-ef-006","mecanique","La contrainte monte à chaque raffinement dans un angle vif ?"],
+  ["mec-ef-009","mecanique","Le solveur s'arrête avec le message « jacobien négatif » dans un élément. Que signifie ce message ?"],
+  ["mec-ef-011","mecanique","On modélise une poutre en acier épaisse : portée environ 3 fois sa hauteur. On veut sa flèche et ses premiers modes de flexion. Quel élément de poutre choisir ?"],
+  ["mec-ef-012","mecanique","On simule l'impact d'un objet sur une tôle. L'événement dure environ 2 ms, avec contact et plasticité. Quel schéma d'intégration en temps choisir ?"],
+  ["mec-ener-004","mecanique","Une poutre continue, dans un plan, repose sur quatre appuis : une articulation à gauche et trois appuis simples à rouleau. Quel est son degré d'hyperstatisme ?"],
+  ["mec-mat-003","mecanique","Acier, alu, titane : lequel a le meilleur rapport E/ρ ?"],
+  ["mec-rdm-003","mecanique","Hauteur d'une poutre divisée par 2. Sa raideur en flexion ?"],
+  ["mec-rdm-006","mecanique","Une large plaque est tendue à 50 MPa loin de toute singularité. On y perce un petit trou circulaire. On reste en régime élastique. Quelle contrainte maximale règne au bord du trou ?"],
+  ["mec-rdm-008","mecanique","Une barre d'acier (ν = 0,3) est tirée dans le domaine élastique. Sa déformation axiale vaut ε. Que devient son volume ?"],
+  ["mec-rdm-009","mecanique","Poutre sur 2 appuis chargée au milieu : où est la traction ?"],
+  ["mec-rdm-010","mecanique","Pourquoi un profil en I est-il si raide en flexion ?"],
+  ["mec-rdm-011","mecanique","Une planche de 20 × 2 cm sert de poutre. On la pose d'abord à plat (hauteur 2 cm), puis sur chant (hauteur 20 cm). Sur chant, combien de fois est-elle plus raide en flexion ?"],
+  ["mec-rdm-015","mecanique","Une pièce en fonte grise est fragile. Elle résiste environ trois fois mieux en compression qu'en traction. Quel critère utiliser pour vérifier sa résistance ?"],
+  ["mec-rdm-016","mecanique","Un arbre tournant casse en fatigue à un épaulement. Le congé de raccordement a un petit rayon. Quelle modification améliore le plus sa tenue en fatigue ?"],
+  ["mec-rdm-018","mecanique","Une éprouvette est en traction simple, contrainte σ selon son axe. Quel est le cisaillement maximal dans le matériau, et sur quelles facettes ?"],
+  ["mec-stab-002","mecanique","Poteau encastré-libre au lieu de bi-articulé. Charge critique ?"],
+  ["mec-tor-002","mecanique","Un arbre plein transmet un couple constant. On double son diamètre. Longueur et matériau ne changent pas. Comment varient l'angle de torsion et la contrainte maximale ?"],
+  ["mec-tor-004","mecanique","Une poutre de section rectangulaire pleine, d'aire A, subit un effort tranchant V. Quelle est la contrainte de cisaillement maximale, et où se trouve-t-elle ?"],
+  ["prog-ia-001","programmation","Tu dois résumer un rapport d'essai interne, non public, qui contient des résultats techniques d'un client. Un assistant IA grand public en ligne le ferait en une minute. Quelle est la bonne conduite ?"],
+  ["prog-ia-002","programmation","Un assistant IA te propose cinq références d'articles pour étayer une note technique. Elles ont auteurs, revue, année et pages. Que faire avant de les utiliser ?"],
+  ["prog-ia-003","programmation","Tu veux qu'un assistant IA t'écrive une fonction de calcul de densité spectrale pour tes mesures de vibration. Quelle demande a le plus de chances de donner un résultat utilisable ?"],
+  ["prog-ia-005","programmation","Normaliser avant de séparer train et test : quel défaut ?"],
+  ["prog-np-004","programmation","np.vectorize accélère-t-il une boucle Python ?"],
+  ["prog-out-001","programmation","Un commit qui casse le calcul a été poussé sur la branche principale. Deux collègues ont déjà récupéré cette branche. Quelle est la bonne façon d'annuler ce commit ?"],
+  ["prog-out-004","programmation","Un script de post-traitement donne des résultats différents sur deux postes. Le code est identique. Les versions de NumPy et SciPy, elles, diffèrent. Quelle pratique évite ce problème ?"],
+  ["prog-sig-001","programmation","Welch : segments 8 fois plus longs, même durée. Quel effet ?"],
+  ["prog-sig-004","programmation","On conçoit b, a = signal.butter(10, 5, fs=1000) : passe-bas d'ordre 10 à 5 Hz. La sortie de lfilter diverge vers l'infini. Quelle est la cause ?"],
+  ["vib-ale-004","vibrations","Bruit large bande, facteur Q ×2 : la réponse efficace ?"],
+  ["vib-ale-005","vibrations","Bruit gaussien, 100 Hz, 1 h : dépasse-t-on 3 sigma ?"],
+  ["vib-choc-001","vibrations","Choc très bref sur une masse : qui fixe sa vitesse ?"],
+  ["vib-choc-003","vibrations","Choc deux fois plus court : la plage de fréquences excitée ?"],
+  ["vib-cont-002","vibrations","Onde de flexion : l'énergie va-t-elle plus vite que la phase ?"],
+  ["vib-cont-004","vibrations","Une poutre d'Euler-Bernoulli est encastrée à un bout et libre à l'autre (console). Que vaut le rapport f₂/f₁ de ses deux premières fréquences de flexion ?"],
+  ["vib-cont-005","vibrations","Plaque en flexion : la densité modale change-t-elle avec f ?"],
+  ["vib-cont-007","vibrations","Une poutre d'Euler-Bernoulli de longueur L repose sur deux appuis simples. On regarde son troisième mode de flexion. Où sont les nœuds de ce mode, entre les deux appuis ?"],
+  ["vib-exp-006","vibrations","Capteur de 5 % de la masse modale : baisse de fréquence ?"],
+  ["vib-fond-001","vibrations","Cylindre sur ressort : plus lent s'il glisse ou s'il roule ?"],
+  ["vib-fond-002","vibrations","On mesure une FRF sur une structure : marteau au point A, accéléromètre au point B. Le point A est difficile d'accès pour le capteur. On veut taper en B et mesurer en A. Quand obtient-on la même FRF ?"],
+  ["vib-fond-004","vibrations","On mesure la réceptance au point direct d'une structure peu amortie : force et réponse au même point, même direction. Que trouve-t-on entre deux résonances successives ?"],
+  ["vib-impedance-002","vibrations","Sous la résonance : l'accélération suit-elle la force ?"],
+  ["vib-impedance-003","vibrations","Plaque immense secouée en un point : elle se comporte comme…"],
+  ["vib-impedance-004","vibrations","Quel composant électrique ressemble à une masse ?"],
+  ["vib-impedance-006","vibrations","Loin au-dessus de f₀, quel élément contrôle la réponse ?"],
+  ["vib-iso-001","vibrations","Deux étages de suspension en série : quelle pente d'isolation ?"],
+  ["vib-iso-004","vibrations","Un absorbeur accordé supprime-t-il la résonance ?"],
+  ["vib-iso-007","vibrations","Pour isoler une pompe : plots souples ou raides ?"],
+  ["vib-mdof-002","vibrations","Un système non amorti a une matrice de masse M pleine et une matrice de raideur K. On note φ₁ et φ₂ deux modes propres de fréquences distinctes. Quelle relation est toujours vraie ?"],
+  ["vib-mdof-009","vibrations","De quoi dépend un mode propre ?"],
+  ["vib-rot-002","vibrations","Un rotor long (L/D = 4) reste immobile dans toutes les positions sur un banc à couteaux. On le monte et il vibre fort à 1×, avec des paliers en opposition de phase. Que conclure ?"],
+  ["vib-rot-003","vibrations","Rotor bien au-dessus de sa vitesse critique : sa vibration ?"],
+  ["vib-rot-005","vibrations","Pignon avec 2 fois plus de dents : la raie d'engrènement ?"],
+  ["vib-sdof-001","vibrations","Un oscillateur (m, k, c) est excité par une force harmonique d'amplitude constante. L'amortissement réduit vaut ζ = 0,2. À quelle pulsation l'amplitude du déplacement est-elle maximale ?"],
+  ["vib-sdof-004","vibrations","On modélise l'amortissement d'un matériau par une raideur complexe k(1 + jη), avec un facteur de perte η constant en fréquence. Quelle affirmation est juste ?"],
+  ["vib-sdof-005","vibrations","Deux machines s'enfoncent de 5 mm : laquelle vibre plus bas ?"],
+  ["vib-sdof-007","vibrations","Bien au-dessus de f₀, amortir plus aide-t-il à isoler ?"],
+  ["vib-sdof-010","vibrations","À la fréquence propre, quel retard du déplacement sur la force ?"],
+  ["vib-sdof-011","vibrations","Même raideur, masse ×4. Que fait la fréquence propre ?"],
+  ["vib-sdof-012","vibrations","Amortissement critique (ζ = 1) : que fait le système lâché ?"],
+  ["vib-sdof-013","vibrations","À la résonance, qu'est-ce qui limite l'amplitude ?"],
+  ["vac-cl-001","vibroacoustique","Bruit d'écoulement, fréquence ×2 : taille des tourbillons ?"],
+  ["vac-cl-003","vibroacoustique","Pourquoi un grand hydrophone entend-il moins l'écoulement ?"],
+  ["vac-coincidence-001","vibroacoustique","Plaque deux fois plus épaisse : sa fréquence critique ?"],
+  ["vac-coq-001","vibroacoustique","Cylindre mince : le rayon double. Sa fréquence d'anneau ?"],
+  ["vac-coq-004","vibroacoustique","Raidisseurs deux fois plus écartés : fréquence du panneau ?"],
+  ["vac-coq-005","vibroacoustique","Coque plongée dans l'eau : quels modes baissent le plus ?"],
+  ["vac-fl-001","vibroacoustique","Tôle dans l'eau : quelle épaisseur d'eau entraîne-t-elle ?"],
+  ["vac-fl-002","vibroacoustique","Tôle plongée dans l'eau : où va sa fréquence critique ?"],
+  ["vac-fl-003","vibroacoustique","Un piston circulaire de rayon a, monté dans un baffle rigide, vibre dans l'eau. À la fréquence étudiée, ka = 0,1. Comment est son impédance de rayonnement ?"],
+  ["vac-num-001","vibroacoustique","Maillage 3D, fréquence max ×2 : nombre d'éléments ?"],
+  ["vac-num-004","vibroacoustique","Calculer la coque à vide, puis l'eau : pourquoi est-ce faux ?"],
+  ["vac-num-005","vibroacoustique","Mailler une tôle : quelle longueur fixe la taille des éléments ?"],
+  ["vac-num-006","vibroacoustique","On distingue vérification et validation d'un modèle numérique. Quelle action relève de la vérification ?"],
+  ["vac-num-008","vibroacoustique","Calcul explicite, un seul élément 10 fois plus fin : le pas ?"],
+  ["vac-ray-001","vibroacoustique","Une plaque finie, bafflée, est excitée en champ réverbérant de vibration. On trace son facteur de rayonnement σ en fonction de la fréquence. Où σ dépasse-t-il nettement 1 ?"],
+  ["vac-ray-002","vibroacoustique","Sous la fréquence critique, par où rayonne une plaque ?"],
+  ["vac-ray-003","vibroacoustique","Force ponctuelle sous la coïncidence : que règle le bruit ?"],
+  ["vac-sea-001","vibroacoustique","On prédit par SEA la vibration d'un panneau dans la bande de tiers d'octave à 63 Hz. La bande contient en moyenne 0,8 mode de ce panneau. Que penser de cette prédiction ?"],
+  ["vac-sea-002","vibroacoustique","SEA : dans quel sens le facteur de couplage est-il plus grand ?"],
+  ["vac-sea-003","vibroacoustique","Tôle deux fois plus épaisse : nombre de modes par hertz ?"],
+  ["vac-tl-001","vibroacoustique","Loi de masse : la fréquence double. Que fait l'isolement ?"],
+  ["vac-tl-002","vibroacoustique","Amortir une paroi : dans quelle zone cela isole-t-il mieux ?"],
+  ["vac-tl-003","vibroacoustique","Cloison double : descendre sa résonance sans l'alourdir ?"],
+  ["vac-tl-004","vibroacoustique","Mur à 50 dB, trou de 1 % de la surface. Isolement total ?"],
+];
+const M = Modifier, { Normal, SemiBold, Bold } = FontWeight, LEAD = 1.22;
+// Textes et traits clairs partout : certains téléphones en thème sombre noircissent les fonds.
+const K = { ground: "#1C1E52", ink: "#FFFFFF", soft: "#DAD8F7", line: "#A9ACF0" };
+const DOMAINS = { acoustique: ["Acoustique", "#EDE86A", "Acou."], vibrations: ["Vibrations", "#FFB86B", "Vibr."], vibroacoustique: ["Vibroacoustique", "#6FE0E0", "Vibro"], hydroacoustique: ["Hydroacoustique", "#7FB7FF", "Hydro"], helices: ["Hélices", "#9BE36B", "Hél."], mecanique: ["Mécanique", "#FF8F6B", "Méca"], maths: ["Maths", "#F7A8D8", "Maths"], programmation: ["Programmation", "#C9A2FF", "Code"] };
+const domainOf = d => DOMAINS[d] ?? [d, "#C9C7F0", d];
+const say = (text, size, weight, color, m = M, more) => Text(text, m, { fontSize: size, fontWeight: weight, color, letterSpacing: 0, maxLines: 1, overflow: TextOverflow.Ellipsis, ...(more?.maxLines > 1 ? { lineHeight: size * LEAD } : {}), ...more });
 
 // Nombre de lignes d'un texte dans une largeur, compté large ; Infinity si un mot ne tient pas.
-const linesOf = (text, size, room, k) => { let n = 1, x = 0; for (const w of text.split(/ (?![?:;!])|(?<=-)/)) { const l = w.length * size * k; if (l > room) return Infinity; if (x && x + size * 0.3 + l > room) { n++; x = l; } else x += (x ? size * 0.3 : 0) + l; } return n; };
-const fit = (text, sizes, room, high, ctx, k = 0.54) => { const f = ctx.fontScale; for (const size of sizes) { const n = linesOf(text, size * f, room, k); if (n * size * f * LEAD <= high) return { size, lines: n, high: n * size * f * LEAD }; } return null; };
+const linesOf = (text, size, room) => { let n = 1, x = 0; for (const w of text.split(/ (?![?:;!])|(?<=-)/)) { const l = w.length * size * 0.56; if (l > room) return Infinity; if (x && x + size * 0.3 + l > room) { n++; x = l; } else x += (x ? size * 0.3 : 0) + l; } return n; };
+const fit = (text, room, high, scale) => { for (const size of [34, 28, 24, 20, 17, 15, 13]) { const n = linesOf(text, size * scale, room); if (n * size * scale * LEAD <= high) return { size, lines: n }; } return null; };
 
-const deckOf = s => s.deck ?? START;
-const dayOf = ms => Math.floor((ms - new Date(ms).getTimezoneOffset() * 60000) / 86400000);
+// Place de la question. flat : téléphone couché. bare : trop bas pour le nom du domaine.
+const frame = ({ width: W, height: H, fontScale: F }) => {
+  const E = W < 150 || H < 130 ? 16 : 20, flat = W >= 250 && H < 160, bare = H < 190, head = bare ? 0 : 18 * F + 10;
+  return { E, flat, bare, head, room: W - 2 * E - (flat ? 60 : 0), base: flat ? H - 24 : H - E - head - 64 };
+};
+
 // Ordre pseudo-aléatoire, mêlé par domaine, rebattu toutes les 4 semaines. Fixe entre deux battages : render() doit rester stable.
+const dayOf = ms => Math.floor((ms - new Date(ms).getTimezoneOffset() * 60000) / 86400000);
 const hash = text => { let h = 2166136261; for (const c of text) h = Math.imul(h ^ c.codePointAt(0), 16777619); h = Math.imul(h ^ (h >>> 15), 2246822519); return ((h ^ (h >>> 13)) >>> 0) / 4294967296; };
 const shuffled = (deck, now) => {
   const seed = Math.floor(dayOf(now) / 28), groups = {};
   for (const c of deck) (groups[c[1]] ??= []).push([hash(c[0] + seed), c]);
   return Object.entries(groups).flatMap(([d, g]) => g.sort((a, b) => a[0] - b[0]).map(([, c], i) => [(i + hash(d + i + seed)) / g.length, c])).sort((a, b) => a[0] - b[0]).map(x => x[1]);
 };
-const stock = (s, now) => {
-  const day = dayOf(now), deck = deckOf(s), due = [], fresh = [], later = [];
-  for (const c of deck) { const b = s.boxes[c[0]]; (!b ? fresh : b[1] <= day ? due : later).push(c); }
-  return { due, fresh, later };
+// La file avance d'une carte par créneau de 3 heures, et d'une carte par « Suivante ».
+// Seules les questions qui tiennent entières dans la case entrent dans la file.
+const current = ctx => {
+  const { room, base } = frame(ctx), order = shuffled(ctx.state.cards ?? START, ctx.now), whole = order.filter(c => fit(c[2], room, base, ctx.fontScale)), ring = whole.length ? whole : order;
+  return ring[(Math.floor(ctx.now / TURN) + ctx.state.skips) % ring.length];
 };
-// File d'attente : cartes dues, complétées à 6 par des nouvelles, pour que l'affichage tourne sans noyer les révisions. Une carte passée attend que 8 autres soient jouées. Une carte due revient toujours à sa date.
-const queue = (s, now) => {
-  const { due, fresh, later } = stock(s, now), order = shuffled(deckOf(s), now), last = s.recent[s.recent.length - 1]?.[0], cut = order.findIndex(c => c[0] === last) + 1, ring = [...order.slice(cut), ...order.slice(0, cut)];
-  const take = (set, blocked) => ring.filter(c => set.includes(c) && !s.recent.some(([id, skipped]) => id === c[0] && blocked(skipped)));
-  let parts = [take(due, skipped => skipped), take(fresh, skipped => skipped)];
-  if (parts[0].length) parts[1] = parts[1].slice(0, Math.max(0, 6 - parts[0].length));
-  if (!parts[0].length && !parts[1].length) parts = [take(later, () => true)];
-  if (!parts.some(p => p.length)) parts = [take(deckOf(s), () => false)];
-  let domain = cut ? order[cut - 1][1] : null;   // jamais deux fois le même domaine de suite, si le paquet le permet
-  return parts.flatMap(p => { const out = []; while (p.length) { const i = Math.max(0, p.findIndex(c => c[1] !== domain)), [c] = p.splice(i, 1); domain = c[1]; out.push(c); } return out; });
-};
-const isOpen = (s, now) => !!s.open && now - s.open.at < TURN && deckOf(s).some(c => c[0] === s.open.id);
-// Sans réponse, la file avance d'une carte par créneau de 3 heures.
-const current = (s, now) => { if (isOpen(s, now)) return deckOf(s).find(c => c[0] === s.open.id); const q = queue(s, now); return q[Math.max(0, Math.floor(now / TURN) - s.slot) % q.length]; };
-const played = (s, id, now, skipped) => { s.recent = [...s.recent.filter(x => x[0] !== id), [id, skipped]].slice(-8); s.slot = Math.floor(now / TURN); s.open = null; };
-// Les 3 choix sont des rangs dans la carte : 3 = la réponse, 5 et 6 = les erreurs. Leur ordre change à chaque révision, jamais entre l'affichage et le toucher.
-const RIGHT = 3, picksOf = (s, c) => [RIGHT, 5, 6].map(i => [hash(c[0] + i + (s.boxes[c[0]]?.[1] ?? 0)), i]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
-
-// Schémas : dans le code, donc toujours là, même sans réseau. Produits par tools/build_widget.py. Une carte = hauteur, rangs de ses traits, légendes.
-const STROKES = [["b",0,0,0.16,"M0 75L320 75L320 150L0 150Z"],["l",2,0,0,"M0 75L320 75"],["b",2,0,0,"M160 13L160 73M164 66L160 73L156 66"],["o",20,2,0,"M50 72L50.1 72"],["b",2,0,0,"M68 57C76 66 76 78 68 87M81 46C93 61 93 83 81 98M92 37C108 57 108 87 92 107"],["m",12,2,0,"M250 72L250.1 72"],["g",2,0,0,"M50 116L250 116M50 111L50 121M250 111L250 121"],["o",0,0,0.15,"M200 26L270 26L270 114L200 114Z"],["o",2,0,0,"M200 26L270 26L270 114L200 114Z"],["o",4.4,2,0,"M208 36L208.1 36M226 41L226.1 41M244 36L244.1 36M262 41L262.1 41M208 47L208.1 47M226 52L226.1 52M244 47L244.1 47M262 52L262.1 52M208 58L208.1 58M226 63L226.1 63M244 58L244.1 58M262 63L262.1 63M208 69L208.1 69M226 74L226.1 74M244 69L244.1 69M262 74L262.1 74M208 80L208.1 80M226 85L226.1 85M244 80L244.1 80M262 85L262.1 85M208 91L208.1 91M226 96L226.1 96M244 91L244.1 91M262 96L262.1 96M208 102L208.1 102M226 107L226.1 107M244 102L244.1 102M262 107L262.1 107"],["f",2,0,0,"M270 26L270 26M270 35L279 26M270 44L288 26M270 53L290 33M270 62L290 42M270 71L290 51M270 80L290 60M270 89L290 69M270 98L290 78M270 107L290 87M272 114L290 96M281 114L290 105"],["l",2,0,0,"M270 26L270 114"],["b",2,0,0,"M14 42C27 58 27 82 14 98M28 30C47 53 47 87 28 110M42 19C66 48 66 92 42 121M74 70L186 70M179 66L186 70L179 74"],["g",2,0,0,"M200 126L270 126M200 121L200 131M270 121L270 131"],["m",2,1,0,"M68 122C68 71 109 30 160 30C211 30 252 71 252 122"],["f",2,0,0,"M20 122L20 122M20 131L29 122M28 132L38 122M37 132L47 122M46 132L56 122M55 132L65 122M64 132L74 122M73 132L83 122M82 132L92 122M91 132L101 122M100 132L110 122M109 132L119 122M118 132L128 122M127 132L137 122M136 132L146 122M145 132L155 122M154 132L164 122M163 132L173 122M172 132L182 122M181 132L191 122M190 132L200 122M199 132L209 122M208 132L218 122M217 132L227 122M226 132L236 122M235 132L245 122M244 132L254 122M253 132L263 122M262 132L272 122M271 132L281 122M280 132L290 122M289 132L299 122M298 132L300 130"],["l",2,0,0,"M20 122L300 122"],["m",8,2,0,"M71.1 98.2L71.2 98.2M100.9 51.5L101 51.5M160 30L160.1 30M219.1 51.5L219.2 51.5M248.9 98.2L249 98.2"],["o",0,0,0.25,"M124 82L196 82L196 122L124 122Z"],["o",2,0,0,"M124 82L196 82L196 122L124 122Z"],["o",2,0,0,"M8 50L312 50M8 84L312 84"],["b",2,0,0,"M20 67L84 67M77 63L84 67L77 71"],["b",2,1,0,"M236 67L300 67"],["b",2,0,0,"M293 63L300 67L293 71"],["o",2,0,0,"M8 50L100 50L100 14L220 14L220 50L312 50M8 84L100 84L100 120L220 120L220 84L312 84"],["f",2,1,0,"M160 12L160 138"],["g",2,0,0,"M160 41C151 41 142 45 136 51"],["b",2,0,0,"M98 13L160 73M158 65L160 73L152 71"],["o",0,0,0.25,"M85 12L215 12L215 44L85 44Z"],["o",2,0,0,"M85 12L215 12L215 44L85 44Z"],["b",2,0,0,"M110 44L110 49L102 52L118 57L102 62L118 66L102 71L118 76L110 79L110 84M190 44L190 49L182 52L198 57L182 62L198 66L182 71L198 76L190 79L190 84"],["f",2,0,0,"M60 84L60 84M60 93L69 84M68 94L78 84M77 94L87 84M86 94L96 84M95 94L105 84M104 94L114 84M113 94L123 84M122 94L132 84M131 94L141 84M140 94L150 84M149 94L159 84M158 94L168 84M167 94L177 84M176 94L186 84M185 94L195 84M194 94L204 84M203 94L213 84M212 94L222 84M221 94L231 84M230 94L240 84M239 94L240 93"],["l",2,0,0,"M60 84L240 84"],["g",2,0,0,"M66 28L66 10M62 17L66 10L70 17M66 28L66 46M70 39L66 46L62 39"],["b",2,0,0,"M110 44L110 49L102 52L118 57L102 62L118 66L102 71L118 76L110 79L110 84"],["l",2,0,0,"M190 44L190 62M183 62L197 62M180 54L180 72L200 72L200 54M190 72L190 84"],["o",0,0,0.25,"M85 84L215 84L215 116L85 116Z"],["o",2,0,0,"M85 84L215 84L215 116L85 116Z"],["b",2,0,0,"M110 116L110 121L102 124L118 129L102 134L118 138L102 143L118 148L110 151L110 156M190 116L190 121L182 124L198 129L182 134L198 138L182 143L198 148L190 151L190 156"],["f",2,0,0,"M60 156L60 156M60 165L69 156M68 166L78 156M77 166L87 156M86 166L96 156M95 166L105 156M104 166L114 156M113 166L123 156M122 166L132 156M131 166L141 156M140 166L150 156M149 166L159 156M158 166L168 156M167 166L177 156M176 166L186 156M185 166L195 156M194 166L204 156M203 166L213 156M212 166L222 156M221 166L231 156M230 166L240 156M239 166L240 165"],["l",2,0,0,"M60 156L240 156"],["o",5,0,0,"M0 78L5 80L10 82L15 84L20 87L25 88L30 90L35 91L40 91L45 91L50 90L55 88L60 87L65 84L70 82L75 80L80 78L85 76L90 74L95 73L100 73L105 73L110 74L115 76L120 78L125 80L130 82L135 84L140 87L145 88L150 90L155 91L160 91L165 91L170 90L175 88L180 87L185 84L190 82L195 80L200 78L205 76L210 74L215 73L220 73L225 73L230 74L235 76L240 78L245 80L250 82L255 84L260 87L265 88L270 90L275 91L280 91L285 91L290 90L295 88L300 87L305 84L310 82L315 80L320 78"],["g",2,0,0,"M66 100L66 82M62 89L66 82L70 89M66 100L66 118M70 111L66 118L62 111"],["b",2,0,0,"M110 116L110 121L102 124L118 129L102 134L118 138L102 143L118 148L110 151L110 156"],["l",2,0,0,"M190 116L190 134M183 134L197 134M180 126L180 144L200 144L200 126M190 144L190 156"],["g",2,0,0,"M38 80L38 62M34 69L38 62L42 69M38 80L38 98M42 91L38 98L34 91"],["f",2,0,0,"M12 66L306 66M299 62L306 66L299 70M12 24L12 108"],["b",2,0,0,"M12 62L13 62L14 65L15 75L16 56L17 72L18 67L19 58L20 56L21 70L22 58L23 61L24 62L25 60L26 56L27 61L28 70L29 71L30 64L31 67L32 75L33 67L34 61L35 72L36 56L37 73L38 61L39 70L40 60L41 56L42 74L43 70L44 65L45 62L46 60L47 73L48 69L49 67L50 66L51 70L52 71L53 66L54 67L55 74L56 69L57 75L58 71L59 74L60 58L61 56L62 62L63 59L64 69L65 64L66 74L67 65L68 74L69 56L70 70L71 60L72 69L73 75L74 65L75 66L76 74L77 74L78 61L79 76L80 75L81 67L82 68L83 67L84 67L85 71L86 64L87 71L88 66L89 59L90 71L91 57L92 67L93 75L94 72L95 59L96 64L97 62L98 67L99 66L100 61L101 60L102 63L103 61L104 59L105 62L106 60L107 56L108 69L109 65L110 73L111 72L112 74L113 67L114 64L115 57L116 57L117 68L118 76L119 66L120 70L121 57L122 72L123 66L124 55L125 70L126 57L127 76L128 72L129 57L130 63L131 59L132 62L133 72L134 63L135 77L136 66L137 70L138 73L139 71L140 69L141 55L142 75L143 65L144 69L145 58L146 72L147 74L148 67L149 71L150 73L151 74L152 73L153 76L154 62L155 62L156 73L157 74L158 65L159 57L160 70L161 68L162 60L163 63L164 72L165 70L166 63L167 61L168 74L169 59L170 68L171 71L172 64L173 67L174 68L175 70L176 69L177 62L178 61L179 57L180 64L181 72L182 75L183 59L184 77L185 57L186 75L187 61L188 67L189 56L190 69L191 67L192 56L193 65L194 63L195 72L196 69L197 61L198 69L199 72"],["b",2,0,0,"M199 72L200 59L201 76L202 60L203 73L204 56L205 56L206 76L207 67L208 63L209 74L210 64L211 56L212 60L213 59L214 72L215 71L216 72L217 75L218 67L219 59L220 75L221 59L222 55L223 69L224 70L225 69L226 61L227 61L228 66L229 74L230 74L231 59L232 59L233 68L234 59L235 72L236 76L237 58L238 68L239 74L240 64L241 59L242 56L243 62L244 66L245 73L246 61L247 69L248 58L249 70L250 56L251 74L252 76L253 68L254 60L255 61L256 69L257 76L258 63L259 60L260 61L261 77L262 66L263 66L264 68L265 56L266 62L267 74L268 60L269 76L270 66L271 63L272 76L273 61L274 70L275 69L276 64L277 75L278 64L279 67L280 76L281 62L282 67L283 58L284 73L285 63L286 76L287 76L288 63L289 60L290 59L291 63L292 60L293 68L294 70L295 69L296 71L297 74L298 66L299 66L300 60"],["f",2,0,0,"M12 66L154 66M147 62L154 66L147 70M12 24L12 108"],["b",2,0,0,"M12 66L13 66L14 66L15 66L16 66L17 66L18 66L19 66L20 66L21 66L22 66L23 66L24 66L25 66L26 66L27 66L28 66L29 66L30 66L31 66L32 66L33 66L34 66L35 66L36 66L37 66L38 66L39 66L40 65L41 63L42 61L43 60L44 58L45 57L46 55L47 53L48 52L49 50L50 49L51 47L52 46L53 45L54 43L55 42L56 41L57 40L58 39L59 38L60 37L61 36L62 35L63 34L64 33L65 33L66 32L67 32L68 31L69 31L70 30L71 30L72 30L73 30L74 30L75 30L76 30L77 31L78 31L79 31L80 32L81 32L82 33L83 34L84 34L85 35L86 36L87 37L88 38L89 39L90 40L91 42L92 43L93 44L94 45L95 47L96 48L97 50L98 51L99 53L100 54L101 56L102 57L103 59L104 61L105 62L106 64L107 66L108 66L109 66L110 66L111 66L112 66L113 66L114 66L115 66L116 66L117 66L118 66L119 66L120 66L121 66L122 66L123 66L124 66L125 66L126 66L127 66L128 66L129 66L130 66L131 66L132 66L133 66L134 66L135 66L136 66L137 66L138 66L139 66L140 66L141 66L142 66L143 66L144 66L145 66L146 66L147 66L148 66"],["f",2,0,0,"M170 66L312 66M305 62L312 66L305 70M170 24L170 108"],["b",2,0,0,"M170 66L171 66L172 66L173 66L174 66L175 66L176 66L177 66L178 66L179 66L180 66L181 66L182 66L183 66L184 66L185 66L186 66L187 66L188 66L189 66L190 66L191 66L192 66L193 66L194 66L195 66L196 66L197 66L198 63L199 60L200 57L201 54L202 51L203 48L204 45L205 42L206 40L207 38L208 36L209 34L210 33L211 32L212 31L213 30L214 30L215 30L216 31L217 31L218 32L219 34L220 35L221 37L222 39L223 41L224 44L225 47L226 49L227 52L228 56L229 59L230 62L231 65L232 66L233 66L234 66L235 66L236 66L237 66L238 66L239 66L240 66L241 66L242 66L243 66L244 66L245 66L246 66L247 66L248 66L249 66L250 66L251 66L252 66L253 66L254 66L255 66L256 66L257 66L258 66L259 66L260 66L261 66L262 66L263 66L264 66L265 66L266 66L267 66L268 66L269 66L270 66L271 66L272 66L273 66L274 66L275 66L276 66L277 66L278 66L279 66L280 66L281 66L282 66L283 66L284 66L285 66L286 66L287 66L288 66L289 66L290 66L291 66L292 66L293 66L294 66L295 66L296 66L297 66L298 66L299 66L300 66L301 66L302 66L303 66L304 66L305 66L306 66"],["o",0,0,0.25,"M24 84L296 84L296 112L24 112Z"],["o",2,0,0,"M24 84L296 84L296 112L24 112Z"],["g",0,0,0.5,"M68 34L92 34L92 50L68 50Z"],["g",2,0,0,"M68 34L92 34L92 50L68 50ZM68 42L30 42M80 52L80 80M84 73L80 80L76 73"],["m",0,0,0.5,"M231 68L249 68L249 82L231 82Z"],["m",2,0,0,"M231 68L249 68L249 82L231 82ZM240 68C240 40 270 52 292 34"],["l",6,0,0,"M22 75L302 75"],["l",2,0,0,"M58 81L45 103L71 103Z"],["f",2,0,0,"M38 103L38 103M38 112L47 103M46 113L56 103M55 113L65 103M64 113L74 103M73 113L78 108"],["l",2,0,0,"M38 103L78 103M262 81L249 103L275 103Z"],["f",2,0,0,"M242 103L242 103M242 112L251 103M250 113L260 103M259 113L269 103M268 113L278 103M277 113L282 108"],["l",2,0,0,"M242 103L282 103"],["s",0,0,1,"M88 50L232 50L232 100L88 100Z"],["o",0,0,0.25,"M88 50L232 50L232 100L88 100Z"],["o",2,0,0,"M88 50L232 50L232 100L88 100Z"],["g",2,0,0,"M20 58C24 53 29 54 32 62C34 69 34 81 32 88C29 96 24 97 20 92M23 91L17 92M25 95L17 92L23 87"],["o",0,0,0.25,"M154 12L166 12L166 120L154 120Z"],["o",2,0,0,"M154 12L166 12L166 120L154 120Z"],["b",2,0,0,"M26 57C34 67 34 81 26 91M38 47C51 63 51 85 38 101M49 38C66 59 66 89 49 110M78 72L112 72M105 68L112 72L105 76"],["b",2,1,0,"M176 72L210 72"],["b",2,0,0,"M203 68L210 72L203 76"],["b",0,0,0.16,"M0 78L5 80L10 82L15 84L20 87L25 88L30 90L35 91L40 91L45 91L50 90L55 88L60 87L65 84L70 82L75 80L80 78L85 76L90 74L95 73L100 73L105 73L110 74L115 76L120 78L125 80L130 82L135 84L140 87L145 88L150 90L155 91L160 91L165 91L170 90L175 88L180 87L185 84L190 82L195 80L200 78L205 76L210 74L215 73L220 73L225 73L230 74L235 76L240 78L245 80L250 82L255 84L260 87L265 88L270 90L275 91L280 91L285 91L290 90L295 88L300 87L305 84L310 82L315 80L320 78L320 140L0 140Z"],["g",2,0,0,"M100 54L220 54M100 49L100 59M220 49L220 59"],["b",2,0,0,"M12 34L84 34M77 30L84 34L77 38M12 56L74 56M67 52L74 56L67 60M12 78L60 78M53 74L60 78L53 82M12 100L40 100M33 96L40 100L33 104M150 88C150 99 141 108 130 108C119 108 110 99 110 88C110 77 119 68 130 68M129 68L137 69M131 64L137 69L130 72M139 88C139 93 135 97 130 97C125 97 121 93 121 88C121 83 125 79 130 79M220 88C220 99 211 108 200 108C189 108 180 99 180 88C180 77 189 68 200 68M199 68L207 69M201 64L207 69L200 72M209 88C209 93 205 97 200 97C195 97 191 93 191 88C191 83 195 79 200 79M290 88C290 99 281 108 270 108C259 108 250 99 250 88C250 77 259 68 270 68M269 68L277 69M271 64L277 69L270 72M279 88C279 93 275 97 270 97C265 97 261 93 261 88C261 83 265 79 270 79"],["g",2,0,0,"M180 52L220 52M180 47L180 57M220 47L220 57"],["o",0,0,0.25,"M0 112L320 112L320 121L0 121Z"],["o",2,0,0,"M0 112L320 112L320 121L0 121Z"],["o",0,0,0.18,"M44 36L276 36C284 36 290 51 290 70C290 89 284 104 276 104L44 104C36 104 30 89 30 70C30 51 36 36 44 36"],["o",2,0,0,"M44 36L276 36C284 36 290 51 290 70C290 89 284 104 276 104L44 104C36 104 30 89 30 70C30 51 36 36 44 36M44 36C52 36 58 51 58 70C58 89 52 104 44 104"],["l",4,0,0,"M96 36C104 36 110 51 110 70C110 89 104 104 96 104M148 36C156 36 162 51 162 70C162 89 156 104 148 104M200 36C208 36 214 51 214 70C214 89 208 104 200 104M252 36C260 36 266 51 266 70C266 89 260 104 252 104"],["l",2,0,0,"M96 22L96 34"],["g",2,0,0,"M148 118L200 118M148 113L148 123M200 113L200 123"],["b",0,0,0.16,"M0 78L5 80L10 82L15 84L20 87L25 88L30 90L35 91L40 91L45 91L50 90L55 88L60 87L65 84L70 82L75 80L80 78L85 76L90 74L95 73L100 73L105 73L110 74L115 76L120 78L125 80L130 82L135 84L140 87L145 88L150 90L155 91L160 91L165 91L170 90L175 88L180 87L185 84L190 82L195 80L200 78L205 76L210 74L215 73L220 73L225 73L230 74L235 76L240 78L245 80L250 82L255 84L260 87L265 88L270 90L275 91L280 91L285 91L290 90L295 88L300 87L305 84L310 82L315 80L320 78L320 0L0 0ZM0 78L5 80L10 82L15 84L20 87L25 88L30 90L35 91L40 91L45 91L50 90L55 88L60 87L65 84L70 82L75 80L80 78L85 76L90 74L95 73L100 73L105 73L110 74L115 76L120 78L125 80L130 82L135 84L140 87L145 88L150 90L155 91L160 91L165 91L170 90L175 88L180 87L185 84L190 82L195 80L200 78L205 76L210 74L215 73L220 73L225 73L230 74L235 76L240 78L245 80L250 82L255 84L260 87L265 88L270 90L275 91L280 91L285 91L290 90L295 88L300 87L305 84L310 82L315 80L320 78L320 140L0 140Z"],["o",0,0,0.25,"M100 24L220 24L220 68L100 68Z"],["o",2,0,0,"M100 24L220 24L220 68L100 68Z"],["b",2,0,0,"M12 46L96 46M89 42L96 46L89 50M224 46L308 46M301 42L308 46L301 50"],["o",0,0,0.25,"M120 12L132 12L132 120L120 120Z"],["o",2,0,0,"M120 12L132 12L132 120L120 120Z"],["o",0,0,0.25,"M188 12L200 12L200 120L188 120Z"],["o",2,0,0,"M188 12L200 12L200 120L188 120Z"],["b",2,1,0,"M210 72L244 72"],["b",2,0,0,"M237 68L244 72L237 76"],["b",2,0,0,"M160 137L160 77M156 84L160 77L164 84"],["b",0,0,0.16,"M0 30Q5 25 10 30Q15 35 20 30Q25 25 30 30Q35 35 40 30Q45 25 50 30Q55 35 60 30Q65 25 70 30Q75 35 80 30Q85 25 90 30Q95 35 100 30Q105 25 110 30Q115 35 120 30Q125 25 130 30Q135 35 140 30Q145 25 150 30Q155 35 160 30Q165 25 170 30Q175 35 180 30Q185 25 190 30Q195 35 200 30Q205 25 210 30Q215 35 220 30Q225 25 230 30Q235 35 240 30Q245 25 250 30Q255 35 260 30Q265 25 270 30Q275 35 280 30Q285 25 290 30Q295 35 300 30Q305 25 310 30Q315 35 320 30L320 150L0 150Z"],["b",2,0,0,"M0 30Q5 25 10 30Q15 35 20 30Q25 25 30 30Q35 35 40 30Q45 25 50 30Q55 35 60 30Q65 25 70 30Q75 35 80 30Q85 25 90 30Q95 35 100 30Q105 25 110 30Q115 35 120 30Q125 25 130 30Q135 35 140 30Q145 25 150 30Q155 35 160 30Q165 25 170 30Q175 35 180 30Q185 25 190 30Q195 35 200 30Q205 25 210 30Q215 35 220 30Q225 25 230 30Q235 35 240 30Q245 25 250 30Q255 35 260 30Q265 25 270 30Q275 35 280 30Q285 25 290 30Q295 35 300 30Q305 25 310 30Q315 35 320 30"],["o",14,2,0,"M46 58L46.1 58"],["b",2,0,0,"M58 48C63 54 63 62 58 68M68 40C76 50 76 66 68 76M77 32C89 47 89 69 77 84"],["m",12,2,0,"M264 84L264.1 84"],["b",0,0,0.16,"M0 30Q5 25 10 30Q15 35 20 30Q25 25 30 30Q35 35 40 30Q45 25 50 30Q55 35 60 30Q65 25 70 30Q75 35 80 30Q85 25 90 30Q95 35 100 30Q105 25 110 30Q115 35 120 30Q125 25 130 30Q135 35 140 30Q145 25 150 30Q155 35 160 30Q165 25 170 30Q175 35 180 30Q185 25 190 30Q195 35 200 30Q205 25 210 30Q215 35 220 30Q225 25 230 30Q235 35 240 30Q245 25 250 30Q255 35 260 30Q265 25 270 30Q275 35 280 30Q285 25 290 30Q295 35 300 30Q305 25 310 30Q315 35 320 30L320 122L0 122Z"],["f",2,0,0,"M0 122L0 122M0 131L9 122M8 132L18 122M17 132L27 122M26 132L36 122M35 132L45 122M44 132L54 122M53 132L63 122M62 132L72 122M71 132L81 122M80 132L90 122M89 132L99 122M98 132L108 122M107 132L117 122M116 132L126 122M125 132L135 122M134 132L144 122M143 132L153 122M152 132L162 122M161 132L171 122M170 132L180 122M179 132L189 122M188 132L198 122M197 132L207 122M206 132L216 122M215 132L225 122M224 132L234 122M233 132L243 122M242 132L252 122M251 132L261 122M260 132L270 122M269 132L279 122M278 132L288 122M287 132L297 122M296 132L306 122M305 132L315 122M314 132L320 126"],["l",2,0,0,"M0 122L320 122"],["o",0,0,0.18,"M0 26L110 26Q180 30 214 66L214 80Q180 116 110 120L0 120"],["o",2,0,0,"M0 26L110 26Q180 30 214 66L214 80Q180 116 110 120L0 120"],["l",5,0,0,"M214 73L258 73"],["m",0,0,0.35,"M252 68C240 46 246 28 254 24C262 34 262 54 258 68ZM252 78C240 100 246 118 254 122C262 112 262 92 258 78Z"],["m",2,0,0,"M252 68C240 46 246 28 254 24C262 34 262 54 258 68ZM252 78C240 100 246 118 254 122C262 112 262 92 258 78Z"],["m",0,0,0.6,"M248 66L262 66L262 80L248 80Z"],["m",2,0,0,"M248 66L262 66L262 80L248 80Z"],["b",2,0,0,"M168 24L236 40M230 35L236 40L228 42M168 122L236 106M228 104L236 106L230 111"],["o",0,0,0.25,"M80 17L90 17L90 105L80 105Z"],["o",2,0,0,"M80 17L90 17L90 105L80 105Z"],["o",0,0,0.25,"M230 39L240 39L240 83L230 83Z"],["o",2,0,0,"M230 39L240 39L240 83L230 83Z"],["o",0,0,0.25,"M73 17L97 17L97 105L73 105Z"],["o",2,0,0,"M73 17L97 17L97 105L73 105Z"],["o",0,0,0.25,"M205 17L265 17L265 29L241 29L241 93L265 93L265 105L205 105L205 93L229 93L229 29L205 29Z"],["o",2,0,0,"M205 17L265 17L265 29L241 29L241 93L265 93L265 105L205 105L205 93L229 93L229 29L205 29Z"],["o",0,0,0.25,"M40 62L280 62L280 76L40 76Z"],["o",2,0,0,"M40 62L280 62L280 76L40 76Z"],["l",2,0,0,"M40 76L31 92L49 92Z"],["f",2,0,0,"M26 92L26 92M26 101L35 92M34 102L44 92M43 102L53 92M52 102L54 100"],["l",2,0,0,"M26 92L54 92M280 76L271 92L289 92Z"],["f",2,0,0,"M266 92L266 92M266 101L275 92M274 102L284 92M283 102L293 92M292 102L294 100"],["l",2,0,0,"M266 92L294 92"],["g",2,0,0,"M160 24L160 59M164 52L160 59L156 52"],["f",2,0,0,"M28 42L28 42M28 51L37 42M28 60L40 48M28 69L40 57M28 78L40 66M28 87L40 75M28 96L40 84M37 96L40 93"],["l",2,0,0,"M40 42L40 96"],["g",2,0,0,"M314 69L284 69M291 73L284 69L291 65M40 112L280 112M40 107L40 117M280 107L280 117"],["b",2,0,0,"M12 66L13 66L14 66L15 66L16 66L17 66L18 66L19 66L20 66L21 66L22 66L23 66L24 66L25 66L26 66L27 66L28 66L29 66L30 66L31 66L32 66L33 66L34 66L35 66L36 66L37 66L38 66L39 66L40 63L41 60L42 57L43 54L44 51L45 48L46 45L47 42L48 40L49 38L50 36L51 34L52 33L53 32L54 31L55 30L56 30L57 30L58 31L59 31L60 32L61 34L62 35L63 37L64 39L65 41L66 44L67 47L68 49L69 52L70 56L71 59L72 62L73 65L74 66L75 66L76 66L77 66L78 66L79 66L80 66L81 66L82 66L83 66L84 66L85 66L86 66L87 66L88 66L89 66L90 66L91 66L92 66L93 66L94 66L95 66L96 66L97 66L98 66L99 66L100 66L101 66L102 66L103 66L104 66L105 66L106 66L107 66L108 66L109 66L110 66L111 66L112 66L113 66L114 66L115 66L116 66L117 66L118 66L119 66L120 66L121 66L122 66L123 66L124 66L125 66L126 66L127 66L128 66L129 66L130 66L131 66L132 66L133 66L134 66L135 66L136 66L137 66L138 66L139 66L140 66L141 66L142 66L143 66L144 66L145 66L146 66L147 66L148 66"],["b",2,0,0,"M170 66L171 66L172 66L173 66L174 66L175 66L176 66L177 66L178 66L179 66L180 66L181 66L182 66L183 66L184 66L185 66L186 66L187 66L188 66L189 66L190 66L191 66L192 66L193 66L194 66L195 66L196 66L197 66L198 66L199 66L200 66L201 66L202 66L203 66L204 66L205 66L206 66L207 66L208 66L209 66L210 66L211 66L212 66L213 66L214 66L215 66L216 66L217 66L218 66L219 66L220 66L221 66L222 66L223 66L224 66L225 66L226 66L227 66L228 66L229 66L230 66L231 66L232 66L233 66L234 66L235 66L236 66L237 66L238 66L239 63L240 59L241 56L242 53L243 50L244 47L245 44L246 42L247 39L248 37L249 35L250 34L251 32L252 31L253 31L254 30L255 30L256 30L257 31L258 31L259 32L260 34L261 35L262 37L263 39L264 42L265 44L266 47L267 50L268 53L269 56L270 59L271 63L272 66L273 66L274 66L275 66L276 66L277 66L278 66L279 66L280 66L281 66L282 66L283 66L284 66L285 66L286 66L287 66L288 66L289 66L290 66L291 66L292 66L293 66L294 66L295 66L296 66L297 66L298 66L299 66L300 66L301 66L302 66L303 66L304 66L305 66L306 66"],["b",2,0,0,"M12 37L13 37L14 37L15 37L16 37L17 37L18 37L19 37L20 37L21 37L22 37L23 37L24 37L25 37L26 37L27 37L28 37L29 37L30 37L31 37L32 37L33 37L34 37L35 37L36 37L37 37L38 37L39 37L40 37L41 37L42 37L43 37L44 37L45 37L46 37L47 37L48 95L49 95L50 95L51 95L52 95L53 95L54 95L55 95L56 95L57 95L58 95L59 95L60 95L61 95L62 95L63 95L64 95L65 95L66 95L67 95L68 95L69 95L70 95L71 95L72 95L73 95L74 95L75 95L76 95L77 95L78 95L79 95L80 95L81 95L82 95L83 95L84 37L85 37L86 37L87 37L88 37L89 37L90 37L91 37L92 37L93 37L94 37L95 37L96 37L97 37L98 37L99 37L100 37L101 37L102 37L103 37L104 37L105 37L106 37L107 37L108 37L109 37L110 37L111 37L112 37L113 37L114 37L115 37L116 37L117 37L118 37L119 37L120 95L121 95L122 95L123 95L124 95L125 95L126 95L127 95L128 95L129 95L130 95L131 95L132 95L133 95L134 95L135 95L136 95L137 95L138 95L139 95L140 95L141 95L142 95L143 95L144 95L145 95L146 95L147 95L148 95L149 95L150 95L151 95L152 95L153 95L154 95L155 95L156 37L157 37L158 37L159 37L160 37L161 37L162 37L163 37L164 37L165 37L166 37L167 37L168 37L169 37L170 37L171 37L172 37L173 37L174 37L175 37L176 37L177 37L178 37L179 37L180 37L181 37L182 37L183 37L184 37L185 37L186 37L187 37L188 37L189 37L190 37L191 37L192 95L193 95L194 95L195 95L196 95L197 95L198 95L199 95"],["b",2,0,0,"M199 95L200 95L201 95L202 95L203 95L204 95L205 95L206 95L207 95L208 95L209 95L210 95L211 95L212 95L213 95L214 95L215 95L216 95L217 95L218 95L219 95L220 95L221 95L222 95L223 95L224 95L225 95L226 95L227 95L228 37L229 37L230 37L231 37L232 37L233 37L234 37L235 37L236 37L237 37L238 37L239 37L240 37L241 37L242 37L243 37L244 37L245 37L246 37L247 37L248 37L249 37L250 37L251 37L252 37L253 37L254 37L255 37L256 37L257 37L258 37L259 37L260 37L261 37L262 37L263 37L264 95L265 95L266 95L267 95L268 95L269 95L270 95L271 95L272 95L273 95L274 95L275 95L276 95L277 95L278 95L279 95L280 95L281 95L282 95L283 95L284 95L285 95L286 95L287 95L288 95L289 95L290 95L291 95L292 95L293 95L294 95L295 95L296 95L297 95L298 95L299 66L300 66"]];
-const SCHEMES = {"aco-ondes-010":[150,[0,1,2],[[182,64,1,13,"g","?"],[182,97,1,13,"g","?"],[308,26,2,13,"t","air"],[308,138,2,13,"t","eau"]]],"aco-refl-006":[150,[0,1,2],[[182,64,1,13,"g","?"],[182,97,1,13,"g","?"],[308,26,2,13,"t","air"],[308,138,2,13,"t","eau"]]],"aco-sph-001":[145,[3,4,5,6],[[10,20,0,13,"t","source"],[250,54,1,13,"t","toi"],[150,133,1,13,"g","d, puis 2d"]]],"aco-refl-002":[150,[1,2],[[182,64,1,13,"g","?"],[182,97,1,13,"g","?"],[308,26,2,13,"t","air"],[308,138,2,13,"t","mur rigide"]]],"aco-mat-002":[150,[7,8,9,10,11,12,13],[[235,17,1,13,"t","laine dense"],[302,17,1,13,"t","mur"],[235,143,1,13,"g","épaisseur égale"]]],"aco-mes-005":[150,[14,15,16,17,18,19],[[300,145,2,13,"t","sol réfléchissant"],[160,107,1,13,"t","machine"]]],"aco-sph-005":[145,[3,4,5,6],[[10,20,0,13,"t","petite source"],[250,54,1,13,"t","toi"],[150,133,1,13,"g","bien moins que λ/6"]]],"aco-gr-008":[145,[3,4,5],[[10,20,0,13,"t","haut-parleur"],[250,54,1,13,"t","oreille"]]],"aco-fond-002":[145,[3,4,5],[[10,20,0,13,"t","petite source"],[250,54,1,13,"t","toi"]]],"aco-guide-001":[130,[20,21,22,23],[[50,40,1,13,"t","gaine"],[270,40,1,13,"t","onde plane"]]],"aco-guide-003":[130,[20,21,22,23],[[50,40,1,13,"t","mode non plan"],[270,40,1,13,"t","vitesse ?"]]],"aco-guide-004":[130,[24,21,22,23],[[50,40,1,13,"t","entrée"],[160,72,1,13,"t","chambre vide"],[270,40,1,13,"t","sortie"]]],"aco-ondes-006":[145,[3,4,5,6],[[10,20,0,13,"t","éclair"],[250,54,1,13,"t","toi"],[150,133,1,13,"g","près ou loin"]]],"aco-refl-003":[150,[0,1,25,26,27],[[147,32,1,13,"g","45°"],[182,64,1,13,"g","?"],[182,97,1,13,"g","?"],[308,26,2,13,"t","air"],[308,138,2,13,"t","eau"]]],"aco-refl-004":[130,[20,21,22,23],[[50,40,1,13,"t","tube"],[270,40,1,13,"t","matériau"]]],"aco-sal-003":[145,[3,4,5,6],[[10,20,0,13,"t","personne"],[250,54,1,13,"t","toi"],[150,133,1,13,"g","distance ?"]]],"aco-mat-001":[150,[7,8,9,10,11,12,13],[[235,17,1,13,"t","mousse"],[302,17,1,13,"t","mur"],[235,143,1,13,"g","5 cm"]]],"vib-sdof-011":[116,[28,29,30,31,32],[[150,33,1,13,"t","capteur"],[226,69,0,13,"t","raideur"],[150,110,1,13,"t","tôle"]]],"vib-sdof-013":[116,[28,29,33,34,35,31,32],[[150,33,1,13,"t","masse"],[226,69,0,13,"t","k, c"],[150,110,1,13,"t","bâti"]]],"vib-sdof-010":[116,[28,29,33,34,35,31,32],[[150,33,1,13,"t","masse m"],[226,69,0,13,"t","k, c"],[150,110,1,13,"t","bâti"]]],"vib-impedance-006":[116,[28,29,33,34,35,31,32],[[150,33,1,13,"t","masse"],[226,69,0,13,"t","k, c"],[150,110,1,13,"t","bâti"]]],"vib-iso-007":[116,[28,29,33,30,31,32],[[150,33,1,13,"t","pompe 50 Hz"],[226,69,0,13,"t","plots"],[150,110,1,13,"t","sol"]]],"vib-sdof-007":[116,[28,29,33,34,35,31,32],[[150,33,1,13,"t","machine"],[226,69,0,13,"t","plots k, c"],[150,110,1,13,"t","sol"]]],"vib-iso-001":[188,[28,29,33,30,36,37,38,39,40],[[150,33,1,13,"t","machine"],[226,69,0,13,"t","plots"],[150,105,1,13,"t","massif"],[226,141,0,13,"t","ressorts"],[150,182,1,13,"t","sol"]]],"vib-cont-002":[140,[41],[[12,24,0,13,"t","air"],[12,126,0,13,"t","air"]]],"vib-cont-005":[140,[41],[[12,24,0,13,"t","air"],[12,126,0,13,"t","air"]]],"vib-iso-004":[188,[28,29,30,36,37,42,43,44,39,40],[[150,33,1,13,"t","absorbeur"],[226,69,0,13,"t","ressort"],[150,105,1,13,"t","structure"],[226,141,0,13,"t","k, c"],[150,182,1,13,"t","sol"]]],"vib-sdof-012":[116,[28,29,34,35,31,32],[[150,33,1,13,"t","masse"],[226,69,0,13,"t","k, c"],[150,110,1,13,"t","bâti"]]],"vib-ale-004":[116,[28,29,34,35,31,32,45],[[150,33,1,13,"t","équipement"],[226,69,0,13,"t","k, c"],[150,110,1,13,"t","base secouée"]]],"vib-ale-005":[142,[46,47,48],[[304,112,2,13,"t","t"],[156,134,1,13,"t","bruit gaussien"]]],"vib-choc-001":[116,[28,29,33,30,31,32],[[150,33,1,13,"t","masse"],[226,69,0,13,"t","ressort"],[150,110,1,13,"t","bâti"]]],"vib-choc-003":[142,[49,50,51,52],[[152,112,2,13,"t","t"],[80,134,1,13,"t","avant"],[310,112,2,13,"t","t"],[238,134,1,13,"t","après"]]],"vib-exp-006":[125,[53,54,55,56,57,58],[[160,103,1,13,"t","panneau léger"],[80,22,1,13,"t","marteau"],[236,22,1,13,"t","accéléromètre"]]],"vib-impedance-002":[116,[28,29,33,34,35,31,32],[[150,33,1,13,"t","masse"],[226,69,0,13,"t","k, c"],[150,110,1,13,"t","bâti"]]],"vib-rot-003":[138,[59,60,61,62,63,64,65,66,67,68],[[58,131,1,13,"t","palier"],[262,131,1,13,"t","palier"],[160,80,1,13,"t","rotor souple"]]],"vib-sdof-005":[116,[28,29,30,31,32],[[150,33,1,13,"t","machine"],[226,69,0,13,"t","−5 mm"],[150,110,1,13,"t","sol"]]],"vac-tl-001":[150,[69,70,71,72,73],[[46,24,1,13,"t","bruit"],[274,24,1,13,"t","calme"],[160,140,1,13,"t","tôle"]]],"vac-ray-002":[140,[41],[[12,24,0,13,"t","air"],[12,126,0,13,"t","air"]]],"vac-tl-004":[150,[69,70,71,72,73],[[46,24,1,13,"t","bruit"],[274,24,1,13,"t","calme"],[160,140,1,13,"t","paroi percée (1 %)"]]],"vac-tl-002":[150,[69,70,71,72,73],[[46,24,1,13,"t","bruit"],[274,24,1,13,"t","calme"],[160,140,1,13,"t","paroi et revêtement"]]],"vac-fl-001":[140,[74,41,75],[[160,44,1,13,"g","λ = 1 m"],[12,24,0,13,"t","air"],[12,126,0,13,"t","eau"]]],"vac-num-005":[140,[41],[[12,24,0,13,"t","air"],[12,126,0,13,"t","air"]]],"vac-cl-001":[145,[76,77,78,79],[[200,42,1,13,"g","taille ?"],[12,18,0,13,"t","écoulement"],[160,139,1,13,"t","coque"]]],"vac-cl-003":[145,[76,78,79],[[12,18,0,13,"t","écoulement"],[160,139,1,13,"t","coque et hydrophone"]]],"vac-coincidence-001":[140,[41],[[12,24,0,13,"t","air"],[12,126,0,13,"t","air"]]],"vac-coq-004":[150,[80,81,82,83,84],[[96,17,1,13,"t","couples"],[174,135,1,13,"g","espacement"]]],"vac-fl-002":[140,[85,41],[[12,24,0,13,"t","eau"],[12,126,0,13,"t","eau"]]],"vac-ray-003":[140,[41],[[12,24,0,13,"t","air"],[12,126,0,13,"t","air"]]],"vac-sea-002":[92,[86,87,88],[[160,51,1,13,"t","couplage"],[50,36,1,13,"t","pièce"],[266,36,1,13,"t","panneau"]]],"vac-sea-003":[140,[41],[[12,24,0,13,"t","air"],[12,126,0,13,"t","air"]]],"vac-tl-003":[150,[89,90,91,92,71,93,94],[[46,24,1,13,"t","bruit"],[274,24,1,13,"t","calme"],[160,76,1,13,"t","air"],[126,140,1,13,"t","plaque"],[194,140,1,13,"t","plaque"]]],"hyd-tl-003":[150,[0,1,95],[[182,64,1,13,"g","?"],[182,97,1,13,"g","?"],[308,26,2,13,"t","air"],[308,138,2,13,"t","eau"]]],"hyd-prop-002":[150,[96,97,98,99,100],[[12,100,0,13,"t","source"],[264,72,1,13,"t","hydrophone"]]],"hyd-prop-003":[150,[96,97,98,99,100],[[12,100,0,13,"t","source"],[264,72,1,13,"t","récepteur"]]],"hyd-bruit-001":[150,[96,97,98,99,100],[[12,100,0,13,"t","?"],[264,72,1,13,"t","hydrophone"]]],"hyd-sonar-002":[150,[101,97,102,103,98,99,100],[[160,145,1,13,"t","fond"],[12,100,0,13,"t","sonar"],[264,72,1,13,"t","cible"]]],"hel-cav-003":[145,[104,105,106,107,108,109,110,111],[[70,78,1,13,"t","coque"],[270,78,0,13,"t","hélice"],[170,16,1,13,"t","sillage"]]],"hel-cav-002":[145,[104,105,106,107,108,109,110,111],[[70,78,1,13,"t","coque"],[270,78,0,13,"t","hélice"],[170,16,1,13,"t","sillage"]]],"hel-sil-003":[145,[104,105,106,107,108,109,110,111],[[70,78,1,13,"t","coque et barres"],[270,78,0,13,"t","hélice"],[170,16,1,13,"t","sillage"]]],"hel-bruit-003":[145,[104,105,106,107,108,109,110,111],[[70,78,1,13,"t","coque"],[270,78,0,13,"t","hélice"],[170,16,1,13,"t","sillage"]]],"mec-rdm-003":[140,[112,113,114,115],[[85,130,1,13,"t","hauteur h"],[235,130,1,13,"t","h / 2"]]],"mec-rdm-010":[140,[116,117,118,119],[[85,130,1,13,"t","pleine"],[235,130,1,13,"t","en I"]]],"mec-rdm-009":[138,[120,121,122,123,124,125,126,127],[[152,34,2,13,"t","charge"]]],"mec-stab-002":[138,[120,121,128,129,130],[[160,40,1,13,"t","charge centrée"],[160,129,1,13,"g","L"]]],"mat-four-002":[142,[49,131,51,132],[[152,112,2,13,"t","t"],[80,134,1,13,"t","x(t)"],[310,112,2,13,"t","t"],[238,134,1,13,"t","retard τ"]]],"mat-edo-006":[116,[28,29,33,30,31,32],[[150,33,1,13,"t","masse"],[226,69,0,13,"t","ressort"],[150,110,1,13,"t","bâti"]]],"mat-four-001":[142,[46,133,134],[[304,112,2,13,"t","t"],[156,134,1,13,"t","100 Hz"]]]};
-const schemeOf = id => { const c = SCHEMES[id]; return c && { h: c[0], a: "Schéma de la situation", d: c[1].map(i => STROKES[i]), t: c[2] }; };
-// Une figure (format de tools/widget_figures.mjs) : traits clairs, légendes en vrai texte par-dessus.
-const PALETTE = { t: "#DAD8F7", l: "#C9C7F0", b: "#7FB7FF", o: "#FFB86B", g: "#FFD166", m: "#2EE6A8", f: "#7F83CC", r: "#565AA8", s: "#0B0D2A", p: "#FF8FAE" };
-const figure = (fig, k, F, m = M) => Box(m.size(320 * k, fig.h * k).semantics({ contentDescription: fig.a }),
-  Canvas(M.size(320 * k, fig.h * k), { viewport: [320, fig.h] }, d => fig.d.forEach(([c, w, dash, o, p]) => d.drawPath({ path: Path(p), color: w ? PALETTE[c] : Color(PALETTE[c]).copy({ alpha: o }), ...(w ? { style: Stroke({ width: Math.max(1, w * k), ...(dash === 2 ? { cap: StrokeCap.Round } : dash ? { pathEffect: PathEffect.dashPathEffect([5, 4]) } : {}) }) } : {}) }))),
-  fig.t.map(e => { const [x, y, side, size, c, text] = e.length > 4 ? e : [...e.slice(0, 3), 11, "l", e[3]]; const z = Math.max(size < 12 ? 9 : 10.5, size * k), w = (side === 1 ? 2 * Math.min(x, 320 - x) : side ? x : 320 - x) * k; return Text(text, M.offset(side === 1 ? x * k - w / 2 : side ? 0 : x * k, y * k - z * 0.95).width(w), { fontSize: z / F, fontWeight: size < 12 ? Normal : SemiBold, color: PALETTE[c], letterSpacing: 0, maxLines: 1, softWrap: false, textAlign: [TextAlign.Start, TextAlign.Center, TextAlign.End][side] }); }));
 
 widget = {
-  initialState: { deck: null, boxes: {}, open: null, recent: [], slot: 0 },
+  initialState: { cards: null, skips: 0 },
   refreshMinutes: 180,
-  leftOut: { small: ["graph", "step"], tall: ["choose", "graph", "step"], wide: ["choose", "graph", "step"], large: ["choose", "graph", "step"] },   // choose : si la question et ses choix ne tiennent pas ensemble ; graph et step : grand format, si la carte a un graphe
-  // Le réseau ne sert qu'à rafraîchir le paquet et les graphes, jamais pendant un toucher. En échec, le widget garde ce qu'il a.
+  // En échec, le widget garde le paquet qu'il a.
   async load(ctx) {
     try {
-      const data = await read("app/data/widget.json"), text = (a, n) => Array.isArray(a) && a.length >= n && a.slice(0, n).every(x => typeof x === "string");
-      const deck = (data?.cards ?? []).map((c, i) => text(c, 5) && text(data.faux?.[i], 2) ? [...c.slice(0, 5), ...data.faux[i].slice(0, 2)] : null).filter(Boolean);
-      if (deck.length) ctx.state.deck = deck.slice(0, 150);
-      const graphs = await read("widget/graphes.json"); if (graphs) await storage.set("graphs", graphs);
+      const r = await fetch(DECK_URL), data = r.ok ? await r.json() : null;
+      const deck = data?.version === 2 ? data.cards.filter(c => c.length === 3 && c.every(x => typeof x === "string")) : [];
+      if (deck.length) ctx.state.cards = deck.slice(0, 300);
     } catch (e) { console.log(String(e)); }
   },
-  timeline(ctx) { const first = (Math.floor(ctx.now / TURN) + 1) * TURN; const at = Array.from({ length: 8 }, (_, i) => first + i * TURN + 1000); if (isOpen(ctx.state, ctx.now)) at.push(ctx.state.open.at + TURN + 1000); return at.sort((a, b) => a - b).map(t => ({ at: t, state: {} })); },   // et la réponse se referme après 3 h
-  actions: {
-    choose(ctx, a) { ctx.state.open = { id: a.id, at: ctx.now }; },
-    skip(ctx, a) { played(ctx.state, a.id, ctx.now, true); },   // ne touche pas à la révision
-    next(ctx) { ctx.state.open = null; },
-    graph(ctx, a) { if (ctx.state.open) ctx.state.open.graph = !!a.on; },
-    step(ctx, a) { if (ctx.state.open) ctx.state.open.k = a.k; },
-    async pick(ctx, a) {
-      const s = ctx.state, day = dayOf(ctx.now), old = s.boxes[a.id], early = !!old && old[1] > day;
-      if (s.open?.id === a.id && s.open.pick) return;      // déjà corrigée
-      if (a.pick !== RIGHT) { const box = old ? Math.max(0, Math.min(old[0] - 2, 2)) : 0; s.boxes[a.id] = [box, day + INTERVALS[box]]; }
-      else if (!early) { const box = old ? Math.min(old[0] + 1, INTERVALS.length - 1) : 1; s.boxes[a.id] = [box, day + INTERVALS[box]]; }
-      played(s, a.id, ctx.now, false);                    // révision réussie en avance : la boîte ne monte pas
-      s.open = { id: a.id, at: ctx.now, pick: a.pick };
-      const g = ((await storage.get("graphs", null)) ?? {})[a.id]; if (g) s.open.g = g;
-    },
-  },
+  timeline(ctx) { const first = (Math.floor(ctx.now / TURN) + 1) * TURN; return Array.from({ length: 8 }, (_, i) => ({ at: first + i * TURN + 1000 })); },
+  actions: { skip(ctx) { ctx.state.skips += 1; } },
   render(ctx) {
-    const s = ctx.state, W = ctx.width, H = ctx.height, f = ctx.size, F = ctx.fontScale;
-    const card = current(s, ctx.now), [id, domain, question, answer, why] = card, [name, mate, short] = domainOf(domain);
-    const open = isOpen(s, ctx.now), done = open && !!s.open.pick, ok = done && s.open.pick === RIGHT;
-    const tall = f === "tall" || f === "large", flat = f === "wide" && H < 160, tiny = !flat && ((f === "small" && (H < 190 || W < 150 || open)) || (f === "wide" && H < (done ? 230 : 200)));
-    const E = W < 150 || H < 130 ? 16 : 20, room = W - 2 * E, high = f === "large" ? 44 : f === "small" ? 34 : 40, gap = { horizontalArrangement: Arrangement.spacedBy(8) };
-    const shell = (...kids) => Surface({ color: K.ground, contentColor: K.ink }, Box(M.fillMaxSize().border(3, mate, WidgetCornerShape), ...kids));
-    // Toucher la question, le schéma ou le corrigé ouvre la carte complète dans l'appli : recto avant la réponse, verso après.
-    const full = M.clickable(openUrl(SITE + id + (done ? "/verso" : ""))), panel = M.background(K.panel, RoundedCornerShape(14)).border(1, K.rim, RoundedCornerShape(14));
-    const skip = action("skip", { id }), next = action("next"), choose = action("choose", { id }), go = done ? next : skip;
+    const F = ctx.fontScale, { E, flat, bare, head, room, base } = frame(ctx), [id, domain, question] = current(ctx), [name, mate, short] = domainOf(domain);
+    const open = M.clickable(openUrl(cardUrl(id)));
+    const shell = child => Surface({ color: K.ground, contentColor: K.ink }, Box(M.fillMaxSize().border(3, mate, WidgetCornerShape), child));
+    const ask = () => { const q = fit(question, room, base, F) ?? { size: 13, lines: 12 }; return say(question, q.size, Bold, K.ink, M, { maxLines: q.lines + 1 }); };
+    const next = (wide, m) => Box(m.height(40).border(1, K.line, CircleShape).clip(CircleShape).clickable(action("skip")), { contentAlignment: Alignment.Center },
+      wide ? say("Suivante", 15, SemiBold, K.ink) : Icon("arrowRight", M.size(20), { bold: true, tint: K.ink, contentDescription: "Question suivante" }));
 
-    // Les 3 choix : contour et texte clairs. choices() rend la plus grande taille qui tient dans la place donnée, ou null.
-    const picks = picksOf(s, card), choice = (i, size, lines, m, pad = 10) => Box(m.border(1, K.line, RoundedCornerShape(12)).clip(RoundedCornerShape(12)).clickable(action("pick", { id, pick: i })).padding({ horizontal: pad, vertical: 2 }), { contentAlignment: Alignment.CenterStart }, say(card[i], size, Medium, K.ink, M, { maxLines: lines }));
-    const choices = (width, space, sizes, tight = 6) => {
-      for (const size of sizes) {
-        const n = picks.map(i => linesOf(card[i], size * F, width - 26, 0.6)); if (!n.every(Number.isFinite)) continue;
-        const need = n.map(x => Math.max(34, x * size * F * LEAD + 8)), top = Math.max(...need), rows = 3 * top + 2 * tight <= space ? need.map(() => Math.max(top, Math.min(52, Math.floor((space - 2 * tight) / 3)))) : need, total = rows.reduce((a, b) => a + b, 2 * tight);
-        if (total <= space) return { high: total, node: Column(M.width(width), { verticalArrangement: Arrangement.spacedBy(tight) }, picks.map((i, j) => choice(i, size, n[j], M.fillMaxWidth().height(rows[j])))) };
-      }
-      return null;
-    };
-    // Dernier recours, pour les plus petites cases : une liste à faire défiler.
-    const scroll = (width, space) => {
-      const long = picks.some(i => linesOf(card[i], 13 * F, width - 26, 0.6) === Infinity), size = long ? 11 / F : 13, pad = long ? 4 : 10, n = Math.max(...picks.map(i => Math.min(9, linesOf(card[i], size * F, width - 2 * pad - 6, 0.6)))), k = Math.max(1, Math.min(3, Math.floor(space / Math.max(42, n * size * F * LEAD + 14))));
-      return LazyColumn(M.fillMaxSize(), items(picks, { key: i => i }, i => Box(M.fillMaxWidth().fillParentMaxHeight(1 / k).padding({ vertical: 3 }), choice(i, size, n, M.fillMaxSize(), pad))));
-    };
-    const verdict = (words = true) => Row({ ...MID, horizontalArrangement: Arrangement.spacedBy(4) }, Icon(ok ? "check" : "x", M.size(20), { bold: true, tint: ok ? K.good : K.bad, contentDescription: words ? null : ok ? "Exact" : "Raté" }), words ? say(ok ? "Exact" : "Raté", 15, Bold, ok ? K.good : K.bad) : null);
-    // Un bouton en mots ; en icône seulement si le mot ne tient pas.
-    const word = (text, icon, onClick, m, width, main) => { const size = [15, 13].find(z => text.length * 0.56 * z * F + 14 <= width); return size ? pill(text, onClick, m, high, main, size) : round(icon, text, onClick, m, high, main); };
-    // Pied fixe : « Suivante » toujours à gauche, l'autre action (ou le verdict) à droite.
-    const w = Math.floor((room - 16) * 0.52), half = f === "wide" ? room - 16 - w : (room - 8) / 2, foot = right => Row(M.fillMaxWidth(), { ...MID, ...gap }, word("Suivante", "arrowRight", go, M.width(half), half, done), Array.isArray(right ??= room < 200 ? null : ["Carte", "bookText", openUrl(SITE + id + (done ? "/verso" : ""))]) ? word(...right.slice(0, 3), M.weight(1), half, right[3]) : right ?? Spacer(M.weight(1)));
-    const showChoices = ["Choix", "listBullet", choose, true];
+    if (flat) return shell(Row(M.fillMaxSize(), { verticalAlignment: Alignment.CenterVertically },   // téléphone couché
+      Box(M.weight(1).fillMaxHeight().then(open).padding({ start: E, end: 12, vertical: 12 }), { contentAlignment: Alignment.CenterStart }, ask()), next(false, M.padding({ end: E }).width(48))));
 
-    if (flat) {   // téléphone couché : une seule ligne
-      const line = (...kids) => shell(Row(M.fillMaxSize().padding({ horizontal: E, vertical: 12 }), { ...MID, horizontalArrangement: Arrangement.spacedBy(12) }, ...kids)), side = room - 12 - 84, tab = H - 24 >= 74 ? 34 : 32;
-      if (open && !done) {
-        const w = Math.floor((room - 16) / 3), size = [15, 13].find(z => picks.every(i => linesOf(card[i], z * F, w - 26, 0.6) * z * F * LEAD + 4 <= H - 24));
-        return line(size ? Row(M.weight(1).fillMaxHeight(), gap, picks.map(i => choice(i, size, 9, M.weight(1).fillMaxHeight()))) : Box(M.weight(1).fillMaxHeight(), scroll(room, H - 24)));
-      }
-      const q = fit(question, [20, 17, 15, 13], side, H - 24, ctx) ?? { size: 13, lines: 5 }, a = fit(answer, [20, 17, 15], side - 24, H - 24, ctx, 0.58) ?? { size: 13, lines: 2, high: 40 }, w = fit(why, [15, 13], side, H - 28 - a.high, ctx), button = (text, onClick, main) => plate(onClick, M.width(84), tab, main, say(text, 13, SemiBold, main ? K.accent : K.ink));
-      return line(Column(M.weight(1).then(full).heightIn({ min: 34 }), { verticalArrangement: Arrangement.spacedBy(4) }, done ? [Row(M.fillMaxWidth(), { ...MID, horizontalArrangement: Arrangement.spacedBy(4) }, verdict(false), say(answer, a.size, Bold, K.accent, M.weight(1), { maxLines: a.lines })), w ? say(why, w.size, Normal, K.ink, M, { maxLines: w.lines }) : null] : say(question, q.size, Bold, K.ink, M, { maxLines: q.lines })),
-        Column({ verticalArrangement: Arrangement.spacedBy(6) }, done ? null : button("Choix", choose, true), button("Suivante", go, done)));
-    }
-
-    // Le cadre et le nom portent la couleur du domaine. À droite : le verdict et le numéro de version.
-    const head = tiny ? E - 6 : E + 18 * F, top = tiny ? 6 : 12, end = f === "small" ? 12 : 16, all = H - head - top - end, base = all - high - 8;
-    const band = tiny ? Spacer(M.height(head)) : Row(M.fillMaxWidth().height(head).padding({ start: E, end: E, top: E }), { ...MID, ...gap }, name.length * 11 * F <= room - 36 - (done ? 82 * F : 0) ? say(name.toUpperCase(), 13, Bold, mate, M.weight(1), { letterSpacing: 1 }) : say(name.length * 9 * F > room - 30 - (done ? 80 : 0) ? short ?? name : name, 15, SemiBold, mate, M.weight(1)), done && W >= 170 ? verdict() : null, say(VERSION, 11, Normal, K.soft));
-    const page = (...kids) => shell(Column(M.fillMaxSize(), band, Column(M.weight(1).padding({ start: E, end: E, top, bottom: end }), ...kids))), air = () => Spacer(M.weight(1)), ask = (size, lines, tone = K.ink, m = M) => say(question, size, Bold, tone, m, { maxLines: lines });
-    const both = (...kids) => Column(M.weight(1).fillMaxWidth().then(full), ...kids);
-    const wideCell = W >= 250 && tall, fitK = (fig, space) => Math.min(room / 320, (space - 8) / fig.h, 1.25), drawn = (fig, k, m = M, pad = 4) => Box(M.fillMaxWidth().then(pad ? panel : M).then(m).padding({ vertical: pad }), { contentAlignment: Alignment.Center }, figure(fig, k, F));
-    const oneLine = size => fit(question, [size], room, 999, ctx);
-
-    if (!done) {
-      const scheme = wideCell ? schemeOf(id) : null;
-      if (scheme) for (const [qs, cs] of [[20, 17], [20, 15], [17, 15], [15, 15], [15, 13]]) {   // question, schéma et choix ensemble, si la place le permet
-        const q = oneLine(qs), least = q && choices(room, Math.max(130, base - q.high - 24 - 0.7 * scheme.h), [cs], 8), k = least && fitK(scheme, base - q.high - 24 - least.high);
-        if (k >= 0.7) return page(both(ask(qs, q.lines), air(), drawn(scheme, k), air()), least.node, Spacer(M.height(8)), foot());
-      }
-      if (scheme) for (const [qs, cs] of [[17, 15], [15, 15], [15, 13]]) {   // choix courts : côte à côte sous le schéma, tout sur un écran
-        const w = (room - 16) / 3, q = oneLine(qs), n = Math.max(...picks.map(i => linesOf(card[i], cs * F, w - 18, 0.6))), tall3 = Math.max(38, n * cs * F * LEAD + 8), k = q && n < 3 && fitK(scheme, base - q.high - 16 - tall3);
-        if (k >= 0.55) return page(both(ask(qs, q.lines), air(), drawn(scheme, k), air()), Row(M.fillMaxWidth().height(tall3), gap, picks.map(i => choice(i, cs, n, M.weight(1).fillMaxHeight(), 6))), Spacer(M.height(8)), foot());
-      }
-      if (scheme && !open) for (const qs of [20, 17, 15, 13]) {   // sinon le schéma d'abord, les choix au toucher
-        const q = oneLine(qs), k = q && fitK(scheme, base - q.high - 12);
-        if (k >= (qs > 13 ? 0.75 : 0.6)) return page(both(ask(qs, q.lines), air(), drawn(scheme, k), air()), Spacer(M.height(8)), foot(showChoices));
-      }
-      if (f === "wide") {   // question à gauche, choix à droite
-        const c = choices(w, all, [15, 13]), q = fit(question, [20, 17, 15, 13], half, base, ctx);
-        if (c && q) return page(Row(M.fillMaxSize(), { horizontalArrangement: Arrangement.spacedBy(16) }, Column(M.weight(1).fillMaxHeight(), both(ask(q.size, q.lines + 1)), word("Suivante", "arrowRight", skip, M.width(half), half)), c.node));
-      }
-      if (tall) for (const [qs, cs] of [[20, 17], [20, 15], [17, 15], [15, 15], [17, 13], [15, 13], [13, 13]]) {
-        const q = oneLine(qs), c = q && choices(room, base - q.high - 12, [cs], 8);
-        if (c) return page(ask(qs, q.lines + 1, K.ink, M.fillMaxWidth().then(full).padding({ bottom: 12 })), c.node, air(), Spacer(M.height(8)), foot(open && scheme ? ["Schéma", "image", next] : null));
-      }
-      if (open) {   // petite case, second temps : les choix, sous la question si elle tient, et « Suivante » si la place reste
-        for (const size of [15, 13]) { const q = oneLine(size), c = q && choices(room, base - q.high - 8, [15, 13]); if (c) return page(ask(size, q.lines, K.soft), air(), c.node, Spacer(M.height(8)), foot()); }
-        const c = choices(room, base, [15, 13]);
-        return c ? page(c.node, air(), foot()) : page(Box(M.weight(1).fillMaxWidth(), scroll(room, base)), Spacer(M.height(8)), foot());
-      }
-      const q = fit(question, [28, 20, 17, 15, 13], room, base, ctx) ?? { size: 13, lines: 9 };   // premier temps : la question seule
-      return page(both(ask(q.size, q.lines + 1)), Spacer(M.height(8)), foot(showChoices));
-    }
-
-    const g = s.open.g;
-    if (wideCell && g && s.open.graph) {   // graphe : − et + changent le paramètre par crans
-      const i = Math.max(0, Math.min(g.v.length - 1, s.open.k ?? g.i)), [value, readout, curve, dot] = g.v[i], moves = !!g.v[1]?.[2], k = fitK(g, base - 32), t = fit(g.n + " : " + value, [15, 13], room - 88, 36, ctx) ?? { size: 13, lines: 2 };
-      const turn = (icon, says, to) => round(icon, says, action("step", { k: Math.max(0, Math.min(g.v.length - 1, to)) }), M.width(36).alpha(g.v[to] ? 1 : 0.35), 36);
-      const lines = [...g.d, ...(moves && i !== g.i ? [["b", 1.5, 1, 0, g.v[g.i][2]]] : []), ["g", 2.5, 0, 0, curve || g.v[0][2]], ...(dot ? [["p", 10, 2, 0, "M" + dot[0] + " " + dot[1] + "L" + (dot[0] + 0.1) + " " + dot[1]]] : [])];
-      return page(Row(M.fillMaxWidth(), { ...MID, ...gap }, say(g.n + " : " + value, t.size, SemiBold, K.ink, M.weight(1), { maxLines: t.lines }), turn("minus", "Diminuer : " + g.n, i - 1), turn("add", "Augmenter : " + g.n, i + 1)), air(), drawn({ ...g, d: lines, t: readout ? [...g.t, [308, 16, 2, 13, "p", readout]] : g.t }, k, full, 0), air(), foot(["Pourquoi", "bookText", action("graph", { on: 0 })]));
-    }
-
-    // Corrigé : verdict en mots, question, réponse, pourquoi.
-    const base2 = foot(wideCell && g ? ["Graphe", "chartLine", action("graph", { on: 1 })] : tiny || W < 170 ? Box(M.weight(1), { contentAlignment: Alignment.Center }, verdict(half >= 70 * F)) : null);
-    const a = fit(answer, f === "small" || tiny ? [17, 15, 13] : W < 250 ? [20, 17, 15, 13] : [28, 20, 17], room, W < 250 ? base * 0.55 : base * 0.4, ctx, 0.58) ?? { size: 13, lines: 4, high: 64 * F };
-    const pair = [[17, 15], [15, 15], [15, 13], [13, 13]].map(([ws, qs]) => ({ w: fit(why, [ws], room, 999, ctx), q: oneLine(qs) })).find(o => o.w && o.q && o.w.high + o.q.high + a.high + 16 <= base);   // la question reste affichée dès que la place le permet
-    const whyAt = pair?.w ?? fit(why, [17, 15, 13], room, base - a.high - 8, ctx), q = pair?.q, reply = say(answer, a.size, Bold, K.accent, M, { maxLines: a.lines });
-    // Sinon, une phrase par page, à faire défiler ; dans les plus petites cases, la réponse est la première page.
-    const parts = why.split(/(?<=[.?!]) (?=[A-ZÀ-Ý])/), sheet = Math.max(...parts.map(t => fit(t, [13], room, 999, ctx)?.high ?? 999)) + 2, rest = base - Math.max(32, a.high + 8) - 2, under = rest >= sheet, k = Math.floor((under ? rest : base) / sheet);
-    if (!whyAt && k) {
-      const rows = [...(under ? [] : [reply]), ...parts.map(t => say(t, 13, Normal, K.ink, M, { maxLines: 9 })), ...(fit(question, [13], room, sheet, ctx) ? [say(question, 13, Normal, K.soft, M, { maxLines: 9 })] : [])], show = Math.min(k, rows.length);
-      return page(under ? Box(M.fillMaxWidth().then(full).heightIn({ min: 32 }).padding({ bottom: 8 }), reply) : null, LazyColumn(M.weight(1), itemsIndexed(rows, { key: i => i }, (i, t) => Box(M.fillMaxWidth().fillParentMaxHeight(1 / show), { contentAlignment: Alignment.TopStart }, t))), Spacer(M.height(8)), base2);
-    }
-    const left = base - a.high - (whyAt ? whyAt.high + 8 : 0) - (q ? q.high + 8 : 0), mine = !ok && "Ton choix : " + card[s.open.pick], m = mine && fit(mine, [13], room, left - 4, ctx);
-    return page(both(q ? [say(question, q.size, Normal, K.soft, M, { maxLines: q.lines }), Spacer(M.height(8))] : null, m ? [say(mine, 13, Normal, K.bad, M, { maxLines: m.lines }), Spacer(M.height(4))] : null, reply, whyAt ? [Spacer(M.height(8)), say(why, whyAt.size, Normal, K.ink, M, { maxLines: whyAt.lines })] : null), Spacer(M.height(8)), base2);
+    const caps = name.length * 11 * F <= room - 36, words = 8 * 0.56 * 15 * F + 28, wide = words <= room;
+    return shell(Column(M.fillMaxSize(),
+      Column(M.weight(1).fillMaxWidth().then(open).padding({ start: E, end: E, top: E }),
+        bare ? null : Row(M.fillMaxWidth().height(head), { verticalAlignment: Alignment.Top },
+          caps ? say(name.toUpperCase(), 13, Bold, mate, M.weight(1), { letterSpacing: 1 }) : say(name.length * 9 * F > room - 30 ? short : name, 15, SemiBold, mate, M.weight(1)), say(VERSION, 11, Normal, K.soft)),
+        Box(M.weight(1).fillMaxWidth(), { contentAlignment: Alignment.CenterStart }, ask())),
+      Row(M.fillMaxWidth().padding({ start: E, end: E, top: 8, bottom: 16 }), next(wide, wide ? M.widthIn({ min: words }).width(Math.min(room, 130 * F)) : M.fillMaxWidth()))));
   },
 };

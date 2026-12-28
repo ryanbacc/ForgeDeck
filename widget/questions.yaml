@@ -1,125 +1,122 @@
-# Questions du widget Android. Une entrée = une question de tête (10 s, sans calcul), tirée d'une carte existante.
-#   id : carte source (le lien « fiche » du widget ouvre son verso)
-#   q  : question, 64 caractères max     r : réponse, 38 max     p : le pourquoi, 155 max, 1 à 3 phrases
-#   x  : les 2 mauvais choix, 38 max chacun. Une erreur courante, de même forme que la réponse
-#   schema : facultatif, remplace le schéma de la carte (même écriture, voir docs/format-carte.md)
-# Texte simple, sans LaTeX. Contrôle et export : python tools/build_widget.py
+# Questions courtes du widget Android : identifiant de la carte, puis la question en texte simple (64 caractères max, sans LaTeX).
+# Une carte sans ligne ici entre quand même dans le widget si son énoncé et sa question tiennent en 200 caractères.
+# Contrôle et export : python tools/build_widget.py
 
 # acoustique
-- {id: aco-db-009, q: "+20 dB de niveau : par combien la pression est-elle multipliée ?", r: "Par 10", x: ["Par 100", "Par 20"], p: "La pression compte en 20 log, l'énergie en 10 log. Repères : +6 dB double la pression, +3 dB double la puissance."}
-- {id: aco-ondes-009, q: "Pourquoi le son va-t-il plus vite dans l'eau que dans l'air ?", r: "L'eau est bien moins compressible", x: ["L'eau est bien plus dense", "Ses molécules sont plus proches"], p: "Célérité = racine de raideur sur inertie. L'eau est 800 fois plus dense, mais environ 15 000 fois plus raide."}
-- {id: aco-ondes-010, q: "Le son passe de l'air à l'eau. Qu'est-ce qui ne change pas ?", r: "La fréquence", x: ["La longueur d'onde", "La célérité"], p: "L'interface impose son rythme aux deux milieux. À 1 kHz, la longueur d'onde passe de 34 cm à 1,5 m."}
-- {id: aco-refl-006, q: "Pourquoi un plongeur entend-il si mal une voix du bord ?", r: "Impédances trop différentes", x: ["L'eau absorbe vite la voix", "Le son va trop vite dans l'eau"], p: "Le ρc de l'eau est 3600 fois celui de l'air. L'onde rebondit : 99,9 % de l'énergie est réfléchie."}
-- {id: aco-sph-001, q: "Petite source, champ libre : la distance double. Le niveau ?", r: "Il baisse de 6 dB", x: ["Il baisse de 3 dB", "Il baisse de 12 dB"], p: "L'énergie s'étale sur une sphère 4 fois plus grande. Comme la même peinture étalée sur un plus gros ballon.", schema: [source, source, toi, "d, puis 2d"]}
-- {id: aco-sph-004, q: "Longue route au trafic dense : la distance double. Le niveau ?", r: "Il baisse de 3 dB", x: ["Il baisse de 6 dB", "Il ne change presque pas"], p: "L'énergie s'étale sur un cylindre, pas sur une sphère. La surface double au lieu de quadrupler."}
-- {id: aco-sal-002, q: "Dimensions d'une salle ×2, mêmes parois. La réverbération ?", r: "Elle dure 2 fois plus", x: ["Elle ne change pas", "Elle dure 4 fois plus"], p: "Le volume stocke l'énergie, la surface l'absorbe. Volume ×8, surface ×4 : le rapport double."}
-- {id: aco-refl-002, q: "Onde sur un mur rigide : que fait la pression au mur ?", r: "Elle double (+6 dB)", x: ["Elle s'annule", "Elle ne change pas"], p: "Le mur bloque la vitesse. L'onde réfléchie repart en phase et s'ajoute à l'onde incidente.", schema: [interface, air, mur rigide]}
-- {id: aco-db-002, q: "Deux ondes égales arrivent en phase. Combien de dB en plus ?", r: "+6 dB", x: ["+3 dB", "+10 dB"], p: "Les pressions s'ajoutent : ×2. Deux sources sans lien de phase ajoutent seulement leurs énergies : +3 dB."}
-- {id: aco-mat-002, q: "Une laine trop comprimée absorbe moins. Pourquoi ?", r: "L'onde rebondit sans entrer", x: ["Elle est devenue trop mince", "Ses pores laissent tout passer"], p: "Pour absorber, il faut d'abord laisser entrer. Trop résistive, la laine se comporte presque comme un mur."}
-- {id: aco-imp-006, q: "Le ρc d'une onde plane dépend-il de la fréquence ?", r: "Non, du milieu seulement", x: ["Oui, il croît avec elle", "Oui, il baisse avec elle"], p: "C'est la carte d'identité du fluide. Air : environ 413 Pa·s/m. Eau : environ 1,5 million."}
-- {id: aco-src-002, q: "Petite source dans un coin : quel gain en champ direct ?", r: "+9 dB", x: ["+3 dB", "+6 dB"], p: "À puissance fixe, l'énergie part dans un huitième d'espace. Chacun des trois plans rigides ajoute 3 dB."}
-- {id: aco-aero-002, q: "Petit appendice dans un courant : la vitesse double. Le bruit ?", r: "+18 dB", x: ["+6 dB", "+12 dB"], p: "L'effort varie en U², sa fréquence en U : pression en U³, puissance en U⁶. Un drapeau claque plus fort et plus vite."}
-- {id: aco-gr-003, q: "Son juste audible à 1 kHz : de combien l'air bouge-t-il ?", r: "D'une fraction d'atome", x: ["De l'épaisseur d'un cheveu", "De la taille d'une bactérie"], p: "Environ 8 picomètres, un dixième d'atome. À pression égale, un grave déplace plus d'air : ω est au dénominateur."}
-- {id: aco-mes-005, q: "De la pression moyenne à la puissance : que faut-il ajouter ?", r: "10 log de la surface de mesure", x: ["Rien, les niveaux sont égaux", "20 log de la surface de mesure"], p: "Un arroseur : pluie par m² × surface = débit. Rayon ×2 : la pression perd 6 dB, la surface en rend 6."}
-- {id: aco-mod-004, q: "Tu verses de l'eau dans une bouteille sifflante. La note ?", r: "Plus aiguë", x: ["Plus grave", "Inchangée"], p: "L'air du goulot est la masse, l'air de la bouteille le ressort. Moins d'air : ressort plus raide. Air ÷2 : f × √2."}
-- {id: aco-sph-005, q: "Très près d'une petite source, que fait surtout l'air ?", r: "Il va et vient en bloc", x: ["Il se comprime et part au loin", "Il reste presque immobile"], p: "Sous λ/6, l'inertie domine : l'air s'écarte et revient, comme une masse accrochée à la source. Peu d'énergie part."}
-- {id: aco-src-001, q: "Pourquoi un haut-parleur sans caisse n'a-t-il pas de basses ?", r: "L'air contourne le bord", x: ["L'air freine trop la membrane", "L'air absorbe les graves"], p: "Une rame agitée lentement : l'eau en fait le tour, sans vague. Seul compte le trajet comparé à la longueur d'onde."}
-- {id: aco-gr-008, q: "Dans un son, l'air voyage-t-il avec l'onde ?", r: "Non, il oscille sur place", x: ["Oui, à la même vitesse", "Oui, mais bien plus lentement"], p: "Comme une ola dans un stade : la vague avance, chacun reste à sa place. L'onde transporte l'énergie, pas l'air.", schema: [source, haut-parleur, oreille, ""]}
-- {id: aco-fond-002, q: "Petite source, même débit, fréquence ×2 : la pression ?", r: "Elle double (+6 dB)", x: ["Elle ne change pas", "Elle est divisée par 2"], p: "C'est l'accélération de l'air qui sonne. Une porte poussée lentement est muette, une porte claquée non.", schema: [source, petite source, toi, ""]}
-- {id: aco-fond-005, q: "Voiture à 72 km/h : de combien chute la note au passage ?", r: "Environ 12 %, soit un ton", x: ["Environ 1 %", "Environ 50 %, soit une octave"], p: "La source rattrape ses ondes devant, puis les étire derrière. L'écart relatif vaut environ 2v/c : vitesse ×2, écart ×2."}
-- {id: aco-guide-001, q: "Conduit : quand un mode non plan peut-il se propager ?", r: "Une demi-onde tient dans la largeur", x: ["La longueur dépasse une onde", "L'onde est plus longue que la largeur"], p: "L'eau d'une bassine a besoin de place pour balancer d'un bord à l'autre. Diamètre ×2 : coupure ÷2."}
-- {id: aco-guide-003, q: "Mode juste au-dessus de sa coupure : vitesse de l'énergie ?", r: "Presque nulle", x: ["Celle du son, c", "Plus grande que c"], p: "Une balle qui rebondit entre deux murs : elle va vite, mais presque sur place. Plus la fréquence monte, plus elle avance."}
-- {id: aco-guide-004, q: "Chambre d'expansion : qu'est-ce qui fixe la perte maximale ?", r: "Le rapport des sections", x: ["La longueur de la chambre", "L'épaisseur des parois"], p: "À chaque changement de largeur, une part de l'onde fait demi-tour. La longueur, elle, choisit les fréquences atténuées."}
-- {id: aco-imp-002, q: "Onde plane, niveau +10 dB : que fait l'intensité ?", r: "Elle est multipliée par 10", x: ["Elle double", "Elle est multipliée par 3,2"], p: "Chaque tranche de 10 dB ajoute un zéro à l'énergie. La pression, elle, n'est multipliée que par 3,2."}
-- {id: aco-mes-004, q: "Sonde d'intensité p-p : pourquoi échoue-t-elle en grave ?", r: "Le déphasage devient trop petit", x: ["Les micros n'entendent plus le grave", "Un micro fait de l'ombre à l'autre"], p: "Mesurer une pente avec deux piquets trop proches : la moindre erreur fausse tout. Écartement ×2 : marge +3 dB."}
-- {id: aco-mod-003, q: "Salle rectangulaire : quel est le mode le plus grave ?", r: "Une demi-onde dans la longueur", x: ["Une demi-onde dans la hauteur", "Une onde entière dans la longueur"], p: "Une harpe : la corde la plus longue donne la note la plus grave. Longueur ×2 : fréquence ÷2. Repère : 5 m, 34 Hz."}
-- {id: aco-ondes-006, q: "Pourquoi un tonnerre lointain gronde-t-il sans claquer ?", r: "L'air a absorbé les aigus", x: ["Les aigus vont moins vite", "L'air amplifie les graves"], p: "Une taxe à chaque oscillation : un aigu oscille plus de fois par mètre, il paie plus. À 4 kHz : environ 30 dB par km."}
-- {id: aco-perc-004, q: "Bruit +3 dB, même dose : que devient la durée permise ?", r: "Elle est divisée par 2", x: ["Elle ne change presque pas", "Elle est divisée par 10"], p: "Un seau sous un robinet : débit double, seau plein deux fois plus vite. +3 dB, c'est deux fois plus d'énergie."}
-- {id: aco-refl-003, q: "Son venu de l'air, à 45° sur l'eau : que fait-il ?", r: "Il est entièrement réfléchi", x: ["Il entre et se redresse", "Il entre tout droit"], p: "L'eau est 4,3 fois plus rapide : l'onde devrait trop pivoter pour y entrer. Au-delà de 13°, tout repart."}
-- {id: aco-refl-004, q: "Tube, matériau qui absorbe tout : que voit la sonde ?", r: "La même amplitude partout", x: ["Des maxima et des zéros nets", "Une pression nulle partout"], p: "La digue renvoie les vagues, la plage les avale. Sans réflexion, ni maximum ni minimum. Rapport 3 : 75 % absorbés.", schema: [conduit, tube, "", matériau]}
-- {id: aco-sal-001, q: "Absorption d'une salle ×2 : le temps de réverbération ?", r: "Il est divisé par 2", x: ["Il ne change pas", "Il est divisé par 4"], p: "Une baignoire : le volume est l'eau, l'absorption est la bonde. Volume ×2 : durée ×2. Bonde ×2 : durée ÷2."}
-- {id: aco-sal-003, q: "Salle de réunion : où la salle couvre-t-elle le son direct ?", r: "À environ 1 m", x: ["À environ 10 cm", "À environ 10 m"], p: "Une bougie dans une pièce blanche : de loin, tu vois surtout les murs éclairés. Absorption ×4 : distance ×2."}
-- {id: aco-src-003, q: "Haut-parleur courant : quelle part d'énergie devient du son ?", r: "Environ 0,4 %", x: ["Environ 4 %", "Environ 40 %"], p: "L'air est trop léger : la membrane patine. Le reste chauffe la bobine. Sensibilité +3 dB : rendement ×2."}
-- {id: aco-mat-001, q: "Mousse collée au mur : pourquoi laisse-t-elle les graves ?", r: "L'air ne bouge pas contre le mur", x: ["Les graves ont trop d'énergie", "Ses pores sont trop petits"], p: "Un frein ne chauffe que si la roue tourne. L'air bouge le plus à un quart d'onde du mur : 86 cm à 100 Hz."}
+aco-db-009: "+20 dB de niveau : par combien la pression est-elle multipliée ?"
+aco-ondes-009: "Pourquoi le son va-t-il plus vite dans l'eau que dans l'air ?"
+aco-ondes-010: "Le son passe de l'air à l'eau. Qu'est-ce qui ne change pas ?"
+aco-refl-006: "Pourquoi un plongeur entend-il si mal une voix du bord ?"
+aco-sph-001: "Petite source, champ libre : la distance double. Le niveau ?"
+aco-sph-004: "Longue route au trafic dense : la distance double. Le niveau ?"
+aco-sal-002: "Dimensions d'une salle ×2, mêmes parois. La réverbération ?"
+aco-refl-002: "Onde sur un mur rigide : que fait la pression au mur ?"
+aco-db-002: "Deux ondes égales arrivent en phase. Combien de dB en plus ?"
+aco-mat-002: "Une laine trop comprimée absorbe moins. Pourquoi ?"
+aco-imp-006: "Le ρc d'une onde plane dépend-il de la fréquence ?"
+aco-src-002: "Petite source dans un coin : quel gain en champ direct ?"
+aco-aero-002: "Petit appendice dans un courant : la vitesse double. Le bruit ?"
+aco-gr-003: "Son juste audible à 1 kHz : de combien l'air bouge-t-il ?"
+aco-mes-005: "De la pression moyenne à la puissance : que faut-il ajouter ?"
+aco-mod-004: "Tu verses de l'eau dans une bouteille sifflante. La note ?"
+aco-sph-005: "Très près d'une petite source, que fait surtout l'air ?"
+aco-src-001: "Pourquoi un haut-parleur sans caisse n'a-t-il pas de basses ?"
+aco-gr-008: "Dans un son, l'air voyage-t-il avec l'onde ?"
+aco-fond-002: "Petite source, même débit, fréquence ×2 : la pression ?"
+aco-fond-005: "Voiture à 72 km/h : de combien chute la note au passage ?"
+aco-guide-001: "Conduit : quand un mode non plan peut-il se propager ?"
+aco-guide-003: "Mode juste au-dessus de sa coupure : vitesse de l'énergie ?"
+aco-guide-004: "Chambre d'expansion : qu'est-ce qui fixe la perte maximale ?"
+aco-imp-002: "Onde plane, niveau +10 dB : que fait l'intensité ?"
+aco-mes-004: "Sonde d'intensité p-p : pourquoi échoue-t-elle en grave ?"
+aco-mod-003: "Salle rectangulaire : quel est le mode le plus grave ?"
+aco-ondes-006: "Pourquoi un tonnerre lointain gronde-t-il sans claquer ?"
+aco-perc-004: "Bruit +3 dB, même dose : que devient la durée permise ?"
+aco-refl-003: "Son venu de l'air, à 45° sur l'eau : que fait-il ?"
+aco-refl-004: "Tube, matériau qui absorbe tout : que voit la sonde ?"
+aco-sal-001: "Absorption d'une salle ×2 : le temps de réverbération ?"
+aco-sal-003: "Salle de réunion : où la salle couvre-t-elle le son direct ?"
+aco-src-003: "Haut-parleur courant : quelle part d'énergie devient du son ?"
+aco-mat-001: "Mousse collée au mur : pourquoi laisse-t-elle les graves ?"
 
 # vibrations
-- {id: vib-sdof-011, q: "Même raideur, masse ×4. Que fait la fréquence propre ?", r: "Elle est divisée par 2", x: ["Elle est divisée par 4", "Elle ne change pas"], p: "La raideur rappelle, la masse résiste. La fréquence propre varie comme la racine de k/m."}
-- {id: vib-sdof-013, q: "À la résonance, qu'est-ce qui limite l'amplitude ?", r: "Amortissement", x: ["Raideur", "Masse"], p: "Raideur et inertie se compensent. Seul l'amortisseur équilibre la force. Amplification : environ 1/(2ζ)."}
-- {id: vib-sdof-010, q: "À la fréquence propre, quel retard du déplacement sur la force ?", r: "Un quart de période (90°)", x: ["Aucun, ils sont en phase", "Une demi-période (180°)"], p: "La force pousse dans le sens de la vitesse, comme sur une balançoire. C'est vrai pour tout amortissement."}
-- {id: vib-impedance-006, q: "Loin au-dessus de f₀, quel élément contrôle la réponse ?", r: "Masse", x: ["Raideur", "Amortissement"], p: "Raideur sous f₀, amortissement autour, masse au-dessus. Secoue vite un objet lourd : il ne suit plus."}
-- {id: vib-iso-007, q: "Pour isoler une pompe : plots souples ou raides ?", r: "Souples", x: ["Raides", "Peu importe, s'ils amortissent bien"], p: "La fréquence propre doit être bien plus basse que l'excitation. L'isolation commence à √2 fois f₀."}
-- {id: vib-sdof-007, q: "Bien au-dessus de f₀, amortir plus aide-t-il à isoler ?", r: "Non, la force transmise monte", x: ["Oui, la force transmise baisse", "Non, cela ne change rien"], p: "L'amortisseur devient un chemin vers le sol. Il aide à passer la résonance, il gêne l'isolation."}
-- {id: vib-iso-001, q: "Deux étages de suspension en série : quelle pente d'isolation ?", r: "24 dB par octave", x: ["12 dB par octave", "18 dB par octave"], p: "Chaque étage filtre à 12 dB par octave. En série, les pentes s'ajoutent, au-dessus des résonances."}
-- {id: vib-mdof-009, q: "De quoi dépend un mode propre ?", r: "De la masse et de la raideur", x: ["De la force appliquée", "Du point où l'on mesure"], p: "C'est une forme qui vibre seule à sa fréquence. L'excitation choisit quels modes répondent, pas leur forme."}
-- {id: vib-cont-002, q: "Onde de flexion : l'énergie va-t-elle plus vite que la phase ?", r: "Oui, 2 fois plus vite", x: ["Non, à la même vitesse", "Non, 2 fois moins vite"], p: "La flexion est dispersive : les aigus vont plus vite. La vitesse de groupe vaut deux fois la vitesse de phase.", schema: [plaque, air, air]}
-- {id: vib-cont-005, q: "Plaque en flexion : la densité modale change-t-elle avec f ?", r: "Non, elle est constante", x: ["Oui, elle croît comme f", "Oui, elle croît comme f²"], p: "Le nombre de modes croît comme f, donc sa pente est fixe. Dans une salle, la densité croît comme f².", schema: [plaque, air, air]}
-- {id: vib-iso-004, q: "Un absorbeur accordé supprime-t-il la résonance ?", r: "Non, il la coupe en deux", x: ["Oui, le pic disparaît", "Oui, il laisse un seul pic plus bas"], p: "À f₀, l'absorbeur annule le mouvement. Mais le système a gagné un mode : un pic de chaque côté."}
-- {id: vib-impedance-004, q: "Quel composant électrique ressemble à une masse ?", r: "Une inductance", x: ["Un condensateur", "Une résistance"], p: "La masse s'oppose aux variations de vitesse, la bobine aux variations de courant. Le ressort est un condensateur."}
-- {id: vib-sdof-012, q: "Amortissement critique (ζ = 1) : que fait le système lâché ?", r: "Il revient sans osciller", x: ["Il oscille une fois, puis s'arrête", "Il ne revient jamais"], p: "C'est le retour le plus rapide sans dépassement, comme un bon ferme-porte. Plus amorti, il revient plus lentement.", schema: [masse-ressort, masse, "k, c", bâti]}
-- {id: vib-ale-004, q: "Bruit large bande, facteur Q ×2 : la réponse efficace ?", r: "Multipliée par 1,4", x: ["Multipliée par 2", "Multipliée par 4"], p: "Un tas de sable 4 fois plus haut, 2 fois plus étroit : 2 fois plus de sable. La valeur efficace en est la racine."}
-- {id: vib-ale-005, q: "Bruit gaussien, 100 Hz, 1 h : dépasse-t-on 3 sigma ?", r: "Oui, des milliers de fois", x: ["Non, jamais", "Oui, une ou deux fois"], p: "Un billet presque toujours perdant, acheté 360 000 fois. En bande étroite, 1 cycle sur 90 dépasse 3 sigma."}
-- {id: vib-choc-001, q: "Choc très bref sur une masse : qui fixe sa vitesse ?", r: "L'impulsion divisée par la masse", x: ["La force maximale sur la raideur", "La fréquence propre"], p: "Un ballon part avec l'élan reçu, peu importe le détail du coup. Le ressort n'a pas encore eu le temps d'agir."}
-- {id: vib-choc-003, q: "Choc deux fois plus court : la plage de fréquences excitée ?", r: "Elle monte 2 fois plus haut", x: ["Elle s'arrête 2 fois plus bas", "Elle ne change pas"], p: "Marteau en caoutchouc : boum. Marteau en acier : ting. Plus c'est bref, plus c'est large. 11 ms : jusqu'à 140 Hz."}
-- {id: vib-exp-006, q: "Capteur de 5 % de la masse modale : baisse de fréquence ?", r: "Environ 2,5 %", x: ["Environ 5 %", "Environ 0,25 %"], p: "La fréquence suit la racine de la masse : un petit pourcentage est divisé par 2. Capteur ×2 : décalage ×2."}
-- {id: vib-fond-001, q: "Cylindre sur ressort : plus lent s'il glisse ou s'il roule ?", r: "S'il roule", x: ["S'il glisse", "C'est pareil, même masse"], p: "Le ressort paie deux factures : avancer et tourner. C'est comme une masse 1,5 fois plus grande : −18 %."}
-- {id: vib-impedance-002, q: "Sous la résonance : l'accélération suit-elle la force ?", r: "Non, elle est en opposition", x: ["Oui, elle est en phase", "Non, elle a 90° d'avance"], p: "Une balançoire en haut à droite accélère déjà vers la gauche. Chaque dérivée ajoute un quart de tour.", schema: [masse-ressort, ↕masse, "k, c", bâti]}
-- {id: vib-impedance-003, q: "Plaque immense secouée en un point : elle se comporte comme…", r: "Un amortisseur", x: ["Une masse", "Un ressort"], p: "Un caillou dans un lac : les ondes partent et ne reviennent pas. Épaisseur ×2 : puissance injectée −6 dB."}
-- {id: vib-rot-003, q: "Rotor bien au-dessus de sa vitesse critique : sa vibration ?", r: "Elle baisse et se stabilise", x: ["Elle croît avec la vitesse", "Elle reste à son maximum"], p: "Une essoreuse tremble puis se calme : elle tourne alors autour de son centre de masse. Raideur ×4 : critique ×2."}
-- {id: vib-rot-005, q: "Pignon avec 2 fois plus de dents : la raie d'engrènement ?", r: "Sa fréquence double", x: ["Sa fréquence est divisée par 2", "Elle ne bouge pas"], p: "Une carte dans les rayons d'un vélo : un clic par rayon. Une hélice fait pareil avec ses pales."}
-- {id: vib-sdof-005, q: "Deux machines s'enfoncent de 5 mm : laquelle vibre plus bas ?", r: "Aucune, même fréquence", x: ["La plus lourde", "La plus légère"], p: "Un pendule ne dépend que de sa longueur, pas de sa masse. Enfoncement ×4 : fréquence ÷2. Repère : 5 mm, 7 Hz."}
+vib-sdof-011: "Même raideur, masse ×4. Que fait la fréquence propre ?"
+vib-sdof-013: "À la résonance, qu'est-ce qui limite l'amplitude ?"
+vib-sdof-010: "À la fréquence propre, quel retard du déplacement sur la force ?"
+vib-impedance-006: "Loin au-dessus de f₀, quel élément contrôle la réponse ?"
+vib-iso-007: "Pour isoler une pompe : plots souples ou raides ?"
+vib-sdof-007: "Bien au-dessus de f₀, amortir plus aide-t-il à isoler ?"
+vib-iso-001: "Deux étages de suspension en série : quelle pente d'isolation ?"
+vib-mdof-009: "De quoi dépend un mode propre ?"
+vib-cont-002: "Onde de flexion : l'énergie va-t-elle plus vite que la phase ?"
+vib-cont-005: "Plaque en flexion : la densité modale change-t-elle avec f ?"
+vib-iso-004: "Un absorbeur accordé supprime-t-il la résonance ?"
+vib-impedance-004: "Quel composant électrique ressemble à une masse ?"
+vib-sdof-012: "Amortissement critique (ζ = 1) : que fait le système lâché ?"
+vib-ale-004: "Bruit large bande, facteur Q ×2 : la réponse efficace ?"
+vib-ale-005: "Bruit gaussien, 100 Hz, 1 h : dépasse-t-on 3 sigma ?"
+vib-choc-001: "Choc très bref sur une masse : qui fixe sa vitesse ?"
+vib-choc-003: "Choc deux fois plus court : la plage de fréquences excitée ?"
+vib-exp-006: "Capteur de 5 % de la masse modale : baisse de fréquence ?"
+vib-fond-001: "Cylindre sur ressort : plus lent s'il glisse ou s'il roule ?"
+vib-impedance-002: "Sous la résonance : l'accélération suit-elle la force ?"
+vib-impedance-003: "Plaque immense secouée en un point : elle se comporte comme…"
+vib-rot-003: "Rotor bien au-dessus de sa vitesse critique : sa vibration ?"
+vib-rot-005: "Pignon avec 2 fois plus de dents : la raie d'engrènement ?"
+vib-sdof-005: "Deux machines s'enfoncent de 5 mm : laquelle vibre plus bas ?"
 
 # vibroacoustique
-- {id: vac-tl-001, q: "Loi de masse : la fréquence double. Que fait l'isolement ?", r: "+6 dB", x: ["+3 dB", "+12 dB"], p: "L'inertie domine : plus tu secoues vite une masse, moins elle suit. Doubler la masse donne aussi +6 dB."}
-- {id: vac-ray-002, q: "Sous la fréquence critique, par où rayonne une plaque ?", r: "Par ses coins, puis ses bords", x: ["Par son centre", "Par toute sa surface"], p: "Au centre, les zones voisines en opposition échangent du fluide sans rayonner. Au bord, rien ne les compense.", schema: [plaque, air, air]}
-- {id: vac-tl-004, q: "Mur à 50 dB, trou de 1 % de la surface. Isolement total ?", r: "Environ 20 dB", x: ["Environ 49 dB", "Environ 40 dB"], p: "Le trou laisse passer 1 % de l'énergie, soit 20 dB. Le mur ne compte plus : la fuite fixe le résultat."}
-- {id: vac-tl-002, q: "Amortir une paroi : dans quelle zone cela isole-t-il mieux ?", r: "Dès la fréquence critique", x: ["Sous la fréquence critique", "Partout de la même façon"], p: "Au-dessous, la masse décide seule. À partir de la coïncidence, la plaque résonne et l'amortissement compte."}
-- {id: vac-coq-005, q: "Coque plongée dans l'eau : quels modes baissent le plus ?", r: "Ceux à faible n", x: ["Ceux à grand n", "Tous, du même facteur"], p: "Leur déformée est large, donc beaucoup d'eau suit la paroi. À grand n, l'eau bouge seulement près de la coque."}
-- {id: vac-num-004, q: "Calculer la coque à vide, puis l'eau : pourquoi est-ce faux ?", r: "L'eau change les modes", x: ["L'eau amortit seulement", "L'eau raidit la coque"], p: "La masse d'eau entraînée est du même ordre que celle de la coque. Il faut résoudre les deux ensemble."}
-- {id: vac-fl-001, q: "Tôle dans l'eau : quelle épaisseur d'eau entraîne-t-elle ?", r: "Environ λ/6 de la flexion", x: ["Environ 1 cm, toujours", "Toute l'eau autour"], p: "Comme une main agitée dans un bain : seule l'eau proche suit. Onde plus longue, manteau d'eau plus lourd."}
-- {id: vac-coq-001, q: "Cylindre mince : le rayon double. Sa fréquence d'anneau ?", r: "Divisée par 2", x: ["Divisée par 4", "Inchangée"], p: "L'onde de compression fait un tour par période. Tour deux fois plus long, fréquence moitié. L'épaisseur ne joue pas."}
-- {id: vac-num-005, q: "Mailler une tôle : quelle longueur fixe la taille des éléments ?", r: "L'onde de flexion la plus courte", x: ["L'onde du son dans l'air", "L'onde de flexion la plus longue"], p: "La maille d'un filet se règle sur le plus petit poisson. Fréquence ×4 : onde ÷2, donc 4 fois plus d'éléments.", schema: [plaque, air, air]}
-- {id: vac-cl-001, q: "Bruit d'écoulement, fréquence ×2 : taille des tourbillons ?", r: "Divisée par 2", x: ["Multipliée par 2", "Inchangée"], p: "Des nuages devant le soleil : un petit passe vite, un gros lentement. Vitesse ×2 : taille ×2 à la même fréquence."}
-- {id: vac-cl-003, q: "Pourquoi un grand hydrophone entend-il moins l'écoulement ?", r: "Les tourbillons s'y compensent", x: ["Il est lourd, donc il vibre moins", "Il ralentit l'écoulement"], p: "Un grand navire ignore le clapot, mais suit la houle. Le son, plus long que le capteur, reste intact. Côté ×2 : −6 dB."}
-- {id: vac-coincidence-001, q: "Plaque deux fois plus épaisse : sa fréquence critique ?", r: "Divisée par 2", x: ["Multipliée par 2", "Inchangée"], p: "Une course : plus raide, l'onde de flexion rattrape le son plus tôt. Repère : 12 Hz·m pour l'acier dans l'air."}
-- {id: vac-coq-004, q: "Raidisseurs deux fois plus écartés : fréquence du panneau ?", r: "Divisée par 4", x: ["Divisée par 2", "Multipliée par 2"], p: "Une planche sur deux tréteaux : écarte-les, elle devient vite molle. Épaisseur ×2 : fréquence ×2 seulement."}
-- {id: vac-fl-002, q: "Tôle plongée dans l'eau : où va sa fréquence critique ?", r: "Environ 20 fois plus haut", x: ["Environ 4 fois plus haut", "Au même endroit"], p: "La flexion doit rattraper un son 4 fois plus rapide, mais elle n'accélère qu'en racine de f. Il faut donc 4,3² fois plus."}
-- {id: vac-num-001, q: "Maillage 3D, fréquence max ×2 : nombre d'éléments ?", r: "Multiplié par 8", x: ["Multiplié par 2", "Multiplié par 4"], p: "Des dés dans une boîte : deux fois plus petits, il en faut 8 fois plus. En surface : ×4 seulement."}
-- {id: vac-num-008, q: "Calcul explicite, un seul élément 10 fois plus fin : le pas ?", r: "Divisé par 10 partout", x: ["Inchangé, il est trop petit", "Divisé par 100 partout"], p: "Un convoi avance à la vitesse du plus lent. L'onde ne doit pas traverser plus d'un élément par pas."}
-- {id: vac-ray-003, q: "Force ponctuelle sous la coïncidence : que règle le bruit ?", r: "La masse par m² de la tôle", x: ["La raideur de la tôle", "La fréquence de la force"], p: "Près du poing, seule la masse à pousser compte. Masse ×2 : −6 dB. Raideur et fréquence : aucun effet."}
-- {id: vac-sea-002, q: "SEA : dans quel sens le facteur de couplage est-il plus grand ?", r: "Du moins de modes vers le plus", x: ["Du plus de modes vers le moins", "Il est égal dans les deux sens"], p: "Un placard qui ouvre sur un hall : on en sort facilement, on y rentre rarement. Le produit densité × facteur est égal."}
-- {id: vac-sea-003, q: "Tôle deux fois plus épaisse : nombre de modes par hertz ?", r: "Divisé par 2", x: ["Multiplié par 2", "Inchangé"], p: "Une feuille accepte des dizaines de plis serrés, une planche très peu. Surface ×2 : modes ×2.", schema: [plaque, air, air]}
-- {id: vac-tl-003, q: "Cloison double : descendre sa résonance sans l'alourdir ?", r: "Élargir la lame d'air", x: ["Rétrécir la lame d'air", "Relier les deux plaques"], p: "L'air est un ressort entre deux chariots : plus il est épais, plus il est mou. Lame ×4 : fréquence ÷2."}
+vac-tl-001: "Loi de masse : la fréquence double. Que fait l'isolement ?"
+vac-ray-002: "Sous la fréquence critique, par où rayonne une plaque ?"
+vac-tl-004: "Mur à 50 dB, trou de 1 % de la surface. Isolement total ?"
+vac-tl-002: "Amortir une paroi : dans quelle zone cela isole-t-il mieux ?"
+vac-coq-005: "Coque plongée dans l'eau : quels modes baissent le plus ?"
+vac-num-004: "Calculer la coque à vide, puis l'eau : pourquoi est-ce faux ?"
+vac-fl-001: "Tôle dans l'eau : quelle épaisseur d'eau entraîne-t-elle ?"
+vac-coq-001: "Cylindre mince : le rayon double. Sa fréquence d'anneau ?"
+vac-num-005: "Mailler une tôle : quelle longueur fixe la taille des éléments ?"
+vac-cl-001: "Bruit d'écoulement, fréquence ×2 : taille des tourbillons ?"
+vac-cl-003: "Pourquoi un grand hydrophone entend-il moins l'écoulement ?"
+vac-coincidence-001: "Plaque deux fois plus épaisse : sa fréquence critique ?"
+vac-coq-004: "Raidisseurs deux fois plus écartés : fréquence du panneau ?"
+vac-fl-002: "Tôle plongée dans l'eau : où va sa fréquence critique ?"
+vac-num-001: "Maillage 3D, fréquence max ×2 : nombre d'éléments ?"
+vac-num-008: "Calcul explicite, un seul élément 10 fois plus fin : le pas ?"
+vac-ray-003: "Force ponctuelle sous la coïncidence : que règle le bruit ?"
+vac-sea-002: "SEA : dans quel sens le facteur de couplage est-il plus grand ?"
+vac-sea-003: "Tôle deux fois plus épaisse : nombre de modes par hertz ?"
+vac-tl-003: "Cloison double : descendre sa résonance sans l'alourdir ?"
 
 # hydroacoustique
-- {id: hyd-tl-003, q: "Vu de l'eau, à quoi ressemble la surface de la mer pour le son ?", r: "Un miroir qui inverse le signe", x: ["Un mur rigide, même signe", "Une fenêtre transparente"], p: "L'air ne résiste pas : la pression s'annule à la surface. Coefficient de réflexion en pression : −1."}
-- {id: hyd-prop-002, q: "+1 °C, +1 psu ou +100 m : quoi change le plus la célérité ?", r: "+1 °C : environ +3,6 m/s", x: ["+1 psu : environ +12 m/s", "+100 m : environ +16 m/s"], p: "+100 m donne environ +1,6 m/s, +1 psu environ +1,2 m/s. La température façonne la couche de surface.", schema: [mer, source, hydrophone]}
-- {id: hyd-prop-003, q: "Vers où se courbent les rayons sonores dans la mer ?", r: "Vers la faible célérité", x: ["Vers la forte célérité", "Toujours vers le fond"], p: "Comme une voiture dont une roue passe dans le sable : elle tourne du côté lent. D'où les zones d'ombre."}
-- {id: hyd-bruit-001, q: "Mer calme, 50 Hz : quelle source domine le bruit ambiant ?", r: "Le trafic maritime lointain", x: ["Le vent et les vagues", "L'agitation thermique de l'eau"], p: "Les graves sont très peu absorbés, donc ils voyagent loin. Le vent domine au-dessus de quelques centaines de Hz."}
-- {id: hyd-sonar-002, q: "Fond réverbérant : émettre plus fort aide-t-il à voir l'écho ?", r: "Non, le rapport ne change pas", x: ["Oui, l'écho gagne 6 dB", "Oui, mais de 3 dB seulement"], p: "La réverbération monte dB pour dB avec l'écho. Comme des pleins phares dans le brouillard."}
-- {id: hyd-piston-001, q: "Petit piston à vitesse fixe : f divisée par 2. La puissance ?", r: "Divisée par 4 (−6 dB)", x: ["Divisée par 2 (−3 dB)", "Inchangée"], p: "Petit devant la longueur d'onde, il déplace l'eau sans la comprimer. La résistance de rayonnement varie en f²."}
+hyd-tl-003: "Vu de l'eau, à quoi ressemble la surface de la mer pour le son ?"
+hyd-prop-002: "+1 °C, +1 psu ou +100 m : quoi change le plus la célérité ?"
+hyd-prop-003: "Vers où se courbent les rayons sonores dans la mer ?"
+hyd-bruit-001: "Mer calme, 50 Hz : quelle source domine le bruit ambiant ?"
+hyd-sonar-002: "Fond réverbérant : émettre plus fort aide-t-il à voir l'écho ?"
+hyd-piston-001: "Petit piston à vitesse fixe : f divisée par 2. La puissance ?"
 
 # hélices
-- {id: hel-cav-003, q: "La cavitation apparaît : que fait le spectre rayonné ?", r: "Le large bande monte d'un coup", x: ["Seules les raies de pale montent", "Il baisse, les bulles l'absorbent"], p: "Chaque bulle qui implose claque brièvement. Un choc bref contient toutes les fréquences, surtout les hautes.", schema: [helice, coque, hélice, sillage]}
-- {id: hel-cav-002, q: "Où la cavitation d'hélice apparaît-elle souvent en premier ?", r: "Au tourbillon de bout de pale", x: ["Au milieu de la pale", "Au bord de fuite"], p: "Le cœur du tourbillon est la zone de plus basse pression. L'eau s'y vaporise donc d'abord.", schema: [helice, coque, hélice, sillage]}
-- {id: hel-sil-003, q: "4 barres devant l'hélice : 7 ou 8 pales ?", r: "7 pales", x: ["8 pales", "Aucune différence"], p: "Avec 8, les pales passent ensemble dans les défauts et la poussée pulse. Avec 7, les efforts se compensent.", schema: [helice, coque et barres, hélice, sillage]}
-- {id: hel-bruit-003, q: "À quoi sert surtout le dévers des pales ?", r: "À étaler les à-coups du sillage", x: ["À augmenter la poussée", "À changer la fréquence de pale"], p: "Les sections traversent le pic de sillage l'une après l'autre. Comme des ciseaux plutôt qu'une guillotine.", schema: [helice, coque, hélice, sillage]}
+hel-cav-003: "La cavitation apparaît : que fait le spectre rayonné ?"
+hel-cav-002: "Où la cavitation d'hélice apparaît-elle souvent en premier ?"
+hel-sil-003: "4 barres devant l'hélice : 7 ou 8 pales ?"
+hel-bruit-003: "À quoi sert surtout le dévers des pales ?"
 
 # mécanique
-- {id: mec-rdm-003, q: "Hauteur d'une poutre divisée par 2. Sa raideur en flexion ?", r: "Divisée par 8", x: ["Divisée par 2", "Divisée par 4"], p: "L'inertie de section varie comme la hauteur au cube. La masse, elle, baisse seulement de moitié."}
-- {id: mec-rdm-010, q: "Pourquoi un profil en I est-il si raide en flexion ?", r: "Sa matière est loin de l'axe", x: ["Son acier est plus résistant", "Il a plus de matière"], p: "Près de l'axe neutre, la matière travaille peu. Les semelles portent la flexion, l'âme les tient écartées."}
-- {id: mec-rdm-009, q: "Poutre sur 2 appuis chargée au milieu : où est la traction ?", r: "En bas", x: ["En haut", "Au milieu de la hauteur"], p: "La poutre se courbe : le haut raccourcit, le bas s'allonge. D'où les aciers en bas d'une poutre en béton."}
-- {id: mec-mat-003, q: "Acier, alu, titane : lequel a le meilleur rapport E/ρ ?", r: "Ils se valent, à 10 % près", x: ["Le titane, nettement", "L'aluminium, nettement"], p: "Même rapport, donc même vitesse d'onde : environ 5 km/s. L'alu gagne en flexion, car il est plus épais à masse égale."}
-- {id: mec-stab-002, q: "Poteau encastré-libre au lieu de bi-articulé. Charge critique ?", r: "Divisée par 4", x: ["Divisée par 2", "Multipliée par 4"], p: "Il flambe comme un poteau bi-articulé deux fois plus long. La charge varie en 1/L²."}
-- {id: mec-ef-006, q: "La contrainte monte à chaque raffinement dans un angle vif ?", r: "C'est une singularité", x: ["Le maillage converge", "La matière plastifie"], p: "L'angle parfait donne une contrainte infinie. Modélise le congé réel, ou lis la contrainte à distance."}
-- {id: mec-ef-003, q: "Pièce 3D libre : combien de modes à fréquence nulle ?", r: "6", x: ["0", "3"], p: "Trois translations et trois rotations, sans déformation. Plus de 6 : une liaison manque dans le modèle."}
+mec-rdm-003: "Hauteur d'une poutre divisée par 2. Sa raideur en flexion ?"
+mec-rdm-010: "Pourquoi un profil en I est-il si raide en flexion ?"
+mec-rdm-009: "Poutre sur 2 appuis chargée au milieu : où est la traction ?"
+mec-mat-003: "Acier, alu, titane : lequel a le meilleur rapport E/ρ ?"
+mec-stab-002: "Poteau encastré-libre au lieu de bi-articulé. Charge critique ?"
+mec-ef-006: "La contrainte monte à chaque raffinement dans un angle vif ?"
+mec-ef-003: "Pièce 3D libre : combien de modes à fréquence nulle ?"
 
 # maths
-- {id: mat-four-002, q: "Retarder un signal : que devient son spectre ?", r: "Seule la phase change", x: ["Il se décale en fréquence", "Son module baisse"], p: "Le module reste le même : décaler n'ajoute aucune fréquence. La phase décroît linéairement avec f."}
-- {id: mat-edo-006, q: "Résonance sans amortissement : comment croît l'amplitude ?", r: "Linéairement avec le temps", x: ["En exponentielle", "Elle reste bornée"], p: "Chaque cycle apporte la même poussée, bien placée. Rien ne dissipe, donc l'amplitude monte sans fin."}
-- {id: mat-proba-005, q: "Loi normale : quelle part sort de ±3σ ?", r: "Environ 0,3 %", x: ["Environ 5 %", "Environ 0,003 %"], p: "Soit 1 valeur sur 370. Repères : 68 % dans ±1σ, 95 % dans ±2σ, 99,7 % dans ±3σ."}
-- {id: mat-four-001, q: "Signal carré symétrique : quelles harmoniques contient-il ?", r: "Les impaires seulement", x: ["Toutes", "Les paires seulement"], p: "Leur amplitude décroît lentement, en 1/n, à cause des sauts. La troisième vaut un tiers du fondamental."}
+mat-four-002: "Retarder un signal : que devient son spectre ?"
+mat-edo-006: "Résonance sans amortissement : comment croît l'amplitude ?"
+mat-proba-005: "Loi normale : quelle part sort de ±3σ ?"
+mat-four-001: "Signal carré symétrique : quelles harmoniques contient-il ?"
 
 # programmation
-- {id: prog-sig-001, q: "Welch : segments 8 fois plus longs, même durée. Quel effet ?", r: "Plus fin, mais plus bruité", x: ["Plus fin et moins bruité", "Moins fin, mais plus lisse"], p: "La résolution s'améliore, mais il reste moins de segments à moyenner. On échange finesse contre stabilité."}
-- {id: prog-ia-005, q: "Normaliser avant de séparer train et test : quel défaut ?", r: "Une fuite de données", x: ["Aucun, c'est la bonne méthode", "Un jeu de test trop petit"], p: "La moyenne contient déjà le test : le modèle a vu une partie du corrigé. Calcule-la sur le train seul."}
-- {id: prog-np-004, q: "np.vectorize accélère-t-il une boucle Python ?", r: "Presque pas", x: ["Oui, environ 100 fois", "Oui, sur tous les cœurs"], p: "Il appelle toujours la fonction une fois par élément. Le gain vient des vraies opérations NumPy, comme np.where."}
+prog-sig-001: "Welch : segments 8 fois plus longs, même durée. Quel effet ?"
+prog-ia-005: "Normaliser avant de séparer train et test : quel défaut ?"
+prog-np-004: "np.vectorize accélère-t-il une boucle Python ?"
