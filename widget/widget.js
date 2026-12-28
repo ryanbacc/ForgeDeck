@@ -1,8 +1,8 @@
 // ForgeDeck : une question sur l'écran d'accueil. La toucher ouvre la carte dans l'appli, où la réponse compte.
-// Le paquet vient de tools/build_widget.py (app/data/widget.json, branche main).
-const DECK_URL = "https://raw.githubusercontent.com/ryanbacc/ForgeDeck/main/app/data/widget.json";
-const cardUrl = id => "https://ryanbacc.github.io/ForgeDeck/?jouer#/carte/" + id;
-const VERSION = "v11";      // en haut à droite : dit quelle version le téléphone montre
+// Le paquet vient de tools/build_widget.py (app/data/widget.json), servi par le site de l'appli : un seul hôte à autoriser.
+const SITE = "https://ryanbacc.github.io/ForgeDeck/", DECK_URL = SITE + "data/widget.json";
+const cardUrl = id => SITE + "?jouer#/carte/" + id;
+const VERSION = "v12";      // en haut à droite : dit quelle version le téléphone montre
 const TURN = 3 * 3600000;   // une nouvelle question toutes les 3 heures
 // Copie du paquet, pour afficher une question avant la première lecture du dépôt : id, domaine, question.
 const START = [
@@ -166,8 +166,9 @@ const START = [
   ["vac-tl-004","vibroacoustique","Mur à 50 dB, trou de 1 % de la surface. Isolement total ?"],
 ];
 const M = Modifier, { Normal, SemiBold, Bold } = FontWeight, LEAD = 1.22;
-// Textes et traits clairs partout : certains téléphones en thème sombre noircissent les fonds.
-const K = { ground: "#1C1E52", ink: "#FFFFFF", soft: "#DAD8F7", line: "#A9ACF0" };
+// Toujours ColorProvider(jour, nuit), jamais une couleur seule : en thème sombre, le téléphone de Ryan (HyperOS) rend invisible
+// un texte blanc sans couleur de nuit. Il noircit aussi les fonds : textes et traits clairs partout.
+const P = ColorProvider, K = { ground: P("#1C1E52", "#0F1030"), ink: P("#FFFFFF", "#EDEBFF"), soft: P("#DAD8F7", "#C9C7F0"), line: P("#A9ACF0", "#8C8FDC") };
 const DOMAINS = { acoustique: ["Acoustique", "#EDE86A", "Acou."], vibrations: ["Vibrations", "#FFB86B", "Vibr."], vibroacoustique: ["Vibroacoustique", "#6FE0E0", "Vibro"], hydroacoustique: ["Hydroacoustique", "#7FB7FF", "Hydro"], helices: ["Hélices", "#9BE36B", "Hél."], mecanique: ["Mécanique", "#FF8F6B", "Méca"], maths: ["Maths", "#F7A8D8", "Maths"], programmation: ["Programmation", "#C9A2FF", "Code"] };
 const domainOf = d => DOMAINS[d] ?? [d, "#C9C7F0", d];
 const say = (text, size, weight, color, m = M, more) => Text(text, m, { fontSize: size, fontWeight: weight, color, letterSpacing: 0, maxLines: 1, overflow: TextOverflow.Ellipsis, ...(more?.maxLines > 1 ? { lineHeight: size * LEAD } : {}), ...more });
@@ -211,7 +212,7 @@ widget = {
   timeline(ctx) { const first = (Math.floor(ctx.now / TURN) + 1) * TURN; return Array.from({ length: 8 }, (_, i) => ({ at: first + i * TURN + 1000 })); },
   actions: { skip(ctx) { ctx.state.skips += 1; } },
   render(ctx) {
-    const F = ctx.fontScale, { E, flat, bare, head, room, base } = frame(ctx), [id, domain, question] = current(ctx), [name, mate, short] = domainOf(domain);
+    const F = ctx.fontScale, { E, flat, bare, head, room, base } = frame(ctx), [id, domain, question] = current(ctx), [name, tint, short] = domainOf(domain), mate = P(tint, tint);
     const open = M.clickable(openUrl(cardUrl(id)));
     const shell = child => Surface({ color: K.ground, contentColor: K.ink }, Box(M.fillMaxSize().border(3, mate, WidgetCornerShape), child));
     const ask = () => { const q = fit(question, room, base, F) ?? { size: 13, lines: 12 }; return say(question, q.size, Bold, K.ink, M, { maxLines: q.lines + 1 }); };

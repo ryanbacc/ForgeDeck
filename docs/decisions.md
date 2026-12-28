@@ -207,5 +207,6 @@ Demande de Ryan : « juste la question et quand je clique dessus j'arrive sur l'
 5. Tirage pseudo-aléatoire, mêlé par domaine, rebattu toutes les 4 semaines. La question change toutes les 3 heures ou avec « Suivante ».
 6. `widget/questions.yaml` donne une question courte (64 caractères). Les autres QCM actifs entrent avec leur énoncé et leur question, si le tout passe en texte simple et tient en 200 caractères. Cartes de code et de calcul écartées. `build_widget.py` liste les cartes absentes.
 7. Seules les questions qui tiennent entières dans la case entrent dans la file.
-8. Certains téléphones noircissent les fonds : textes et traits clairs, aucun texte ne repose sur un aplat.
+8. Certains téléphones (HyperOS) forcent le thème sombre. Un texte blanc sans couleur de nuit y devient invisible (v5 à v11). Chaque couleur est donc un `ColorProvider(jour, nuit)`. Les fonds sont noircis : aucun texte ne repose sur un aplat.
 9. Le numéro de version, en haut à droite, dit quelle version le téléphone montre. L'augmenter à chaque publication (`VERSION` dans `widget.js`).
+10. Le widget lit `data/widget.json` sur le site de l'appli. Les liens et les données ont ainsi un seul hôte autorisé.
