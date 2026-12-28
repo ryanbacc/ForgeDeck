@@ -7,6 +7,7 @@ sous_domaine: sdof
 notions: [4]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-sdof
 widget_verso: transmissibilite
 widget_params: {r: '[[rr]]', zeta: '[[z]]'}

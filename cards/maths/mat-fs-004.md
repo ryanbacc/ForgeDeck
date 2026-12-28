@@ -7,6 +7,7 @@ sous_domaine: fonctions-speciales
 notions: [1]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-fonctions-speciales
 tags: [Bessel, membrane circulaire, mode (1,1), spectre non harmonique]
 reponse: 1.5933

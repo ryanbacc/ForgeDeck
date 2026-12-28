@@ -7,6 +7,7 @@ sous_domaine: mesure
 notions: [1]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-mesure
 tags: [sensibilité, microphone, tension]
 reponse: 106.02

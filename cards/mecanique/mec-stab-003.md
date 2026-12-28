@@ -7,6 +7,7 @@ sous_domaine: stabilite
 notions: [2]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-stabilite
 tags: [élancement, élancement limite, flambement plastique]
 reponse: 93.91

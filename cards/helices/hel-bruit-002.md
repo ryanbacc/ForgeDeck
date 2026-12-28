@@ -7,6 +7,7 @@ sous_domaine: bruit
 notions: [3]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-bruit-helice
 tags: [chant d'hélice, Strouhal, bord de fuite]
 reponse: 800

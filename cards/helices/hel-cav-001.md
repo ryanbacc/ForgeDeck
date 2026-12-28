@@ -7,6 +7,7 @@ sous_domaine: cavitation
 notions: [1]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-cavitation
 tags: [nombre de cavitation, immersion, pression de vapeur]
 reponse: 8.09

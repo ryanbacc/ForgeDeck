@@ -7,6 +7,7 @@ sous_domaine: efforts-instationnaires
 notions: [3]
 niveau: 3
 statut: brouillon
+masque: true
 cours: cours-efforts-instationnaires
 tags: [fonction de Sears, fréquence réduite, portance instationnaire]
 reponse: 1.352

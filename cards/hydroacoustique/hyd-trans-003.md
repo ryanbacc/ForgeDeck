@@ -7,6 +7,7 @@ sous_domaine: transducteurs
 notions: [3]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-transducteurs
 tags: [Van Dyke, coefficient de couplage, résonance, antirésonance]
 reponse: 0.4166

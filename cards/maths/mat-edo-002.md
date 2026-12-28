@@ -7,6 +7,7 @@ sous_domaine: edo
 notions: [1]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-edo-analyse
 tags: [premier ordre, constante de temps, décroissance exponentielle]
 reponse: 2.303

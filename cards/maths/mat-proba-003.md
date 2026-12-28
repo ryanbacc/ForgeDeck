@@ -7,6 +7,7 @@ sous_domaine: probabilites
 notions: [2]
 niveau: 2
 statut: brouillon
+masque: true
 tags: [propagation des incertitudes, intensité, incertitude relative]
 reponse: 6.08
 unite: '\%'

@@ -7,6 +7,7 @@ sous_domaine: impedance
 notions: [4]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-impedance-mecanique
 tags: [couplage, mobilité de source, vitesse libre]
 reponse: 0.0909

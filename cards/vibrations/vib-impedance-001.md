@@ -7,6 +7,7 @@ sous_domaine: impedance
 notions: [2]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-impedance-mecanique
 widget: masse-ressort
 widget_verso: impedance

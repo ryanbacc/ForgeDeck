@@ -7,6 +7,7 @@ sous_domaine: fonctions-speciales
 notions: [1]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-fonctions-speciales
 tags: [Bessel, zéro de J0, membrane circulaire]
 reponse: 114.11

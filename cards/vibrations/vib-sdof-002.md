@@ -7,6 +7,7 @@ sous_domaine: sdof
 notions: [1]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-sdof
 tags: [décrément logarithmique, réponse libre, identification]
 reponse: 4.408

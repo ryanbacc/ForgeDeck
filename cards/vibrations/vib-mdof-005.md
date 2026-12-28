@@ -7,6 +7,7 @@ sous_domaine: mdof
 notions: [2]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-mdof
 tags: [masse modale, normalisation, mode propre]
 reponse: 0.08165

@@ -7,6 +7,7 @@ sous_domaine: torsion-cisaillement
 notions: [1]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-torsion
 tags: [torsion, arbre plein, contrainte de cisaillement]
 reponse: 39.79

@@ -7,6 +7,7 @@ sous_domaine: propagation
 notions: [3]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-propagation
 tags: [chenal SOFAR, angle limite, Snell-Descartes]
 reponse: 13.17

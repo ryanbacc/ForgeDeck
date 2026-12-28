@@ -7,6 +7,7 @@ sous_domaine: materiaux
 notions: [3]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-materiaux
 tags: [contrainte thermique, dilatation empêchée, acier]
 reponse: 126

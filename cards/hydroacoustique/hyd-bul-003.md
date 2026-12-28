@@ -7,6 +7,7 @@ sous_domaine: bulles
 notions: [3]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-bulles
 tags: [rideau de bulles, sillage, équation de Wood, masquage, transmission]
 reponse: 9.93

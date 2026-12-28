@@ -7,6 +7,7 @@ sous_domaine: rdm
 notions: [7]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-rdm
 tags: [cercle de Mohr, contraintes principales, état plan]
 reponse: 88.31

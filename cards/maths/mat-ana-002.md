@@ -7,6 +7,7 @@ sous_domaine: analyse
 notions: [2]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-edo-analyse
 tags: [analyse dimensionnelle, bulle, Minnaert]
 reponse: 3280

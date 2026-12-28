@@ -7,6 +7,7 @@ sous_domaine: rdm
 notions: [4]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-rdm
 tags: [flèche, poutre bi-appuyée, plat en acier]
 reponse: 5.952

@@ -7,6 +7,7 @@ sous_domaine: experimental
 notions: [1]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-experimental
 tags: [cohérence, rapport signal sur bruit]
 reponse: 9.54

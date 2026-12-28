@@ -7,6 +7,7 @@ sous_domaine: fondements
 notions: [3]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-dynamique
 tags: [Duhamel, impulsion rectangulaire, spectre de choc]
 reponse: 4.794

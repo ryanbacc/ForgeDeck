@@ -1,26 +1,32 @@
 ---
 schema_version: 0
 id: vac-sea-003
-type: numerique
+type: qcm
 domaine: vibroacoustique
 sous_domaine: sea
 notions: [3]
-niveau: 2
+niveau: 1
 statut: brouillon
 cours: cours-sea
-tags: [densité modale, plaque, tiers d'octave]
-reponse: 29.59
-unite: ''
-tolerance: 2%
+tags: [compréhension, densité modale, plaque, tendance]
+choix:
+  - texte: 'Il est divisé par 2'
+    correct: true
+  - texte: 'Il double'
+    pourquoi: 'Une tôle épaisse est plus raide. Ses ondes sont plus longues, donc moins de motifs tiennent dans la surface.'
+  - texte: 'Il ne change pas'
+    pourquoi: 'C''est la fréquence qui ne joue pas. L''épaisseur, elle, joue.'
+  - texte: 'Il est divisé par 4'
+    pourquoi: 'Le nombre de modes suit l''inverse de h, pas de h².'
 ---
 
 ## Enonce
 
-Une plaque d'acier de $2\,\mathrm{m^2}$ et de $5\,\mathrm{mm}$ d'épaisseur. $E = 210\,\mathrm{GPa}$, $\rho = 7850\,\mathrm{kg/m^3}$, $\nu = 0{,}3$.
+Une tôle vibre en flexion. On **double son épaisseur**, à surface égale.
 
 ## Question
 
-Combien de modes de flexion compte-t-elle dans la bande de tiers d'octave centrée sur $1\,\mathrm{kHz}$ ?
+Que devient le nombre de modes par hertz ?
 
 ## Formule
 
@@ -29,6 +35,18 @@ $$n = \frac{S\sqrt3}{c_L\,h}$$
 $$c_L = \sqrt{\frac{E}{\rho(1-\nu^2)}}$$
 
 ## Explication
+
+**Le mot.** La densité modale est le nombre de modes par hertz.
+
+**L'image.** Plier une feuille de papier ou une planche. La feuille accepte des dizaines de plis serrés, la planche quelques-uns seulement.
+
+**Ce qui joue.** Surface ×2 : modes ×2. Épaisseur ×2 : modes ÷2. Fréquence : aucun effet sur la densité, mais les bandes s'élargissent et contiennent plus de modes.
+
+**La même idée ailleurs.** Plus il y a de modes dans une bande, plus la SEA est fiable. Une tôle mince s'y prête donc mieux qu'une tôle épaisse.
+
+## Calcul
+
+**Données.** Une plaque d'acier de $2\,\mathrm{m^2}$ et de $5\,\mathrm{mm}$ d'épaisseur. $E = 210\,\mathrm{GPa}$, $\rho = 7850\,\mathrm{kg/m^3}$, $\nu = 0{,}3$.
 
 $c_L = 5422\,\mathrm{m/s}$. $n = 2 \times 1{,}732/(5422 \times 0{,}005) = 0{,}128\,\mathrm{modes/Hz}$.
 
@@ -51,4 +69,6 @@ import math
 cL = math.sqrt(210e9/(7850*(1 - 0.3**2)))
 n = 2*math.sqrt(3)/(cL*0.005)
 reponse = n*1000*(2**(1/6) - 2**(-1/6))
+assert abs(reponse - 29.59) <= 0.02*abs(reponse)
+correct = 0
 ```

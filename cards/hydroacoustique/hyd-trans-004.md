@@ -7,6 +7,7 @@ sous_domaine: transducteurs
 notions: [4]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-transducteurs
 tags: [hydrophone, sensibilité en réception, dB re 1 V/µPa]
 reponse: 0.1

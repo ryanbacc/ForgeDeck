@@ -1,34 +1,52 @@
 ---
 schema_version: 0
 id: vib-sdof-005
-type: ordre-grandeur
+type: qcm
 domaine: vibrations
 sous_domaine: sdof
 notions: [1]
 niveau: 1
 statut: brouillon
 cours: cours-sdof
-tags: [flèche statique, fréquence propre, suspension]
-reponse: 7.05
-unite: '\mathrm{Hz}'
-facteur: 1.5
+tags: [compréhension, flèche statique, fréquence propre, suspension]
+choix:
+  - texte: 'La plus lourde'
+    pourquoi: 'Elle a plus de masse, mais ses plots sont aussi 10 fois plus raides, puisqu''elle s''enfonce autant.'
+  - texte: 'La plus légère'
+    pourquoi: 'Ses plots sont plus souples, mais elle a moins de masse. Les deux effets s''annulent.'
+  - texte: 'On ne peut pas savoir sans la raideur'
+    pourquoi: 'L''enfoncement contient déjà le rapport raideur sur masse.'
+  - texte: 'Aucune, elles ont la même'
+    correct: true
 ---
 
 ## Enonce
 
-On pose une machine sur ses plots élastiques. Elle s'enfonce de $5\,\mathrm{mm}$ sous son propre poids. On ne connaît ni sa masse ni la raideur des plots.
+Deux machines reposent sur leurs plots. L'une pèse 10 fois plus que l'autre. Les deux s'enfoncent de 5 mm sous leur poids.
 
 ## Question
 
-Ordre de grandeur de la fréquence propre verticale de la machine suspendue ?
+Laquelle a la fréquence propre la plus basse ?
 
 ## Formule
 
-$$k\,\delta_{st} = m g \;\Rightarrow\; f_0 = \frac{1}{2\pi}\sqrt{\frac{g}{\delta_{st}}}$$
-
-$$f_0 \approx \frac{15{,}8}{\sqrt{\delta_{st}[\mathrm{mm}]}}\ \mathrm{Hz}$$
+$$f_0 = \frac{1}{2\pi}\sqrt{\frac{g}{\delta}}$$
 
 ## Explication
+
+**Le mot.** La flèche statique est l'enfoncement des plots sous le poids de la machine.
+
+**L'image.** Un pendule : sa période dépend de sa longueur, pas de sa masse. La machine oscille comme un pendule long de 5 mm.
+
+**Ce qui joue.** Enfoncement ×4 : fréquence ÷2. Masse seule : aucun effet, à enfoncement égal. Repère : 5 mm donnent 7 Hz, 1 mm donne 16 Hz.
+
+**La limite.** Un élastomère est plus raide en vibration qu'au repos. La fréquence réelle est un peu plus haute.
+
+**La même idée ailleurs.** C'est exactement la formule du pendule, où l'enfoncement remplace la longueur du fil.
+
+## Calcul
+
+**Données.** On pose une machine sur ses plots élastiques. Elle s'enfonce de $5\,\mathrm{mm}$ sous son propre poids. On ne connaît ni sa masse ni la raideur des plots.
 
 La masse disparaît : seule la flèche statique compte. $f_0 = \sqrt{9{,}81/0{,}005}/2\pi = 7{,}0\,\mathrm{Hz}$.
 
@@ -48,4 +66,7 @@ Harris, Piersol, *Harris' Shock and Vibration Handbook*, 5e éd., chapitre sur l
 import numpy as np
 reponse = np.sqrt(9.81/0.005)/(2*np.pi)
 assert abs(15.8/np.sqrt(5) - reponse) / reponse < 0.01
+assert abs(reponse - 7.05) <= 0.02*abs(reponse)
+assert round(np.sqrt(9.81/0.001)/(2*np.pi)) == 16
+correct = 3
 ```

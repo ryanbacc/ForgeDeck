@@ -7,6 +7,7 @@ sous_domaine: isolation
 notions: [2]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-isolation
 tags: [absorbeur dynamique, Den Hartog, amortissement optimal]
 reponse: 12.73

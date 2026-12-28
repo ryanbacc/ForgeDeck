@@ -7,6 +7,7 @@ sous_domaine: numerique
 notions: [4]
 niveau: 2
 statut: brouillon
+masque: true
 tags: [Euler explicite, stabilité, équation raide]
 reponse: 2
 unite: '\mathrm{ms}'

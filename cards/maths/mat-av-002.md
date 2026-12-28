@@ -7,6 +7,7 @@ sous_domaine: analyse-vectorielle
 notions: [2]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-analyse-vectorielle
 tags: [Green-Ostrogradski, flux, débit volumique, monopole]
 reponse: 31.42

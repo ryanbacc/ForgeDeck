@@ -7,6 +7,7 @@ sous_domaine: impedance
 notions: [1]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-ondes-planes
 tags: [vitesse particulaire, impédance caractéristique]
 reponse: 2.42

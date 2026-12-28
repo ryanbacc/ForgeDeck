@@ -7,6 +7,7 @@ sous_domaine: bruit
 notions: [4]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-bruit-ambiant
 tags: [signature, raies, moteur diesel, fréquence d'allumage]
 reponse: 75

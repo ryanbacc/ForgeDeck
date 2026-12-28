@@ -7,6 +7,7 @@ sous_domaine: outils
 notions: [4]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-outils
 tags: [profilage, loi d'Amdahl, optimisation]
 reponse: 1.22

@@ -7,6 +7,7 @@ sous_domaine: sdof
 notions: [1, 2]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-sdof
 tags: [bande passante, temps de décroissance, facteur de qualité]
 reponse: 0.4398

@@ -7,6 +7,7 @@ sous_domaine: traitement-signal
 notions: [2]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-traitement-signal
 tags: [Welch, recouvrement, nombre de moyennes]
 reponse: 29

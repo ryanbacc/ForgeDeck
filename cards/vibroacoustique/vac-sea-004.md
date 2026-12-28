@@ -7,6 +7,7 @@ sous_domaine: sea
 notions: [3]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-sea
 tags: [densité modale, cavité, croissance en f²]
 reponse: 3.89

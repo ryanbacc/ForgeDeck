@@ -7,6 +7,7 @@ sous_domaine: continus
 notions: [2]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-continus
 tags: [longueur d'onde de flexion, plaque, rigidité de flexion]
 reponse: 0.3141

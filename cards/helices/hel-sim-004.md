@@ -7,6 +7,7 @@ sous_domaine: similitude
 notions: [4]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-similitude
 tags: [ITTC 1957, facteur de forme, extrapolation]
 reponse: 0.002388

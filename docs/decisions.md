@@ -159,3 +159,11 @@ Complète D11 et D18.
 4. La progression reste dans le navigateur du PC. Elle est séparée de celle du téléphone : export/import JSON pour la transférer.
 5. `dist/` n'est pas versionné : on régénère le fichier après chaque lot de cartes.
 6. Autre voie sans fichier : ouvrir le site GitHub Pages dans Edge ou Chrome, puis « Installer l'application » (pas de droits administrateur).
+
+## D22 – Sessions sans calcul — 2026-12-28
+
+1. Constat : 173 cartes sur 389 demandaient un calcul posé. Ryan les sautait, donc les notions n'étaient pas revues.
+2. 48 cartes d'acoustique, de vibrations et de vibroacoustique sont converties : tendance, ordre de grandeur, sens physique ou méthode.
+3. 125 cartes de calcul sont masquées (`masque: true`) : 42 parce qu'une autre carte couvre leur notion dans ces trois domaines, le reste dans l'attente d'une conversion. Elles ne sont pas supprimées et leur progression est gardée.
+4. Section `## Calcul` : le calcul détaillé, replié au verso.
+5. `tools/convertir.py` : conversion par lot à partir d'un texte court.

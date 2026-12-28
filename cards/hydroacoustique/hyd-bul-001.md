@@ -7,6 +7,7 @@ sous_domaine: bulles
 notions: [2]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-bulles
 tags: [équation de Wood, mélange eau-air, célérité]
 reponse: 361.7

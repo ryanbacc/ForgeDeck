@@ -7,6 +7,7 @@ sous_domaine: pertes
 notions: [4]
 niveau: 2
 statut: brouillon
+masque: true
 tags: [réverbération de volume, indice de rétrodiffusion, sonar actif]
 reponse: 88.75
 unite: '\mathrm{dB}'

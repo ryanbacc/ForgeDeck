@@ -1,44 +1,56 @@
 ---
 schema_version: 0
 id: vac-coq-001
-type: numerique
+type: qcm
 domaine: vibroacoustique
 sous_domaine: coques
 notions: [1]
 niveau: 1
 statut: brouillon
 cours: cours-coques
-tags: [fréquence d'anneau, cylindre, célérité longitudinale]
-reponse: 287.6
-unite: '\mathrm{Hz}'
-tolerance: 2%
+tags: [compréhension, fréquence d'anneau, cylindre, sens physique]
+choix:
+  - texte: "La flexion de la paroi va aussi vite que le son dans l'air"
+    pourquoi: "Ça, c'est la coïncidence, à la fréquence critique. Elle dépend de l'épaisseur, pas du rayon."
+  - texte: "L'air enfermé dans le cylindre entre en résonance"
+    pourquoi: "La fréquence d'anneau existe aussi sans air. Elle vient de la paroi seule."
+  - texte: "La section s'ovalise, sur le mode n = 2"
+    pourquoi: "L'ovalisation est une flexion, bien plus souple. Sur un cylindre mince, elle apparaît beaucoup plus bas en fréquence."
+  - texte: "L'onde de compression fait un tour en une période"
+    correct: true
 ---
 
 ## Enonce
 
-Une coque cylindrique en acier a un rayon $a = 3\,\mathrm{m}$. $E = 210\,\mathrm{GPa}$, $\rho = 7850\,\mathrm{kg/m^3}$, $\nu = 0{,}3$.
+Un cylindre mince en acier a une fréquence particulière, dite **fréquence d'anneau**.
 
 ## Question
 
-Quelle est sa fréquence d'anneau ?
+Que se passe-t-il à cette fréquence ?
 
 ## Formule
 
 $$f_r = \frac{c_L}{2\pi a}$$
 
-$$c_L = \sqrt{\frac{E}{\rho(1-\nu^2)}}$$
-
 ## Explication
 
-$c_L = 5422\,\mathrm{m/s}$.
+**Le mot.** La fréquence d'anneau est celle où tout le cercle se dilate et se contracte ensemble.
 
-$f_r = 5422/(2\pi \times 3) = 288\,\mathrm{Hz}$.
+**L'image.** Une cage thoracique qui respire : tout le cercle se dilate, puis se contracte.
 
-Avec $c = \sqrt{E/\rho}$ (barre), on trouverait $274\,\mathrm{Hz}$. L'écart de 5 % vient du coefficient de Poisson.
+**Le sens de la formule.** $2\pi a$ est le tour du cylindre et $c_L$ la vitesse de l'onde de compression dans la paroi. $f_r$ compte donc les tours par seconde. Un rayon double donne une fréquence moitié. L'épaisseur n'intervient pas.
+
+**La frontière.** Sous $f_r$, la courbure raidit la paroi. Bien au-dessus, la coque se comporte comme une plaque plane.
+
+**La même idée ailleurs.** Une résonance naît toujours quand l'onde revient en phase après un tour : tuyau, corde ou anneau.
+
+## Calcul
+
+Acier, rayon de 3 m : $c_L = \sqrt{E/(\rho(1-\nu^2))} = 5422\,\mathrm{m/s}$. Donc $f_r = 5422/(2\pi \times 3) = 288\,\mathrm{Hz}$.
 
 ## En pratique
 
-Une coque de sous-marin de quelques mètres de rayon a sa fréquence d'anneau dans les centaines de Hz : en plein dans la bande du bruit rayonné.
+Repère pour l'acier : environ 860 Hz divisés par le rayon en mètres. Un rayon de 3 m donne un peu moins de 300 Hz.
 
 ## Reference
 
@@ -49,5 +61,7 @@ Leissa, *Vibration of Shells*, NASA SP-288.
 ```python
 import math
 cL = math.sqrt(210e9/(7850*(1 - 0.3**2)))
-reponse = cL/(2*math.pi*3)
+assert abs(cL/(2*math.pi) - 860) < 5
+assert 280 < cL/(2*math.pi*3) < 300
+correct = 3
 ```

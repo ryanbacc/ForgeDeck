@@ -7,6 +7,7 @@ sous_domaine: mdof
 notions: [3]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-mdof
 tags: [amortissement de Rayleigh, amortissement modal]
 reponse: 1.15

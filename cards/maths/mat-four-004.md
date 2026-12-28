@@ -7,6 +7,7 @@ sous_domaine: fourier
 notions: [4]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-fourier
 tags: [résolution fréquentielle, durée d'observation]
 reponse: 102400

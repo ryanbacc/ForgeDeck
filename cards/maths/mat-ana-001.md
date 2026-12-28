@@ -7,6 +7,7 @@ sous_domaine: analyse
 notions: [1, 4]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-edo-analyse
 tags: [développement limité, décibels, petite erreur]
 reponse: 0.0864

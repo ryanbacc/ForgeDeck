@@ -9,6 +9,7 @@ sous_domaine: probabilites
 notions: [4]
 niveau: 2
 statut: brouillon
+masque: true
 tags: [intercorrélation, estimation de retard]
 sortie: '25'
 ---

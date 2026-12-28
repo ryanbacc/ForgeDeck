@@ -7,6 +7,7 @@ sous_domaine: decibels
 notions: [3]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-decibels
 tags: [niveau spectral, tiers d'octave, bruit blanc, largeur de bande]
 reponse: 63.65

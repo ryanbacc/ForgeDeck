@@ -1,37 +1,32 @@
 ---
 schema_version: 0
 id: vib-impedance-002
-type: code
-mode: sortie
-langage: python
+type: qcm
 domaine: vibrations
 sous_domaine: impedance
 notions: [1]
-niveau: 2
+niveau: 1
 statut: brouillon
 cours: cours-impedance-mecanique
-tags: [réceptance, mobilité, accélérance]
-sortie: '-0.395'
+tags: [compréhension, accélérance, réceptance, phase]
+choix:
+  - texte: 'En phase avec la force'
+    pourquoi: 'C''est le cas bien au-dessus de la résonance, quand la masse domine.'
+  - texte: 'En opposition avec la force'
+    correct: true
+  - texte: 'En avance de 90°'
+    pourquoi: 'C''est la vitesse. L''accélération ajoute encore 90°.'
+  - texte: 'En retard de 90°'
+    pourquoi: 'Dériver par rapport au temps avance la phase, jamais l''inverse.'
 ---
 
 ## Enonce
 
-On convertit une réceptance réelle (en phase avec la force) en mobilité, puis en accélérance. Convention $e^{j\omega t}$.
+Tu pousses une structure bien **sous** sa résonance. Son déplacement suit la force, en phase.
 
 ## Question
 
-Qu'affiche ce code ?
-
-## Code
-
-```python
-import numpy as np
-w = 2 * np.pi * 100.0
-H = 1e-6         # réceptance, m/N
-Y = 1j * w * H   # mobilité
-A = 1j * w * Y   # accélérance
-print(round(A.real, 3))
-```
+Et son accélération ?
 
 ## Formule
 
@@ -39,9 +34,17 @@ $$A = j\omega\, Y = -\omega^2 H$$
 
 ## Explication
 
-Chaque dérivation temporelle multiplie par $j\omega$. Deux dérivations donnent $j^2\omega^2 = -\omega^2$.
+**Le mot.** La réceptance est le déplacement par newton. La mobilité est la vitesse par newton. L'accélérance est l'accélération par newton.
 
-$\omega^2 = (628{,}3)^2 = 3{,}95\cdot10^5$. Donc $A = -0{,}395\,\mathrm{(m/s^2)/N}$ : réel et **négatif**.
+**L'image.** Une balançoire tout en haut à droite. Elle est à droite, mais elle accélère déjà vers la gauche.
+
+**Ce qui joue.** Chaque dérivée ajoute 90° et multiplie par $\omega$. À déplacement égal, fréquence ×2 : vitesse ×2, accélération ×4.
+
+**La même idée ailleurs.** En notation complexe, dériver revient à multiplier par $j\omega$ : un quart de tour. Deux quarts de tour changent le signe.
+
+## Calcul
+
+Pour une réceptance $H = 10^{-6}\,\mathrm{m/N}$ à $100\,\mathrm{Hz}$ : $\omega^2 = (628)^2 = 3{,}95 \times 10^5$. Donc $A = -\omega^2 H = -0{,}395\,\mathrm{(m/s^2)/N}$.
 
 ## En pratique
 
@@ -50,3 +53,11 @@ Sous la résonance (régime raideur), l'accélérance est en opposition de phase
 ## Reference
 
 Ewins, *Modal Testing*, 2e éd.
+
+## Verification
+
+```python
+import math
+assert abs((2*math.pi*100)**2*1e-6 - 0.395) < 0.001
+correct = 1
+```
