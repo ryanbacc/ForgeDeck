@@ -1,49 +1,49 @@
 ---
 schema_version: 0
 id: aco-mod-004
-type: numerique
+type: qcm
 domaine: acoustique
 sous_domaine: modes
 notions: [3]
-niveau: 2
+niveau: 1
 statut: brouillon
 cours: cours-modes
-tags: [résonateur de Helmholtz, correction de bout]
-reponse: 118.2
-unite: '\mathrm{Hz}'
-tolerance: 2%
+tags: [compréhension, résonateur de Helmholtz, masse-ressort, tendance]
 widget_verso: helmholtz
-parametres:
-  V: [1, 2, 0.5, 1.5]
-  L: [5, 4, 3, 6]
-  a: [1, 1.5, 0.8, 1.2]
+choix:
+  - texte: "Elle devient plus grave"
+    pourquoi: "L'eau n'alourdit pas la partie qui vibre : la masse est l'air du goulot, et il n'a pas changé."
+  - texte: "Elle ne change pas"
+    pourquoi: "Le goulot ne change pas, mais le volume d'air de la bouteille diminue. Le ressort n'est plus le même."
+  - texte: "Elle devient plus aiguë"
+    correct: true
 ---
 
 ## Enonce
 
-Un résonateur de Helmholtz a un volume $V = [[V]]\,\mathrm{L}$. Son col mesure $[[L]]\,\mathrm{cm}$ de long et $[[a]]\,\mathrm{cm}$ de rayon. On prend une correction de bout totale de $1{,}7\,a$. Air : $c = 343\,\mathrm{m/s}$.
+Tu souffles sur le goulot d'une bouteille : elle donne une note grave. Tu verses de l'eau dedans, puis tu souffles à nouveau.
 
 ## Question
 
-Quelle est la fréquence de résonance ?
+Que fait la note ?
 
 ## Formule
-
-$$L' = L + 1{,}7\,a$$
 
 $$f_0 = \frac{c}{2\pi}\sqrt{\frac{S}{V L'}}$$
 
 ## Explication
 
-$S = \pi a^2 = [[S]]\,\mathrm{m^2}$. $L' = [[Lm]] + [[corr]] = [[Lp]]\,\mathrm{m}$.
+**L'image.** Une seringue bouchée. Avec peu d'air, le piston est dur à enfoncer. Avec beaucoup d'air, il est souple.
 
-$f_0 = 54{,}6 \times \sqrt{S/(V L')} = [[f0]]\,\mathrm{Hz}$.
+**Le sens de la formule.** L'air du goulot est la masse. L'air de la bouteille est le ressort. L'eau réduit le volume $V$ : le ressort se raidit et la note monte. Moitié moins d'air multiplie la fréquence par $\sqrt2$, soit une demi-octave.
 
-Hypothèse vérifiée : $\lambda \approx [[lam]]\,\mathrm{m}$, bien plus grand que le résonateur.
+**La limite.** L'image tient si la longueur d'onde est bien plus grande que la bouteille.
+
+**Le calcul, pour le refaire.** Volume 1 L, goulot de 5 cm, rayon $a = 1\,\mathrm{cm}$. $S = \pi a^2 = 3{,}14 \times 10^{-4}\,\mathrm{m^2}$. $L' = 5 + 1{,}7 = 6{,}7\,\mathrm{cm}$, avec la correction de bout $1{,}7\,a$. On trouve $f_0 = 118\,\mathrm{Hz}$.
 
 ## En pratique
 
-On accorde ces résonateurs sur un mode gênant de salle ou de conduit. Un matériau poreux dans le col élargit la bande et réduit le pic.
+Même logique pour un résonateur de salle ou de conduit : grand volume et goulot long et étroit pour viser les graves.
 
 ## Reference
 
@@ -52,10 +52,9 @@ Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd.
 ## Verification
 
 ```python
-import numpy as np
-S = np.pi * (a/100)**2
-Lp = L/100 + 1.7*a/100
-reponse = 343/(2*np.pi) * np.sqrt(S/(V*1e-3*Lp))
-affiche = {"S": f"{S:.3g}", "Lm": L/100, "corr": f"{1.7*a/100:.3g}",
-           "Lp": f"{Lp:.3g}", "f0": f"{reponse:.3g}", "lam": f"{343/reponse:.2g}"}
+import math
+f = lambda V: 343/(2*math.pi)*math.sqrt(3.14e-4/(V*0.067))
+assert abs(f(0.5e-3)/f(1e-3) - math.sqrt(2)) < 1e-9
+assert abs(math.log2(math.sqrt(2)) - 0.5) < 1e-9
+correct = 2
 ```

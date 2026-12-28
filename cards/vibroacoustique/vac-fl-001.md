@@ -1,43 +1,47 @@
 ---
 schema_version: 0
 id: vac-fl-001
-type: numerique
+type: qcm
 domaine: vibroacoustique
 sous_domaine: fluide-lourd
 notions: [1, 2]
-niveau: 2
+niveau: 1
 statut: brouillon
-tags: [masse ajoutée, immersion, fréquence propre]
-reponse: 57.5
-unite: '\mathrm{Hz}'
-tolerance: 3%
+tags: [compréhension, masse ajoutée, immersion, ordre de grandeur]
+choix:
+  - texte: "Environ 1 cm"
+    pourquoi: "Ce film mince pèserait 10 kg/m². L'effet de l'eau sur les fréquences serait alors faible, ce que la mesure contredit."
+  - texte: "Environ 16 cm"
+    correct: true
+  - texte: "Environ 1 m"
+    pourquoi: "À une longueur d'onde de la tôle, le mouvement de l'eau est déjà presque éteint : il reste 0,2 %."
+  - texte: "Toute l'eau autour"
+    pourquoi: "Les bosses et les creux voisins se compensent. L'eau lointaine ne sent presque rien."
 ---
 
 ## Enonce
 
-Un panneau d'acier de $10\,\mathrm{mm}$ ($m'' = 78{,}5\,\mathrm{kg/m^2}$) a un mode à $100\,\mathrm{Hz}$ dans l'air. Sa longueur d'onde de flexion vaut $1\,\mathrm{m}$. On le mouille d'un seul côté par de l'eau ($\rho = 1000\,\mathrm{kg/m^3}$). Le mode est subsonique : $k \gg k_0$.
+Une tôle de coque vibre avec une longueur d'onde de flexion de $1\,\mathrm{m}$. Un de ses côtés touche l'eau. La flexion est bien plus lente que le son dans l'eau.
 
 ## Question
 
-Quelle est la fréquence du mode dans l'eau ?
+Quelle épaisseur d'eau la tôle entraîne-t-elle avec elle ?
 
 ## Formule
 
-$$m_a \approx \frac{\rho_w}{k}$$
-
-$$f_w = \frac{f_\mathrm{air}}{\sqrt{1 + m_a/m''}}$$
+$$m_a \approx \rho\,\frac{\lambda}{2\pi}$$
 
 ## Explication
 
-$k = 2\pi/1 = 6{,}28\,\mathrm{m^{-1}}$. Masse ajoutée : $m_a = 1000/6{,}28 = 159\,\mathrm{kg/m^2}$, deux fois la masse du panneau.
+**L'image.** Agite ta main dans une baignoire. L'eau proche suit la main, l'eau lointaine ne bouge pas. La tôle porte ainsi un manteau d'eau.
 
-$f_w = 100/\sqrt{1 + 159/78{,}5} = 100/\sqrt{3{,}03} = 57\,\mathrm{Hz}$.
+**Le sens de la formule.** L'épaisseur de ce manteau vaut $\lambda/2\pi$, soit environ $\lambda/6$. Plus la longueur d'onde est grande, plus le manteau est lourd. La masse monte, la raideur ne change pas : la fréquence propre baisse.
 
-La masse ajoutée vaut celle d'une couche d'eau d'épaisseur $\lambda/(2\pi)$.
+**Le calcul, pour le refaire.** $k = 2\pi/\lambda = 6{,}28\,\mathrm{m^{-1}}$, donc $m_a = 1000/6{,}28 = 159\,\mathrm{kg/m^2}$. Une tôle d'acier de 10 mm pèse $78{,}5\,\mathrm{kg/m^2}$. Un mode à 100 Hz dans l'air passe à $100/\sqrt{1 + 159/78{,}5} = 57\,\mathrm{Hz}$.
 
 ## En pratique
 
-En immersion, les fréquences propres baissent de 30 à 50 % pour des tôles de coque. Un recalage fait dans l'air ne vaut pas pour l'eau.
+Un recalage fait dans l'air ne vaut pas pour l'eau. Les premiers modes, à grande longueur d'onde, baissent le plus.
 
 ## Reference
 
@@ -46,7 +50,11 @@ Junger, Feit, *Sound, Structures, and Their Interaction*, 2e éd.
 ## Verification
 
 ```python
-import numpy as np
-ma = 1000/(2*np.pi)
-reponse = 100/np.sqrt(1 + ma/78.5)
+import math
+e = 1/(2*math.pi)
+assert abs(e - 0.16) < 0.002
+assert abs(1000*e/78.5 - 2) < 0.05
+assert round(100/math.sqrt(1 + 1000*e/78.5)) == 57
+assert abs(math.exp(-2*math.pi) - 0.002) < 2e-4
+correct = 1
 ```

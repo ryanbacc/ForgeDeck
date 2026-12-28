@@ -1,43 +1,51 @@
 ---
 schema_version: 0
 id: aco-src-001
-type: numerique
+type: qcm
 domaine: acoustique
 sous_domaine: sources
 notions: [1]
-niveau: 2
+niveau: 1
 statut: brouillon
 cours: cours-sources
-tags: [dipôle, court-circuit acoustique, basse fréquence]
-reponse: -19.52
-unite: '\mathrm{dB}'
-tolerance: 2%
+tags: [compréhension, dipôle, court-circuit acoustique, analogie]
 widget_verso: dipole
+choix:
+  - texte: "Il contourne le bord, de l'avant vers l'arrière"
+    correct: true
+  - texte: "Il freine la membrane, qui ne bouge plus"
+    pourquoi: "Au contraire : sans caisse, la membrane est plus libre. Elle bouge, mais ce mouvement ne rayonne presque pas."
+  - texte: "Il absorbe les graves avant l'auditeur"
+    pourquoi: "L'absorption de l'air touche surtout les aigus. Elle est négligeable dans les basses."
+  - texte: "Il résonne derrière la membrane"
+    pourquoi: "Rien n'enferme l'air derrière : il n'y a pas de cavité. La perte vient de l'annulation avant-arrière."
 ---
 
 ## Enonce
 
-Deux petites sources identiques, distantes de $d = 10\,\mathrm{cm}$, vibrent en opposition de phase à $100\,\mathrm{Hz}$. Air : $c = 343\,\mathrm{m/s}$. On compare la puissance totale à celle d'une seule source, seule en champ libre.
+Un haut-parleur nu, sans enceinte, n'a presque pas de basses. Monté dans une caisse close, il les retrouve.
 
 ## Question
 
-Quel est l'écart de niveau de puissance, en dB ?
+Cherche d'abord ta propre image. Puis choisis : que fait l'air dans les basses, sans la caisse ?
 
 ## Formule
 
-$$\frac{W}{W_1} = 2\left(1 - \frac{\sin kd}{kd}\right)$$
+$$\frac{W}{W_1} \approx \frac{(kd)^2}{3} \quad (kd \ll 1)$$
 
 ## Explication
 
-$k = 2\pi \times 100/343 = 1{,}83\,\mathrm{m^{-1}}$ et $kd = 0{,}183$.
+**L'image.** Une rame agitée lentement dans l'eau. L'eau glisse autour du bord et comble le vide derrière : aucune vague ne part. C'est le court-circuit acoustique.
 
-$W/W_1 = 2(1 - 0{,}9944) = 0{,}0112$, soit $-19{,}5\,\mathrm{dB}$.
+**Le sens de la formule.** $d$ est la distance entre l'avant et l'arrière. Seul compte $kd$, c'est-à-dire $d$ comparée à la longueur d'onde. Si $d$ est petite, l'air a le temps de faire le tour et les deux faces s'annulent.
 
-En basse fréquence, ce rapport vaut $(kd)^2/3$. Le fluide passe d'une source à l'autre sans être comprimé : c'est le court-circuit acoustique.
+**La limite.** Quand $d$ approche $\lambda/2$, l'air n'a plus le temps. L'annulation disparaît.
+
+**Le calcul, pour le refaire.** $d = 10\,\mathrm{cm}$ à $100\,\mathrm{Hz}$ : $k = 2\pi \times 100/343 = 1{,}83\,\mathrm{m^{-1}}$ et $kd = 0{,}183$. Donc $W/W_1 = 0{,}0112$, soit $-19{,}5\,\mathrm{dB}$.
 
 ## En pratique
 
-Un haut-parleur sans baffle est un dipôle : il perd ses basses. Une enceinte close sépare l'avant de l'arrière et le rend monopôle.
+Repère : avec $d = 10\,\mathrm{cm}$ à $100\,\mathrm{Hz}$, la paire rayonne environ 20 dB de moins qu'une seule des deux sources. La caisse isole l'arrière et supprime le court-circuit.
 
 ## Reference
 
@@ -47,6 +55,10 @@ Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd.
 
 ```python
 import math
+w = lambda x: 2*(1 - math.sin(x)/x)
 kd = 2*math.pi*100/343*0.1
-reponse = 10*math.log10(2*(1 - math.sin(kd)/kd))
+assert abs(10*math.log10(w(kd)) + 20) < 0.6
+assert abs(w(kd)/(kd**2/3) - 1) < 0.01
+assert w(math.pi) > 1.99
+correct = 0
 ```

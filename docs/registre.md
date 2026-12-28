@@ -31,7 +31,7 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 - 4. · moyennes temporelles, notation complexe — aco-gr-005, aco-gr-006
   - `aco-gr-001` qcm n1 [1] : [valeur efficace, valeur crête, sinus] Quelle est l'amplitude crête de la pression ?
   - `aco-gr-002` numerique n1 [2] : [déplacement particulaire, vitesse particulaire, onde plane] Quel est le déplacement particulaire efficace, en micromètres ?
-  - `aco-gr-003` ordre-grandeur n1 [2] : [seuil d'audition, déplacement particulaire] Quel est l'ordre de grandeur du déplacement particulaire efficace, en…
+  - `aco-gr-003` qcm n1 [2] : [compréhension, seuil d'audition, déplacement particulaire, ordre de grandeur] Quelle est la taille de ce mouvement ?
   - `aco-gr-004` qcm n2 [3] : [densité d'énergie, énergie cinétique, énergie potentielle] Quelle relation les lie ?
   - `aco-gr-005` qcm n3 [4] : [notation complexe, intensité active, moyenne temporelle] Quelle expression donne l'intensité active $\langle p\,u \rangle$ ?
   - `aco-gr-006` code n2 [4] : [intensité active, intensité apparente, numpy] Qu'affiche ce code ?
@@ -77,7 +77,7 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `aco-sph-002` numerique n2 [3] : [puissance acoustique, champ libre, Lw] Quel niveau de pression mesure-t-on à $10\,\mathrm{m}$ ?
   - `aco-sph-003` qcm n2 [2] : [champ proche, impédance de rayonnement, onde sphérique] Que vaut l'impédance spécifique $p/u$ ?
   - `aco-sph-004` qcm n1 [4] : [divergence cylindrique, source linéique, bruit routier] Quel niveau attend-on à $80\,\mathrm{m}$ ?
-  - `aco-sph-005` numerique n2 [2] : [champ proche, champ lointain, impédance de rayonnement, kr] En dessous de quelle distance la vitesse particulaire est-elle déphas…
+  - `aco-sph-005` qcm n1 [2] : [compréhension, champ proche, champ lointain, kr] Cherche d'abord ta propre image. Puis choisis : que fait surtout l'ai…
 
 ### acoustique / reflexion — Réflexion et transmission  (fiche : cours-reflexion)
 
@@ -102,7 +102,7 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `aco-mod-001` numerique n2 [1] : [tuyau quart d'onde, correction de bout] Quelle est la fréquence du premier mode, avec la correction de bout ?
   - `aco-mod-002` qcm n1 [1] : [tuyau fermé-ouvert, harmoniques impaires] Quelles sont les fréquences des deux modes suivants ?
   - `aco-mod-003` numerique n1 [2] : [cavité rectangulaire, mode tangentiel] Quelle est la fréquence du mode tangentiel $(1,1,0)$ ?
-  - `aco-mod-004` numerique n2 [3] : [résonateur de Helmholtz, correction de bout] Quelle est la fréquence de résonance ?
+  - `aco-mod-004` qcm n1 [3] : [compréhension, résonateur de Helmholtz, masse-ressort, tendance] Que fait la note ?
   - `aco-mod-005` ordre-grandeur n2 [4] : [fréquence de Schroeder, champ diffus] Quel est l'ordre de grandeur de sa fréquence de Schroeder ?
   - `aco-mod-006` qcm n3 [4] : [densité modale, tiers d'octave] Combien de modes la bande à 1 kHz contient-elle, par rapport à celle …
   - `aco-mod-007` qcm n2 [1] : [onde stationnaire, nœud de pression, tuyau fermé-ouvert] Où sont les nœuds de pression, en partant du fond ?
@@ -121,7 +121,7 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 - 1. · monopôle, dipôle : rayonnement et puissance en basse fréquence — aco-src-001
 - 2. · directivité, facteur et indice de directivité — aco-src-002
 - 3. · puissance acoustique d'une source, rendement acoustique — aco-src-003
-  - `aco-src-001` numerique n2 [1] : [dipôle, court-circuit acoustique, basse fréquence] Quel est l'écart de niveau de puissance, en dB ?
+  - `aco-src-001` qcm n1 [1] : [compréhension, dipôle, court-circuit acoustique, analogie] Cherche d'abord ta propre image. Puis choisis : que fait l'air dans l…
   - `aco-src-002` qcm n1 [2] : [facteur de directivité, coin, source image] Quel gain de niveau de pression obtient-on par rapport au champ libre…
   - `aco-src-003` numerique n2 [3] : [rendement acoustique, haut-parleur, sensibilité] Quel est son rendement acoustique ?
 
@@ -157,7 +157,7 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `aco-mes-002` numerique n1 [1] : [sensibilité, microphone, tension] Quel est le niveau de pression acoustique, en dB re 20 µPa ?
   - `aco-mes-003` qcm n2 [2] : [sonomètre, bruit impulsionnel, niveau crête] Quelle grandeur faut-il lire sur le sonomètre ?
   - `aco-mes-004` numerique n3 [3] : [intensimétrie, erreur de phase, indice pression-intensité] Quel est l'indice pression-intensité résiduel $\delta_{pI0}$ de la so…
-  - `aco-mes-005` numerique n1 [4] : [puissance acoustique, ISO 3744, surface de mesure] Quel est son niveau de puissance acoustique ?
+  - `aco-mes-005` qcm n1 [4] : [compréhension, puissance acoustique, surface de mesure, méthode] Que faut-il ajouter au niveau moyen ?
 
 ### acoustique / fondements — Théorèmes fondamentaux  (fiche : cours-fondements)
 
@@ -189,7 +189,7 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 - 2. · lois de puissance : monopôle en U⁴, dipôle en U⁶, quadripôle en U⁸ (Lighthill, Curle) — aco-aero-002
 - 3. · surfaces mobiles (Ffowcs Williams-Hawkings) : bruit d'épaisseur, bruit de charge — aco-aero-003
   - `aco-aero-001` qcm n2 [1] : [analogie de Lighthill, tenseur de Lighthill] Quelle affirmation est juste ?
-  - `aco-aero-002` numerique n1 [2] : [loi en U puissance 6, dipôle, Curle, appendice] De combien le niveau de puissance rayonnée augmente-t-il ?
+  - `aco-aero-002` qcm n1 [2] : [compréhension, loi en U puissance 6, dipôle, tendance] De combien monte le bruit rayonné ?
   - `aco-aero-003` qcm n3 [3] : [Ffowcs Williams-Hawkings, bruit de charge, bruit d'épaisseur, hélice marine] Quel terme de l'équation de Ffowcs Williams-Hawkings domine ces raies…
 
 ## vibrations
@@ -486,7 +486,7 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 - 2. · creux de coïncidence, rôle de l'amortissement — vac-tl-002
 - 3. · paroi double : fréquence masse-air-masse, ponts phoniques — vac-tl-003
 - 4. · indice d'affaiblissement, isolement, transmissions latérales — vac-tl-004
-  - `vac-tl-001` numerique n1 [1] : [loi de masse, champ diffus, indice d'affaiblissement] Quel est son indice d'affaiblissement en champ diffus, selon la loi d…
+  - `vac-tl-001` qcm n1 [1] : [compréhension, loi de masse, indice d'affaiblissement, tendance] Que fait l'indice d'affaiblissement $R$ ?
   - `vac-tl-002` qcm n2 [2] : [coïncidence, amortissement, revêtement amortissant] Dans quelle zone l'indice d'affaiblissement s'améliore-t-il ?
   - `vac-tl-003` numerique n2 [3] : [paroi double, masse-air-masse, plaque de plâtre] Quelle est la fréquence de résonance masse-air-masse ?
   - `vac-tl-004` numerique n2 [4] : [indice composite, ouverture, fuite] Quel est l'indice d'affaiblissement de l'ensemble ?
@@ -509,7 +509,7 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 - 2. · baisse des fréquences propres en immersion — vac-fl-001
 - 3. · rayonnement dans l'eau : fréquence critique haute, efficacité faible en basse fréquence — vac-fl-002
 - 4. · impédance de rayonnement d'une structure immergée — vac-fl-003
-  - `vac-fl-001` numerique n2 [1, 2] : [masse ajoutée, immersion, fréquence propre] Quelle est la fréquence du mode dans l'eau ?
+  - `vac-fl-001` qcm n1 [1, 2] : [compréhension, masse ajoutée, immersion, ordre de grandeur] Quelle épaisseur d'eau la tôle entraîne-t-elle avec elle ?
   - `vac-fl-002` ordre-grandeur n2 [3] : [fréquence critique, eau, rayonnement] Quel est l'ordre de grandeur de sa fréquence critique dans l'eau ?
   - `vac-fl-003` qcm n2 [4] : [impédance de rayonnement, masse ajoutée, résistance de rayonnement] Comment est son impédance de rayonnement ?
 
@@ -519,7 +519,7 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
 - 2. · effet de la courbure sur la raideur et le rayonnement — vac-coq-002, vac-coq-003
 - 3. · coques raidies, modes de panneau — vac-coq-004
 - 4. · coques immergées : couplage avec le fluide — vac-coq-005
-  - `vac-coq-001` numerique n1 [1] : [fréquence d'anneau, cylindre, célérité longitudinale] Quelle est sa fréquence d'anneau ?
+  - `vac-coq-001` qcm n1 [1] : [compréhension, fréquence d'anneau, cylindre, sens physique] Que se passe-t-il à cette fréquence ?
   - `vac-coq-002` qcm n2 [1, 2] : [modes circonférentiels, courbure, raideur membranaire] Pourquoi ?
   - `vac-coq-003` qcm n2 [2] : [fréquence d'anneau, isolation, creux de transmission] À quelle fréquence se trouve ce second creux ?
   - `vac-coq-004` numerique n3 [3] : [coque raidie, longueur d'onde de flexion, modes de panneau] À quelle fréquence la longueur d'onde de flexion de la tôle égale-t-e…
@@ -539,7 +539,7 @@ Avant un lot : lire la section du chapitre visé. Viser les notions « ○ », �
   - `vac-num-002` qcm n3 [2] : [éléments de frontière, fréquences irrégulières, Burton-Miller] Où se trouvent ces fréquences ?
   - `vac-num-003` qcm n2 [3] : [PML, couche absorbante, réflexions parasites] Quelle est la cause la plus probable ?
   - `vac-num-004` qcm n2 [4] : [couplage fluide-structure, eau, formulation déplacement-pression] Pourquoi cette méthode découplée est-elle fausse dans l'eau ?
-  - `vac-num-005` numerique n2 [5] : [maillage, longueur d'onde de flexion, plaque] Quelle taille d'élément maximale faut-il ?
+  - `vac-num-005` qcm n1 [5] : [compréhension, maillage, longueur d'onde de flexion, méthode] Que calcules-tu d'abord pour choisir la taille des éléments ?
   - `vac-num-006` qcm n1 [6] : [vérification, validation, convergence] Quelle action relève de la **vérification** ?
   - `vac-num-007` numerique n2 [7] : [calcul harmonique, pas en fréquence, résonance manquée] Quelle est la largeur de bande à −3 dB de ce mode ?
   - `vac-num-008` numerique n2 [8] : [CFL, pas de temps, schéma explicite] Quel est le pas de temps maximal selon le critère de Courant (CFL) ?

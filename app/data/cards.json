@@ -598,7 +598,7 @@
   {
    "schema_version": 0,
    "id": "aco-aero-002",
-   "type": "numerique",
+   "type": "qcm",
    "domaine": "acoustique",
    "sous_domaine": "aeroacoustique",
    "notions": [
@@ -608,56 +608,39 @@
    "statut": "brouillon",
    "cours": "cours-aeroacoustique",
    "tags": [
+    "compréhension",
     "loi en U puissance 6",
     "dipôle",
-    "Curle",
-    "appendice"
+    "tendance"
    ],
-   "reponse": 5.8146,
-   "unite": "\\mathrm{dB}",
-   "tolerance": 0.01,
+   "choix": [
+    {
+     "texte": "+6 dB",
+     "pourquoi": "Ce serait une pression simplement proportionnelle à U. Ici, elle croît comme U³."
+    },
+    {
+     "texte": "+18 dB",
+     "correct": true
+    },
+    {
+     "texte": "+12 dB",
+     "pourquoi": "C'est la loi en U⁴ d'un monopôle, par exemple un débit fluctuant. Un effort sur une surface donne un dipôle."
+    },
+    {
+     "texte": "+24 dB",
+     "pourquoi": "C'est la loi en U⁸ de la turbulence libre, sans surface (quadripôle)."
+    }
+   ],
    "xp": 10,
    "fichier": "cards/acoustique/aco-aero-002.md",
-   "hash": "f8feaedf44",
+   "hash": "f4313a9a4a",
    "chapitre": "Aéroacoustique",
-   "enonce": "Le bruit d'écoulement d'un appendice rigide est dominé par les efforts instationnaires sur sa surface. La vitesse passe de $12$ à $15$ nœuds. La géométrie de l'écoulement ne change pas (même nombre de Strouhal).",
-   "question": "De combien le niveau de puissance rayonnée augmente-t-il ?",
-   "formule": "$$W \\propto \\rho_0 \\frac{U^6 L^2}{c_0^3}$$\n\n$$\\Delta L_W = 60\\log_{10}\\frac{U_2}{U_1}$$",
-   "explication": "Des efforts fluctuants sur une surface rigide forment une source dipolaire (Curle). La puissance varie en $U^6$. On obtient $\\Delta L_W = 60\\log_{10}(15/12) \\approx 5{,}8\\,\\mathrm{dB}$. Un quadripôle donnerait $7{,}8\\,\\mathrm{dB}$, un monopôle $3{,}9\\,\\mathrm{dB}$. Les fréquences augmentent aussi dans le rapport $15/12$, à Strouhal constant.",
-   "pratique": "On identifie le mécanisme dominant en traçant le niveau en fonction de $\\log U$ : la pente vaut 40, 60 ou 80 dB par décade. Une pente plus forte que prévu indique souvent un début de cavitation.",
-   "reference": "Blake, *Mechanics of Flow-Induced Sound and Vibration*.",
-   "variantes": [
-    {
-     "reponse": 5.8146,
-     "enonce": "Le bruit d'écoulement d'un appendice rigide est dominé par les efforts instationnaires sur sa surface. La vitesse passe de $12$ à $15$ nœuds. La géométrie de l'écoulement ne change pas (même nombre de Strouhal).",
-     "explication": "Des efforts fluctuants sur une surface rigide forment une source dipolaire (Curle). La puissance varie en $U^6$. On obtient $\\Delta L_W = 60\\log_{10}(15/12) \\approx 5{,}8\\,\\mathrm{dB}$. Un quadripôle donnerait $7{,}8\\,\\mathrm{dB}$, un monopôle $3{,}9\\,\\mathrm{dB}$. Les fréquences augmentent aussi dans le rapport $15/12$, à Strouhal constant."
-    },
-    {
-     "reponse": 8.7677,
-     "enonce": "Le bruit d'écoulement d'un appendice rigide est dominé par les efforts instationnaires sur sa surface. La vitesse passe de $10$ à $14$ nœuds. La géométrie de l'écoulement ne change pas (même nombre de Strouhal).",
-     "explication": "Des efforts fluctuants sur une surface rigide forment une source dipolaire (Curle). La puissance varie en $U^6$. On obtient $\\Delta L_W = 60\\log_{10}(14/10) \\approx 8{,}8\\,\\mathrm{dB}$. Un quadripôle donnerait $11{,}7\\,\\mathrm{dB}$, un monopôle $5{,}8\\,\\mathrm{dB}$. Les fréquences augmentent aussi dans le rapport $14/10$, à Strouhal constant."
-    },
-    {
-     "reponse": 10.565,
-     "enonce": "Le bruit d'écoulement d'un appendice rigide est dominé par les efforts instationnaires sur sa surface. La vitesse passe de $8$ à $12$ nœuds. La géométrie de l'écoulement ne change pas (même nombre de Strouhal).",
-     "explication": "Des efforts fluctuants sur une surface rigide forment une source dipolaire (Curle). La puissance varie en $U^6$. On obtient $\\Delta L_W = 60\\log_{10}(12/8) \\approx 10{,}6\\,\\mathrm{dB}$. Un quadripôle donnerait $14{,}1\\,\\mathrm{dB}$, un monopôle $7\\,\\mathrm{dB}$. Les fréquences augmentent aussi dans le rapport $12/8$, à Strouhal constant."
-    },
-    {
-     "reponse": 7.4963,
-     "enonce": "Le bruit d'écoulement d'un appendice rigide est dominé par les efforts instationnaires sur sa surface. La vitesse passe de $15$ à $20$ nœuds. La géométrie de l'écoulement ne change pas (même nombre de Strouhal).",
-     "explication": "Des efforts fluctuants sur une surface rigide forment une source dipolaire (Curle). La puissance varie en $U^6$. On obtient $\\Delta L_W = 60\\log_{10}(20/15) \\approx 7{,}5\\,\\mathrm{dB}$. Un quadripôle donnerait $10\\,\\mathrm{dB}$, un monopôle $5\\,\\mathrm{dB}$. Les fréquences augmentent aussi dans le rapport $20/15$, à Strouhal constant."
-    },
-    {
-     "reponse": 6.8366,
-     "enonce": "Le bruit d'écoulement d'un appendice rigide est dominé par les efforts instationnaires sur sa surface. La vitesse passe de $20$ à $26$ nœuds. La géométrie de l'écoulement ne change pas (même nombre de Strouhal).",
-     "explication": "Des efforts fluctuants sur une surface rigide forment une source dipolaire (Curle). La puissance varie en $U^6$. On obtient $\\Delta L_W = 60\\log_{10}(26/20) \\approx 6{,}8\\,\\mathrm{dB}$. Un quadripôle donnerait $9{,}1\\,\\mathrm{dB}$, un monopôle $4{,}6\\,\\mathrm{dB}$. Les fréquences augmentent aussi dans le rapport $26/20$, à Strouhal constant."
-    },
-    {
-     "reponse": 13.311,
-     "enonce": "Le bruit d'écoulement d'un appendice rigide est dominé par les efforts instationnaires sur sa surface. La vitesse passe de $6$ à $10$ nœuds. La géométrie de l'écoulement ne change pas (même nombre de Strouhal).",
-     "explication": "Des efforts fluctuants sur une surface rigide forment une source dipolaire (Curle). La puissance varie en $U^6$. On obtient $\\Delta L_W = 60\\log_{10}(10/6) \\approx 13{,}3\\,\\mathrm{dB}$. Un quadripôle donnerait $17{,}7\\,\\mathrm{dB}$, un monopôle $8{,}9\\,\\mathrm{dB}$. Les fréquences augmentent aussi dans le rapport $10/6$, à Strouhal constant."
-    }
-   ]
+   "enonce": "Un petit appendice rigide est placé dans un écoulement lent devant la vitesse du son. Son bruit vient des efforts fluctuants sur sa surface. La vitesse de l'écoulement **double**.",
+   "question": "De combien monte le bruit rayonné ?",
+   "formule": "$$W \\propto U^6 \\;\\Rightarrow\\; 60\\log_{10} U$$",
+   "explication": "**L'image.** Un drapeau dans le vent. Le vent double : la force est quatre fois plus grande, et le drapeau claque deux fois plus vite.\n\n**D'où vient le 6.** L'effort varie en $U^2$. Sa fréquence varie en $U$. Le son suit la **variation** de l'effort par seconde : la pression varie donc en $U^3$, et la puissance en $U^6$. Doubler $U$ multiplie la pression par 8, soit $+18\\,\\mathrm{dB}$.\n\n**La limite.** La loi suppose un appendice petit devant la longueur d'onde.\n\n**Le calcul, pour le refaire.** De 12 à 15 nœuds : $60\\log_{10}(15/12) = 5{,}8\\,\\mathrm{dB}$.",
+   "pratique": "Trace le niveau en fonction du logarithme de la vitesse. La pente désigne la source : 40 par décade pour un monopôle, 60 pour un dipôle, 80 pour un quadripôle.",
+   "reference": "Blake, *Mechanics of Flow-Induced Sound and Vibration*."
   },
   {
    "schema_version": 0,
@@ -1521,7 +1504,7 @@
   {
    "schema_version": 0,
    "id": "aco-gr-003",
-   "type": "ordre-grandeur",
+   "type": "qcm",
    "domaine": "acoustique",
    "sous_domaine": "grandeurs",
    "notions": [
@@ -1531,21 +1514,38 @@
    "statut": "brouillon",
    "cours": "cours-grandeurs",
    "tags": [
+    "compréhension",
     "seuil d'audition",
-    "déplacement particulaire"
+    "déplacement particulaire",
+    "ordre de grandeur"
    ],
-   "reponse": 7.7,
-   "unite": "\\mathrm{pm}",
-   "facteur": 3,
+   "choix": [
+    {
+     "texte": "L'épaisseur d'un cheveu",
+     "pourquoi": "Un cheveu fait environ 70 µm : dix millions de fois trop. Même à 120 dB, le mouvement reste sous 10 µm à 1 kHz."
+    },
+    {
+     "texte": "La taille d'une bactérie",
+     "pourquoi": "Une bactérie fait environ 1 µm. Ce mouvement correspond à un son d'environ 100 dB à 1 kHz."
+    },
+    {
+     "texte": "La taille d'un virus",
+     "pourquoi": "Un virus fait environ 0,1 µm. Ce mouvement correspond à un son d'environ 80 dB à 1 kHz."
+    },
+    {
+     "texte": "Une fraction d'atome",
+     "correct": true
+    }
+   ],
    "xp": 10,
    "fichier": "cards/acoustique/aco-gr-003.md",
-   "hash": "0e19a2549d",
+   "hash": "62a7ebb3b5",
    "chapitre": "Grandeurs acoustiques",
-   "enonce": "Une onde plane à $1\\,\\mathrm{kHz}$ arrive au seuil d'audition : $0\\,\\mathrm{dB}$ re $20\\,\\mathrm{\\mu Pa}$. Air : $\\rho c \\approx 413\\,\\mathrm{Pa{\\cdot}s/m}$.",
-   "question": "Quel est l'ordre de grandeur du déplacement particulaire efficace, en picomètres ?",
-   "formule": "$$\\xi = \\frac{p}{\\rho c\\, \\omega}$$",
-   "explication": "$u = 2\\cdot10^{-5}/413 \\approx 4{,}8\\cdot10^{-8}\\,\\mathrm{m/s}$. Puis $\\xi = u/(2\\pi \\times 1000) \\approx 7{,}7\\cdot10^{-12}\\,\\mathrm{m}$, soit environ $8\\,\\mathrm{pm}$.\n\nC'est environ un dixième du diamètre d'un atome.",
-   "pratique": "L'oreille détecte des mouvements plus petits qu'un atome. Le bruit thermique de l'air fixe une limite proche.",
+   "enonce": "Un son à $1\\,\\mathrm{kHz}$ est juste audible : $0\\,\\mathrm{dB}$ dans l'air. L'air oscille autour de sa position.",
+   "question": "Quelle est la taille de ce mouvement ?",
+   "formule": "$$\\xi = \\frac{p}{\\rho c\\,\\omega}$$",
+   "explication": "**L'image.** Grossis un atome jusqu'à la taille d'un terrain de football, 100 m. L'air bouge alors de moins de 10 m.\n\n**L'ordre de grandeur.** $\\xi$ vaut environ $8\\,\\mathrm{pm}$, soit un dixième d'atome. C'est un mouvement moyen : l'agitation thermique de chaque molécule est bien plus grande.\n\n**Le sens de la formule.** $\\omega$ est au dénominateur. À pression égale, un son grave déplace donc plus d'air : dix fois plus à $100\\,\\mathrm{Hz}$ qu'à $1\\,\\mathrm{kHz}$.\n\n**Le calcul, pour le refaire.** $u = p/\\rho c = 2 \\times 10^{-5}/413 = 4{,}8 \\times 10^{-8}\\,\\mathrm{m/s}$. Puis $\\xi = u/(2\\pi \\times 1000) = 7{,}7 \\times 10^{-12}\\,\\mathrm{m}$.",
+   "pratique": "C'est pourquoi un caisson de basses a une grande membrane et une grande course, et un tweeter une petite.",
    "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
   },
   {
@@ -2791,7 +2791,7 @@
   {
    "schema_version": 0,
    "id": "aco-mes-005",
-   "type": "numerique",
+   "type": "qcm",
    "domaine": "acoustique",
    "sous_domaine": "mesure",
    "notions": [
@@ -2801,55 +2801,39 @@
    "statut": "brouillon",
    "cours": "cours-mesure",
    "tags": [
+    "compréhension",
     "puissance acoustique",
-    "ISO 3744",
-    "surface de mesure"
+    "surface de mesure",
+    "méthode"
    ],
-   "reponse": 89.002,
-   "unite": "\\mathrm{dB}",
-   "tolerance": 0.02,
+   "choix": [
+    {
+     "texte": "Rien, les deux niveaux sont égaux",
+     "pourquoi": "C'est vrai seulement si la surface vaut 1 m², soit un hémisphère de 40 cm de rayon."
+    },
+    {
+     "texte": "10 log de la surface en m²",
+     "correct": true
+    },
+    {
+     "texte": "20 log de la surface en m²",
+     "pourquoi": "La puissance est proportionnelle à la surface, pas à son carré. Le facteur est donc 10."
+    },
+    {
+     "texte": "10 log du rayon en m",
+     "pourquoi": "La surface croît comme le carré du rayon. Le rayon entre donc en 20 log."
+    }
+   ],
    "xp": 10,
    "fichier": "cards/acoustique/aco-mes-005.md",
-   "hash": "7c5f7f476b",
+   "hash": "921a02a3d2",
    "chapitre": "Mesures acoustiques",
-   "enonce": "Une machine est posée sur un sol réfléchissant. On mesure la pression sur un hémisphère de rayon $r = 2\\,\\mathrm{m}$ qui l'entoure. Niveau moyen énergétique, corrigé du bruit de fond : $\\bar L_p = 75\\,\\mathrm{dB}$. Correction d'environnement nulle.",
-   "question": "Quel est son niveau de puissance acoustique ?",
+   "enonce": "Une machine est posée sur un sol réfléchissant. Tu as mesuré le niveau de pression moyen sur un hémisphère autour d'elle. Tu veux son niveau de puissance.",
+   "question": "Que faut-il ajouter au niveau moyen ?",
    "formule": "$$L_W = \\bar L_p + 10\\log_{10}\\frac{S}{S_0}$$",
-   "explication": "$S = 2\\pi r^2 = 25{,}1\\,\\mathrm{m^2}$, et $S_0 = 1\\,\\mathrm{m^2}$.\n\n$L_W = 75 + 10\\log_{10}25{,}1 = 75 + 14 = 89\\,\\mathrm{dB}$.\n\nLa moyenne de $L_p$ est énergétique : on moyenne les $10^{L_i/10}$, pas les niveaux.",
-   "pratique": "Si le bruit de fond est fort ou non stationnaire, l'ISO 9614 (intensité) est plus robuste : une source extérieure stationnaire apporte un flux net nul à travers la surface.",
-   "reference": "ISO 3744, *Détermination des niveaux de puissance acoustique — Méthode d'expertise*.",
-   "variantes": [
-    {
-     "reponse": 89.002,
-     "enonce": "Une machine est posée sur un sol réfléchissant. On mesure la pression sur un hémisphère de rayon $r = 2\\,\\mathrm{m}$ qui l'entoure. Niveau moyen énergétique, corrigé du bruit de fond : $\\bar L_p = 75\\,\\mathrm{dB}$. Correction d'environnement nulle.",
-     "explication": "$S = 2\\pi r^2 = 25{,}1\\,\\mathrm{m^2}$, et $S_0 = 1\\,\\mathrm{m^2}$.\n\n$L_W = 75 + 10\\log_{10}25{,}1 = 75 + 14 = 89\\,\\mathrm{dB}$.\n\nLa moyenne de $L_p$ est énergétique : on moyenne les $10^{L_i/10}$, pas les niveaux."
-    },
-    {
-     "reponse": 89.982,
-     "enonce": "Une machine est posée sur un sol réfléchissant. On mesure la pression sur un hémisphère de rayon $r = 1\\,\\mathrm{m}$ qui l'entoure. Niveau moyen énergétique, corrigé du bruit de fond : $\\bar L_p = 82\\,\\mathrm{dB}$. Correction d'environnement nulle.",
-     "explication": "$S = 2\\pi r^2 = 6{,}28\\,\\mathrm{m^2}$, et $S_0 = 1\\,\\mathrm{m^2}$.\n\n$L_W = 82 + 10\\log_{10}6{,}28 = 82 + 8 = 90\\,\\mathrm{dB}$.\n\nLa moyenne de $L_p$ est énergétique : on moyenne les $10^{L_i/10}$, pas les niveaux."
-    },
-    {
-     "reponse": 85.524,
-     "enonce": "Une machine est posée sur un sol réfléchissant. On mesure la pression sur un hémisphère de rayon $r = 3\\,\\mathrm{m}$ qui l'entoure. Niveau moyen énergétique, corrigé du bruit de fond : $\\bar L_p = 68\\,\\mathrm{dB}$. Correction d'environnement nulle.",
-     "explication": "$S = 2\\pi r^2 = 56{,}5\\,\\mathrm{m^2}$, et $S_0 = 1\\,\\mathrm{m^2}$.\n\n$L_W = 68 + 10\\log_{10}56{,}5 = 68 + 17{,}5 = 85{,}5\\,\\mathrm{dB}$.\n\nLa moyenne de $L_p$ est énergétique : on moyenne les $10^{L_i/10}$, pas les niveaux."
-    },
-    {
-     "reponse": 101.5,
-     "enonce": "Une machine est posée sur un sol réfléchissant. On mesure la pression sur un hémisphère de rayon $r = 1{,}5\\,\\mathrm{m}$ qui l'entoure. Niveau moyen énergétique, corrigé du bruit de fond : $\\bar L_p = 90\\,\\mathrm{dB}$. Correction d'environnement nulle.",
-     "explication": "$S = 2\\pi r^2 = 14{,}1\\,\\mathrm{m^2}$, et $S_0 = 1\\,\\mathrm{m^2}$.\n\n$L_W = 90 + 10\\log_{10}14{,}1 = 90 + 11{,}5 = 101{,}5\\,\\mathrm{dB}$.\n\nLa moyenne de $L_p$ est énergétique : on moyenne les $10^{L_i/10}$, pas les niveaux."
-    },
-    {
-     "reponse": 80.023,
-     "enonce": "Une machine est posée sur un sol réfléchissant. On mesure la pression sur un hémisphère de rayon $r = 4\\,\\mathrm{m}$ qui l'entoure. Niveau moyen énergétique, corrigé du bruit de fond : $\\bar L_p = 60\\,\\mathrm{dB}$. Correction d'environnement nulle.",
-     "explication": "$S = 2\\pi r^2 = 101\\,\\mathrm{m^2}$, et $S_0 = 1\\,\\mathrm{m^2}$.\n\n$L_W = 60 + 10\\log_{10}101 = 60 + 20 = 80\\,\\mathrm{dB}$.\n\nLa moyenne de $L_p$ est énergétique : on moyenne les $10^{L_i/10}$, pas les niveaux."
-    },
-    {
-     "reponse": 86.941,
-     "enonce": "Une machine est posée sur un sol réfléchissant. On mesure la pression sur un hémisphère de rayon $r = 2{,}5\\,\\mathrm{m}$ qui l'entoure. Niveau moyen énergétique, corrigé du bruit de fond : $\\bar L_p = 71\\,\\mathrm{dB}$. Correction d'environnement nulle.",
-     "explication": "$S = 2\\pi r^2 = 39{,}3\\,\\mathrm{m^2}$, et $S_0 = 1\\,\\mathrm{m^2}$.\n\n$L_W = 71 + 10\\log_{10}39{,}3 = 71 + 15{,}9 = 86{,}9\\,\\mathrm{dB}$.\n\nLa moyenne de $L_p$ est énergétique : on moyenne les $10^{L_i/10}$, pas les niveaux."
-    }
-   ]
+   "explication": "**L'image.** Un arroseur de jardin. Tu mesures la pluie reçue par mètre carré. Pour trouver le débit total, tu multiplies par la surface arrosée.\n\n**La méthode.** 1) Moyenner les niveaux en énergie. 2) Calculer la surface de mesure. 3) Ajouter $10\\log_{10} S$, avec $S_0 = 1\\,\\mathrm{m^2}$.\n\n**Le contrôle.** Double le rayon : la pression baisse de 6 dB et la surface en ajoute 6. La puissance ne change pas, car elle appartient à la machine.\n\n**Le calcul, pour le refaire.** $r = 2\\,\\mathrm{m}$ et $\\bar L_p = 75\\,\\mathrm{dB}$ : $S = 2\\pi r^2 = 25\\,\\mathrm{m^2}$, donc $L_W = 75 + 14 = 89\\,\\mathrm{dB}$.",
+   "pratique": "Si le bruit de fond est fort mais stationnaire, mesure plutôt l'intensité (ISO 9614) : une source extérieure apporte un flux net nul.",
+   "reference": "ISO 3744, *Détermination des niveaux de puissance acoustique — Méthode d'expertise*."
   },
   {
    "schema_version": 0,
@@ -3044,55 +3028,46 @@
   {
    "schema_version": 0,
    "id": "aco-mod-004",
-   "type": "numerique",
+   "type": "qcm",
    "domaine": "acoustique",
    "sous_domaine": "modes",
    "notions": [
     3
    ],
-   "niveau": 2,
+   "niveau": 1,
    "statut": "brouillon",
    "cours": "cours-modes",
    "tags": [
+    "compréhension",
     "résonateur de Helmholtz",
-    "correction de bout"
+    "masse-ressort",
+    "tendance"
    ],
-   "reponse": 118.21,
-   "unite": "\\mathrm{Hz}",
-   "tolerance": 0.02,
    "widget_verso": "helmholtz",
-   "xp": 15,
-   "fichier": "cards/acoustique/aco-mod-004.md",
-   "hash": "cfdca9b452",
-   "chapitre": "Tuyaux, cavités et résonateurs",
-   "enonce": "Un résonateur de Helmholtz a un volume $V = 1\\,\\mathrm{L}$. Son col mesure $5\\,\\mathrm{cm}$ de long et $1\\,\\mathrm{cm}$ de rayon. On prend une correction de bout totale de $1{,}7\\,a$. Air : $c = 343\\,\\mathrm{m/s}$.",
-   "question": "Quelle est la fréquence de résonance ?",
-   "formule": "$$L' = L + 1{,}7\\,a$$\n\n$$f_0 = \\frac{c}{2\\pi}\\sqrt{\\frac{S}{V L'}}$$",
-   "explication": "$S = \\pi a^2 = 0{,}000314\\,\\mathrm{m^2}$. $L' = 0{,}05 + 0{,}017 = 0{,}067\\,\\mathrm{m}$.\n\n$f_0 = 54{,}6 \\times \\sqrt{S/(V L')} = 118\\,\\mathrm{Hz}$.\n\nHypothèse vérifiée : $\\lambda \\approx 2{,}9\\,\\mathrm{m}$, bien plus grand que le résonateur.",
-   "pratique": "On accorde ces résonateurs sur un mode gênant de salle ou de conduit. Un matériau poreux dans le col élargit la bande et réduit le pic.",
-   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd.",
-   "variantes": [
+   "choix": [
     {
-     "reponse": 118.21,
-     "enonce": "Un résonateur de Helmholtz a un volume $V = 1\\,\\mathrm{L}$. Son col mesure $5\\,\\mathrm{cm}$ de long et $1\\,\\mathrm{cm}$ de rayon. On prend une correction de bout totale de $1{,}7\\,a$. Air : $c = 343\\,\\mathrm{m/s}$.",
-     "explication": "$S = \\pi a^2 = 0{,}000314\\,\\mathrm{m^2}$. $L' = 0{,}05 + 0{,}017 = 0{,}067\\,\\mathrm{m}$.\n\n$f_0 = 54{,}6 \\times \\sqrt{S/(V L')} = 118\\,\\mathrm{Hz}$.\n\nHypothèse vérifiée : $\\lambda \\approx 2{,}9\\,\\mathrm{m}$, bien plus grand que le résonateur."
+     "texte": "Elle devient plus grave",
+     "pourquoi": "L'eau n'alourdit pas la partie qui vibre : la masse est l'air du goulot, et il n'a pas changé."
     },
     {
-     "reponse": 126.81,
-     "enonce": "Un résonateur de Helmholtz a un volume $V = 2\\,\\mathrm{L}$. Son col mesure $4\\,\\mathrm{cm}$ de long et $1{,}5\\,\\mathrm{cm}$ de rayon. On prend une correction de bout totale de $1{,}7\\,a$. Air : $c = 343\\,\\mathrm{m/s}$.",
-     "explication": "$S = \\pi a^2 = 0{,}000707\\,\\mathrm{m^2}$. $L' = 0{,}04 + 0{,}0255 = 0{,}0655\\,\\mathrm{m}$.\n\n$f_0 = 54{,}6 \\times \\sqrt{S/(V L')} = 127\\,\\mathrm{Hz}$.\n\nHypothèse vérifiée : $\\lambda \\approx 2{,}7\\,\\mathrm{m}$, bien plus grand que le résonateur."
+     "texte": "Elle ne change pas",
+     "pourquoi": "Le goulot ne change pas, mais le volume d'air de la bouteille diminue. Le ressort n'est plus le même."
     },
     {
-     "reponse": 165.79,
-     "enonce": "Un résonateur de Helmholtz a un volume $V = 0{,}5\\,\\mathrm{L}$. Son col mesure $3\\,\\mathrm{cm}$ de long et $0{,}8\\,\\mathrm{cm}$ de rayon. On prend une correction de bout totale de $1{,}7\\,a$. Air : $c = 343\\,\\mathrm{m/s}$.",
-     "explication": "$S = \\pi a^2 = 0{,}000201\\,\\mathrm{m^2}$. $L' = 0{,}03 + 0{,}0136 = 0{,}0436\\,\\mathrm{m}$.\n\n$f_0 = 54{,}6 \\times \\sqrt{S/(V L')} = 166\\,\\mathrm{Hz}$.\n\nHypothèse vérifiée : $\\lambda \\approx 2{,}1\\,\\mathrm{m}$, bien plus grand que le résonateur."
-    },
-    {
-     "reponse": 105.73,
-     "enonce": "Un résonateur de Helmholtz a un volume $V = 1{,}5\\,\\mathrm{L}$. Son col mesure $6\\,\\mathrm{cm}$ de long et $1{,}2\\,\\mathrm{cm}$ de rayon. On prend une correction de bout totale de $1{,}7\\,a$. Air : $c = 343\\,\\mathrm{m/s}$.",
-     "explication": "$S = \\pi a^2 = 0{,}000452\\,\\mathrm{m^2}$. $L' = 0{,}06 + 0{,}0204 = 0{,}0804\\,\\mathrm{m}$.\n\n$f_0 = 54{,}6 \\times \\sqrt{S/(V L')} = 106\\,\\mathrm{Hz}$.\n\nHypothèse vérifiée : $\\lambda \\approx 3{,}2\\,\\mathrm{m}$, bien plus grand que le résonateur."
+     "texte": "Elle devient plus aiguë",
+     "correct": true
     }
-   ]
+   ],
+   "xp": 10,
+   "fichier": "cards/acoustique/aco-mod-004.md",
+   "hash": "4f124e9f08",
+   "chapitre": "Tuyaux, cavités et résonateurs",
+   "enonce": "Tu souffles sur le goulot d'une bouteille : elle donne une note grave. Tu verses de l'eau dedans, puis tu souffles à nouveau.",
+   "question": "Que fait la note ?",
+   "formule": "$$f_0 = \\frac{c}{2\\pi}\\sqrt{\\frac{S}{V L'}}$$",
+   "explication": "**L'image.** Une seringue bouchée. Avec peu d'air, le piston est dur à enfoncer. Avec beaucoup d'air, il est souple.\n\n**Le sens de la formule.** L'air du goulot est la masse. L'air de la bouteille est le ressort. L'eau réduit le volume $V$ : le ressort se raidit et la note monte. Moitié moins d'air multiplie la fréquence par $\\sqrt2$, soit une demi-octave.\n\n**La limite.** L'image tient si la longueur d'onde est bien plus grande que la bouteille.\n\n**Le calcul, pour le refaire.** Volume 1 L, goulot de 5 cm, rayon $a = 1\\,\\mathrm{cm}$. $S = \\pi a^2 = 3{,}14 \\times 10^{-4}\\,\\mathrm{m^2}$. $L' = 5 + 1{,}7 = 6{,}7\\,\\mathrm{cm}$, avec la correction de bout $1{,}7\\,a$. On trouve $f_0 = 118\\,\\mathrm{Hz}$.",
+   "pratique": "Même logique pour un résonateur de salle ou de conduit : grand volume et goulot long et étroit pour viser les graves.",
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
   },
   {
    "schema_version": 0,
@@ -4332,66 +4307,98 @@
   {
    "schema_version": 0,
    "id": "aco-sph-005",
-   "type": "numerique",
+   "type": "qcm",
    "domaine": "acoustique",
    "sous_domaine": "ondes-spheriques",
    "notions": [
     2
    ],
-   "niveau": 2,
+   "niveau": 1,
    "statut": "brouillon",
    "cle": true,
    "cours": "cours-ondes-spheriques",
    "tags": [
+    "compréhension",
     "champ proche",
     "champ lointain",
-    "impédance de rayonnement",
-    "kr"
+    "kr",
+    "analogie"
    ],
-   "reponse": 0.5459,
-   "unite": "\\mathrm{m}",
-   "tolerance": 0.02,
-   "xp": 15,
+   "choix": [
+    {
+     "texte": "Il se comprime et emporte l'énergie au loin",
+     "pourquoi": "C'est le champ lointain. Tout près, la plus grande part de l'énergie va et vient sans partir."
+    },
+    {
+     "texte": "Il reste presque immobile",
+     "pourquoi": "Au contraire : à pression égale, il bouge bien plus que dans une onde plane."
+    },
+    {
+     "texte": "Il va et vient en bloc, presque sans se comprimer",
+     "correct": true
+    },
+    {
+     "texte": "Il se comporte comme dans une onde plane",
+     "pourquoi": "C'est vrai loin de la source, quand la pression et la vitesse sont en phase."
+    }
+   ],
+   "xp": 10,
    "fichier": "cards/acoustique/aco-sph-005.md",
-   "hash": "0e3f9ff085",
+   "hash": "820058b0de",
    "chapitre": "Ondes sphériques et divergence",
-   "enonce": "Un monopôle rayonne à $100\\,\\mathrm{Hz}$ dans l'air, $c = 343\\,\\mathrm{m/s}$. On s'approche de la source.",
-   "question": "En dessous de quelle distance la vitesse particulaire est-elle déphasée de plus de $45{}^\\circ$ par rapport à la pression ?",
-   "formule": "$$\\frac{p}{u} = \\rho c\\,\\frac{jkr}{1 + jkr}$$\n\n$$\\varphi = \\arctan\\frac{1}{kr}$$",
-   "explication": "Le déphasage atteint $45{}^\\circ$ pour $kr = 1$, soit $r = c/(2\\pi f) = \\lambda/2\\pi$. On trouve $r = 0{,}546\\,\\mathrm{m}$. Plus près, la vitesse a une forte part réactive : elle stocke de l'énergie sans la transporter. Plus loin, $p/u \\to \\rho c$ et l'onde se comporte localement comme une onde plane. À $kr = 1$, le module de $p/u$ ne vaut que $\\rho c/\\sqrt2$.",
-   "pratique": "Une mesure de pression faite trop près d'une source basse fréquence ne donne pas la puissance rayonnée. La sonde intensimétrique, elle, mesure la seule part active, même en champ proche.",
+   "enonce": "Une petite source pulse dans l'air. Tu t'en approches, beaucoup plus près qu'un sixième de longueur d'onde.",
+   "question": "Cherche d'abord ta propre image. Puis choisis : que fait surtout l'air à cet endroit ?",
+   "formule": "$$kr = 1 \\;\\Leftrightarrow\\; r = \\frac{\\lambda}{2\\pi} \\approx \\frac{\\lambda}{6}$$",
+   "explication": "**L'image.** Un ballon qui gonfle et dégonfle lentement sous l'eau. L'eau proche s'écarte, puis revient. Elle agit comme une masse accrochée au ballon.\n\n**Le sens de la formule.** $kr$ compare la distance à la longueur d'onde. Pour $kr \\ll 1$, l'inertie domine : pression et vitesse sont presque en quadrature, donc presque aucune énergie ne part. Pour $kr \\gg 1$, elles sont en phase et l'onde emporte l'énergie.\n\n**La nuance.** Une petite part active existe toujours en champ proche. C'est elle qui forme le son lointain.\n\n**Le calcul, pour le refaire.** $r = c/(2\\pi f) = 343/(2\\pi \\times 100) = 0{,}55\\,\\mathrm{m}$. À cette distance, pression et vitesse sont déphasées de $45{}^\\circ$.",
+   "pratique": "Repère : à $100\\,\\mathrm{Hz}$ dans l'air, la frontière est à environ 55 cm. Plus près, le niveau de vitesse ne donne pas la puissance rayonnée.",
    "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
   },
   {
    "schema_version": 0,
    "id": "aco-src-001",
-   "type": "numerique",
+   "type": "qcm",
    "domaine": "acoustique",
    "sous_domaine": "sources",
    "notions": [
     1
    ],
-   "niveau": 2,
+   "niveau": 1,
    "statut": "brouillon",
    "cours": "cours-sources",
    "tags": [
+    "compréhension",
     "dipôle",
     "court-circuit acoustique",
-    "basse fréquence"
+    "analogie"
    ],
-   "reponse": -19.52,
-   "unite": "\\mathrm{dB}",
-   "tolerance": 0.02,
    "widget_verso": "dipole",
-   "xp": 15,
+   "choix": [
+    {
+     "texte": "Il contourne le bord, de l'avant vers l'arrière",
+     "correct": true
+    },
+    {
+     "texte": "Il freine la membrane, qui ne bouge plus",
+     "pourquoi": "Au contraire : sans caisse, la membrane est plus libre. Elle bouge, mais ce mouvement ne rayonne presque pas."
+    },
+    {
+     "texte": "Il absorbe les graves avant l'auditeur",
+     "pourquoi": "L'absorption de l'air touche surtout les aigus. Elle est négligeable dans les basses."
+    },
+    {
+     "texte": "Il résonne derrière la membrane",
+     "pourquoi": "Rien n'enferme l'air derrière : il n'y a pas de cavité. La perte vient de l'annulation avant-arrière."
+    }
+   ],
+   "xp": 10,
    "fichier": "cards/acoustique/aco-src-001.md",
-   "hash": "8fa4b60cba",
+   "hash": "7d515fd76e",
    "chapitre": "Sources sonores et directivité",
-   "enonce": "Deux petites sources identiques, distantes de $d = 10\\,\\mathrm{cm}$, vibrent en opposition de phase à $100\\,\\mathrm{Hz}$. Air : $c = 343\\,\\mathrm{m/s}$. On compare la puissance totale à celle d'une seule source, seule en champ libre.",
-   "question": "Quel est l'écart de niveau de puissance, en dB ?",
-   "formule": "$$\\frac{W}{W_1} = 2\\left(1 - \\frac{\\sin kd}{kd}\\right)$$",
-   "explication": "$k = 2\\pi \\times 100/343 = 1{,}83\\,\\mathrm{m^{-1}}$ et $kd = 0{,}183$.\n\n$W/W_1 = 2(1 - 0{,}9944) = 0{,}0112$, soit $-19{,}5\\,\\mathrm{dB}$.\n\nEn basse fréquence, ce rapport vaut $(kd)^2/3$. Le fluide passe d'une source à l'autre sans être comprimé : c'est le court-circuit acoustique.",
-   "pratique": "Un haut-parleur sans baffle est un dipôle : il perd ses basses. Une enceinte close sépare l'avant de l'arrière et le rend monopôle.",
+   "enonce": "Un haut-parleur nu, sans enceinte, n'a presque pas de basses. Monté dans une caisse close, il les retrouve.",
+   "question": "Cherche d'abord ta propre image. Puis choisis : que fait l'air dans les basses, sans la caisse ?",
+   "formule": "$$\\frac{W}{W_1} \\approx \\frac{(kd)^2}{3} \\quad (kd \\ll 1)$$",
+   "explication": "**L'image.** Une rame agitée lentement dans l'eau. L'eau glisse autour du bord et comble le vide derrière : aucune vague ne part. C'est le court-circuit acoustique.\n\n**Le sens de la formule.** $d$ est la distance entre l'avant et l'arrière. Seul compte $kd$, c'est-à-dire $d$ comparée à la longueur d'onde. Si $d$ est petite, l'air a le temps de faire le tour et les deux faces s'annulent.\n\n**La limite.** Quand $d$ approche $\\lambda/2$, l'air n'a plus le temps. L'annulation disparaît.\n\n**Le calcul, pour le refaire.** $d = 10\\,\\mathrm{cm}$ à $100\\,\\mathrm{Hz}$ : $k = 2\\pi \\times 100/343 = 1{,}83\\,\\mathrm{m^{-1}}$ et $kd = 0{,}183$. Donc $W/W_1 = 0{,}0112$, soit $-19{,}5\\,\\mathrm{dB}$.",
+   "pratique": "Repère : avec $d = 10\\,\\mathrm{cm}$ à $100\\,\\mathrm{Hz}$, la paire rayonne environ 20 dB de moins qu'une seule des deux sources. La caisse isole l'arrière et supprime le court-circuit.",
    "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
   },
   {
@@ -17744,7 +17751,7 @@
   {
    "schema_version": 0,
    "id": "vac-coq-001",
-   "type": "numerique",
+   "type": "qcm",
    "domaine": "vibroacoustique",
    "sous_domaine": "coques",
    "notions": [
@@ -17754,22 +17761,38 @@
    "statut": "brouillon",
    "cours": "cours-coques",
    "tags": [
+    "compréhension",
     "fréquence d'anneau",
     "cylindre",
-    "célérité longitudinale"
+    "sens physique"
    ],
-   "reponse": 287.6,
-   "unite": "\\mathrm{Hz}",
-   "tolerance": 0.02,
+   "choix": [
+    {
+     "texte": "La flexion de la paroi va aussi vite que le son dans l'air",
+     "pourquoi": "Ça, c'est la coïncidence, à la fréquence critique. Elle dépend de l'épaisseur, pas du rayon."
+    },
+    {
+     "texte": "L'air enfermé dans le cylindre entre en résonance",
+     "pourquoi": "La fréquence d'anneau existe aussi sans air. Elle vient de la paroi seule."
+    },
+    {
+     "texte": "La section s'ovalise, sur le mode n = 2",
+     "pourquoi": "L'ovalisation est une flexion, bien plus souple. Sur un cylindre mince, elle apparaît beaucoup plus bas en fréquence."
+    },
+    {
+     "texte": "L'onde de compression fait un tour en une période",
+     "correct": true
+    }
+   ],
    "xp": 10,
    "fichier": "cards/vibroacoustique/vac-coq-001.md",
-   "hash": "39752bac49",
+   "hash": "f46bf46021",
    "chapitre": "Coques cylindriques",
-   "enonce": "Une coque cylindrique en acier a un rayon $a = 3\\,\\mathrm{m}$. $E = 210\\,\\mathrm{GPa}$, $\\rho = 7850\\,\\mathrm{kg/m^3}$, $\\nu = 0{,}3$.",
-   "question": "Quelle est sa fréquence d'anneau ?",
-   "formule": "$$f_r = \\frac{c_L}{2\\pi a}$$\n\n$$c_L = \\sqrt{\\frac{E}{\\rho(1-\\nu^2)}}$$",
-   "explication": "$c_L = 5422\\,\\mathrm{m/s}$.\n\n$f_r = 5422/(2\\pi \\times 3) = 288\\,\\mathrm{Hz}$.\n\nAvec $c = \\sqrt{E/\\rho}$ (barre), on trouverait $274\\,\\mathrm{Hz}$. L'écart de 5 % vient du coefficient de Poisson.",
-   "pratique": "Une coque de sous-marin de quelques mètres de rayon a sa fréquence d'anneau dans les centaines de Hz : en plein dans la bande du bruit rayonné.",
+   "enonce": "Un cylindre mince en acier a une fréquence particulière, dite **fréquence d'anneau**.",
+   "question": "Que se passe-t-il à cette fréquence ?",
+   "formule": "$$f_r = \\frac{c_L}{2\\pi a}$$",
+   "explication": "**L'image.** Une cage thoracique qui respire : tout le cercle se dilate, puis se contracte.\n\n**Le sens de la formule.** $2\\pi a$ est le tour du cylindre et $c_L$ la vitesse de l'onde de compression dans la paroi. $f_r$ compte donc les tours par seconde. Un rayon double donne une fréquence moitié. L'épaisseur n'intervient pas.\n\n**La frontière.** Sous $f_r$, la courbure raidit la paroi. Bien au-dessus, la coque se comporte comme une plaque plane.\n\n**Le calcul, pour le refaire.** Acier, rayon de 3 m : $c_L = \\sqrt{E/(\\rho(1-\\nu^2))} = 5422\\,\\mathrm{m/s}$. Donc $f_r = 5422/(2\\pi \\times 3) = 288\\,\\mathrm{Hz}$.",
+   "pratique": "Repère pour l'acier : environ 860 Hz divisés par le rayon en mètres. Un rayon de 3 m donne un peu moins de 300 Hz.",
    "reference": "Leissa, *Vibration of Shells*, NASA SP-288."
   },
   {
@@ -17945,32 +17968,48 @@
   {
    "schema_version": 0,
    "id": "vac-fl-001",
-   "type": "numerique",
+   "type": "qcm",
    "domaine": "vibroacoustique",
    "sous_domaine": "fluide-lourd",
    "notions": [
     1,
     2
    ],
-   "niveau": 2,
+   "niveau": 1,
    "statut": "brouillon",
    "tags": [
+    "compréhension",
     "masse ajoutée",
     "immersion",
-    "fréquence propre"
+    "ordre de grandeur"
    ],
-   "reponse": 57.5,
-   "unite": "\\mathrm{Hz}",
-   "tolerance": 0.03,
-   "xp": 15,
+   "choix": [
+    {
+     "texte": "Environ 1 cm",
+     "pourquoi": "Ce film mince pèserait 10 kg/m². L'effet de l'eau sur les fréquences serait alors faible, ce que la mesure contredit."
+    },
+    {
+     "texte": "Environ 16 cm",
+     "correct": true
+    },
+    {
+     "texte": "Environ 1 m",
+     "pourquoi": "À une longueur d'onde de la tôle, le mouvement de l'eau est déjà presque éteint : il reste 0,2 %."
+    },
+    {
+     "texte": "Toute l'eau autour",
+     "pourquoi": "Les bosses et les creux voisins se compensent. L'eau lointaine ne sent presque rien."
+    }
+   ],
+   "xp": 10,
    "fichier": "cards/vibroacoustique/vac-fl-001.md",
-   "hash": "292a1ac6b0",
+   "hash": "3c3545b61d",
    "chapitre": "Couplage avec un fluide lourd",
-   "enonce": "Un panneau d'acier de $10\\,\\mathrm{mm}$ ($m'' = 78{,}5\\,\\mathrm{kg/m^2}$) a un mode à $100\\,\\mathrm{Hz}$ dans l'air. Sa longueur d'onde de flexion vaut $1\\,\\mathrm{m}$. On le mouille d'un seul côté par de l'eau ($\\rho = 1000\\,\\mathrm{kg/m^3}$). Le mode est subsonique : $k \\gg k_0$.",
-   "question": "Quelle est la fréquence du mode dans l'eau ?",
-   "formule": "$$m_a \\approx \\frac{\\rho_w}{k}$$\n\n$$f_w = \\frac{f_\\mathrm{air}}{\\sqrt{1 + m_a/m''}}$$",
-   "explication": "$k = 2\\pi/1 = 6{,}28\\,\\mathrm{m^{-1}}$. Masse ajoutée : $m_a = 1000/6{,}28 = 159\\,\\mathrm{kg/m^2}$, deux fois la masse du panneau.\n\n$f_w = 100/\\sqrt{1 + 159/78{,}5} = 100/\\sqrt{3{,}03} = 57\\,\\mathrm{Hz}$.\n\nLa masse ajoutée vaut celle d'une couche d'eau d'épaisseur $\\lambda/(2\\pi)$.",
-   "pratique": "En immersion, les fréquences propres baissent de 30 à 50 % pour des tôles de coque. Un recalage fait dans l'air ne vaut pas pour l'eau.",
+   "enonce": "Une tôle de coque vibre avec une longueur d'onde de flexion de $1\\,\\mathrm{m}$. Un de ses côtés touche l'eau. La flexion est bien plus lente que le son dans l'eau.",
+   "question": "Quelle épaisseur d'eau la tôle entraîne-t-elle avec elle ?",
+   "formule": "$$m_a \\approx \\rho\\,\\frac{\\lambda}{2\\pi}$$",
+   "explication": "**L'image.** Agite ta main dans une baignoire. L'eau proche suit la main, l'eau lointaine ne bouge pas. La tôle porte ainsi un manteau d'eau.\n\n**Le sens de la formule.** L'épaisseur de ce manteau vaut $\\lambda/2\\pi$, soit environ $\\lambda/6$. Plus la longueur d'onde est grande, plus le manteau est lourd. La masse monte, la raideur ne change pas : la fréquence propre baisse.\n\n**Le calcul, pour le refaire.** $k = 2\\pi/\\lambda = 6{,}28\\,\\mathrm{m^{-1}}$, donc $m_a = 1000/6{,}28 = 159\\,\\mathrm{kg/m^2}$. Une tôle d'acier de 10 mm pèse $78{,}5\\,\\mathrm{kg/m^2}$. Un mode à 100 Hz dans l'air passe à $100/\\sqrt{1 + 159/78{,}5} = 57\\,\\mathrm{Hz}$.",
+   "pratique": "Un recalage fait dans l'air ne vaut pas pour l'eau. Les premiers modes, à grande longueur d'onde, baissent le plus.",
    "reference": "Junger, Feit, *Sound, Structures, and Their Interaction*, 2e éd."
   },
   {
@@ -18221,32 +18260,48 @@
   {
    "schema_version": 0,
    "id": "vac-num-005",
-   "type": "numerique",
+   "type": "qcm",
    "domaine": "vibroacoustique",
    "sous_domaine": "numerique",
    "notions": [
     5
    ],
-   "niveau": 2,
+   "niveau": 1,
    "statut": "brouillon",
    "cours": "cours-simulation",
    "tags": [
+    "compréhension",
     "maillage",
     "longueur d'onde de flexion",
-    "plaque"
+    "méthode"
    ],
-   "reponse": 23.4,
-   "unite": "\\mathrm{mm}",
-   "tolerance": 0.02,
-   "xp": 15,
+   "choix": [
+    {
+     "texte": "La longueur d'onde du son dans l'air à 1 kHz",
+     "pourquoi": "Elle vaut 343 mm, contre 140 mm pour la flexion. Le maillage de la tôle serait 2,5 fois trop grossier."
+    },
+    {
+     "texte": "La longueur d'onde de flexion à la plus basse fréquence",
+     "pourquoi": "L'onde de flexion raccourcit quand la fréquence monte. Le cas le plus exigeant est la fréquence la plus haute."
+    },
+    {
+     "texte": "La longueur d'onde de flexion à 1 kHz",
+     "correct": true
+    },
+    {
+     "texte": "L'épaisseur de la tôle",
+     "pourquoi": "Des éléments de coque n'ont pas besoin de mailler l'épaisseur. Des mailles de 2 mm seraient environ 10 fois trop fines."
+    }
+   ],
+   "xp": 10,
    "fichier": "cards/vibroacoustique/vac-num-005.md",
-   "hash": "53505924a2",
+   "hash": "59b53d8fd2",
    "chapitre": "Méthodes numériques",
-   "enonce": "On maille une tôle d'acier de $2\\,\\mathrm{mm}$ jusqu'à $1\\,\\mathrm{kHz}$. $E = 210\\,\\mathrm{GPa}$, $\\rho = 7850\\,\\mathrm{kg/m^3}$, $\\nu = 0{,}3$. On applique 6 éléments linéaires par longueur d'onde.",
-   "question": "Quelle taille d'élément maximale faut-il ?",
-   "formule": "$$\\lambda_f = 2\\pi\\left(\\frac{D}{\\rho h\\,\\omega^2}\\right)^{1/4}$$\n\n$$h_e = \\lambda_f/6$$",
-   "explication": "$D = Eh^3/(12(1 - \\nu^2)) = 154\\,\\mathrm{N{\\cdot}m}$. À 1 kHz : $\\lambda_f = 140\\,\\mathrm{mm}$. Donc $h_e = 23\\,\\mathrm{mm}$.\n\nDans l'air, la longueur d'onde acoustique vaut 343 mm. Un maillage réglé sur l'acoustique (57 mm) serait 2,5 fois trop grossier pour la tôle.",
-   "pratique": "Maille la structure sur sa longueur d'onde de flexion, et le fluide sur sa longueur d'onde acoustique. Les maillages peuvent différer à l'interface.",
+   "enonce": "Tu mailles une tôle d'acier de $2\\,\\mathrm{mm}$ entourée d'air. Le calcul vibratoire monte jusqu'à $1\\,\\mathrm{kHz}$.",
+   "question": "Que calcules-tu d'abord pour choisir la taille des éléments ?",
+   "formule": "$$\\lambda_f \\propto \\sqrt{\\frac{h}{f}}, \\qquad h_e \\le \\frac{\\lambda_f}{6}$$",
+   "explication": "**L'image.** Un filet de pêche : la maille se règle sur le plus petit poisson à attraper. Ici, c'est l'onde la plus courte de la tôle.\n\n**La méthode.** 1) Prendre la fréquence la plus haute. 2) Calculer la longueur d'onde de flexion. 3) La diviser par 6 pour des éléments linéaires.\n\n**Le sens de la formule.** Quatre fois plus haut en fréquence : l'onde est deux fois plus courte. En surface, il faut donc quatre fois plus d'éléments.\n\n**Le calcul, pour le refaire.** $D = Eh^3/(12(1-\\nu^2)) = 154\\,\\mathrm{N{\\cdot}m}$. Puis $\\lambda_f = 2\\pi\\,(D/(\\rho h\\,\\omega^2))^{1/4} = 140\\,\\mathrm{mm}$. Donc $h_e = 140/6 = 23\\,\\mathrm{mm}$.",
+   "pratique": "Maille la tôle sur sa longueur d'onde de flexion, et le fluide sur sa longueur d'onde acoustique. Les deux maillages peuvent différer à l'interface.",
    "reference": "Ihlenburg, *Finite Element Analysis of Acoustic Scattering*."
   },
   {
@@ -18700,7 +18755,7 @@
   {
    "schema_version": 0,
    "id": "vac-tl-001",
-   "type": "numerique",
+   "type": "qcm",
    "domaine": "vibroacoustique",
    "sous_domaine": "transmission",
    "notions": [
@@ -18710,22 +18765,38 @@
    "statut": "brouillon",
    "cours": "cours-transmission",
    "tags": [
+    "compréhension",
     "loi de masse",
-    "champ diffus",
-    "indice d'affaiblissement"
+    "indice d'affaiblissement",
+    "tendance"
    ],
-   "reponse": 36.9,
-   "unite": "\\mathrm{dB}",
-   "tolerance": 0.02,
+   "choix": [
+    {
+     "texte": "Il baisse de 6 dB",
+     "pourquoi": "C'est l'inverse. Une masse suit moins bien une secousse rapide, donc elle transmet moins."
+    },
+    {
+     "texte": "Il ne change pas",
+     "pourquoi": "Ce serait vrai pour une paroi sans inertie. Ici, l'inertie commande et elle dépend de la fréquence."
+    },
+    {
+     "texte": "Il monte de 6 dB",
+     "correct": true
+    },
+    {
+     "texte": "Il monte de 3 dB",
+     "pourquoi": "3 dB correspond à une puissance doublée. Ici, c'est la vitesse de la paroi qui est divisée par 2, donc la puissance par 4."
+    }
+   ],
    "xp": 10,
    "fichier": "cards/vibroacoustique/vac-tl-001.md",
-   "hash": "ebf7f73ad9",
+   "hash": "1559611313",
    "chapitre": "Transmission sonore",
-   "enonce": "Une tôle d'acier de $2\\,\\mathrm{mm}$ ($\\rho = 7850\\,\\mathrm{kg/m^3}$) sépare deux locaux. On étudie la transmission à $1\\,\\mathrm{kHz}$, sous sa fréquence critique.",
-   "question": "Quel est son indice d'affaiblissement en champ diffus, selon la loi de masse ?",
-   "formule": "$$R \\approx 20\\log_{10}(m'' f) - 47$$",
-   "explication": "$m'' = 7850 \\times 0{,}002 = 15{,}7\\,\\mathrm{kg/m^2}$. $R = 20\\log_{10}(15\\,700) - 47 = 83{,}9 - 47 = 36{,}9\\,\\mathrm{dB}$.\n\nEn incidence normale, on aurait environ 5 dB de plus : $41{,}9\\,\\mathrm{dB}$.\n\nHypothèse vérifiée : la fréquence critique de cette tôle est vers 6 kHz.",
-   "pratique": "La loi de masse est un plafond optimiste pour une paroi simple. Les fuites et les transmissions latérales réduisent l'isolement réel.",
+   "enonce": "Une tôle simple sépare deux locaux. On reste sous sa fréquence critique. La fréquence du son **double**.",
+   "question": "Que fait l'indice d'affaiblissement $R$ ?",
+   "formule": "$$R = 20\\log_{10}(m'' f) + \\mathrm{cste}$$",
+   "explication": "**L'image.** Pousse un chariot lourd d'avant en arrière. Plus tu le secoues vite, moins il bouge. La paroi fait pareil : c'est son inertie qui isole.\n\n**Le sens de la formule.** La fréquence et la masse jouent le même rôle : seul le produit $m'' f$ compte. Doubler l'une ou l'autre divise la vitesse de la paroi par 2, donc $+6\\,\\mathrm{dB}$.\n\n**La limite.** Près de la fréquence critique, la flexion de la tôle prend le relais et $R$ chute.\n\n**Le calcul, pour le refaire.** Acier de 2 mm à 1 kHz : $m'' = 7850 \\times 0{,}002 = 15{,}7\\,\\mathrm{kg/m^2}$. En champ diffus, la constante vaut $-47$ : $R = 20\\log_{10}(15\\,700) - 47 \\approx 37\\,\\mathrm{dB}$.",
+   "pratique": "La loi de masse est un plafond pour une paroi simple. Les fuites et les transmissions latérales réduisent l'isolement réel.",
    "reference": "Fahy, Gardonio, *Sound and Structural Vibration*, 2e éd."
   },
   {

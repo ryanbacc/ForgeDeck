@@ -1,43 +1,50 @@
 ---
 schema_version: 0
 id: aco-aero-002
-type: numerique
+type: qcm
 domaine: acoustique
 sous_domaine: aeroacoustique
 notions: [2]
 niveau: 1
 statut: brouillon
 cours: cours-aeroacoustique
-tags: [loi en U puissance 6, dipôle, Curle, appendice]
-reponse: 5.815
-unite: '\mathrm{dB}'
-tolerance: 1%
-parametres:
-  U1: [12, 10, 8, 15, 20, 6]
-  U2: [15, 14, 12, 20, 26, 10]
+tags: [compréhension, loi en U puissance 6, dipôle, tendance]
+choix:
+  - texte: "+6 dB"
+    pourquoi: "Ce serait une pression simplement proportionnelle à U. Ici, elle croît comme U³."
+  - texte: "+18 dB"
+    correct: true
+  - texte: "+12 dB"
+    pourquoi: "C'est la loi en U⁴ d'un monopôle, par exemple un débit fluctuant. Un effort sur une surface donne un dipôle."
+  - texte: "+24 dB"
+    pourquoi: "C'est la loi en U⁸ de la turbulence libre, sans surface (quadripôle)."
 ---
 
 ## Enonce
 
-Le bruit d'écoulement d'un appendice rigide est dominé par les efforts instationnaires sur sa surface. La vitesse passe de $[[U1]]$ à $[[U2]]$ nœuds. La géométrie de l'écoulement ne change pas (même nombre de Strouhal).
+Un petit appendice rigide est placé dans un écoulement lent devant la vitesse du son. Son bruit vient des efforts fluctuants sur sa surface. La vitesse de l'écoulement **double**.
 
 ## Question
 
-De combien le niveau de puissance rayonnée augmente-t-il ?
+De combien monte le bruit rayonné ?
 
 ## Formule
 
-$$W \propto \rho_0 \frac{U^6 L^2}{c_0^3}$$
-
-$$\Delta L_W = 60\log_{10}\frac{U_2}{U_1}$$
+$$W \propto U^6 \;\Rightarrow\; 60\log_{10} U$$
 
 ## Explication
 
-Des efforts fluctuants sur une surface rigide forment une source dipolaire (Curle). La puissance varie en $U^6$. On obtient $\Delta L_W = 60\log_{10}([[U2]]/[[U1]]) \approx [[dL]]\,\mathrm{dB}$. Un quadripôle donnerait $[[dq]]\,\mathrm{dB}$, un monopôle $[[dm]]\,\mathrm{dB}$. Les fréquences augmentent aussi dans le rapport $[[U2]]/[[U1]]$, à Strouhal constant.
+**L'image.** Un drapeau dans le vent. Le vent double : la force est quatre fois plus grande, et le drapeau claque deux fois plus vite.
+
+**D'où vient le 6.** L'effort varie en $U^2$. Sa fréquence varie en $U$. Le son suit la **variation** de l'effort par seconde : la pression varie donc en $U^3$, et la puissance en $U^6$. Doubler $U$ multiplie la pression par 8, soit $+18\,\mathrm{dB}$.
+
+**La limite.** La loi suppose un appendice petit devant la longueur d'onde.
+
+**Le calcul, pour le refaire.** De 12 à 15 nœuds : $60\log_{10}(15/12) = 5{,}8\,\mathrm{dB}$.
 
 ## En pratique
 
-On identifie le mécanisme dominant en traçant le niveau en fonction de $\log U$ : la pente vaut 40, 60 ou 80 dB par décade. Une pente plus forte que prévu indique souvent un début de cavitation.
+Trace le niveau en fonction du logarithme de la vitesse. La pente désigne la source : 40 par décade pour un monopôle, 60 pour un dipôle, 80 pour un quadripôle.
 
 ## Reference
 
@@ -46,8 +53,9 @@ Blake, *Mechanics of Flow-Induced Sound and Vibration*.
 ## Verification
 
 ```python
-import numpy as np
-r = U2/U1
-reponse = 60*np.log10(r)
-affiche = {"dL": round(reponse, 1), "dq": round(80*np.log10(r), 1), "dm": round(40*np.log10(r), 1)}
+import math
+g = lambda n: 10*n*math.log10(2)
+assert [round(g(n)) for n in (2, 4, 6, 8)] == [6, 12, 18, 24]
+assert round(20*math.log10(8)) == 18
+correct = 1
 ```
