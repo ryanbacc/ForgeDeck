@@ -106,7 +106,7 @@ const loadFigures = async (s, now) => {
   s.figs = {}; let size = 0; const limit = Math.min(22000, 54000 - JSON.stringify(s).length);   // place restante
   for (const id of ids) { const f = all[id] ?? null, n = JSON.stringify(f).length; if (size + n > limit) break; size += n; s.figs[id] = f; }
 };
-const figureNow = async ctx => { if (ctx.size === "large" && !(current(ctx.state, ctx.now)[0] in ctx.state.figs)) try { await loadFigures(ctx.state, ctx.now); } catch (e) { console.log(String(e)); } };   // sans réseau : la question s'affiche sans figure
+const figureNow = async ctx => { if (ctx.size === "large" && !(current(ctx.state, ctx.now)[0] in (ctx.state.figs ?? {}))) try { await loadFigures(ctx.state, ctx.now); } catch (e) { console.log(String(e)); } };   // sans réseau : la question s'affiche sans figure
 // Une figure (format de tools/widget_figures.mjs) : traits clairs, légendes en vrai texte par-dessus.
 const PALETTE = { t: "#DAD8F7", l: "#C9C7F0", b: "#7FB7FF", o: "#FFB86B", g: "#FFD166", m: "#2EE6A8", f: "#7F83CC", r: "#565AA8", s: "#1C1E52", p: "#FF8FAE" };
 const figure = (fig, k, F, m = M) => Box(m.size(320 * k, fig.h * k).semantics({ contentDescription: fig.a }),
