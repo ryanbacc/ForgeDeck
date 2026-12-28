@@ -113,7 +113,7 @@ def main() -> int:
         else:
             paquet.append([c["id"], c["domaine"], t])
 
-    texte = json.dumps({"version": 2, "cards": paquet}, ensure_ascii=False, separators=(",", ":")).replace("],[", "],\n[") + "\n"
+    texte = json.dumps({"version": 3, "cards": paquet}, ensure_ascii=False, separators=(",", ":")).replace("],[", "],\n[") + "\n"
     if len(texte.encode()) > MAX_OCTETS:
         print(f"ERR widget.json dépasse {MAX_OCTETS} octets")
         return 1
