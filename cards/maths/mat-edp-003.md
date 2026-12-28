@@ -7,6 +7,7 @@ sous_domaine: edp
 notions: [3]
 niveau: 1
 statut: brouillon
+symboles: {t: temps, p: pression, c: son, k: onde}
 cours: cours-algebre-edp
 tags: [équation de Helmholtz, régime harmonique]
 choix:

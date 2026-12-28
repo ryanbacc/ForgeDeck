@@ -7,6 +7,7 @@ domaine: hydroacoustique
 sous_domaine: bulles
 niveau: 1
 statut: brouillon
+symboles: {a: rayon, gamma: gaz, p_0: statique, rho: fluide, c: son, phi_i: fraction, f: frequence}
 ---
 
 ## Fréquence de Minnaert

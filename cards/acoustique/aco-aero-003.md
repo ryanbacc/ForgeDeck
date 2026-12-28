@@ -7,6 +7,7 @@ sous_domaine: aeroacoustique
 notions: [3]
 niveau: 3
 statut: brouillon
+symboles: {m: ordre, Z: pales, M: mach, theta: axe}
 cours: cours-aeroacoustique
 tags: [Ffowcs Williams-Hawkings, bruit de charge, bruit d'épaisseur, hélice marine]
 schema: [helice, coque, hélice, sillage]

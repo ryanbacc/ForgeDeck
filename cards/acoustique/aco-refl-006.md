@@ -7,6 +7,7 @@ sous_domaine: reflexion
 notions: [1, 3]
 niveau: 1
 statut: brouillon
+symboles: {Z_1: milieu, Z_2: milieu, rho: fluide, c: son}
 cours: cours-reflexion
 tags: [compréhension, interface air-eau, désadaptation d'impédance]
 schema: [interface, air, eau]

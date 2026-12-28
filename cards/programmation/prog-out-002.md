@@ -7,6 +7,7 @@ sous_domaine: outils
 notions: [1]
 niveau: 1
 statut: brouillon
+symboles: {'n': essais, 'N': nombre}
 cours: cours-outils
 tags: [git bisect, dichotomie, régression]
 graphe: {y: log2(N), x: [N, 2, 10000, nombre de commits N, log], axe: essais, en: 200}

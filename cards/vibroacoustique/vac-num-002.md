@@ -7,6 +7,7 @@ sous_domaine: numerique
 notions: [2]
 niveau: 3
 statut: brouillon
+symboles: {k: onde}
 cours: cours-simulation
 tags: [éléments de frontière, fréquences irrégulières, Burton-Miller]
 choix:

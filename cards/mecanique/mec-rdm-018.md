@@ -7,6 +7,7 @@ sous_domaine: rdm
 notions: [7]
 niveau: 2
 statut: brouillon
+symboles: {tau: cisaillement, theta: facette, sigma: contrainte}
 cours: cours-rdm
 tags: [cercle de Mohr, cisaillement maximal, traction simple]
 schema: [poutre, libre-libre, traction, contrainte σ]

@@ -7,6 +7,7 @@ sous_domaine: edp
 notions: [1]
 niveau: 1
 statut: brouillon
+symboles: {x: position, c: son, t: temps, p: pression, f: profil, k: onde}
 cours: cours-algebre-edp
 tags: [d'Alembert, onde progressive, sens de propagation]
 graphe: {y: exp(-(x-2-t)**2), x: [x, 0, 12, position x], p: [t, 0, 8, 0, temps t (c = 1)], axe: profil f}

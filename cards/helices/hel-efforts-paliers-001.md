@@ -7,6 +7,7 @@ sous_domaine: efforts-instationnaires
 notions: [1]
 niveau: 3
 statut: brouillon
+symboles: {k: pale, Z: pales, q: harmonique, m: ordre, theta: position}
 tags: [sillage, harmoniques, efforts aux paliers, fréquence de pale]
 schema: [helice, coque, hélice, sillage]
 choix:

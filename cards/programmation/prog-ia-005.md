@@ -7,6 +7,7 @@ sous_domaine: ia
 notions: [5]
 niveau: 2
 statut: brouillon
+symboles: {mu: moyenne, sigma: ecart}
 cours: cours-ia
 tags: [fuite de données, normalisation, jeu de test]
 choix:

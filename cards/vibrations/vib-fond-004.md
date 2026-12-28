@@ -7,6 +7,7 @@ sous_domaine: fondements
 notions: [4]
 niveau: 2
 statut: brouillon
+symboles: {r: mode}
 cours: cours-dynamique
 tags: [somme modale, résidus, antirésonance, point direct]
 graphe: {y: abs(1/(1-r**2)+a/(4-r**2)), x: [r, 0, 3, fréquence / 1re résonance], p: [a, -1, 1, 1, 'mode 2 (point direct : > 0)'], axe: ['|H| (relatif)', 0.01, 100, log]}

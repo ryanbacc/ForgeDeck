@@ -7,6 +7,7 @@ sous_domaine: propagation
 notions: [4]
 niveau: 2
 statut: brouillon
+symboles: {lambda: onde, H: profondeur, c: son}
 cours: cours-propagation
 tags: [théorie des rayons, modes normaux, eau peu profonde]
 schema: [mer, source, récepteur, fond à 100 m]

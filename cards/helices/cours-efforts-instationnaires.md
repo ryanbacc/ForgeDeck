@@ -7,6 +7,7 @@ domaine: helices
 sous_domaine: efforts-instationnaires
 niveau: 1
 statut: brouillon
+symboles: {k: reduite, c: corde, U: ecoulement, m: ordre, Z: pales, 'n': rotation, S: sears}
 ---
 
 ## Efforts aux paliers

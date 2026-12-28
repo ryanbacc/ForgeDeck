@@ -7,6 +7,7 @@ sous_domaine: stabilite
 notions: [1]
 niveau: 1
 statut: brouillon
+symboles: {E: young, I: quadratique, L: longueur}
 cours: cours-stabilite
 tags: [longueur de flambement, conditions d'appui, console]
 schema: [poutre, encastre-libre, compression, charge centrée, L]

@@ -7,6 +7,7 @@ domaine: vibroacoustique
 sous_domaine: coques
 niveau: 2
 statut: brouillon
+symboles: {f_r: anneau, a: rayon, E: young, rho: solide, nu: poisson, 'n': circonferentiel, m: coque}
 ---
 
 ## Fréquence d'anneau

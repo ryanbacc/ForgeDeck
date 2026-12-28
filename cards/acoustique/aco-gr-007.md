@@ -7,6 +7,7 @@ sous_domaine: grandeurs
 notions: [2]
 niveau: 1
 statut: brouillon
+symboles: {p: pression, rho: fluide, c: son, u: vitesse, xi: deplacement, t: temps}
 cle: true
 cours: cours-grandeurs
 tags: [déplacement particulaire, vitesse particulaire, quadrature, onde plane]

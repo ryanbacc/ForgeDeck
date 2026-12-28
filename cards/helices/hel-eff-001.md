@@ -7,6 +7,7 @@ sous_domaine: efforts-instationnaires
 notions: [2]
 niveau: 2
 statut: brouillon
+symboles: {p: pression, t: temps, rho: fluide, r: distance}
 cours: cours-efforts-instationnaires
 tags: [pression sur la coque, hull pressure, cavitation de poche]
 schema: [helice, coque, hélice, pic de sillage]

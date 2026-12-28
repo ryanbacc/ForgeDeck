@@ -7,6 +7,7 @@ domaine: acoustique
 sous_domaine: reflexion
 niveau: 1
 statut: brouillon
+symboles: {R: reflexion, Z_2: milieu, Z_1: milieu, tau: transmission, s: tos, alpha: absorption}
 ---
 
 ## Incidence normale

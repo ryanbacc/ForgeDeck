@@ -7,6 +7,7 @@ sous_domaine: algebre-lineaire
 notions: [3]
 niveau: 2
 statut: brouillon
+symboles: {M: matrice, L: cholesky, K: matrice, 'y': vecteur, x: "vecteur des déplacements"}
 cours: cours-algebre-edp
 tags: [problème généralisé, eigh, symétrie]
 choix:

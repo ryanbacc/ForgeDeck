@@ -9,6 +9,7 @@ sous_domaine: fourier
 notions: [4]
 niveau: 1
 statut: brouillon
+symboles: {k: entier, 'N': nombre, f_s: echantillonnage}
 cours: cours-fourier
 tags: [axe des fréquences, rfftfreq, numpy]
 ligne_bug: 6

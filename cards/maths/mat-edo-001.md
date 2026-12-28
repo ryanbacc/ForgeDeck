@@ -7,6 +7,7 @@ sous_domaine: edo
 notions: [2]
 niveau: 1
 statut: brouillon
+symboles: {r: racine, Delta: discriminant, x: inconnue, A: constante, B: constante, t: temps, zeta: amortissement}
 tags: [équation caractéristique, régime critique]
 choix:
   - texte: Critique

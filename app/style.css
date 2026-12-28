@@ -281,3 +281,11 @@ button.tile-name svg { width: 16px; height: 16px; opacity: .8; }
 .calc summary::before { content: "＋"; margin-right: 8px; }
 .calc[open] summary::before { content: "−"; }
 .calc .text { padding-bottom: 12px; }
+
+/* Légende des symboles, sous une formule */
+.legend { margin: 10px 0 0; padding-top: 8px; border-top: 1px solid var(--line); display: grid; gap: 4px; font-size: 14px; line-height: 1.4; color: var(--text-2); }
+.legend div { display: grid; grid-template-columns: minmax(44px, max-content) minmax(0, 1fr); gap: 10px; align-items: baseline; }
+.legend dt { color: #fff; }
+.legend dd { margin: 0; }
+.calc .legend { margin: 0 0 12px; }
+.legend .katex { font-size: 1.05em; }

@@ -7,6 +7,7 @@ sous_domaine: modes
 notions: [1]
 niveau: 1
 statut: brouillon
+symboles: {'n': entier, c: son}
 cours: cours-modes
 tags: [tuyau fermé-ouvert, harmoniques impaires]
 choix:

@@ -7,6 +7,7 @@ sous_domaine: aleatoire
 notions: [4]
 niveau: 2
 statut: brouillon
+symboles: {T: duree, S_i: dsp}
 cours: cours-aleatoire
 tags: [stationnarité, DSP moyenne, essai routier]
 schema: [signal, bruit-fort, 'pavés, 5 min', bruit, 'route, 55 min']

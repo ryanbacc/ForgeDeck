@@ -7,6 +7,7 @@ sous_domaine: continus
 notions: [5]
 niveau: 2
 statut: brouillon
+symboles: {E: young, nu: poisson, rho: solide}
 cours: cours-continus
 tags: [ondes de compression, ondes de cisaillement, ondes de Rayleigh, ondes de Lamb]
 choix:

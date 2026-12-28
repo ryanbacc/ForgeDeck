@@ -9,6 +9,7 @@ sous_domaine: algorithmes
 notions: [4]
 niveau: 2
 statut: brouillon
+symboles: {varphi: or, 'n': "rang dans la suite de Fibonacci"}
 cours: cours-python
 tags: [mémoïsation, lru_cache, Fibonacci]
 sortie: '23416728348467685'

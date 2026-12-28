@@ -7,6 +7,7 @@ sous_domaine: analyse-vectorielle
 notions: [1]
 niveau: 2
 statut: brouillon
+symboles: {r: distance, p: pression, t: temps, f: profil, c: son, "p'": derivee}
 cours: cours-analyse-vectorielle
 tags: [laplacien sphérique, onde sphérique, d'Alembert]
 choix:

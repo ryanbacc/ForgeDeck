@@ -7,6 +7,7 @@ sous_domaine: sonar
 notions: [2]
 niveau: 2
 statut: brouillon
+symboles: {RL: reverberation}
 cours: cours-sonar
 tags: [sonar actif, réverbération, niveau d'émission]
 schema: [mer, sonar, cible, fond]

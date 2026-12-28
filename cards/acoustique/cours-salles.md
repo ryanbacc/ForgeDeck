@@ -7,6 +7,7 @@ domaine: acoustique
 sous_domaine: salles
 niveau: 1
 statut: brouillon
+symboles: {T: reverberation, V: volume, A: absorption, Q: directivite, alpha: absorption, S_i: aire, S: aire, A_2: apres, A_1: avant}
 ---
 
 ## Absorption

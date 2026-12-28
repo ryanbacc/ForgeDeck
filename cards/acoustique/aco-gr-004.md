@@ -7,6 +7,7 @@ sous_domaine: grandeurs
 notions: [3]
 niveau: 2
 statut: brouillon
+symboles: {rho: fluide, u: vitesse, p: pression, c: son, I: intensite, w: energie}
 cours: cours-grandeurs
 tags: [densité d'énergie, énergie cinétique, énergie potentielle]
 choix:

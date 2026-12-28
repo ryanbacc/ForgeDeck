@@ -7,6 +7,7 @@ sous_domaine: chocs
 notions: [3]
 niveau: 1
 statut: brouillon
+symboles: {f_1: choc, T: choc}
 cours: cours-chocs
 tags: [compréhension, choc demi-sinus, spectre, tendance]
 graphe: {y: "abs(cos(pi*f*T/1000)/(1-4*(f*T/1000)**2))", x: [f, 0, 500, fréquence (Hz)], p: [T, 2, 20, 10, durée T (ms)], axe: spectre du choc}

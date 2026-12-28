@@ -7,6 +7,7 @@ sous_domaine: rdm
 notions: [3]
 niveau: 1
 statut: brouillon
+symboles: {A: section, d: axes}
 cours: cours-rdm
 tags: [profilé en I, moment quadratique, Huygens]
 schema: [section, plein, pleine, i, en I]

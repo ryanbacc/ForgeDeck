@@ -7,6 +7,7 @@ sous_domaine: fourier
 notions: [1]
 niveau: 1
 statut: brouillon
+symboles: {x: signal, t: temps, A: amplitude, 'n': entier, f_0: fondamentale}
 cours: cours-fourier
 tags: [série de Fourier, signal carré, harmoniques]
 schema: [signal, carre, 100 Hz]

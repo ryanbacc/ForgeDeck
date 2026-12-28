@@ -9,6 +9,7 @@ sous_domaine: geometrie
 notions: [2]
 niveau: 1
 statut: brouillon
+symboles: {J: avance, 'n': rotation, D: diametre}
 cours: cours-helice
 tags: [rapport d'avance, unités, tours par seconde]
 ligne_bug: 3

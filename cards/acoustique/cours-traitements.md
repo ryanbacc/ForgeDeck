@@ -7,6 +7,7 @@ domaine: acoustique
 sous_domaine: materiaux
 niveau: 1
 statut: brouillon
+symboles: {f_0: propre, rho: fluide, c: son, m: surfacique, d: lame, sigma: passage, lambda: onde, e: epaisseur}
 ---
 
 ## Matériaux poreux

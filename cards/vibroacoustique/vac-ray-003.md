@@ -7,6 +7,7 @@ sous_domaine: rayonnement-plaques
 notions: [4]
 niveau: 1
 statut: brouillon
+symboles: {W: puissance}
 cours: cours-rayonnement
 tags: [compréhension, excitation ponctuelle, plaque, masse surfacique]
 schema: [plaque, air, air]

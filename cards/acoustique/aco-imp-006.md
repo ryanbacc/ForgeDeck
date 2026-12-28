@@ -7,6 +7,7 @@ sous_domaine: impedance
 notions: [2]
 niveau: 1
 statut: brouillon
+symboles: {rho: fluide, c: son, p: pression, u: vitesse}
 cours: cours-ondes-planes
 tags: [compréhension, impédance caractéristique, onde plane]
 choix:

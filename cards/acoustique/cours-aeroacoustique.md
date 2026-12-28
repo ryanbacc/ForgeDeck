@@ -7,6 +7,7 @@ domaine: acoustique
 sous_domaine: aeroacoustique
 niveau: 2
 statut: brouillon
+symboles: {t: temps, x_i: position, rho: fluide, u_i: vitesse, "p'": fluctuation, W: puissance, U: ecoulement, L: ecoulement, M: mach, 'n': exposant}
 ---
 
 ## Analogie de Lighthill

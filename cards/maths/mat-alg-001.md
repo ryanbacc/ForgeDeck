@@ -7,6 +7,7 @@ sous_domaine: algebre-lineaire
 notions: [1]
 niveau: 1
 statut: brouillon
+symboles: {A: matrice, lambda: propre, I: identite}
 cours: cours-algebre-edp
 tags: [valeurs propres, matrice 2x2, polynôme caractéristique]
 reponse: 3

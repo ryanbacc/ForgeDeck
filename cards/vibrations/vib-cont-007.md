@@ -7,6 +7,7 @@ sous_domaine: continus
 notions: [3]
 niveau: 1
 statut: brouillon
+symboles: {x: position, 'n': entier, L: longueur, f_1: mode}
 cours: cours-continus
 tags: [poutre bi-appuyée, nœuds, déformée modale]
 schema: [poutre, appuye-appuye, aucune, '', L]

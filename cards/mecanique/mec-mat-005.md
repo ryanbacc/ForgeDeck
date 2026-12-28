@@ -7,6 +7,7 @@ sous_domaine: materiaux
 notions: [3]
 niveau: 2
 statut: brouillon
+symboles: {sigma: contrainte, E: young, alpha: dilatation, A: section, L: longueur}
 cours: cours-materiaux
 tags: [contrainte thermique, longueur, dilatation empêchée]
 schema: [poutre, encastre-encastre, aucune, barre chauffée de ΔT, longueur L]

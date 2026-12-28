@@ -7,6 +7,7 @@ domaine: vibrations
 sous_domaine: aleatoire
 niveau: 1
 statut: brouillon
+symboles: {f: frequence, H: frf, Q: surtension, S: dsp, Delta f: bande, sigma: ecart}
 ---
 
 ## Densité spectrale de puissance

@@ -7,6 +7,7 @@ sous_domaine: mdof
 notions: [2]
 niveau: 2
 statut: brouillon
+symboles: {K: matrice, M: matrice, omega_1: premier}
 cours: cours-mdof
 tags: [orthogonalité, modes propres, masse modale]
 choix:

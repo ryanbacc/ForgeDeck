@@ -7,6 +7,7 @@ domaine: hydroacoustique
 sous_domaine: antennes
 niveau: 1
 statut: brouillon
+symboles: {lambda: onde, L: antenne, d: capteurs, 'N': nombre}
 ---
 
 ## Antenne linéaire

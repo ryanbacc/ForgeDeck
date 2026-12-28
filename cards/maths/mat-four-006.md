@@ -7,6 +7,7 @@ sous_domaine: fourier
 notions: [4]
 niveau: 2
 statut: brouillon
+symboles: {W: fenetre, delta: raie, 'N': nombre, k: entier}
 cours: cours-fourier
 tags: [fuite spectrale, fenêtre rectangulaire, Hann, erreur de crête]
 widget_verso: fuite-spectrale

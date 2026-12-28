@@ -7,6 +7,7 @@ domaine: vibrations
 sous_domaine: chocs
 niveau: 2
 statut: brouillon
+symboles: {h: impulsionnelle, t: temps, m: masse, zeta: amortissement, I: impulsion, F: force, F_0: amplitude, x: deplacement, k: raideur, Q: surtension, T: choc}
 ---
 
 ## Réponse impulsionnelle

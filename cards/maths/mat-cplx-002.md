@@ -7,6 +7,7 @@ sous_domaine: complexes
 notions: [2]
 niveau: 1
 statut: brouillon
+symboles: {x: signal, t: temps, X: amplitude}
 cours: cours-complexes
 tags: [notation complexe, convention, phase]
 choix:

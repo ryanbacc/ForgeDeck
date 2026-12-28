@@ -7,6 +7,7 @@ sous_domaine: coques
 notions: [4]
 niveau: 2
 statut: brouillon
+symboles: {m_a: surfacique, a: rayon, 'n': circonferentiel}
 cours: cours-coques
 tags: [coque immergée, masse ajoutée, ordre circonférentiel]
 graphe: {y: 1025*a/n, x: [n, 1, 20, ordre circonférentiel n], p: [a, 0.5, 5, 3, rayon (m)], axe: [eau entraînée (kg/m²), log], en: 2}

@@ -7,6 +7,7 @@ sous_domaine: elements-finis
 notions: [2]
 niveau: 1
 statut: brouillon
+symboles: {'n': gauss}
 cours: cours-elements-finis
 tags: [intégration de Gauss, quadrature]
 reponse: 3

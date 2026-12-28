@@ -7,6 +7,7 @@ sous_domaine: chocs
 notions: [2]
 niveau: 2
 statut: brouillon
+symboles: {T: choc, Q: surtension}
 cours: cours-chocs
 tags: [SRS, spectre de réponse au choc, haute fréquence]
 schema: [signal, demi-sinus, choc de durée T]

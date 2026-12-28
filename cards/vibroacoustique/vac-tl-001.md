@@ -7,6 +7,7 @@ sous_domaine: transmission
 notions: [1]
 niveau: 1
 statut: brouillon
+symboles: {R: affaiblissement, f: frequence}
 cours: cours-transmission
 tags: [compréhension, loi de masse, indice d'affaiblissement, tendance]
 graphe: {y: "20*log10(m*f) - 47", x: [f, 100, 5000, fréquence (Hz), log], p: [m, 5, 80, 20, masse (kg/m²)], axe: R (dB), en: 1000}

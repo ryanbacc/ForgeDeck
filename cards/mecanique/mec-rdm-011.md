@@ -7,6 +7,7 @@ sous_domaine: rdm
 notions: [3]
 niveau: 2
 statut: brouillon
+symboles: {I: quadratique, b: largeur, h: hauteur}
 cours: cours-rdm
 tags: [moment quadratique, planche, orientation de la section]
 graphe: {y: "r**2", x: [r, 1, 20, rapport largeur / hauteur], axe: raideur (× à plat), en: 10}

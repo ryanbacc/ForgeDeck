@@ -9,6 +9,7 @@ sous_domaine: sdof
 notions: [2]
 niveau: 2
 statut: brouillon
+symboles: {varphi: phase, zeta: amortissement, r: rapport}
 cours: cours-sdof
 tags: [phase, FRF, arctan2]
 ligne_bug: 7

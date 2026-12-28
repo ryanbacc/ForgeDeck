@@ -7,6 +7,7 @@ sous_domaine: transmission
 notions: [4]
 niveau: 2
 statut: brouillon
+symboles: {S_i: aire, S: aire, R: affaiblissement, tau: transmission}
 cours: cours-transmission
 tags: [indice composite, ouverture, fuite]
 schema: [paroi, bruit, paroi percée (1 %), calme]

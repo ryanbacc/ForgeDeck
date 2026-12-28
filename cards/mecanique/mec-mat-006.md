@@ -7,6 +7,7 @@ sous_domaine: materiaux
 notions: [4]
 niveau: 2
 statut: brouillon
+symboles: {k_b: boulon, Phi: vis}
 cours: cours-materiaux
 tags: [boulon, précharge, fatigue]
 graphe: {y: 100/(1+r), x: [r, 0, 10, raideur pièces / boulon], axe: [part au boulon (%), 0, 100], en: 5}

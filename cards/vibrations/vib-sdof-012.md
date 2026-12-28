@@ -7,6 +7,7 @@ sous_domaine: sdof
 notions: [1]
 niveau: 1
 statut: brouillon
+symboles: {zeta: amortissement, c: amortissement, k: raideur, m: masse}
 cours: cours-sdof
 tags: [compréhension, amortissement critique, réponse libre]
 widget_verso: regimes

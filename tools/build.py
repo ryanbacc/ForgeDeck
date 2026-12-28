@@ -26,6 +26,8 @@ from pathlib import Path
 
 import yaml
 
+from symboles import SymboleInconnu, charge_glossaire, formules, legende, sigles, symboles
+
 ROOT = Path(__file__).resolve().parents[1]
 CARDS_DIR = ROOT / "cards"
 PROG_DIR = ROOT / "docs" / "programme"
@@ -56,7 +58,7 @@ MOTS_CLES = {"signal": {1: FORMES, 3: FORMES}, "section": {1: PROFILS, 3: PROFIL
 XP_PAR_NIVEAU = {1: 10, 2: 15, 3: 20}
 
 COMMUNS = {"schema_version", "id", "type", "domaine", "sous_domaine", "niveau", "statut"}
-OPTIONNELS = {"tags", "cours", "widget", "widget_verso", "widget_params", "notions", "cle", "parametres", "masque", "schema", "graphe"}
+OPTIONNELS = {"tags", "cours", "widget", "widget_verso", "widget_params", "notions", "cle", "parametres", "masque", "schema", "graphe", "symboles"}
 PAR_TYPE = {
     "qcm": ({"choix"}, set()),
     "numerique": ({"reponse", "unite", "tolerance"}, set()),
@@ -417,6 +419,40 @@ def check_fields(h: dict) -> None:
             raise CardError("seul le langage python est géré pour l'instant")
 
 
+def legendes(h: dict, s: dict[str, str], order: list[str], gloss: dict) -> dict:
+    """Définition des symboles de chaque formule, par zone de la carte (décision D24)."""
+    choix = h.get("symboles") or {}
+    if not isinstance(choix, dict):
+        raise CardError("symboles : dictionnaire symbole -> sens, par exemple {k: raideur}")
+    if h.get("masque"):
+        return {}
+    if h["type"] == "cours":
+        zones = {k: s[k] for k in order}
+    else:
+        zones = {"formule": s.get("formule", ""), "explication": s["explication"],
+                 "calcul": s.get("calcul", ""), "pratique": s.get("en pratique", "")}
+    vus: set[str] = set()
+    try:
+        out = {z: legende(t, gloss, choix, vus) for z, t in zones.items()}
+        if h["type"] != "cours":                    # recto : seulement s'il pose une vraie formule
+            recto = [f"{s.get('enonce', '')}\n\n{s['question']}"] + [str(c["texte"]) for c in h.get("choix", [])]
+            noms = sigles(gloss)
+            fs = [f for t in recto for f in formules(t) if len(symboles(f, noms)) > 1]
+            vus_recto: set[str] = set()
+            out["recto"] = legende("\n\n".join(f"$${f}$$" for f in fs), gloss, choix, vus_recto)
+            vus |= vus_recto
+            legende("\n\n".join(recto), gloss, choix, vus)   # contrôle aussi les symboles isolés
+    except SymboleInconnu as e:
+        raise CardError(str(e)) from None
+    inutiles = [k for k in choix if k not in vus]
+    if inutiles:
+        raise CardError(f"symboles : {', '.join(inutiles)} absent(s) des formules de la carte")
+    for z, lignes in out.items():
+        for _, texte in lignes:
+            check_latex(f"légende ({z})", texte)
+    return {z: v for z, v in out.items() if v}
+
+
 def check_sections(h: dict, s: dict[str, str]) -> None:
     if h["type"] == "cours":
         if not s:
@@ -612,24 +648,27 @@ def jeux(h: dict, s: dict[str, str], variantes: list[dict]) -> list[dict]:
 def card_hash(path: Path) -> str:
     """Empreinte du contenu : une relecture ne vaut que pour cette version de la carte.
 
-    Les lignes « statut: » et « notions: » sont exclues : ce ne sont pas des changements de contenu.
+    Les lignes « statut: », « notions: » et « symboles: » sont exclues : ce ne sont pas des changements de contenu.
     """
     import hashlib
     text = path.read_text(encoding="utf-8").replace("\r\n", "\n")
     text = re.sub(r"^statut:.*$", "", text, count=1, flags=re.M)
-    text = re.sub(r"^notions:.*\n", "", text, count=1, flags=re.M)   # métadonnée de couverture, pas de contenu
+    text = re.sub(r"^(?:notions|symboles):.*\n", "", text, flags=re.M)   # métadonnées, pas de contenu
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:10]
 
 
-def export(h: dict, s: dict[str, str], order: list[str], path: Path, variantes=None) -> dict:
-    out = {k: v for k, v in h.items() if not k.startswith("_")}
+def export(h: dict, s: dict[str, str], order: list[str], path: Path, variantes=None, leg=None) -> dict:
+    out = {k: v for k, v in h.items() if not k.startswith("_") and k != "symboles"}
+    leg = leg or {}
     out["xp"] = XP_PAR_NIVEAU[h["niveau"]]
     out["fichier"] = path.relative_to(ROOT).as_posix()
     out["hash"] = card_hash(path)
     out["chapitre"] = PROGRAMMES[h["domaine"]]["chapitres"][h["sous_domaine"]]
     if h["type"] == "cours":
-        out["sections"] = [{"titre": h["_titres"][k], "texte": s[k]} for k in order]
+        out["sections"] = [{"titre": h["_titres"][k], "texte": s[k], **({"legende": leg[k]} if k in leg else {})} for k in order]
         return out
+    if leg:
+        out["legendes"] = leg
     for key, name in (("enonce", "enonce"), ("question", "question"), ("formule", "formule"),
                       ("explication", "explication"), ("en pratique", "pratique"),
                       ("calcul", "calcul"), ("reference", "reference")):
@@ -693,6 +732,7 @@ def load_cache() -> dict:
 def build(check_only: bool, detail: bool = False, no_cache: bool = False) -> int:
     PROGRAMMES.update(load_programmes())
     cache = {} if no_cache else load_cache()
+    gloss = charge_glossaire()
     new_cache, cached = {}, 0
     files = sorted(CARDS_DIR.rglob("*.md"))
     cards, errors, ids = [], [], {}
@@ -714,6 +754,7 @@ def build(check_only: bool, detail: bool = False, no_cache: bool = False) -> int
                 for f in ("texte", "detail", "pourquoi"):
                     if f in c:
                         check_latex(f"choix {i + 1}", str(c[f]))
+            leg = legendes(h, s, order, gloss)
             key = f"{h['id']}:{card_hash(path)}:{sys.version_info[:2]}"
             vdata = None
             if cache.get(key):
@@ -723,7 +764,7 @@ def build(check_only: bool, detail: bool = False, no_cache: bool = False) -> int
                 vdata = run_verification(h, s)
             new_cache[key] = vdata or True
             jx = jeux(h, s, vdata) if "parametres" in h else None
-            cards.append(export(h, s, order, path, jx))
+            cards.append(export(h, s, order, path, jx, leg))
             print(f"  ok   {rel}")
         except CardError as e:
             errors.append(rel)

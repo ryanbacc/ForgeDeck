@@ -7,6 +7,7 @@ domaine: mecanique
 sous_domaine: elements-finis
 niveau: 1
 statut: brouillon
+symboles: {L: longueur, E: young, A: section, x: position, q: repartie, v: test, u: deplacement, h: maille, K: matrice, 'N': normal, xi: reference, R: appui}
 ---
 
 ## Le problème

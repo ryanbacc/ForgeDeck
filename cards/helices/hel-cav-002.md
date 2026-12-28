@@ -7,6 +7,7 @@ sous_domaine: cavitation
 notions: [2]
 niveau: 1
 statut: brouillon
+symboles: {sigma: cavitation}
 cours: cours-cavitation
 tags: [tourbillon de bout de pale, inception]
 choix:

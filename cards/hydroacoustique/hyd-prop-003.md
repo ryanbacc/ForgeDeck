@@ -7,6 +7,7 @@ sous_domaine: propagation
 notions: [2]
 niveau: 1
 statut: brouillon
+symboles: {theta: rasance, c: son}
 cours: cours-propagation
 tags: [réfraction, gradient de célérité, zone d'ombre]
 schema: [mer, source, récepteur]

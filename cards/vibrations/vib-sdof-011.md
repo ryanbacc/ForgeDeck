@@ -7,6 +7,7 @@ sous_domaine: sdof
 notions: [1]
 niveau: 1
 statut: brouillon
+symboles: {f_0: propre, k: raideur, m: masse}
 cours: cours-sdof
 tags: [compréhension, fréquence propre, masse, raideur]
 schema: [masse-ressort, capteur, raideur, tôle]

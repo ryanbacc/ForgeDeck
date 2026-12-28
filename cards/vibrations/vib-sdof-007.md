@@ -7,6 +7,7 @@ sous_domaine: sdof
 notions: [4]
 niveau: 2
 statut: brouillon
+symboles: {T: transmissibilite, r: rapport, zeta: amortissement, f: frequence, f_0: propre, c: amortissement, x: deplacement}
 cours: cours-sdof
 widget_verso: transmissibilite
 widget_params: {r: 3.5714, zeta: 0.05, zeta2: 0.1}

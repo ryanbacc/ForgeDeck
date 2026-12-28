@@ -7,6 +7,7 @@ sous_domaine: numerique
 notions: [5]
 niveau: 1
 statut: brouillon
+symboles: {h: epaisseur, f: frequence, D: flexion, E: young, nu: poisson, rho: solide}
 cours: cours-simulation
 tags: [compréhension, maillage, longueur d'onde de flexion, méthode]
 graphe: {y: 100*sqrt(1.814*5422*h/1000/f), x: [f, 50, 5000, fréquence (Hz), log], p: [h, 0.5, 20, 2, épaisseur (mm), log], axe: [longueur d'onde (cm), log], en: 1000}

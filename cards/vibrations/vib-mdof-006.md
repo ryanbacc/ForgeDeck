@@ -7,6 +7,7 @@ sous_domaine: mdof
 notions: [3]
 niveau: 2
 statut: brouillon
+symboles: {beta: rayleigh, C: amortissement, K: matrice, zeta: amortissement, alpha: rayleigh, M: matrice, f: frequence}
 cours: cours-mdof
 tags: [amortissement proportionnel à la raideur, Rayleigh, modes élevés]
 graphe: {y: z*f/10, x: [f, 0, 500, fréquence (Hz)], p: [z, 0.5, 5, 2, ζ calé à 10 Hz (%)], axe: amortissement (%), en: 200}

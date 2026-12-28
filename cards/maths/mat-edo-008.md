@@ -9,6 +9,7 @@ sous_domaine: edo
 notions: [4]
 niveau: 2
 statut: brouillon
+symboles: {x: inconnue, v: derivee, zeta: amortissement, a: acceleration, t: temps}
 cours: cours-edo-analyse
 tags: [solve_ivp, système du premier ordre, vecteur d'état]
 ligne_bug: 6

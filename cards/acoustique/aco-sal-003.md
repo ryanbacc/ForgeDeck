@@ -7,6 +7,7 @@ sous_domaine: salles
 notions: [3]
 niveau: 1
 statut: brouillon
+symboles: {Q: directivite, A: absorption}
 cours: cours-salles
 tags: [compréhension, distance critique, champ diffus, ordre de grandeur]
 schema: [source, personne, toi, 'distance ?']

@@ -7,6 +7,7 @@ sous_domaine: coques
 notions: [1]
 niveau: 1
 statut: brouillon
+symboles: {f_r: anneau, a: rayon, E: young, rho: solide, nu: poisson}
 cours: cours-coques
 tags: [compréhension, fréquence d'anneau, cylindre, sens physique]
 graphe: {y: c/(2*pi*a), x: [a, 0.05, 5, rayon (m), log], p: [c, 1500, 5500, 5400, célérité dans la paroi (m/s)], axe: [fréquence d'anneau (Hz), log], en: 1}

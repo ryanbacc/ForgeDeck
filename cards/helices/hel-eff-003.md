@@ -7,6 +7,7 @@ sous_domaine: efforts-instationnaires
 notions: [4]
 niveau: 2
 statut: brouillon
+symboles: {Z: pales, 'n': rotation}
 cours: cours-efforts-instationnaires
 tags: [ligne d'arbres, butée, résonance axiale, resonance changer]
 schema: [helice, coque, hélice, sillage]

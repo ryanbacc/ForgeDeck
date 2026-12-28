@@ -7,6 +7,7 @@ domaine: vibrations
 sous_domaine: experimental
 niveau: 1
 statut: brouillon
+symboles: {gamma: coherence, tau: retard, "f'": masse-ajoutee, f: frequence, m_a: capteur, m: masse}
 ---
 
 ## Estimateurs de FRF

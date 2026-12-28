@@ -7,6 +7,7 @@ sous_domaine: numerique
 notions: [2]
 niveau: 2
 statut: brouillon
+symboles: {delta: erreur, x: vecteur, A: matrice, varepsilon: machine, b: "second membre du système"}
 cours: cours-calcul-numerique
 tags: [conditionnement, système linéaire, chiffres significatifs]
 graphe: {y: 16 - log10(k), x: [k, 1, 1.0e+16, conditionnement κ, log], axe: chiffres justes, en: 10000000000.0}

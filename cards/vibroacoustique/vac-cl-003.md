@@ -7,6 +7,7 @@ sous_domaine: couche-limite
 notions: [4]
 niveau: 1
 statut: brouillon
+symboles: {p: pression, D: capteur, U: ecoulement, f: frequence, Lambda: correlation, alpha: corcos, lambda: onde}
 cle: true
 cours: cours-couche-limite
 tags: [compréhension, hydrophone, moyennage spatial, bruit d'écoulement]

@@ -7,6 +7,7 @@ sous_domaine: elements-finis
 notions: [6, 5]
 niveau: 1
 statut: brouillon
+symboles: {sigma: contrainte, r: angle, lambda: singularite}
 cours: cours-elements-finis
 tags: [convergence, raffinement local, singularité]
 graphe: {y: 200*h**(-n), x: [h, 0.05, 1, taille de maille (relatif), log], p: [n, 0, 0.6, 0.5, singularité (0 = congé)], axe: [contrainte (MPa), 100, 1000, log], en: 0.25}

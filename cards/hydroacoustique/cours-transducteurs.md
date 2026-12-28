@@ -7,6 +7,7 @@ domaine: hydroacoustique
 sous_domaine: transducteurs
 niveau: 1
 statut: brouillon
+symboles: {f_0: propre, K: raideur, M: masse, f_s: serie, k: couplage, Delta f: mi-puissance, R: resistance, L: inductance, C: capacite}
 ---
 
 ## Piézoélectricité

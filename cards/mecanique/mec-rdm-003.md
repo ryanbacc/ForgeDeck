@@ -7,6 +7,7 @@ sous_domaine: rdm
 notions: [3]
 niveau: 1
 statut: brouillon
+symboles: {I: quadratique, b: largeur, h: hauteur, E: young, d: axes}
 cours: cours-rdm
 tags: [moment quadratique, raideur en flexion, hauteur de section]
 schema: [section, chant, hauteur h, demi, h / 2]

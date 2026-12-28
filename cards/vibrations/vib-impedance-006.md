@@ -7,6 +7,7 @@ sous_domaine: impedance
 notions: [2]
 niveau: 1
 statut: brouillon
+symboles: {Z: impedance, c: amortissement, m: masse, k: raideur, f_0: propre}
 cours: cours-impedance-mecanique
 tags: [compréhension, régime de masse, régime de raideur]
 schema: [masse-ressort, ↕masse, 'k, c', bâti]

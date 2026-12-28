@@ -7,6 +7,7 @@ sous_domaine: guides
 notions: [2]
 niveau: 2
 statut: brouillon
+symboles: {k: onde, p: pression, z: axe, f: frequence, f_c: coupure}
 cours: cours-guides
 tags: [mode évanescent, onde plane, conduit]
 schema: [conduit, ventilateur, '', 'mode ?']

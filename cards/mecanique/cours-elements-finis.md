@@ -7,6 +7,7 @@ domaine: mecanique
 sous_domaine: elements-finis
 niveau: 1
 statut: brouillon
+symboles: {'n': gauss, K: matrice, M: matrice, E: young, A: section, L: longueur, rho: solide, c: son, h: maille}
 ---
 
 ## Formulation

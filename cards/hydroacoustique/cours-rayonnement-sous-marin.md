@@ -7,6 +7,7 @@ domaine: hydroacoustique
 sous_domaine: rayonnement
 niveau: 1
 statut: brouillon
+symboles: {k: onde, d: entraxe, R_0: rayleigh, a: rayon, lambda: onde, p: pression, h: immersion, varphi: site, theta: axe, r: distance}
 ---
 
 ## Sources élémentaires

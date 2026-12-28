@@ -7,6 +7,7 @@ sous_domaine: rayonnement
 notions: [4]
 niveau: 2
 statut: brouillon
+symboles: {p: pression, k: onde, h: immersion, varphi: site, c: son}
 cours: cours-rayonnement-sous-marin
 tags: [miroir de Lloyd, surface libre, source image]
 schema: [mer, source, hydrophone]

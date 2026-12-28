@@ -7,6 +7,7 @@ domaine: vibroacoustique
 sous_domaine: rayonnement-plaques
 niveau: 1
 statut: brouillon
+symboles: {sigma: rayonnement, W: puissance, rho: fluide, c: son, S: aire, v: vitesse, f_c: coincidence}
 ---
 
 ## Facteur de rayonnement

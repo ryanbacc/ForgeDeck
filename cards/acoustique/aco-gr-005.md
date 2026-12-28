@@ -7,6 +7,7 @@ sous_domaine: grandeurs
 notions: [4]
 niveau: 3
 statut: brouillon
+symboles: {p: pression, u: vitesse, t: temps, varphi: dephasage}
 cours: cours-grandeurs
 tags: [notation complexe, intensité active, moyenne temporelle]
 choix:

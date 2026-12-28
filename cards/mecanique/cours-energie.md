@@ -7,6 +7,7 @@ domaine: mecanique
 sous_domaine: energie
 niveau: 2
 statut: brouillon
+symboles: {U: energie, E: young, I: quadratique, x: position, m: lineique, w: fleche, 'N': normal, A: section, M: flechissant, T: torsion, G: cisaillement, J: torsion, alpha: cisaillement, V: tranchant, L: longueur, F: force, delta: fleche, C: constante, R: appui, q: repartie, RL: appui}
 ---
 
 ## Énergie de déformation

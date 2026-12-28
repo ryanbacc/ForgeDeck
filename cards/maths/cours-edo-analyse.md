@@ -7,6 +7,7 @@ domaine: maths
 sous_domaine: edo
 niveau: 1
 statut: brouillon
+symboles: {x: inconnue, tau: constante, t: temps, zeta: amortissement, A: matrice, lambda: propre, 'n': petit, varepsilon: petit, T: duree}
 ---
 
 ## Premier ordre

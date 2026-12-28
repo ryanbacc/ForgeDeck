@@ -7,6 +7,7 @@ sous_domaine: torsion-cisaillement
 notions: [3]
 niveau: 1
 statut: brouillon
+symboles: {tau: cisaillement, 'y': fibre, V: tranchant, S: statique, I: quadratique, b: largeur, A: section}
 cours: cours-torsion
 tags: [effort tranchant, cisaillement en flexion, section rectangulaire]
 schema: [section, plein, 'aire A, effort V']

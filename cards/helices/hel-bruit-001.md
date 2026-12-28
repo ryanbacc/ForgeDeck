@@ -7,6 +7,7 @@ sous_domaine: bruit
 notions: [1]
 niveau: 1
 statut: brouillon
+symboles: {Z: pales, 'n': rotation}
 cours: cours-bruit-helice
 tags: [fréquence de passage de pale, raies]
 graphe: {y: Z*N/60, x: [N, 30, 300, rotation (tr/min)], p: [Z, 3, 9, 5, nombre de pales, entier], axe: fréquence de pale (Hz), en: 120}

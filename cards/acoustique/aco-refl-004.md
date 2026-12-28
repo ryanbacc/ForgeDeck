@@ -7,6 +7,7 @@ sous_domaine: reflexion
 notions: [5]
 niveau: 1
 statut: brouillon
+symboles: {R: reflexion, alpha: absorption}
 cours: cours-ondes-planes
 tags: [compréhension, ondes stationnaires, tube de Kundt, absorption]
 widget_verso: onde-stationnaire

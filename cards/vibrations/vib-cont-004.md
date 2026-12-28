@@ -7,6 +7,7 @@ sous_domaine: continus
 notions: [3]
 niveau: 2
 statut: brouillon
+symboles: {f_2: mode, f_1: mode, L: longueur, f: frequence, beta: onde}
 cours: cours-continus
 tags: [poutre console, conditions aux limites, rapport de fréquences]
 schema: [poutre, encastre-libre, aucune, console]

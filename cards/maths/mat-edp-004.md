@@ -7,6 +7,7 @@ sous_domaine: edp
 notions: [4]
 niveau: 1
 statut: brouillon
+symboles: {p: pression, 'n': normale}
 cours: cours-algebre-edp
 tags: [conditions aux limites, Neumann, paroi rigide]
 choix:

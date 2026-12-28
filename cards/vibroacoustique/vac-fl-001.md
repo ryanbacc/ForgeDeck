@@ -7,6 +7,7 @@ sous_domaine: fluide-lourd
 notions: [1, 2]
 niveau: 1
 statut: brouillon
+symboles: {m_a: surfacique, rho: fluide, lambda: onde, k: onde}
 tags: [compréhension, masse ajoutée, immersion, ordre de grandeur]
 graphe: {y: 100*x/(2*pi), x: [x, 0.1, 3, longueur d'onde (m)], axe: eau entraînée (cm), en: 1}
 schema: [plaque, air, eau, λ = 1 m]

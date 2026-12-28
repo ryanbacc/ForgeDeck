@@ -7,6 +7,7 @@ sous_domaine: ondes-spheriques
 notions: [4]
 niveau: 1
 statut: brouillon
+symboles: {r: distance}
 cours: cours-ondes-spheriques
 tags: [divergence cylindrique, source linéique, bruit routier]
 graphe: {y: 70 - n*log10(r/10), x: [r, 10, 1000, distance (m), log], p: [n, 10, 20, 10, '10 : route, 20 : point'], axe: niveau (dB), en: 80}

@@ -7,6 +7,7 @@ sous_domaine: bruit
 notions: [2]
 niveau: 2
 statut: brouillon
+symboles: {f: frequence, k: reduite, S: sears}
 cours: cours-bruit-helice
 tags: [bruit large bande, turbulence incidente, bord d'attaque]
 schema: [helice, coque, hélice, couche limite]

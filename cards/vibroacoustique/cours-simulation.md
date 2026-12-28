@@ -7,6 +7,7 @@ domaine: vibroacoustique
 sous_domaine: numerique
 niveau: 1
 statut: brouillon
+symboles: {zeta: amortissement, h: maille, c: son, T: duree}
 ---
 
 ## Maillage

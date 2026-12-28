@@ -7,6 +7,7 @@ sous_domaine: fondements
 notions: [2]
 niveau: 2
 statut: brouillon
+symboles: {Z: raideur, K: matrice, M: matrice, C: amortissement, H: receptance}
 cours: cours-dynamique
 tags: [Maxwell-Betti, réciprocité, gyroscopique]
 schema: [mesure, marteau en A, capteur en B, structure]

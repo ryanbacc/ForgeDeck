@@ -7,6 +7,7 @@ sous_domaine: impedance
 notions: [4]
 niveau: 1
 statut: brouillon
+symboles: {F: force, m: masse, v: vitesse, U: tension, L: inductance, I: courant, k: raideur, C: capacite, c: amortissement, R: resistance}
 cours: cours-impedance-mecanique
 tags: [analogie électrique, analogie impédance, masse]
 choix:

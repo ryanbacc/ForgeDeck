@@ -7,6 +7,7 @@ sous_domaine: sdof
 notions: [2]
 niveau: 1
 statut: brouillon
+symboles: {H: receptance, k: raideur, m: masse, c: amortissement, F: force, t: temps, zeta: amortissement, f_0: propre}
 cours: cours-sdof
 tags: [phase, résonance, quadrature, identification]
 schema: [masse-ressort, ↕masse m, 'k, c', bâti]

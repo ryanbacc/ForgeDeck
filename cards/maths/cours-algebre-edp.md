@@ -7,6 +7,7 @@ domaine: maths
 sous_domaine: edp
 niveau: 1
 statut: brouillon
+symboles: {p: pression, t: temps, c: son, x: vecteur-mixte, f: frequence, X: espace, T: fonction, 'n': entier, L: longueur, k: onde, A: matrice, v: propre, lambda: propre, K: matrice, M: matrice, b: second-membre, u: vecteur}
 ---
 
 ## Équation de d'Alembert

@@ -7,6 +7,7 @@ sous_domaine: coques
 notions: [3]
 niveau: 1
 statut: brouillon
+symboles: {f: frequence, h: epaisseur, L: longueur, E: young, rho: solide, nu: poisson, D: flexion, k_b: flexion}
 cours: cours-coques
 tags: [compréhension, coque raidie, modes de panneau, tendance]
 graphe: {y: 1.814*5422*h/1000/L**2, x: [L, 0.2, 1.5, espacement (m)], p: [h, 3, 20, 8, épaisseur (mm)], axe: [fréquence (Hz), 0, 2000], en: 0.6}

@@ -9,6 +9,7 @@ sous_domaine: continus
 notions: [3]
 niveau: 2
 statut: brouillon
+symboles: {E: young, I: quadratique, rho: solide, A: section}
 cours: cours-continus
 tags: [poutre bi-appuyée, pulsation, fréquence]
 schema: [poutre, appuye-appuye, aucune, poutre en acier, 2 m]

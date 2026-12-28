@@ -7,6 +7,7 @@ sous_domaine: aleatoire
 notions: [2]
 niveau: 1
 statut: brouillon
+symboles: {f: frequence, H: frf, X: spectre, 'Y': spectre, Q: surtension}
 cours: cours-aleatoire
 tags: [fonction de transfert, DSP de sortie]
 schema: [chaine, DSP S(f), H(f), 'DSP ?']

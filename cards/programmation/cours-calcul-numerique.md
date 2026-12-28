@@ -7,6 +7,7 @@ domaine: programmation
 sous_domaine: numerique
 niveau: 1
 statut: brouillon
+symboles: {varepsilon: machine, A: matrice, h: pas, lambda: propre}
 ---
 
 ## Flottants

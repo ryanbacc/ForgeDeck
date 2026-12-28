@@ -7,6 +7,7 @@ domaine: maths
 sous_domaine: systemes-lineaires
 niveau: 1
 statut: brouillon
+symboles: {h: impulsionnelle, x: signal, t: temps, tau: retard, delta: dirac, f: fonction, a: facteur, 'y': sortie, 'Y': spectre, H: frf, X: spectre, 'N': nombre, M: taille, s: laplace, zeta: amortissement, E: esperance, B: bande}
 ---
 
 ## Distribution de Dirac

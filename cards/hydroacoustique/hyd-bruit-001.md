@@ -7,6 +7,7 @@ sous_domaine: bruit
 notions: [1]
 niveau: 1
 statut: brouillon
+symboles: {f: frequence}
 cours: cours-bruit-ambiant
 tags: [courbes de Wenz, trafic maritime, bruit ambiant]
 schema: [mer, '?', hydrophone]

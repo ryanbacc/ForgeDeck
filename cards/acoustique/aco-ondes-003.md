@@ -7,6 +7,7 @@ sous_domaine: ondes
 notions: [4]
 niveau: 1
 statut: brouillon
+symboles: {lambda: onde, c: son, f: frequence}
 cours: cours-ondes
 tags: [longueur d'onde, eau]
 graphe: {y: c/f, x: [f, 20, 100000, fréquence (Hz), log], p: [c, 340, 5000, 1500, célérité (m/s)], axe: [longueur d'onde (m), log], en: 1000}

@@ -7,6 +7,7 @@ sous_domaine: probabilites
 notions: [1]
 niveau: 1
 statut: brouillon
+symboles: {P: probabilite, X: aleatoire, sigma: ecart, Phi: repartition}
 cours: cours-probabilites
 tags: [loi normale, trois sigma, valeurs aberrantes]
 choix:

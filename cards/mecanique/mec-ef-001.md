@@ -7,6 +7,7 @@ sous_domaine: elements-finis
 notions: [1]
 niveau: 2
 statut: brouillon
+symboles: {Omega: domaine, sigma: contrainte, u: deplacement, varepsilon: deformation, v: test, t: force, Gamma: bord}
 cours: cours-elements-finis
 tags: [formulation faible, conditions aux limites, Neumann]
 choix:
