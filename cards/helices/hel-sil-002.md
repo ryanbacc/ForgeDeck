@@ -7,6 +7,7 @@ sous_domaine: sillage
 notions: [2]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-sillage
 tags: [harmoniques de sillage, série de Fourier, défaut de sillage]
 reponse: 0.2460

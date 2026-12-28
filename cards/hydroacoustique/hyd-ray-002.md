@@ -7,6 +7,7 @@ sous_domaine: rayonnement
 notions: [3]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-rayonnement-sous-marin
 tags: [champ proche, distance de Rayleigh, piston]
 reponse: 0.9425

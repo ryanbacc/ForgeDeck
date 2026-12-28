@@ -35,13 +35,19 @@ $$\frac{W}{W_1} \approx \frac{(kd)^2}{3} \quad (kd \ll 1)$$
 
 ## Explication
 
+**Le mot.** Un dipôle est une paire de sources proches qui poussent en sens contraire.
+
 **L'image.** Une rame agitée lentement dans l'eau. L'eau glisse autour du bord et comble le vide derrière : aucune vague ne part. C'est le court-circuit acoustique.
 
 **Le sens de la formule.** $d$ est la distance entre l'avant et l'arrière. Seul compte $kd$, c'est-à-dire $d$ comparée à la longueur d'onde. Si $d$ est petite, l'air a le temps de faire le tour et les deux faces s'annulent.
 
 **La limite.** Quand $d$ approche $\lambda/2$, l'air n'a plus le temps. L'annulation disparaît.
 
-**Le calcul, pour le refaire.** $d = 10\,\mathrm{cm}$ à $100\,\mathrm{Hz}$ : $k = 2\pi \times 100/343 = 1{,}83\,\mathrm{m^{-1}}$ et $kd = 0{,}183$. Donc $W/W_1 = 0{,}0112$, soit $-19{,}5\,\mathrm{dB}$.
+**La même idée ailleurs.** Une plaque sous sa fréquence critique fait pareil : ses bosses et ses creux voisins s'annulent.
+
+## Calcul
+
+$d = 10\,\mathrm{cm}$ à $100\,\mathrm{Hz}$ : $k = 2\pi \times 100/343 = 1{,}83\,\mathrm{m^{-1}}$ et $kd = 0{,}183$. Donc $W/W_1 = 0{,}0112$, soit $-19{,}5\,\mathrm{dB}$.
 
 ## En pratique
 

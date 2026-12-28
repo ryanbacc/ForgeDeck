@@ -7,6 +7,7 @@ sous_domaine: mdof
 notions: [1]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-mdof
 tags: [quotient de Rayleigh, vecteur d'essai, borne supérieure]
 reponse: 6.497

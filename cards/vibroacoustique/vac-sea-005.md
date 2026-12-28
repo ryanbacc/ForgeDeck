@@ -7,6 +7,7 @@ sous_domaine: sea
 notions: [4]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-sea
 tags: [bilan de puissance, deux sous-systèmes, rapport d'énergie]
 reponse: -4.39

@@ -7,6 +7,7 @@ sous_domaine: reflexion
 notions: [2]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-reflexion
 tags: [surface libre, paroi molle, Lloyd, hydrophone]
 choix:

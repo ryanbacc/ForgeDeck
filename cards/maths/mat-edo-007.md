@@ -7,6 +7,7 @@ sous_domaine: edo
 notions: [2]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-edo-analyse
 tags: [pseudo-périodique, décrément logarithmique, amortissement]
 reponse: 1.3696

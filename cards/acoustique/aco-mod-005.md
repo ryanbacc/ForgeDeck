@@ -7,6 +7,7 @@ sous_domaine: modes
 notions: [4]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-modes
 tags: [fréquence de Schroeder, champ diffus]
 reponse: 141

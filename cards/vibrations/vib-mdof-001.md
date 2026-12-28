@@ -7,6 +7,7 @@ sous_domaine: mdof
 notions: [1]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-mdof
 tags: [valeurs propres, 2 DDL, système en chaîne]
 reponse: 3.11

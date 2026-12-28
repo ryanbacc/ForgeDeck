@@ -7,6 +7,7 @@ sous_domaine: geometrie
 notions: [2]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-helice
 tags: [coefficient de poussée, KT, poussée]
 reponse: 210

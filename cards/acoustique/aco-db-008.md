@@ -7,6 +7,7 @@ sous_domaine: decibels
 notions: [2]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-decibels
 tags: [bruit de fond, soustraction de niveaux, correction]
 reponse: 83.35

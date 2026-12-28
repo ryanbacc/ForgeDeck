@@ -9,6 +9,7 @@ sous_domaine: elements-finis
 notions: [4]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-elements-finis
 tags: [masse cohérente, masse concentrée, barre]
 sortie: '1.103 0.9'

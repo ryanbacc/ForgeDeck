@@ -7,6 +7,7 @@ sous_domaine: isolation
 notions: [1]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-isolation
 tags: [plot élastomère, raideur dynamique, flèche statique]
 reponse: 8.34

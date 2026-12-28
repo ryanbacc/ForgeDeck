@@ -7,6 +7,7 @@ sous_domaine: geometrie
 notions: [3]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-helice
 tags: [disque actif, quantité de mouvement, rendement idéal]
 reponse: 0.8457

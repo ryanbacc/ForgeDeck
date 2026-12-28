@@ -7,6 +7,7 @@ sous_domaine: systemes-lineaires
 notions: [4]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-systemes-lineaires
 tags: [intercorrélation, retard, localisation de fuite]
 reponse: 35

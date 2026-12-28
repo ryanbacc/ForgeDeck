@@ -34,13 +34,19 @@ $$R = 20\log_{10}(m'' f) + \mathrm{cste}$$
 
 ## Explication
 
+**Le mot.** L'indice d'affaiblissement est le nombre de décibels perdus en traversant la paroi.
+
 **L'image.** Pousse un chariot lourd d'avant en arrière. Plus tu le secoues vite, moins il bouge. La paroi fait pareil : c'est son inertie qui isole.
 
 **Le sens de la formule.** La fréquence et la masse jouent le même rôle : seul le produit $m'' f$ compte. Doubler l'une ou l'autre divise la vitesse de la paroi par 2, donc $+6\,\mathrm{dB}$.
 
 **La limite.** Près de la fréquence critique, la flexion de la tôle prend le relais et $R$ chute.
 
-**Le calcul, pour le refaire.** Acier de 2 mm à 1 kHz : $m'' = 7850 \times 0{,}002 = 15{,}7\,\mathrm{kg/m^2}$. En champ diffus, la constante vaut $-47$ : $R = 20\log_{10}(15\,700) - 47 \approx 37\,\mathrm{dB}$.
+**La même idée ailleurs.** Une bobine électrique bloque aussi les hautes fréquences : la masse joue l'inductance, la vitesse joue le courant.
+
+## Calcul
+
+Acier de 2 mm à 1 kHz : $m'' = 7850 \times 0{,}002 = 15{,}7\,\mathrm{kg/m^2}$. En champ diffus, la constante vaut $-47$ : $R = 20\log_{10}(15\,700) - 47 \approx 37\,\mathrm{dB}$.
 
 ## En pratique
 

@@ -34,13 +34,19 @@ $$\lambda_f \propto \sqrt{\frac{h}{f}}, \qquad h_e \le \frac{\lambda_f}{6}$$
 
 ## Explication
 
+**Le mot.** La flexion est le mouvement d'une tôle qui se plie. Sa longueur d'onde est la distance entre deux bosses.
+
 **L'image.** Un filet de pêche : la maille se règle sur le plus petit poisson à attraper. Ici, c'est l'onde la plus courte de la tôle.
 
 **La méthode.** 1) Prendre la fréquence la plus haute. 2) Calculer la longueur d'onde de flexion. 3) La diviser par 6 pour des éléments linéaires.
 
 **Le sens de la formule.** Quatre fois plus haut en fréquence : l'onde est deux fois plus courte. En surface, il faut donc quatre fois plus d'éléments.
 
-**Le calcul, pour le refaire.** $D = Eh^3/(12(1-\nu^2)) = 154\,\mathrm{N{\cdot}m}$. Puis $\lambda_f = 2\pi\,(D/(\rho h\,\omega^2))^{1/4} = 140\,\mathrm{mm}$. Donc $h_e = 140/6 = 23\,\mathrm{mm}$.
+**La même idée ailleurs.** C'est la règle de l'échantillonnage : on choisit le pas d'après la variation la plus rapide.
+
+## Calcul
+
+$D = Eh^3/(12(1-\nu^2)) = 154\,\mathrm{N{\cdot}m}$. Puis $\lambda_f = 2\pi\,(D/(\rho h\,\omega^2))^{1/4} = 140\,\mathrm{mm}$. Donc $h_e = 140/6 = 23\,\mathrm{mm}$.
 
 ## En pratique
 

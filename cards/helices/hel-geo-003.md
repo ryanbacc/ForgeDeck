@@ -7,6 +7,7 @@ sous_domaine: geometrie
 notions: [2]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-helice
 tags: [rendement en eau libre, KQ]
 reponse: 0.796

@@ -1,34 +1,50 @@
 ---
 schema_version: 0
 id: vac-coq-004
-type: numerique
+type: qcm
 domaine: vibroacoustique
 sous_domaine: coques
 notions: [3]
-niveau: 3
+niveau: 1
 statut: brouillon
 cours: cours-coques
-tags: [coque raidie, longueur d'onde de flexion, modes de panneau]
-reponse: 218.5
-unite: '\mathrm{Hz}'
-tolerance: 2%
+tags: [compréhension, coque raidie, modes de panneau, tendance]
+choix:
+  - texte: 'Elle est divisée par 2'
+    pourquoi: 'Ce serait vrai pour une onde de vitesse fixe. L''onde de flexion ralentit aussi quand elle s''allonge.'
+  - texte: 'Elle est divisée par 4'
+    correct: true
+  - texte: 'Elle double'
+    pourquoi: 'Un panneau plus grand est plus souple. Il se met à vibrer seul plus tôt.'
+  - texte: 'Elle ne change pas'
+    pourquoi: 'La tôle est la même, mais l''onde doit maintenant tenir dans une travée plus longue.'
 ---
 
 ## Enonce
 
-Une coque en acier de $8\,\mathrm{mm}$ est raidie par des couples espacés de $0{,}6\,\mathrm{m}$. $E = 210\,\mathrm{GPa}$, $\rho = 7850\,\mathrm{kg/m^3}$, $\nu = 0{,}3$. On néglige la courbure pour les panneaux.
+Des couples raidissent une coque. Au-dessus d'une certaine fréquence, la tôle entre deux couples vibre comme un panneau isolé. On **double l'espacement** des couples.
 
 ## Question
 
-À quelle fréquence la longueur d'onde de flexion de la tôle égale-t-elle l'espacement des couples ?
+Que devient cette fréquence ?
 
 ## Formule
 
-$$\omega = k_b^2\sqrt{\frac{D}{\rho h}}$$
-
-$$D = \frac{E h^3}{12(1-\nu^2)}$$
+$$f \propto c_L\,\frac{h}{L^2}$$
 
 ## Explication
+
+**Le mot.** Un couple est un raidisseur circulaire de coque. Un mode de panneau est une vibration de la tôle entre deux raidisseurs.
+
+**L'image.** Une planche posée sur deux tréteaux. Écarte les tréteaux et elle devient vite très molle.
+
+**Ce qui joue.** Espacement ×2 : fréquence ÷4. Épaisseur ×2 : fréquence ×2. Changer l'acier pour l'aluminium ne change presque rien, car $E/\rho$ est presque le même.
+
+**La même idée ailleurs.** C'est la loi des poutres en flexion : portée ×2, fréquence ÷4. La corde ou l'air d'un tuyau ne font que ÷2.
+
+## Calcul
+
+**Données.** Une coque en acier de $8\,\mathrm{mm}$ est raidie par des couples espacés de $0{,}6\,\mathrm{m}$. $E = 210\,\mathrm{GPa}$, $\rho = 7850\,\mathrm{kg/m^3}$, $\nu = 0{,}3$. On néglige la courbure pour les panneaux.
 
 $D = 9846\,\mathrm{N{\cdot}m}$ et $\rho h = 62{,}8\,\mathrm{kg/m^2}$. Donc $\sqrt{D/\rho h} = 12{,}5\,\mathrm{m^2/s}$.
 
@@ -54,4 +70,6 @@ h = 0.008
 D = 210e9*h**3/(12*(1 - 0.3**2))
 k = 2*math.pi/0.6
 reponse = k**2*math.sqrt(D/(7850*h))/(2*math.pi)
+assert abs(reponse - 218.5) <= 0.02*abs(reponse)
+correct = 1
 ```

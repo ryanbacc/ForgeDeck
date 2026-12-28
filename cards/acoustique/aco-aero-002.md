@@ -34,13 +34,19 @@ $$W \propto U^6 \;\Rightarrow\; 60\log_{10} U$$
 
 ## Explication
 
+**Le mot.** Un dipôle, ici, est le son d'une force qui varie sur une surface solide.
+
 **L'image.** Un drapeau dans le vent. Le vent double : la force est quatre fois plus grande, et le drapeau claque deux fois plus vite.
 
 **D'où vient le 6.** L'effort varie en $U^2$. Sa fréquence varie en $U$. Le son suit la **variation** de l'effort par seconde : la pression varie donc en $U^3$, et la puissance en $U^6$. Doubler $U$ multiplie la pression par 8, soit $+18\,\mathrm{dB}$.
 
 **La limite.** La loi suppose un appendice petit devant la longueur d'onde.
 
-**Le calcul, pour le refaire.** De 12 à 15 nœuds : $60\log_{10}(15/12) = 5{,}8\,\mathrm{dB}$.
+**La même idée ailleurs.** Une hélice dans un sillage irrégulier est aussi un dipôle : ce sont les variations d'effort qui rayonnent.
+
+## Calcul
+
+De 12 à 15 nœuds : $60\log_{10}(15/12) = 5{,}8\,\mathrm{dB}$.
 
 ## En pratique
 

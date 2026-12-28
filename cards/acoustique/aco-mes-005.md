@@ -34,13 +34,19 @@ $$L_W = \bar L_p + 10\log_{10}\frac{S}{S_0}$$
 
 ## Explication
 
+**Le mot.** Le niveau de puissance décrit la machine. Le niveau de pression décrit un point de l'espace.
+
 **L'image.** Un arroseur de jardin. Tu mesures la pluie reçue par mètre carré. Pour trouver le débit total, tu multiplies par la surface arrosée.
 
 **La méthode.** 1) Moyenner les niveaux en énergie. 2) Calculer la surface de mesure. 3) Ajouter $10\log_{10} S$, avec $S_0 = 1\,\mathrm{m^2}$.
 
 **Le contrôle.** Double le rayon : la pression baisse de 6 dB et la surface en ajoute 6. La puissance ne change pas, car elle appartient à la machine.
 
-**Le calcul, pour le refaire.** $r = 2\,\mathrm{m}$ et $\bar L_p = 75\,\mathrm{dB}$ : $S = 2\pi r^2 = 25\,\mathrm{m^2}$, donc $L_W = 75 + 14 = 89\,\mathrm{dB}$.
+**La même idée ailleurs.** C'est le théorème de Gauss : le flux à travers une surface fermée ne dépend que de ce qu'elle contient.
+
+## Calcul
+
+$r = 2\,\mathrm{m}$ et $\bar L_p = 75\,\mathrm{dB}$ : $S = 2\pi r^2 = 25\,\mathrm{m^2}$, donc $L_W = 75 + 14 = 89\,\mathrm{dB}$.
 
 ## En pratique
 

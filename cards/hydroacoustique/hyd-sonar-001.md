@@ -7,6 +7,7 @@ sous_domaine: sonar
 notions: [1, 4]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-sonar
 tags: [sonar passif, figure de mérite, portée]
 reponse: 10

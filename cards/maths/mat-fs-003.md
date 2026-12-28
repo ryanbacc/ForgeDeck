@@ -7,6 +7,7 @@ sous_domaine: fonctions-speciales
 notions: [3]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-fonctions-speciales
 tags: [piston bafflé, directivité, zéro de J1, lobe principal]
 reponse: 24.73

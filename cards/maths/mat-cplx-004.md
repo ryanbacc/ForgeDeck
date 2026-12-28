@@ -7,6 +7,7 @@ sous_domaine: complexes
 notions: [4]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-complexes
 tags: [valeur efficace, notation complexe, somme de sinusoïdes]
 reponse: 3.536

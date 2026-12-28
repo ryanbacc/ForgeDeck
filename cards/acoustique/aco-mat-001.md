@@ -1,40 +1,56 @@
 ---
 schema_version: 0
 id: aco-mat-001
-type: numerique
+type: qcm
 domaine: acoustique
 sous_domaine: materiaux
 notions: [1]
 niveau: 1
 statut: brouillon
 cours: cours-traitements
-tags: [quart d'onde, matériau poreux, épaisseur]
-reponse: 1715
-unite: '\mathrm{Hz}'
-tolerance: 2%
-parametres:
-  ecm: [5, 10, 3, 8, 15, 2]
+tags: [compréhension, matériau poreux, quart d'onde, vitesse particulaire]
+choix:
+  - texte: 'Les graves portent trop d''énergie pour elle'
+    pourquoi: 'L''absorption est une fraction de l''énergie reçue. Elle ne dépend pas du niveau, aux niveaux courants.'
+  - texte: 'Ses pores sont trop petits pour les graves'
+    pourquoi: 'La pression grave entre très bien dans les pores. C''est le mouvement de l''air qui manque.'
+  - texte: 'L''air ne bouge presque pas contre le mur'
+    correct: true
+  - texte: 'Les graves traversent le mur'
+    pourquoi: 'Le mur est rigide : il renvoie l''onde. Elle traverse donc la mousse deux fois, sans perte notable.'
 ---
 
 ## Enonce
 
-Un panneau de laine minérale de $[[ecm]]\,\mathrm{cm}$ est collé contre un mur rigide. Air : $c = 343\,\mathrm{m/s}$.
+Une mousse de 5 cm est collée sur un mur rigide. Elle absorbe bien les aigus, mais presque rien à 100 Hz.
 
 ## Question
 
-Au-dessus de quelle fréquence la règle du quart d'onde prévoit-elle une bonne absorption ?
+Pourquoi laisse-t-elle passer les graves ?
 
 ## Formule
 
-$$f = \frac{c}{4e}$$
+$$e \gtrsim \frac{\lambda}{4}$$
 
 ## Explication
+
+**Le mot.** Un matériau poreux dissipe le son par frottement de l'air dans ses pores.
+
+**L'image.** Un frein ne chauffe que si la roue tourne. La mousse freine l'air : sans mouvement d'air, elle ne dissipe rien.
+
+**Ce qui joue.** La vitesse de l'air est nulle au mur et maximale à $\lambda/4$. Épaisseur ×2 : la mousse agit une octave plus bas. À 100 Hz, il faudrait 86 cm.
+
+**La même idée ailleurs.** Un amortisseur se place aussi là où la structure bouge le plus, jamais sur un nœud de vibration.
+
+## Calcul
+
+**Données.** Un panneau de laine minérale de $5\,\mathrm{cm}$ est collé contre un mur rigide. Air : $c = 343\,\mathrm{m/s}$.
 
 Contre un mur rigide, la vitesse particulaire est nulle. Elle est maximale à $\lambda/4$ du mur.
 
 Le poreux dissipe par frottement : il n'agit que là où l'air bouge. Il faut $e \ge \lambda/4$.
 
-$f = 343/(4 \times [[e]]) = [[f]]\,\mathrm{Hz}$.
+$f = 343/(4 \times 0{,}05) = 1715\,\mathrm{Hz}$.
 
 ## En pratique
 
@@ -47,7 +63,11 @@ Cox, D'Antonio, *Acoustic Absorbers and Diffusers*, 3e éd.
 ## Verification
 
 ```python
+ecm = 5
 e = ecm/100
 reponse = 343/(4*e)
 affiche = {"e": e, "f": round(reponse)}
+assert abs(reponse - 1715.0) <= 0.02*abs(reponse)
+assert abs(343/100/4 - 0.86) < 0.01
+correct = 2
 ```

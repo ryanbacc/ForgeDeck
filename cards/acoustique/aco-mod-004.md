@@ -33,13 +33,19 @@ $$f_0 = \frac{c}{2\pi}\sqrt{\frac{S}{V L'}}$$
 
 ## Explication
 
+**Le mot.** Un résonateur de Helmholtz est une cavité fermée avec un col ouvert.
+
 **L'image.** Une seringue bouchée. Avec peu d'air, le piston est dur à enfoncer. Avec beaucoup d'air, il est souple.
 
 **Le sens de la formule.** L'air du goulot est la masse. L'air de la bouteille est le ressort. L'eau réduit le volume $V$ : le ressort se raidit et la note monte. Moitié moins d'air multiplie la fréquence par $\sqrt2$, soit une demi-octave.
 
 **La limite.** L'image tient si la longueur d'onde est bien plus grande que la bouteille.
 
-**Le calcul, pour le refaire.** Volume 1 L, goulot de 5 cm, rayon $a = 1\,\mathrm{cm}$. $S = \pi a^2 = 3{,}14 \times 10^{-4}\,\mathrm{m^2}$. $L' = 5 + 1{,}7 = 6{,}7\,\mathrm{cm}$, avec la correction de bout $1{,}7\,a$. On trouve $f_0 = 118\,\mathrm{Hz}$.
+**La même idée ailleurs.** Masse-ressort en mécanique, bobine-condensateur en électricité : c'est la même équation.
+
+## Calcul
+
+Volume 1 L, goulot de 5 cm, rayon $a = 1\,\mathrm{cm}$. $S = \pi a^2 = 3{,}14 \times 10^{-4}\,\mathrm{m^2}$. $L' = 5 + 1{,}7 = 6{,}7\,\mathrm{cm}$, avec la correction de bout $1{,}7\,a$. On trouve $f_0 = 118\,\mathrm{Hz}$.
 
 ## En pratique
 

@@ -7,6 +7,7 @@ sous_domaine: continus
 notions: [3]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-continus
 tags: [plaque appuyée, premier mode, fréquence propre]
 reponse: 18.80

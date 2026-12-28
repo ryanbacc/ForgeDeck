@@ -9,6 +9,7 @@ sous_domaine: traitement-signal
 notions: [1]
 niveau: 1
 statut: brouillon
+masque: true
 tags: [FFT, normalisation, numpy]
 sortie: '1000.0'
 ---

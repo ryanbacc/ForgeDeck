@@ -9,6 +9,7 @@ sous_domaine: decibels
 notions: [1]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-decibels
 tags: [valeur efficace, valeur crête, niveau de pression, numpy]
 sortie: '94.0 91.0'

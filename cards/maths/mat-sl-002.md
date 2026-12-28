@@ -7,6 +7,7 @@ sous_domaine: systemes-lineaires
 notions: [2]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-systemes-lineaires
 tags: [convolution, FFT, convolution circulaire, zéro-padding]
 reponse: 52095

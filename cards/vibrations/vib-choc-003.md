@@ -1,26 +1,32 @@
 ---
 schema_version: 0
 id: vib-choc-003
-type: ordre-grandeur
+type: qcm
 domaine: vibrations
 sous_domaine: chocs
 notions: [3]
-niveau: 2
+niveau: 1
 statut: brouillon
 cours: cours-chocs
-tags: [demi-sinus, durée de choc, spectre de Fourier]
-reponse: 136.4
-unite: '\mathrm{Hz}'
-facteur: 2
+tags: [compréhension, choc demi-sinus, spectre, tendance]
+choix:
+  - texte: 'Elle s''arrête deux fois plus bas'
+    pourquoi: 'C''est l''inverse. Un événement bref contient des variations rapides, donc des hautes fréquences.'
+  - texte: 'Elle monte deux fois plus haut'
+    correct: true
+  - texte: 'Elle ne change pas, seule l''amplitude change'
+    pourquoi: 'La durée fixe l''étendue du spectre. L''accélération crête fixe sa hauteur.'
+  - texte: 'Elle se réduit à une seule fréquence'
+    pourquoi: 'Une seule fréquence demande un signal long et régulier.'
 ---
 
 ## Enonce
 
-Un essai de qualification applique un choc demi-sinus de $11\,\mathrm{ms}$.
+Tu refais un essai de choc avec la même forme, mais **deux fois plus court**.
 
 ## Question
 
-À quelle fréquence tombe le premier zéro de son spectre de Fourier ?
+Que devient la plage de fréquences excitée ?
 
 ## Formule
 
@@ -28,11 +34,19 @@ $$f_1 = \frac{1{,}5}{T}$$
 
 ## Explication
 
-Le spectre d'un demi-sinus de durée $T$ est presque plat en basse fréquence. Il s'annule pour la première fois à $3/(2T)$.
+**Le mot.** Un choc demi-sinus est une bosse d'accélération, en forme de moitié de sinusoïde.
 
-$f_1 = 1{,}5/0{,}011 = 136\,\mathrm{Hz}$.
+**L'image.** Un marteau en caoutchouc et un marteau en acier. Le caoutchouc pousse longtemps et fait « boum ». L'acier frappe sec et fait « ting ».
 
-Au-delà, le choc apporte peu d'énergie. Un mode à $500\,\mathrm{Hz}$ ne sera presque pas excité par ce choc.
+**Ce qui joue.** Durée ÷2 : premier zéro du spectre ×2. Crête ×2 : spectre deux fois plus haut, même étendue. Repère : 11 ms excitent jusqu'à environ 140 Hz.
+
+**La limite.** Un mode bien plus haut n'entre pas en résonance, mais il suit quand même l'accélération du choc.
+
+**La même idée ailleurs.** C'est la règle temps-fréquence de Fourier : plus un signal est court, plus son spectre est large.
+
+## Calcul
+
+Un demi-sinus de durée $T$ a un spectre qui s'annule pour la première fois à $f_1 = 3/(2T)$. Pour $T = 11\,\mathrm{ms}$ : $f_1 = 1{,}5/0{,}011 = 136\,\mathrm{Hz}$.
 
 ## En pratique
 
@@ -46,4 +60,6 @@ Lalanne, *Mechanical Vibration and Shock Analysis*, vol. 2, *Mechanical Shock*.
 
 ```python
 reponse = 1.5/0.011
+assert abs(reponse - 136.4) <= 0.02*abs(reponse)
+correct = 1
 ```

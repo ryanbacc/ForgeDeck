@@ -7,6 +7,7 @@ sous_domaine: continus
 notions: [1]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-continus
 tags: [barre, ondes longitudinales, mode libre-libre]
 reponse: 2586

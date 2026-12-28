@@ -7,6 +7,7 @@ sous_domaine: analyse
 notions: [3]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-edo-analyse
 tags: [valeur moyenne, sinus redressé, intégrale]
 reponse: 0.6366

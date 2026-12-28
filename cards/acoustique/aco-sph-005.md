@@ -35,13 +35,19 @@ $$kr = 1 \;\Leftrightarrow\; r = \frac{\lambda}{2\pi} \approx \frac{\lambda}{6}$
 
 ## Explication
 
+**Le mot.** Le champ proche est la zone autour d'une source où l'air bouge beaucoup sans emporter d'énergie.
+
 **L'image.** Un ballon qui gonfle et dégonfle lentement sous l'eau. L'eau proche s'écarte, puis revient. Elle agit comme une masse accrochée au ballon.
 
 **Le sens de la formule.** $kr$ compare la distance à la longueur d'onde. Pour $kr \ll 1$, l'inertie domine : pression et vitesse sont presque en quadrature, donc presque aucune énergie ne part. Pour $kr \gg 1$, elles sont en phase et l'onde emporte l'énergie.
 
 **La nuance.** Une petite part active existe toujours en champ proche. C'est elle qui forme le son lointain.
 
-**Le calcul, pour le refaire.** $r = c/(2\pi f) = 343/(2\pi \times 100) = 0{,}55\,\mathrm{m}$. À cette distance, pression et vitesse sont déphasées de $45{}^\circ$.
+**La même idée ailleurs.** Une antenne radio a la même frontière, à $\lambda/2\pi$. L'eau entraînée par une coque est aussi un champ proche.
+
+## Calcul
+
+$r = c/(2\pi f) = 343/(2\pi \times 100) = 0{,}55\,\mathrm{m}$. À cette distance, pression et vitesse sont déphasées de $45{}^\circ$.
 
 ## En pratique
 

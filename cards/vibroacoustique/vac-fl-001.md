@@ -33,11 +33,17 @@ $$m_a \approx \rho\,\frac{\lambda}{2\pi}$$
 
 ## Explication
 
+**Le mot.** La masse ajoutée est l'eau que la tôle doit déplacer quand elle vibre.
+
 **L'image.** Agite ta main dans une baignoire. L'eau proche suit la main, l'eau lointaine ne bouge pas. La tôle porte ainsi un manteau d'eau.
 
 **Le sens de la formule.** L'épaisseur de ce manteau vaut $\lambda/2\pi$, soit environ $\lambda/6$. Plus la longueur d'onde est grande, plus le manteau est lourd. La masse monte, la raideur ne change pas : la fréquence propre baisse.
 
-**Le calcul, pour le refaire.** $k = 2\pi/\lambda = 6{,}28\,\mathrm{m^{-1}}$, donc $m_a = 1000/6{,}28 = 159\,\mathrm{kg/m^2}$. Une tôle d'acier de 10 mm pèse $78{,}5\,\mathrm{kg/m^2}$. Un mode à 100 Hz dans l'air passe à $100/\sqrt{1 + 159/78{,}5} = 57\,\mathrm{Hz}$.
+**La même idée ailleurs.** Le pendule et la bulle en ont aussi : tout corps qui accélère dans un fluide entraîne une part de ce fluide.
+
+## Calcul
+
+$k = 2\pi/\lambda = 6{,}28\,\mathrm{m^{-1}}$, donc $m_a = 1000/6{,}28 = 159\,\mathrm{kg/m^2}$. Une tôle d'acier de 10 mm pèse $78{,}5\,\mathrm{kg/m^2}$. Un mode à 100 Hz dans l'air passe à $100/\sqrt{1 + 159/78{,}5} = 57\,\mathrm{Hz}$.
 
 ## En pratique
 

@@ -7,6 +7,7 @@ sous_domaine: rotors
 notions: [1]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-rotors
 tags: [balourd, force tournante, vitesse de rotation]
 reponse: 98.7

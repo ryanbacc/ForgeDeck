@@ -43,7 +43,7 @@ WIDGETS = {"piston", "masse-ressort", "rayonnement", "impedance", "transmissibil
 XP_PAR_NIVEAU = {1: 10, 2: 15, 3: 20}
 
 COMMUNS = {"schema_version", "id", "type", "domaine", "sous_domaine", "niveau", "statut"}
-OPTIONNELS = {"tags", "cours", "widget", "widget_verso", "widget_params", "notions", "cle", "parametres"}
+OPTIONNELS = {"tags", "cours", "widget", "widget_verso", "widget_params", "notions", "cle", "parametres", "masque"}
 PAR_TYPE = {
     "qcm": ({"choix"}, set()),
     "numerique": ({"reponse", "unite", "tolerance"}, set()),
@@ -53,7 +53,7 @@ PAR_TYPE = {
 }
 # Sections du corps. Les noms sont comparés sans accents ni majuscules.
 SECTIONS_QUESTION = {"enonce", "question", "code", "formule", "explication",
-                     "en pratique", "reference", "verification", "tests"}
+                     "en pratique", "calcul", "reference", "verification", "tests"}
 SECTIONS_OBLIGATOIRES = {"question", "explication"}
 
 TIMEOUT_VERIF = 60  # secondes par script
@@ -215,7 +215,8 @@ def write_registre(cards: list[dict]) -> None:
             for c in qs:
                 tags = ", ".join(c.get("tags", [])[:4])
                 out.append(f"  - `{c['id']}` {c['type']} n{c['niveau']} {c.get('notions', [])} : "
-                           + (f"[{tags}] " if tags else "") + gist(c.get("question"), 70))
+                           + (f"[{tags}] " if tags else "") + gist(c.get("question"), 70)
+                           + (" — **masquée**" if c.get("masque") else ""))
         out.append("")
     REGISTRE.write_text("\n".join(out) + "\n", encoding="utf-8")
 
@@ -259,6 +260,8 @@ def check_fields(h: dict) -> None:
         if len(tailles) != 1 or tailles.pop() < 2:
             raise CardError("parametres : toutes les listes doivent avoir la même longueur (au moins 2)")
 
+    if "masque" in h and not isinstance(h["masque"], bool):
+        raise CardError("masque : true ou false")
     if "cle" in h and not isinstance(h["cle"], bool):
         raise CardError("cle : true ou false")
 
@@ -517,7 +520,7 @@ def export(h: dict, s: dict[str, str], order: list[str], path: Path, variantes=N
         return out
     for key, name in (("enonce", "enonce"), ("question", "question"), ("formule", "formule"),
                       ("explication", "explication"), ("en pratique", "pratique"),
-                      ("reference", "reference")):
+                      ("calcul", "calcul"), ("reference", "reference")):
         if key in s:
             out[name] = s[key]
     if "code" in s:
@@ -633,6 +636,8 @@ def build(check_only: bool, detail: bool = False, no_cache: bool = False) -> int
         return 1
     coverage(cards, detail)
     questions = [c for c in cards if c["type"] != "cours"]
+    masquees = sum(bool(c.get("masque")) for c in questions)
+    print(f"Cartes jouées : {len(questions) - masquees}   masquées : {masquees}")
     print(f"Cartes dorées (notions clés) : {sum(bool(c.get('cle')) for c in questions)}")
     riches = [c for c in questions if c.get("widget") or c.get("widget_verso")]
     part = len(riches) / max(1, len(questions))

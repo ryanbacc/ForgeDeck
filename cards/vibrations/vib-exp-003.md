@@ -7,6 +7,7 @@ sous_domaine: experimental
 notions: [2]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-experimental
 tags: [marteau de choc, durée d'impact, bande utile]
 reponse: 5000

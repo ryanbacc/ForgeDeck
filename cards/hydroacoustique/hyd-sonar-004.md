@@ -7,6 +7,7 @@ sous_domaine: sonar
 notions: [3]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-sonar
 tags: [indice de détection, ROC, probabilité de fausse alarme]
 reponse: 11.41

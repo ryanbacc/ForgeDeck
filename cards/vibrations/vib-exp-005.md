@@ -7,6 +7,7 @@ sous_domaine: experimental
 notions: [3]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-experimental
 tags: [MAC, corrélation calcul-essai, déformée]
 reponse: 0.762

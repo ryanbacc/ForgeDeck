@@ -7,6 +7,7 @@ sous_domaine: rayonnement
 notions: [1]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-rayonnement-sous-marin
 tags: [dipôle, monopôle, efficacité de rayonnement]
 reponse: 24.77

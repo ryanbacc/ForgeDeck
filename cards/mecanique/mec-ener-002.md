@@ -7,6 +7,7 @@ sous_domaine: energie
 notions: [2]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-energie
 tags: [hyperstatique, compatibilité, poutre encastrée-appuyée]
 reponse: 3

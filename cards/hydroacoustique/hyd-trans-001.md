@@ -7,6 +7,7 @@ sous_domaine: transducteurs
 notions: [1]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-transducteurs
 tags: [piézoélectricité, coefficient d33, PZT-4]
 reponse: 0.289

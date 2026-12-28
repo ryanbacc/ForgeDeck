@@ -7,6 +7,7 @@ sous_domaine: torsion-cisaillement
 notions: [2]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-torsion
 tags: [section ouverte, section fermée, rigidité en torsion]
 reponse: 1875

@@ -34,13 +34,19 @@ $$f_r = \frac{c_L}{2\pi a}$$
 
 ## Explication
 
+**Le mot.** La fréquence d'anneau est celle où tout le cercle se dilate et se contracte ensemble.
+
 **L'image.** Une cage thoracique qui respire : tout le cercle se dilate, puis se contracte.
 
 **Le sens de la formule.** $2\pi a$ est le tour du cylindre et $c_L$ la vitesse de l'onde de compression dans la paroi. $f_r$ compte donc les tours par seconde. Un rayon double donne une fréquence moitié. L'épaisseur n'intervient pas.
 
 **La frontière.** Sous $f_r$, la courbure raidit la paroi. Bien au-dessus, la coque se comporte comme une plaque plane.
 
-**Le calcul, pour le refaire.** Acier, rayon de 3 m : $c_L = \sqrt{E/(\rho(1-\nu^2))} = 5422\,\mathrm{m/s}$. Donc $f_r = 5422/(2\pi \times 3) = 288\,\mathrm{Hz}$.
+**La même idée ailleurs.** Une résonance naît toujours quand l'onde revient en phase après un tour : tuyau, corde ou anneau.
+
+## Calcul
+
+Acier, rayon de 3 m : $c_L = \sqrt{E/(\rho(1-\nu^2))} = 5422\,\mathrm{m/s}$. Donc $f_r = 5422/(2\pi \times 3) = 288\,\mathrm{Hz}$.
 
 ## En pratique
 

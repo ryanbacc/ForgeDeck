@@ -20,7 +20,9 @@ Dans les deux cas, le calcul détaillé reste dans la réponse.
 | vibroacoustique | 16 | 11 | 6 | 17 | 33 |
 | **Total** | **216** | **83** | **90** | **173** | **389** |
 
-Lot pilote, déjà converti : `aco-gr-003`, `aco-sph-005`, `aco-src-001`, `aco-mod-004`, `aco-aero-002`, `aco-mes-005`, `vac-tl-001`, `vac-fl-001`, `vac-coq-001`, `vac-num-005`.
+État : 48 cartes converties, 125 masquées (`masque: true`). Voir la décision D22.
+
+Lot pilote : `aco-gr-003`, `aco-sph-005`, `aco-src-001`, `aco-mod-004`, `aco-aero-002`, `aco-mes-005`, `vac-tl-001`, `vac-fl-001`, `vac-coq-001`, `vac-num-005`.
 
 ## Calcul → sens
 

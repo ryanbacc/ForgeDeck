@@ -7,6 +7,7 @@ sous_domaine: decibels
 notions: [1]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-decibels
 tags: [air, eau, référence, intensité]
 reponse: 61.6

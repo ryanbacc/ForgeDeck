@@ -24,13 +24,33 @@ Ryan compte sur Claude pour produire les cartes. Objectif : des cartes justes, b
 
 - 10 à 12 cartes, sur 1 à 3 chapitres voisins. Une fiche de cours par chapitre s'il n'y en a pas.
 - **Couvrir d'abord les notions `○`.** Puis approfondir les notions `·` avec un autre angle (autre type, autre régime, autre piège). Ne jamais reposer une question proche d'une carte du registre.
-- Mélange : 6 à 7 QCM, dont au moins 4 **de compréhension** ; 2 à 3 calculs (`numerique` ou `ordre-grandeur`) ; 1 carte `code` si le chapitre s'y prête.
-- **Carte de compréhension** : QCM niveau 1, sans calcul, tag `compréhension`. Elle teste le sens physique : pourquoi, quel effet, quel régime domine, que reste constant. Chaque mauvais choix a un `pourquoi` qui corrige l'idée fausse.
+- **Aucun calcul à poser.** Chaque carte se répond de tête en 10 secondes environ (choix de Ryan, 2026-12-28). Pas de nouvelle carte `numerique` ni `ordre-grandeur`, sauf si la réponse se trouve de tête.
+- Mélange : QCM **de compréhension** (tendance, ordre de grandeur, sens physique, méthode). 1 carte `code` si le chapitre s'y prête.
+- **Carte de compréhension** : QCM niveau 1, sans calcul, tag `compréhension`. Chaque mauvais choix a un `pourquoi` qui corrige l'idée fausse.
 - Niveaux 1 et 2 surtout ; niveau 3 pour quelques pièges.
 - **Cartes dorées** : `cle: true` pour les notions vraiment centrales (2 à 4 par lot). Une carte dorée reçoit une animation (`widget` ou `widget_verso`) si l'animation aide vraiment à comprendre. Mettre le widget au verso s'il donne la réponse.
 - **Au moins 90 % de cartes de base** : pas de `widget`. Un widget seulement pour un concept majeur qui se montre bien. `build.py` signale si la part de cartes riches dépasse 10 %.
 - Identifiants : `<préfixe>-<chapitre court>-NNN`. Préfixes : `aco` acoustique, `vib` vibrations, `vac` vibroacoustique, `mat` maths, `prog` programmation, `hyd` hydroacoustique, `hel` hélices, `mec` mécanique. Fiches : `cours-<sujet>`.
 - QCM : varier la place de la bonne réponse dans le fichier. L'appli mélange les choix, mais l'ordre du fichier reste celui de l'aperçu.
+
+### Pédagogie (exigence de Ryan)
+
+But : solidifier et élargir les connaissances d'un expert en vibroacoustique, et les ancrer à long terme. Comprendre ce qu'il y a derrière la formule, pas la réciter. Ryan découvre certaines notions : la réponse doit suffire pour les apprendre. Rubriques de `## Explication`, une à trois phrases courtes chacune :
+
+1. **Le mot.** Définir le terme technique en quelques mots.
+2. **L'image.** Une analogie concrète, en texte.
+3. **Ce qui joue.** L'effet de chaque paramètre : « si on double X, Y fait… ». Dire aussi ce qui ne joue pas. Variantes : « La méthode », « Le sens de la formule ».
+4. **La limite.** Où l'image ou la règle cesse d'être vraie, si cela compte.
+5. **La même idée ailleurs.** Un lien avec un autre domaine, seulement s'il est vrai et utile (masse et inductance, salle et réservoir).
+
+Le calcul complet va dans `## Calcul` : l'appli le replie. Il sert à savoir le refaire.
+
+### Convertir une carte de calcul
+
+1. `docs/tri-cartes.md` liste les cartes de calcul. Celles qui restent portent `masque: true` : elles sont hors des sessions, mais un lien direct les ouvre.
+2. Ne convertir une carte masquée que si aucune carte jouée ne couvre sa notion.
+3. Écrire un lot en texte simple, puis `python3 tools/convertir.py lot.txt` (format en tête du script). L'ancien calcul et son contrôle sont repris tout seuls.
+4. Relire l'ancien calcul : une erreur d'origine serait reprise aussi.
 
 ## 4. Calculer d'abord
 

@@ -7,6 +7,7 @@ sous_domaine: rdm
 notions: [2]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-rdm
 tags: [flexion, console, module de flexion, section carrée]
 reponse: 187.5

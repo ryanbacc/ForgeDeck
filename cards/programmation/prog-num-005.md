@@ -9,6 +9,7 @@ sous_domaine: numerique
 notions: [3]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-calcul-numerique
 tags: [méthode des trapèzes, intégration numérique]
 sortie: '1.57'

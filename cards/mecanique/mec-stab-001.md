@@ -7,6 +7,7 @@ sous_domaine: stabilite
 notions: [1]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-stabilite
 tags: [flambement, Euler, charge critique]
 reponse: 16.28

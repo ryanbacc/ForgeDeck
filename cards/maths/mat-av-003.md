@@ -7,6 +7,7 @@ sous_domaine: analyse-vectorielle
 notions: [3]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-analyse-vectorielle
 tags: [théorème de Stokes, circulation, rotationnel, tourbillon]
 reponse: 0.1571

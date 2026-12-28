@@ -7,6 +7,7 @@ sous_domaine: sillage
 notions: [4]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-sillage
 tags: [angle d'incidence, défaut de sillage, angle d'avance]
 reponse: 1.459

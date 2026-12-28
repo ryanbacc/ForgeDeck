@@ -7,6 +7,7 @@ sous_domaine: algebre-lineaire
 notions: [4]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-algebre-edp
 tags: [moindres carrés, régression par l'origine]
 reponse: 2.071

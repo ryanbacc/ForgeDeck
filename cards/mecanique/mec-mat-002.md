@@ -7,6 +7,7 @@ sous_domaine: materiaux
 notions: [1, 2]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-materiaux
 tags: [déformation élastique, limite élastique, acier]
 reponse: 0.169

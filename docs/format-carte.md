@@ -25,6 +25,7 @@ Statut : testé sur 7 cartes (dossier `cards/`). Ce document décrit exactement 
 | `tags` | non | liste : `[FFT, normalisation]` |
 | `notions` | oui pour les nouvelles cartes | numéros des puces du chapitre couvertes par la carte, dans `docs/programme/<domaine>.md` : `[2]` ou `[1, 3]` |
 | `cours` | non | `id` d'une fiche de cours. Un bouton « Voir la fiche » apparaît au verso |
+| `masque` | non | `true` : carte hors des sessions, gardée dans le dépôt (cartes de calcul, D22). Un lien direct l'ouvre encore |
 | `cle` | non | `true` : carte dorée (notion clé). Bordure or et badge « ★ clé » |
 | `widget` | non | figure du recto : `piston`, `masse-ressort`, `rayonnement`, `impedance`, `transmissibilite`, `onde-plane`, `tuyau-modes`, `hydrophone`, `poutre-modes`, `onde-spherique`, `onde-stationnaire`, `deux-sources`, `doppler`, `helmholtz`, `dipole`, `guide-coupure`, `cavite-modes`, `regimes`, `bode-sdof`, `deux-ddl`, `battements`, `absorbeur`, `onde-flexion`, `nyquist`, `jeffcott`, `phaseur`, `fourier-gibbs`, `repliement`, `fuite-spectrale`, `convolution`, `moyennage`. Avec curseur : `onde-stationnaire` (R), `guide-coupure` (r = f/fc), `regimes` et `bode-sdof` (z = ζ), `fourier-gibbs` (n), `repliement` (r = f/fs), `fuite-spectrale` (d), `moyennage` (N) ; le paramètre donne la position de départ |
 | `widget_verso` | non | figure du verso (mêmes noms) |
@@ -106,6 +107,7 @@ Pour tous les types sauf `cours` :
 | `## Formule` | non | formule clé, en blocs `$$...$$` (verso) |
 | `## Explication` | oui | réponse développée (verso) |
 | `## En pratique` | non | une phrase d'application (verso) |
+| `## Calcul` | non | calcul détaillé, replié au verso |
 | `## Reference` | non | ouvrage, chapitre (verso) |
 | `## Verification` | `numerique` et `ordre-grandeur` | script Python exécuté par `build.py` |
 

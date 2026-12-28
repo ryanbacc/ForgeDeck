@@ -34,13 +34,19 @@ $$\xi = \frac{p}{\rho c\,\omega}$$
 
 ## Explication
 
+**Le mot.** Le déplacement particulaire est la distance dont l'air s'écarte de sa position moyenne au passage du son.
+
 **L'image.** Grossis un atome jusqu'à la taille d'un terrain de football, 100 m. L'air bouge alors de moins de 10 m.
 
 **L'ordre de grandeur.** $\xi$ vaut environ $8\,\mathrm{pm}$, soit un dixième d'atome. C'est un mouvement moyen : l'agitation thermique de chaque molécule est bien plus grande.
 
 **Le sens de la formule.** $\omega$ est au dénominateur. À pression égale, un son grave déplace donc plus d'air : dix fois plus à $100\,\mathrm{Hz}$ qu'à $1\,\mathrm{kHz}$.
 
-**Le calcul, pour le refaire.** $u = p/\rho c = 2 \times 10^{-5}/413 = 4{,}8 \times 10^{-8}\,\mathrm{m/s}$. Puis $\xi = u/(2\pi \times 1000) = 7{,}7 \times 10^{-12}\,\mathrm{m}$.
+**La même idée ailleurs.** C'est le lien entre déplacement et vitesse d'un vibromètre : à vitesse égale, un mouvement grave est plus ample.
+
+## Calcul
+
+$u = p/\rho c = 2 \times 10^{-5}/413 = 4{,}8 \times 10^{-8}\,\mathrm{m/s}$. Puis $\xi = u/(2\pi \times 1000) = 7{,}7 \times 10^{-12}\,\mathrm{m}$.
 
 ## En pratique
 
