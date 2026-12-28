@@ -204,6 +204,8 @@ Complète D11 et D18.
 4. Les schémas (`widget/schemas.json`) sont recopiés dans `widget.js` : ils s'affichent sans réseau. Un nouveau schéma demande donc une nouvelle version du widget. Les graphes (`widget/graphes.json`) sont lus sur `main` et gardés sur le téléphone.
 5. Aucun toucher n'attend le réseau.
 6. Un widget n'a pas de réglette. Les boutons − et + changent le paramètre par crans, le plus souvent ×2 ou ÷2. La courbe de départ reste en pointillé.
-7. Certains téléphones noircissent les fonds. Le fond est donc presque noir, les textes et les traits sont clairs, et aucun dessin ne repose sur un aplat.
+7. Certains téléphones noircissent les fonds. Les textes et les traits sont donc clairs sur fond sombre, et aucun dessin ne repose sur un aplat.
 8. Le numéro de version, en haut à droite, dit quelle version le téléphone montre. L'augmenter à chaque publication (`VERSION` dans `widget.js`).
 9. Un champ `schema` dans `widget/questions.yaml` remplace le schéma de la carte, ou en donne un.
+10. Toucher la question, la figure ou le corrigé ouvre la carte complète dans l'appli (`#/carte/<id>`, puis `/verso` après la réponse). Le bouton « Carte » fait la même chose quand la place est libre. Les choix et « Suivante » gardent leur rôle.
+11. Le widget reprend les couleurs et le cadre de figure de la carte. Des choix courts tiennent côte à côte, sous le schéma.
