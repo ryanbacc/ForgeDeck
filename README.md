@@ -49,7 +49,7 @@ Tester en local : `python -m http.server -d app`, puis ouvrir `http://localhost:
 
 Raccourcis clavier sur PC : 1-4 ou A-D pour choisir, Entrée pour valider et passer, H pour « J'ai hésité », ? pour « Je ne sais pas ».
 
-Aperçu d'une carte précise, sans toucher à la progression : `…/#/carte/<id>` (recto) ou `…/#/carte/<id>/verso`. Lien du widget, qui joue la carte puis continue la session : `…/?jouer#/carte/<id>`.
+Aperçu d'une carte précise, sans toucher à la progression : `…/app/#/carte/<id>` (recto) ou `…/app/#/carte/<id>/verso`. Lien du widget, qui joue la carte puis continue la session : `…/app/?jouer#/carte/<id>`.
 
 Contrôle du rendu (formules cassées, débordements) : `python tools/check_render.py` (prérequis : `pip install playwright`, puis `playwright install chromium`).
 

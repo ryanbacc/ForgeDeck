@@ -201,7 +201,7 @@ Complète D11 et D18.
 Demande de Ryan : « juste la question et quand je clique dessus j'arrive sur l'appli ». Remplace les points 2, 4, 5, 7 et 9 de D21.
 
 1. Le widget montre une question et « Suivante ». Pas de choix, de corrigé, de figure ni de révision dans le widget.
-2. Toucher la question ouvre `…/?jouer#/carte/<id>`. L'appli joue la carte pour de vrai : une seule progression, celle de l'appli. `#/carte/<id>` sans `?jouer` reste un aperçu qui n'enregistre rien.
+2. Toucher la question ouvre `…/ForgeDeck/app/?jouer#/carte/<id>`. L'adresse contient `app/` : c'est la seule que l'appli installée peut intercepter. L'appli joue la carte pour de vrai : une seule progression, celle de l'appli. `#/carte/<id>` sans `?jouer` reste un aperçu qui n'enregistre rien.
 3. La session continue ensuite. Session du jour déjà commencée : la carte s'y insère. Sinon : la carte, puis la session du jour.
 4. Le widget ne connaît pas la progression. Il peut donc proposer une carte avant sa date. Une réussite en avance ne fait pas monter la boîte.
 5. Tirage pseudo-aléatoire, mêlé par domaine, rebattu toutes les 4 semaines. La question change toutes les 3 heures ou avec « Suivante ».
@@ -209,4 +209,4 @@ Demande de Ryan : « juste la question et quand je clique dessus j'arrive sur l'
 7. Seules les questions qui tiennent entières dans la case entrent dans la file.
 8. Certains téléphones (HyperOS) forcent le thème sombre. Un texte blanc sans couleur de nuit y devient invisible (v5 à v11). Chaque couleur est donc un `ColorProvider(jour, nuit)`. Les fonds sont noircis : aucun texte ne repose sur un aplat.
 9. Le numéro de version, en haut à droite, dit quelle version le téléphone montre. L'augmenter à chaque publication (`VERSION` dans `widget.js`).
-10. Le widget lit `data/widget.json` sur le site de l'appli. Les liens et les données ont ainsi un seul hôte autorisé.
+10. Le widget lit `app/data/widget.json` sur le site de l'appli. Les liens et les données ont ainsi un seul hôte autorisé.

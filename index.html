@@ -2,7 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="refresh" content="0; url=app/">
+<script>location.replace("app/" + location.search + location.hash);   // garde le lien vers une carte</script>
+<noscript><meta http-equiv="refresh" content="0; url=app/"></noscript>
 <title>ForgeDeck</title>
 </head>
 <body><p><a href="app/">Ouvrir ForgeDeck</a></p></body>

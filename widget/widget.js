@@ -1,8 +1,8 @@
 // ForgeDeck : une question sur l'écran d'accueil. La toucher ouvre la carte dans l'appli, où la réponse compte.
 // Le paquet vient de tools/build_widget.py (app/data/widget.json), servi par le site de l'appli : un seul hôte à autoriser.
-const SITE = "https://ryanbacc.github.io/ForgeDeck/", DECK_URL = SITE + "data/widget.json";
+const SITE = "https://ryanbacc.github.io/ForgeDeck/app/", DECK_URL = SITE + "data/widget.json";
 const cardUrl = id => SITE + "?jouer#/carte/" + id;
-const VERSION = "v12";      // en haut à droite : dit quelle version le téléphone montre
+const VERSION = "v13";      // en haut à droite : dit quelle version le téléphone montre
 const TURN = 3 * 3600000;   // une nouvelle question toutes les 3 heures
 // Copie du paquet, pour afficher une question avant la première lecture du dépôt : id, domaine, question.
 const START = [
