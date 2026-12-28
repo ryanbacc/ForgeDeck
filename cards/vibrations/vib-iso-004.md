@@ -7,6 +7,7 @@ sous_domaine: isolation
 notions: [2]
 niveau: 1
 statut: brouillon
+symboles: {m_a: absorbeur, f_0: propre, mu: rapport}
 cours: cours-isolation
 tags: [absorbeur dynamique, antirésonance, deux pics]
 schema: [masse-ressort, absorbeur, ressort, ↕structure, 'k, c', sol]

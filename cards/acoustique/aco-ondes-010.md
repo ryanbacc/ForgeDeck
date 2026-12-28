@@ -7,6 +7,7 @@ sous_domaine: ondes
 notions: [4]
 niveau: 1
 statut: brouillon
+symboles: {lambda: onde, c: son, f: frequence}
 cours: cours-ondes
 tags: [compréhension, fréquence, longueur d'onde, changement de milieu]
 schema: [interface, air, eau]

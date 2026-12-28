@@ -7,6 +7,7 @@ sous_domaine: aleatoire
 notions: [3]
 niveau: 1
 statut: brouillon
+symboles: {'N': cretes, a: seuil, sigma: ecart, Phi: repartition}
 cours: cours-aleatoire
 tags: [compréhension, loi gaussienne, 3 sigma, ordre de grandeur]
 schema: [signal, bruit, bruit gaussien]

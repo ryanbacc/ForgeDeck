@@ -7,6 +7,7 @@ sous_domaine: systemes-lineaires
 notions: [1]
 niveau: 1
 statut: brouillon
+symboles: {delta: dirac, t: temps, I: impulsion, h: impulsionnelle, f: frequence, f_s: echantillonnage}
 cours: cours-systemes-lineaires
 tags: [Dirac, dimension, réponse impulsionnelle]
 choix:

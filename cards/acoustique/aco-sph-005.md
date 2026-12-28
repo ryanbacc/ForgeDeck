@@ -7,6 +7,7 @@ sous_domaine: ondes-spheriques
 notions: [2]
 niveau: 1
 statut: brouillon
+symboles: {k: onde, r: distance, lambda: onde, c: son, f: frequence}
 cle: true
 cours: cours-ondes-spheriques
 tags: [compréhension, champ proche, champ lointain, kr, analogie]

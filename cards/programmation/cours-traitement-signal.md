@@ -7,6 +7,7 @@ domaine: programmation
 sous_domaine: traitement-signal
 niveau: 1
 statut: brouillon
+symboles: {f_s: echantillonnage, 'N': nombre, L: segment, D: pas}
 ---
 
 ## Welch

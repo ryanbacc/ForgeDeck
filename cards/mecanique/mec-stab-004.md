@@ -7,6 +7,7 @@ sous_domaine: stabilite
 notions: [3]
 niveau: 2
 statut: brouillon
+symboles: {k: voilement, E: young, nu: poisson, t: epaisseur, b: largeur}
 cours: cours-stabilite
 tags: [voilement, plaque mince, épaisseur]
 graphe: {y: r**2, x: [r, 0.5, 3, épaisseur (× départ)], axe: contrainte critique (×), en: 1}

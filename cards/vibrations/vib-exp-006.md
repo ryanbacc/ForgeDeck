@@ -7,6 +7,7 @@ sous_domaine: experimental
 notions: [4]
 niveau: 1
 statut: brouillon
+symboles: {"f'": masse-ajoutee, f: frequence, m_a: capteur, m: masse}
 cours: cours-experimental
 tags: [compréhension, masse ajoutée, accéléromètre, ordre de grandeur]
 schema: [mesure, marteau, accéléromètre, panneau léger]

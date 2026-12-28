@@ -7,6 +7,7 @@ sous_domaine: sources
 notions: [2]
 niveau: 1
 statut: brouillon
+symboles: {Q: directivite}
 cours: cours-sources
 tags: [facteur de directivité, coin, source image]
 graphe: {y: 10*log10(Q), x: [Q, 1, 8, facteur de directivité Q], axe: gain (dB), en: 1}

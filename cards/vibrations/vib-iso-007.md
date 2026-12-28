@@ -7,6 +7,7 @@ sous_domaine: isolation
 notions: [1]
 niveau: 1
 statut: brouillon
+symboles: {f_0: propre}
 cours: cours-isolation
 tags: [compréhension, suspension, fréquence propre, isolation]
 schema: [masse-ressort, ↕pompe 50 Hz, plots, sol]

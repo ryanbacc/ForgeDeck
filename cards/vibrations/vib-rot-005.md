@@ -7,6 +7,7 @@ sous_domaine: rotors
 notions: [4]
 niveau: 1
 statut: brouillon
+symboles: {Z_1: dents, Z_2: dents}
 cours: cours-rotors
 tags: [compréhension, engrènement, raie, dents]
 graphe: {y: Z*n/60, x: [Z, 10, 100, nombre de dents], p: [n, 100, 3000, 1500, rotation (tr/min)], axe: fréquence (Hz), en: 20}

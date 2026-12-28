@@ -7,6 +7,7 @@ sous_domaine: isolation
 notions: [3]
 niveau: 2
 statut: brouillon
+symboles: {gamma: cisaillement}
 cours: cours-isolation
 tags: [couche contrainte, cisaillement, traitement amortissant]
 choix:

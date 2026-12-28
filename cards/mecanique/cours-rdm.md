@@ -7,6 +7,7 @@ domaine: mecanique
 sous_domaine: rdm
 niveau: 1
 statut: brouillon
+symboles: {sigma: contrainte, M: flechissant, 'y': fibre, I: quadratique, R: mohr, sigma_x: contrainte, sigma_y: contrainte, E: young, varepsilon: deformation, nu: poisson, A: section, d: diametre, V: volume, W: flexion, b: largeur, h: hauteur, delta: fleche, F: force, L: longueur, tau: cisaillement, c: centre, theta: facette, sigma_1: principale, sigma_2: principale}
 ---
 
 ## Loi de Hooke

@@ -7,6 +7,7 @@ sous_domaine: transmission
 notions: [2]
 niveau: 2
 statut: brouillon
+symboles: {R: affaiblissement, R_0: masse, eta: pertes, f: frequence, f_c: coincidence}
 cours: cours-transmission
 tags: [coïncidence, amortissement, revêtement amortissant]
 schema: [paroi, bruit, paroi et revêtement, calme]

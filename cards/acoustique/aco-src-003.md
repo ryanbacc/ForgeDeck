@@ -7,6 +7,7 @@ sous_domaine: sources
 notions: [3]
 niveau: 1
 statut: brouillon
+symboles: {W: puissance, p: pression, rho: fluide, c: son, r: distance, I: intensite}
 cours: cours-sources
 tags: [compréhension, rendement acoustique, haut-parleur, ordre de grandeur]
 choix:

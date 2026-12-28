@@ -7,6 +7,7 @@ sous_domaine: impedance
 notions: [1]
 niveau: 1
 statut: brouillon
+symboles: {A: accelerance, 'Y': mobilite, H: receptance, m: masse}
 cours: cours-impedance-mecanique
 tags: [compréhension, accélérance, réceptance, phase]
 graphe: {y: -r**2/(1-r**2), x: [r, 0, 0.9, fréquence / fréquence propre], axe: accélération / force, en: 0.3}

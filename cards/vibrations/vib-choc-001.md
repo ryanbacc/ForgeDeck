@@ -7,6 +7,7 @@ sous_domaine: chocs
 notions: [1]
 niveau: 1
 statut: brouillon
+symboles: {I: impulsion, m: masse, f_0: propre}
 cours: cours-chocs
 tags: [compréhension, choc, impulsion, réponse libre]
 schema: [masse-ressort, ↕masse, ressort, bâti]

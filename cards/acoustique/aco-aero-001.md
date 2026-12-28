@@ -7,6 +7,7 @@ sous_domaine: aeroacoustique
 notions: [1]
 niveau: 2
 statut: brouillon
+symboles: {t: temps, rho: fluide, u_i: vitesse, "p'": fluctuation}
 cours: cours-aeroacoustique
 tags: [analogie de Lighthill, tenseur de Lighthill]
 choix:

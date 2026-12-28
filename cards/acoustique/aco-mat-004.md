@@ -7,6 +7,7 @@ sous_domaine: materiaux
 notions: [2]
 niveau: 2
 statut: brouillon
+symboles: {f_0: propre, c: son, varepsilon: perforation, d: lame}
 cours: cours-traitements
 tags: [panneau perforé, Helmholtz, taux de perforation]
 schema: [absorbant, panneau percé, '', lame d'air]

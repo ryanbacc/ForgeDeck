@@ -7,6 +7,7 @@ sous_domaine: rotors
 notions: [1]
 niveau: 1
 statut: brouillon
+symboles: {L: longueur, D: diametre}
 cours: cours-rotors
 tags: [équilibrage dynamique, balourd de couple, plans de correction]
 schema: [rotor, palier, rotor long, palier]

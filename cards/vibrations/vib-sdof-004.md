@@ -7,6 +7,7 @@ sous_domaine: sdof
 notions: [3]
 niveau: 3
 statut: brouillon
+symboles: {eta: pertes, k: raideur, X: deplacement, c: amortissement}
 cours: cours-sdof
 tags: [amortissement structural, hystérétique, causalité]
 graphe: {y: w**n, x: [w, 0.2, 3, pulsation (relatif)], p: [n, 0, 1, 1, '0 : structural, 1 : visqueux', entier], axe: énergie par cycle, en: 2}

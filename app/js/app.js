@@ -77,6 +77,12 @@ function md(text) {
 }
 const mdInline = t => md(t).replace(/^<p>|<\/p>$/g, "");
 
+/** Légende des symboles d'une formule : [[LaTeX, définition], …]. */
+function legend(rows) {
+  if (!rows || !rows.length) return "";
+  return `<dl class="legend">${rows.map(([t, d]) => `<div><dt>$${esc(t)}$</dt><dd>${mdInline(d)}</dd></div>`).join("")}</dl>`;
+}
+
 /** Coloration Python simple. */
 function hl(line) {
   const re = /(#.*$)|("[^"]*"|'[^']*')|\b(import|from|as|def|return|for|in|if|elif|else|while|lambda|None|True|False|and|or|not|print)\b|\b(\d+\.?\d*(?:e-?\d+)?)\b|(\w+)(?=\()/g;
@@ -397,6 +403,7 @@ function renderFront() {
     ${c.schema ? window.schemaHTML(c.schema) : ""}
     ${c.enonce ? `<div class="statement">${md(c.enonce)}</div>` : ""}
     <div class="question">${md(c.question)}</div>
+    ${legend((c.legendes || {}).recto)}
   </article></div>
   ${answerZone(c)}
   <button class="btn-reveal" id="reveal" title="Raccourci : ?">${I.book} Je ne sais pas : voir la réponse et la fiche</button>
@@ -532,6 +539,7 @@ function skipCard() {
 
 function renderBack(animate) {
   const c = S.cards[S.i];
+  const L = c.legendes || {};
   const last = S.i === S.cards.length - 1;
   const r = Store.get().cards[c.id];
   const next = c.rejeu ? "rejeu non compté" : r && r.due ? `revient dans ${plural(Progress.INTERVALS[r.box], "jour", "jours")}` : "";
@@ -546,12 +554,12 @@ function renderBack(animate) {
     </div></div>
     ${wrongWhy}
     ${S.revealed && c.cours && COURS[c.cours] ? `<button class="btn-ghost btn-cours" id="fiche-top">${I.book} Lire la fiche : ${esc(COURS[c.cours].titre)}</button>` : ""}
-    ${c.formule ? `<div class="panel"><p class="label">LA FORMULE CLÉ</p><div class="formula">${md(c.formule)}</div></div>` : ""}
+    ${c.formule ? `<div class="panel"><p class="label">LA FORMULE CLÉ</p><div class="formula">${md(c.formule)}</div>${legend(L.formule)}</div>` : ""}
     ${widget(c.widget_verso, c.widget_params)}
     ${c.graphe ? `<div><p class="label">BOUGE LA RÉGLETTE</p>${widget("graphe", c.graphe)}</div>` : ""}
-    <div><p class="label gold">POURQUOI ?</p><div class="text">${md(c.explication)}</div></div>
-    ${c.calcul ? `<details class="calc"><summary>Le calcul, pour le refaire</summary><div class="text">${md(c.calcul)}</div></details>` : ""}
-    ${c.pratique ? `<div class="text"><b>En pratique :</b> ${md(c.pratique).replace(/^<p>/, "")}</div>` : ""}
+    <div><p class="label gold">POURQUOI ?</p><div class="text">${md(c.explication)}</div>${legend(L.explication)}</div>
+    ${c.calcul ? `<details class="calc"><summary>Le calcul, pour le refaire</summary><div class="text">${md(c.calcul)}</div>${legend(L.calcul)}</details>` : ""}
+    ${c.pratique ? `<div class="text"><b>En pratique :</b> ${md(c.pratique).replace(/^<p>/, "")}${legend(L.pratique)}</div>` : ""}
     ${c.reference ? `<div class="ref">${I.book}<span>${mdInline(c.reference)}</span></div>` : ""}
     ${reviewPanel(c)}
     ${c.cours && COURS[c.cours] ? `<button class="btn-ghost btn-cours" id="fiche">${I.book} Voir la fiche : ${esc(COURS[c.cours].titre)}</button>` : ""}
@@ -631,7 +639,7 @@ function renderCours(k) {
   <article class="card cours" style="${domStyle(k.domaine)}">
     <div class="card-top"><span class="card-id">${esc(domName(k.domaine))}</span>${k.statut === "brouillon" ? `<span class="badge">brouillon</span>` : ""}</div>
     <h1 class="cours-title">${esc(k.titre)}</h1>
-    ${k.sections.map(s => `<section${/^exemple/i.test(s.titre) ? ` class="ex"` : ""}><p class="label">${esc(s.titre.toUpperCase())}</p><div class="text">${md(s.texte)}</div></section>`).join("")}
+    ${k.sections.map(s => `<section${/^exemple/i.test(s.titre) ? ` class="ex"` : ""}><p class="label">${esc(s.titre.toUpperCase())}</p><div class="text">${md(s.texte)}</div>${legend(s.legende)}</section>`).join("")}
   </article>
   ${fromSession ? `<div class="actions"><button class="btn-main" id="back">RETOUR À LA CARTE</button></div>`
     : linked.length && !S?.preview ? `<div class="actions"><button class="btn-main" id="train">S'ENTRAÎNER · ${plural(linked.length, "CARTE", "CARTES")}</button></div>` : ""}`;

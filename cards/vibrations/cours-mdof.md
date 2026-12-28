@@ -7,6 +7,7 @@ domaine: vibrations
 sous_domaine: mdof
 niveau: 1
 statut: brouillon
+symboles: {M: matrice, x: deplacement, C: amortissement, K: matrice, f: force, varphi: mode, alpha: rayleigh, beta: rayleigh}
 ---
 
 ## Équation du mouvement

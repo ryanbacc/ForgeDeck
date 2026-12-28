@@ -7,6 +7,7 @@ sous_domaine: guides
 notions: [1]
 niveau: 1
 statut: brouillon
+symboles: {f_c: coupure, c: son, a: rayon, theta: incidence}
 cours: cours-guides
 tags: [compréhension, fréquence de coupure, conduit, sens physique]
 schema: [conduit, gaine, '', onde plane]

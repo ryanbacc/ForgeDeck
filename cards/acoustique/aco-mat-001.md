@@ -7,6 +7,7 @@ sous_domaine: materiaux
 notions: [1]
 niveau: 1
 statut: brouillon
+symboles: {e: epaisseur, lambda: onde, c: son, f: frequence}
 cours: cours-traitements
 tags: [compréhension, matériau poreux, quart d'onde, vitesse particulaire]
 graphe: {y: abs(sin(2*pi*f*e/34300)), x: [f, 50, 3000, fréquence (Hz)], p: [e, 2, 30, 5, épaisseur (cm)], axe: [vitesse d'air (relatif), 0, 1], en: 100}

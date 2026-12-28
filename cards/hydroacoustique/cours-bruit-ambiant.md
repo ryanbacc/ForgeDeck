@@ -7,6 +7,7 @@ domaine: hydroacoustique
 sous_domaine: bruit
 niveau: 1
 statut: brouillon
+symboles: {B: bande, f_c: bande}
 ---
 
 ## Courbes de Wenz

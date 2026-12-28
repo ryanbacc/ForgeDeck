@@ -7,6 +7,7 @@ sous_domaine: sdof
 notions: [1]
 niveau: 1
 statut: brouillon
+symboles: {f_0: propre, delta: statique}
 cours: cours-sdof
 tags: [compréhension, flèche statique, fréquence propre, suspension]
 schema: [masse-ressort, machine, −5 mm, sol]

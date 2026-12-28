@@ -7,6 +7,7 @@ sous_domaine: bruit
 notions: [4]
 niveau: 2
 statut: brouillon
+symboles: {r: pale, m: ordre, Z: pales}
 cours: cours-bruit-helice
 tags: [dévers, skew, efforts instationnaires]
 choix:

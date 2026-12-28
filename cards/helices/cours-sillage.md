@@ -7,6 +7,7 @@ domaine: helices
 sous_domaine: sillage
 niveau: 1
 statut: brouillon
+symboles: {w: sillage, V: avance, u: sillage, theta: position, m: sillage, r: pale, Z: pales, beta: avance}
 ---
 
 ## Nominal et effectif

@@ -7,6 +7,7 @@ sous_domaine: continus
 notions: [3]
 niveau: 3
 statut: brouillon
+symboles: {beta: onde, L: longueur}
 cours: cours-continus
 tags: [poutre libre-libre, bi-encastrée, modes de corps rigide]
 schema: [poutre, libre-libre, aucune, 'cas 1 : bouts libres']

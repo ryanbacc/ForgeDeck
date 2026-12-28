@@ -7,6 +7,7 @@ sous_domaine: pertes
 notions: [1]
 niveau: 1
 statut: brouillon
+symboles: {H: profondeur, r: distance}
 cours: cours-propagation
 tags: [divergence cylindrique, transition, guide d'onde]
 schema: [mer, source, récepteur, fond à 100 m]

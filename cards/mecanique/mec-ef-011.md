@@ -7,6 +7,7 @@ sous_domaine: elements-finis
 notions: [8]
 niveau: 2
 statut: brouillon
+symboles: {h: maille, L: longueur}
 cours: cours-ef-elements
 tags: [poutre, Timoshenko, Euler-Bernoulli, cisaillement]
 graphe: {y: 312/r**2, x: [r, 2, 20, portée / hauteur], axe: [cisaillement (% flexion), 0, 80], en: 3}

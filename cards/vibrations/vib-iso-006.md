@@ -7,6 +7,7 @@ sous_domaine: isolation
 notions: [4]
 niveau: 3
 statut: brouillon
+symboles: {E: efficacite}
 cours: cours-isolation
 tags: [fondation souple, mobilité, efficacité d'isolation]
 schema: [masse-ressort, ↕pompe, plots, pont léger]

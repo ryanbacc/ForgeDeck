@@ -7,6 +7,7 @@ sous_domaine: grandeurs
 notions: [1]
 niveau: 1
 statut: brouillon
+symboles: {L: niveau}
 cours: cours-grandeurs
 tags: [valeur efficace, valeur crête, sinus]
 graphe: {y: sqrt(2)*20e-6*10**(L/20), x: [L, 40, 140, niveau (dB)], axe: [crête (Pa), log], en: 94}

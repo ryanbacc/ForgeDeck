@@ -7,6 +7,7 @@ sous_domaine: decibels
 notions: [1]
 niveau: 1
 statut: brouillon
+symboles: {p: pression}
 cours: cours-decibels
 tags: [compréhension, niveau de pression, logarithme]
 graphe: {y: 20*log10(p), x: [p, 1, 100, pression (× départ), log], axe: gain (dB), en: 1}

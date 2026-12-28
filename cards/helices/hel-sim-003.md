@@ -7,6 +7,7 @@ sous_domaine: similitude
 notions: [3]
 niveau: 1
 statut: brouillon
+symboles: {sigma: cavitation, p: statique, rho: fluide, V: avance, J: avance}
 cours: cours-similitude
 tags: [tunnel de cavitation, bassin des carènes, essais]
 choix:

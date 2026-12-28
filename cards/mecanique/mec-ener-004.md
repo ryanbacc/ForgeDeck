@@ -7,6 +7,7 @@ sous_domaine: energie
 notions: [2]
 niveau: 1
 statut: brouillon
+symboles: {h: hyperstatisme}
 cours: cours-energie
 tags: [degré d'hyperstatisme, poutre continue, appuis]
 schema: [poutre, quatre-appuis, aucune, 'un appui articulé, trois à rouleau']

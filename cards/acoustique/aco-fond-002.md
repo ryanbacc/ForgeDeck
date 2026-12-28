@@ -7,6 +7,7 @@ sous_domaine: fondements
 notions: [2]
 niveau: 1
 statut: brouillon
+symboles: {p: pression, rho: fluide, Q: debit, k: onde, r: distance}
 cours: cours-fondements
 tags: [compréhension, monopôle, débit volumique, tendance]
 graphe: {y: 20*log10(f/100), x: [f, 50, 800, fréquence (Hz), log], axe: 'pression (dB, relatif)', en: 100}

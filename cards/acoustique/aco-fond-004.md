@@ -7,6 +7,7 @@ sous_domaine: fondements
 notions: [4]
 niveau: 2
 statut: brouillon
+symboles: {B: "second point : microphone, puis source", A: "premier point : source, puis microphone"}
 cours: cours-fondements
 tags: [réciprocité, mesure indirecte, écoulement]
 schema: [source, source en A, micro en B]

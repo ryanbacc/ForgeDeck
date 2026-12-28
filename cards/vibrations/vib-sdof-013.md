@@ -7,6 +7,7 @@ sous_domaine: sdof
 notions: [2]
 niveau: 1
 statut: brouillon
+symboles: {zeta: amortissement, k: raideur, x: deplacement, m: masse}
 cours: cours-sdof
 tags: [compréhension, résonance, amortissement]
 schema: [masse-ressort, ↕masse, 'k, c', bâti]

@@ -7,6 +7,7 @@ sous_domaine: pertes
 notions: [3]
 niveau: 1
 statut: brouillon
+symboles: {R: reflexion, Z_2: milieu, Z_1: milieu}
 cours: cours-propagation
 tags: [surface libre, coefficient de réflexion, paroi molle]
 schema: [interface, air, eau, '', bas]

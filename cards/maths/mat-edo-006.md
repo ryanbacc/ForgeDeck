@@ -7,6 +7,7 @@ sous_domaine: edo
 notions: [1, 3]
 niveau: 2
 statut: brouillon
+symboles: {t: temps, A: constante, B: constante, x: inconnue, zeta: amortissement}
 cours: cours-edo-analyse
 tags: [résonance, solution particulière, terme séculaire, sans amortissement]
 schema: [masse-ressort, ↕masse, ressort, bâti]

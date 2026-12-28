@@ -9,6 +9,7 @@ sous_domaine: fondements
 notions: [3]
 niveau: 1
 statut: brouillon
+symboles: {x: deplacement, k: entier, h: impulsionnelle, f: force, t: temps, f_s: echantillonnage}
 cours: cours-dynamique
 tags: [Duhamel, convolution discrète, pas de temps]
 ligne_bug: 7

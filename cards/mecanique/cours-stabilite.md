@@ -7,6 +7,7 @@ domaine: mecanique
 sous_domaine: stabilite
 niveau: 1
 statut: brouillon
+symboles: {E: young, I: quadratique, lambda: elancement, A: section, k: voilement, nu: poisson, t: epaisseur, b: largeur, L: longueur, d: diametre, i: "rayon de giration de la section (m)"}
 ---
 
 ## Charge critique d'Euler

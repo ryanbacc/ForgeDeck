@@ -7,6 +7,7 @@ sous_domaine: rayonnement
 notions: [2]
 niveau: 3
 statut: brouillon
+symboles: {rho: fluide, c: son, S: aire, k: onde, a: rayon, W: puissance, u: piston, f: frequence, lambda: onde}
 tags: [piston bafflé, impédance de rayonnement, basses fréquences]
 widget: piston
 widget_verso: rayonnement

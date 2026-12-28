@@ -7,6 +7,7 @@ sous_domaine: numerique
 notions: [8]
 niveau: 1
 statut: brouillon
+symboles: {c: son, E: young, rho: solide}
 cours: cours-simulation
 tags: [compréhension, CFL, calcul explicite, pas de temps]
 graphe: {y: h/1000/5172*1e6, x: [h, 0.1, 20, plus petite maille (mm), log], axe: [pas de temps max (µs), log], en: 10}

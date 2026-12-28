@@ -7,6 +7,7 @@ sous_domaine: elements-finis
 notions: [7, 6]
 niveau: 1
 statut: brouillon
+symboles: {V: volume, J: jacobien, xi: reference, eta: reference, zeta: reference}
 cours: cours-ef-gauss
 tags: [jacobien, élément isoparamétrique, qualité de maillage]
 choix:

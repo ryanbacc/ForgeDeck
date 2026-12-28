@@ -7,6 +7,7 @@ sous_domaine: impedance
 notions: [1]
 niveau: 2
 statut: brouillon
+symboles: {rho: fluide, t: temps, p: pression, x: position, f: profil, c: son, "f'": derivee, u: vitesse}
 cours: cours-ondes-planes
 tags: [onde régressive, signe, équation d'Euler]
 choix:

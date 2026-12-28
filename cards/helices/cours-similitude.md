@@ -7,6 +7,7 @@ domaine: helices
 sous_domaine: similitude
 niveau: 1
 statut: brouillon
+symboles: {J: avance, 'n': rotation, D: diametre, V: avance, L: longueur, c: corde, nu: cinematique, sigma: cavitation, p: statique, rho: fluide, lambda: echelle, k: forme}
 ---
 
 ## Nombres sans dimension

@@ -7,6 +7,7 @@ sous_domaine: ondes-spheriques
 notions: [3]
 niveau: 2
 statut: brouillon
+symboles: {I: intensite, W: puissance, r: distance, rho: fluide, c: son, p: pression}
 cours: cours-ondes-planes
 tags: [puissance acoustique, champ libre, Lw]
 graphe: {y: "W - 20*log10(r) - 11", x: [r, 1, 100, distance (m), log], p: [W, 80, 120, 100, puissance L_W (dB)], axe: niveau (dB), en: 10}

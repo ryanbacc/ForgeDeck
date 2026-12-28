@@ -7,6 +7,7 @@ domaine: acoustique
 sous_domaine: modes
 niveau: 1
 statut: brouillon
+symboles: {f: frequence, c: son, n_i: rang, L_i: cote, f_0: propre, S: col, V: volume, 'n': entier, L: longueur, delta: bout, a: rayon, f_1: mode, f_2: mode, L_x: cote, L_y: cote, lambda: onde, 'N': modes, T: reverberation}
 ---
 
 ## Tuyaux

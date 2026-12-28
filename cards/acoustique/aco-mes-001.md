@@ -7,6 +7,7 @@ sous_domaine: mesure
 notions: [1]
 niveau: 1
 statut: brouillon
+symboles: {lambda: onde}
 cours: cours-mesure
 tags: [microphone, champ libre, incidence]
 schema: [source, équipement, micro, 1 m]

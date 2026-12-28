@@ -7,6 +7,7 @@ sous_domaine: experimental
 notions: [2]
 niveau: 2
 statut: brouillon
+symboles: {zeta: amortissement, t: temps}
 cours: cours-experimental
 tags: [fenêtre exponentielle, amortissement apparent, marteau]
 schema: [signal, tronque, réponse non éteinte]

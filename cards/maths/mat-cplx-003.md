@@ -7,6 +7,7 @@ sous_domaine: complexes
 notions: [3]
 niveau: 2
 statut: brouillon
+symboles: {t: temps, p: pression, P: "amplitude complexe de $p$", m: masse}
 cours: cours-complexes
 tags: [dérivation, convention des physiciens]
 choix:

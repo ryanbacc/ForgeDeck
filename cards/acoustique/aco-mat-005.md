@@ -7,6 +7,7 @@ sous_domaine: materiaux
 notions: [3]
 niveau: 2
 statut: brouillon
+symboles: {A_2: materiau, A_1: vide, S: aire}
 cours: cours-traitements
 tags: [salle réverbérante, ISO 354, coefficient de Sabine]
 choix:

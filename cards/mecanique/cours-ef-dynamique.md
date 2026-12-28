@@ -7,6 +7,7 @@ domaine: mecanique
 sous_domaine: elements-finis
 niveau: 2
 statut: brouillon
+symboles: {M: matrice, x: deplacement, C: amortissement, K: matrice, F: vecteur, t: temps, varphi: mode, alpha: rayleigh, beta: newmark, zeta: amortissement, omega_1: premier, gamma: newmark, c: son, h: maille}
 ---
 
 ## Équation du mouvement

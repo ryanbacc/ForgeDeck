@@ -7,6 +7,7 @@ sous_domaine: fondements
 notions: [1]
 niveau: 1
 statut: brouillon
+symboles: {T: cinetique, m: masse, x: deplacement, J: inertie, theta: "angle de rotation du cylindre (rad)", k: raideur, R: rayon, f_0: propre}
 cours: cours-dynamique
 tags: [compréhension, masse équivalente, roulement sans glissement, énergie]
 choix:

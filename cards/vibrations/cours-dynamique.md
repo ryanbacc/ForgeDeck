@@ -7,6 +7,7 @@ domaine: vibrations
 sous_domaine: fondements
 niveau: 1
 statut: brouillon
+symboles: {t: temps, L: lagrangien, x: deplacement, h: impulsionnelle, tau: instant, F: force, r: mode, T: cinetique, V: potentielle, M: matrice, C: amortissement, K: matrice, m: masse, k: point}
 ---
 
 ## Équations de Lagrange

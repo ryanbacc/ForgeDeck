@@ -7,6 +7,7 @@ domaine: vibroacoustique
 sous_domaine: sea
 niveau: 2
 statut: brouillon
+symboles: {E: energie, 'N': modes, n_i: densite, 'n': densite, S: aire, h: epaisseur, f: frequence, V: volume, c: son}
 ---
 
 ## Hypothèses

@@ -7,6 +7,7 @@ sous_domaine: traitement-signal
 notions: [3]
 niveau: 3
 statut: brouillon
+symboles: {k: entier, f_s: echantillonnage, z: complexe, a: filtre}
 cours: cours-traitement-signal
 tags: [stabilité, sos, filtre IIR]
 choix:

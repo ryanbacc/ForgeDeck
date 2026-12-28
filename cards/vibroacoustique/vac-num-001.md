@@ -7,6 +7,7 @@ sous_domaine: numerique
 notions: [1]
 niveau: 1
 statut: brouillon
+symboles: {h: maille, c: son, 'n': noeuds, lambda: onde}
 cours: cours-simulation
 tags: [compréhension, maillage, longueur d'onde, coût de calcul]
 graphe: {y: r**n, x: [r, 1, 4, fréquence max (× départ)], p: [n, 1, 3, 3, dimensions du maillage, entier], axe: éléments (× départ), en: 2}

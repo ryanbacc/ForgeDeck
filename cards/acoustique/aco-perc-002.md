@@ -7,6 +7,7 @@ sous_domaine: perception
 notions: [2]
 niveau: 1
 statut: brouillon
+symboles: {S: sonie, P: phones}
 cours: cours-perception
 tags: [sonie, sones, phones]
 graphe: {y: 2**((P-40)/10), x: [P, 40, 100, niveau d'isosonie (phones)], axe: sonie (sones), en: 60}

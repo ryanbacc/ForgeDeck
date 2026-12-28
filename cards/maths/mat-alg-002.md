@@ -7,6 +7,7 @@ sous_domaine: algebre-lineaire
 notions: [2]
 niveau: 1
 statut: brouillon
+symboles: {A: matrice, Q: modes, Lambda: propres, I: identite}
 cours: cours-algebre-edp
 tags: [matrice symétrique, théorème spectral, orthogonalité]
 choix:

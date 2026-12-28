@@ -7,6 +7,7 @@ sous_domaine: continus
 notions: [4]
 niveau: 2
 statut: brouillon
+symboles: {'n': densite, S: aire, rho: solide, h: epaisseur, D: flexion, k: onde}
 cours: cours-continus
 tags: [densité modale, plaque, flexion]
 graphe: {y: sqrt(3)*f/(5422*h/1000), x: [f, 0, 2000, fréquence (Hz)], p: [h, 1, 20, 5, épaisseur (mm)], axe: modes sous f, en: 1000}

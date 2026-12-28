@@ -7,6 +7,7 @@ sous_domaine: fondements
 notions: [3]
 niveau: 2
 statut: brouillon
+symboles: {p: pression, rho: fluide, k: onde, R: distance, S: aire}
 cours: cours-fondements
 tags: [intégrale de Rayleigh, baffle, source image, Kirchhoff-Helmholtz]
 choix:

@@ -7,6 +7,7 @@ sous_domaine: couche-limite
 notions: [1, 2]
 niveau: 1
 statut: brouillon
+symboles: {L_x: correlation, L_y: correlation, f: frequence}
 cours: cours-couche-limite
 tags: [compréhension, Corcos, longueur de corrélation, tendance]
 graphe: {y: U/(0.12*2*pi*f)*100, x: [f, 50, 5000, fréquence (Hz), log], p: [U, 1, 20, 7, vitesse U_c (m/s)], axe: [taille (cm), log], en: 500}

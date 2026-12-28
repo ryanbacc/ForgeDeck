@@ -46,6 +46,14 @@ But : solidifier et élargir les connaissances d'un expert en vibroacoustique, e
 4. **La limite.** Où l'image ou la règle cesse d'être vraie, si cela compte.
 5. **La même idée ailleurs.** Un lien avec un autre domaine, seulement s'il est vrai et utile (masse et inductance, salle et réservoir).
 
+**Tout symbole est défini** (demande de Ryan). L'appli affiche une légende sous chaque formule, avec le nom et l'unité. Elle vient de `docs/symboles.yaml` :
+
+1. Symbole à un seul sens : rien à écrire.
+2. Symbole à plusieurs sens (`k`, `c`, `rho`, `eta`…) : la carte choisit, `symboles: {k: raideur, c: amortissement}`.
+3. Symbole propre à une carte : texte libre, `symboles: {V: "vitesse mesurée (m/s)"}`. S'il peut resservir, l'ajouter au glossaire.
+4. `build.py` refuse une carte dont un symbole n'est pas défini, et liste les sens possibles.
+5. Une définition ne donne jamais la réponse : la légende s'affiche aussi au recto, quand il pose une formule.
+
 Le calcul complet va dans `## Calcul` : l'appli le replie. Il sert à savoir le refaire.
 
 ### Convertir une carte de calcul
@@ -90,6 +98,7 @@ niveau: 1                  # 1, 2 ou 3
 statut: brouillon
 cours: cours-decibels      # optionnel
 tags: [addition de niveaux]
+symboles: {L: niveau}      # sens des symboles ambigus (docs/symboles.yaml)
 # champs du type, voir ci-dessous
 ---
 

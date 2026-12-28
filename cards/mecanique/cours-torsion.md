@@ -7,6 +7,7 @@ domaine: mecanique
 sous_domaine: torsion-cisaillement
 niveau: 1
 statut: brouillon
+symboles: {T: torsion, R: rayon, J: torsion, theta: torsion, L: longueur, G: cisaillement, tau: cisaillement, V: tranchant, S: statique, 'y': fibre, I: quadratique, b: largeur, d: diametre, E: young, nu: poisson, t: epaisseur, A: section}
 ---
 
 ## Arbre circulaire

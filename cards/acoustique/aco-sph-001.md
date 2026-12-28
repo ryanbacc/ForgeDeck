@@ -7,6 +7,7 @@ sous_domaine: ondes-spheriques
 notions: [1]
 niveau: 1
 statut: brouillon
+symboles: {Delta L: niveau, r: distance}
 cours: cours-ondes-planes
 tags: [divergence sphérique, champ libre]
 schema: [source, source, toi, '2 m, puis 8 m']

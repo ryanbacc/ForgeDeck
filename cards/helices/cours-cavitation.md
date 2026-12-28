@@ -7,6 +7,7 @@ domaine: helices
 sous_domaine: cavitation
 niveau: 1
 statut: brouillon
+symboles: {sigma: cavitation, p_0: statique, rho: fluide, h: immersion, V: avance, 'n': rotation, D: diametre}
 ---
 
 ## Nombre de cavitation

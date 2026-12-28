@@ -7,6 +7,7 @@ sous_domaine: sillage
 notions: [3]
 niveau: 2
 statut: brouillon
+symboles: {m: sillage, Z: pales}
 cours: cours-sillage
 tags: [appendices, barres en croix, choix du nombre de pales]
 choix:

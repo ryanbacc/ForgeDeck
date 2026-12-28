@@ -9,6 +9,7 @@ sous_domaine: numerique
 notions: [1]
 niveau: 2
 statut: brouillon
+symboles: {x: nombre}
 tags: [annulation catastrophique, flottants, cosinus]
 sortie: '0.0 0.5'
 ---

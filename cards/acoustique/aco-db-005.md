@@ -9,6 +9,7 @@ sous_domaine: decibels
 notions: [4]
 niveau: 1
 statut: brouillon
+symboles: {'N': nombre, L_i: niveau}
 cours: cours-decibels
 tags: [niveau équivalent, Leq, moyenne énergétique]
 ligne_bug: 4

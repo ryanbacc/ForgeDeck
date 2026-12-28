@@ -7,6 +7,7 @@ sous_domaine: ondes
 notions: [2]
 niveau: 1
 statut: brouillon
+symboles: {gamma: gaz, c: son}
 cours: cours-ondes-planes
 tags: [célérité, Laplace, Newton, adiabatique]
 choix:

@@ -7,6 +7,7 @@ sous_domaine: impedance
 notions: [3]
 niveau: 1
 statut: brouillon
+symboles: {'Y': mobilite, D: flexion, rho: solide, h: epaisseur, P: puissance, F: force, E: young, nu: poisson, f: frequence}
 cours: cours-impedance-mecanique
 tags: [compréhension, mobilité, plaque infinie, puissance injectée]
 graphe: {y: 1000/(8*sqrt(210e9*(h/1000)**3/10.92*rho*h/1000)), x: [h, 1, 30, épaisseur (mm), log], p: [rho, 2700, 11000, 7850, masse volumique (kg/m³)], axe: [mobilité (mm/s/N), log], en: 10}

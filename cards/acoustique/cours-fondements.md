@@ -7,6 +7,7 @@ domaine: acoustique
 sous_domaine: fondements
 niveau: 2
 statut: brouillon
+symboles: {e: energie, t: temps, I: intensite, G: green, r: distance, k: onde, p: pression, x: position, 'n': normale, S: aire, rho: fluide, R: distance, c: son, u: vitesse, Q: debit, f: frequence, f_0: emise}
 ---
 
 ## Conservation de l'énergie

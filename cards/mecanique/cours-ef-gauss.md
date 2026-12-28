@@ -7,6 +7,7 @@ domaine: mecanique
 sous_domaine: elements-finis
 niveau: 2
 statut: brouillon
+symboles: {x: position, xi: reference, x_i: noeud, u: deplacement, u_i: noeud, a: borne, b: borne, f: fonction, J: jacobien, 'n': gauss, w: poids, B: deformation, D: elasticite, 'N': formes}
 ---
 
 ## Élément de référence

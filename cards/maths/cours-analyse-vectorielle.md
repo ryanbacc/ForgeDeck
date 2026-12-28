@@ -7,6 +7,7 @@ domaine: maths
 sous_domaine: analyse-vectorielle
 niveau: 1
 statut: brouillon
+symboles: {r: distance, p: pression, S: aire, v: champ, 'n': normale, V: volume, Delta: laplacien, varphi: potentiel}
 ---
 
 ## Opérateurs

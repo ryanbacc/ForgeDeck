@@ -7,6 +7,7 @@ sous_domaine: mdof
 notions: [4]
 niveau: 3
 statut: brouillon
+symboles: {x: deplacement, 'N': modes-gardes, F: vecteur}
 cours: cours-mdof
 tags: [troncature modale, correction statique, superposition modale]
 choix:

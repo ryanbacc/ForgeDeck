@@ -7,6 +7,7 @@ domaine: mecanique
 sous_domaine: materiaux
 niveau: 1
 statut: brouillon
+symboles: {A: allongement, E: young, rho: solide, t: epaisseur, Delta L: dilatation, alpha: dilatation, L: longueur, sigma: contrainte, Phi: vis, k_b: boulon, T: torsion, K: couple, F_0: precharge, d: diametre}
 ---
 
 ## Essai de traction

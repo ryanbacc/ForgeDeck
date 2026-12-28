@@ -7,6 +7,7 @@ sous_domaine: materiaux
 notions: [2]
 niveau: 2
 statut: brouillon
+symboles: {E: young, rho: solide}
 cours: cours-materiaux
 tags: [module spécifique, aluminium, titane]
 choix:

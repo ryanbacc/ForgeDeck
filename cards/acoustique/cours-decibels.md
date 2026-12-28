@@ -7,6 +7,7 @@ domaine: acoustique
 sous_domaine: decibels
 niveau: 1
 statut: brouillon
+symboles: {I: intensite, W: puissance, rho: fluide, c: son, L: niveau, L_i: niveau, f_c: bande, Delta f: bande}
 ---
 
 ## Définitions

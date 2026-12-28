@@ -7,6 +7,7 @@ sous_domaine: numerique
 notions: [4]
 niveau: 2
 statut: brouillon
+symboles: {K: matrice, M: matrice, C: couplage, rho: fluide, H: fluide, Q: fluide}
 cours: cours-simulation
 tags: [couplage fluide-structure, eau, formulation déplacement-pression]
 choix:

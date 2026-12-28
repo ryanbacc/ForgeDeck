@@ -7,6 +7,7 @@ sous_domaine: complexes
 notions: [2]
 niveau: 1
 statut: brouillon
+symboles: {x: signal, Delta f: ecart, t: temps, f_2: signal, f_1: signal, omega_1: signal}
 cours: cours-complexes
 tags: [battements, somme de sinusoïdes, enveloppe]
 widget_verso: battements

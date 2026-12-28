@@ -7,6 +7,7 @@ sous_domaine: continus
 notions: [2]
 niveau: 2
 statut: brouillon
+symboles: {k: onde, E: young, I: quadratique, rho: solide, A: section}
 cours: cours-continus
 tags: [ondes de flexion, dispersion, vitesse de groupe]
 choix:

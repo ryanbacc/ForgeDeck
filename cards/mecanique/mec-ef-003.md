@@ -7,6 +7,7 @@ sous_domaine: elements-finis
 notions: [3]
 niveau: 1
 statut: brouillon
+symboles: {K: matrice}
 cours: cours-elements-finis
 tags: [modes de corps rigide, structure libre, analyse modale]
 choix:
