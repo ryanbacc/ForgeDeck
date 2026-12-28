@@ -9,6 +9,7 @@ niveau: 3
 statut: brouillon
 cours: cours-aeroacoustique
 tags: [Ffowcs Williams-Hawkings, bruit de charge, bruit d'épaisseur, hélice marine]
+schema: [helice, coque, hélice, sillage]
 choix:
   - texte: Le bruit d'épaisseur (monopôle)
     pourquoi: "Le volume des pales en rotation stationnaire rayonne avec une efficacité qui chute très vite quand le Mach de bout de pale diminue."

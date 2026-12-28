@@ -9,6 +9,8 @@ niveau: 1
 statut: brouillon
 cours: cours-sdof
 tags: [compréhension, amortissement critique, réponse libre]
+widget_verso: regimes
+widget_params: {z: 1}
 choix:
   - texte: Le système revient à l'équilibre sans osciller, le plus vite possible
     correct: true

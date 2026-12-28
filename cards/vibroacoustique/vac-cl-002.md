@@ -9,6 +9,7 @@ niveau: 3
 statut: brouillon
 cours: cours-couche-limite
 tags: [pic convectif, domaine sous-convectif, filtrage en nombre d'onde, Corcos]
+schema: [ecoulement, 'eau, 7 m/s', '', plaque 10 mm]
 choix:
   - texte: Corcos surestime le niveau du domaine sous-convectif, seul domaine que la plaque filtre
     correct: true

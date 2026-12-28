@@ -9,6 +9,8 @@ niveau: 1
 statut: brouillon
 cours: cours-aleatoire
 tags: [fonction de transfert, DSP de sortie]
+schema: [chaine, DSP S(f), H(f), 'DSP ?']
+graphe: {y: 1/((1-r**2)**2+(2*z*r)**2), x: [r, 0.1, 10, fréquence / fréquence propre, log], p: [z, 0.01, 0.5, 0.05, amortissement ζ, log], axe: ['|H|²', 0.0001, 1000, log], en: 1}
 choix:
   - texte: '$S_y = |H|^2\, S_x$'
     correct: true

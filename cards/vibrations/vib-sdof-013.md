@@ -9,6 +9,8 @@ niveau: 1
 statut: brouillon
 cours: cours-sdof
 tags: [compréhension, résonance, amortissement]
+schema: [masse-ressort, ↕masse, 'k, c', bâti]
+graphe: {y: 1/(2*z), x: [z, 0.005, 0.5, amortissement ζ, log], axe: [amplification, log], en: 0.05}
 choix:
   - texte: L'amortissement
     correct: true

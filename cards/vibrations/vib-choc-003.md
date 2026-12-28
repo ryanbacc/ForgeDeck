@@ -9,6 +9,8 @@ niveau: 1
 statut: brouillon
 cours: cours-chocs
 tags: [compréhension, choc demi-sinus, spectre, tendance]
+graphe: {y: "abs(cos(pi*f*T/1000)/(1-4*(f*T/1000)**2))", x: [f, 0, 500, fréquence (Hz)], p: [T, 2, 20, 10, durée T (ms)], axe: spectre du choc}
+schema: [signal, demi-sinus, avant, demi-sinus-court, après]
 choix:
   - texte: 'Elle s''arrête deux fois plus bas'
     pourquoi: 'C''est l''inverse. Un événement bref contient des variations rapides, donc des hautes fréquences.'

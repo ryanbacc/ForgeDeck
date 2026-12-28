@@ -9,6 +9,7 @@ niveau: 2
 statut: brouillon
 cours: cours-probabilites
 tags: [coefficient de corrélation, bruit additif, rapport signal sur bruit]
+graphe: {y: 1/sqrt(1+r**2), x: [r, 0, 5, bruit / signal (écarts-types)], axe: [corrélation, 0, 1], en: 1}
 choix:
   - texte: $\rho = 0{,}5$
     pourquoi: "C'est le rapport des variances. $\\rho$ fait intervenir les écarts-types."

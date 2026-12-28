@@ -9,6 +9,7 @@ niveau: 3
 statut: brouillon
 cours: cours-bulles
 tags: [Minnaert, équation de Wood, domaine de validité, sonar]
+graphe: {y: sqrt(3*1.4*101325*(1+z/10)/1000)/(2*pi*a/1000)/1000, x: [a, 0.05, 10, rayon de bulle (mm), log], p: [z, 0, 200, 0, profondeur (m)], axe: [résonance (kHz), log], en: 1}
 choix:
   - texte: Oui, car l'équation de Wood ne dépend pas de la fréquence
     pourquoi: Wood suppose que chaque bulle suit la pression en quasi-statique. Cette hypothèse tombe près et au-dessus de la résonance.

@@ -9,6 +9,8 @@ niveau: 1
 statut: brouillon
 cours: cours-propagation
 tags: [divergence cylindrique, transition, guide d'onde]
+schema: [mer, source, récepteur, fond à 100 m]
+graphe: {y: 20*log10(H)+10*log10(r*1000/H), x: [r, 1, 100, distance (km), log], p: [H, 20, 1000, 100, hauteur d'eau (m), log], axe: perte (dB), en: 10}
 reponse: 60
 unite: '\mathrm{dB}'
 tolerance: 1%

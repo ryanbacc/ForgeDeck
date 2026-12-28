@@ -9,6 +9,7 @@ niveau: 2
 statut: brouillon
 cours: cours-dynamique
 tags: [Maxwell-Betti, réciprocité, gyroscopique]
+schema: [mesure, marteau en A, capteur en B, structure]
 choix:
   - texte: "Toujours, même sur un rotor en rotation"
     pourquoi: "Les termes gyroscopiques donnent une matrice antisymétrique. La réciprocité est perdue."

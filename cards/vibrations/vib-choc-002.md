@@ -9,6 +9,7 @@ niveau: 2
 statut: brouillon
 cours: cours-chocs
 tags: [SRS, spectre de réponse au choc, haute fréquence]
+schema: [signal, demi-sinus, choc de durée T]
 choix:
   - texte: Vers zéro, l'oscillateur raide ne bouge plus
     pourquoi: "Son déplacement relatif tend vers zéro, mais son accélération absolue suit celle de la base."

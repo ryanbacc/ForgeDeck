@@ -9,6 +9,7 @@ niveau: 3
 statut: brouillon
 cours: cours-modes
 tags: [densité modale, tiers d'octave]
+graphe: {y: 4*pi*V*f**3*0.2316/343**3, x: [f, 50, 2000, fréquence (Hz), log], p: [V, 50, 5000, 500, volume (m³), log], axe: [modes par bande 1/3 oct., log], en: 100}
 choix:
   - texte: Environ 1000 fois plus
     correct: true

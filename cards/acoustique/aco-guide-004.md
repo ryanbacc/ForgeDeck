@@ -9,6 +9,8 @@ niveau: 1
 statut: brouillon
 cours: cours-guides
 tags: [compréhension, silencieux, chambre d'expansion, rapport de sections]
+graphe: {y: 10*log10(1+0.25*(m-1/m)**2*sin(2*pi*f*0.5/343)**2), x: [f, 0, 700, fréquence (Hz)], p: [m, 2, 20, 9, rapport des sections], axe: perte (dB), en: 171.5}
+schema: [conduit, entrée, chambre vide, sortie]
 choix:
   - texte: 'Le rapport des sections'
     correct: true

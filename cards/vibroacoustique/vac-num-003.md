@@ -9,6 +9,7 @@ niveau: 2
 statut: brouillon
 cours: cours-simulation
 tags: [PML, couche absorbante, réflexions parasites]
+schema: [chaine, source, domaine, 'PML, λ/10']
 choix:
   - texte: "La PML est trop mince : l'onde n'y est pas assez atténuée et se réfléchit"
     correct: true

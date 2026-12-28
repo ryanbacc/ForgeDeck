@@ -9,6 +9,7 @@ niveau: 2
 statut: brouillon
 cours: cours-propagation
 tags: [théorie des rayons, modes normaux, eau peu profonde]
+schema: [mer, source, récepteur, fond à 100 m]
 choix:
   - texte: La théorie des rayons
     pourquoi: "Elle suppose une longueur d'onde petite devant la hauteur d'eau et les échelles du profil. Ici, la hauteur d'eau vaut 3 longueurs d'onde."

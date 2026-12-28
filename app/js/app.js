@@ -394,6 +394,7 @@ function renderFront() {
   <div class="scene"><article class="card${c.cle ? " cle" : ""}" style="${domStyle(c.domaine)}">
     ${cardHead(c)}
     ${widget(c.widget, c.widget_params)}
+    ${c.schema ? window.schemaHTML(c.schema) : ""}
     ${c.enonce ? `<div class="statement">${md(c.enonce)}</div>` : ""}
     <div class="question">${md(c.question)}</div>
   </article></div>
@@ -547,6 +548,7 @@ function renderBack(animate) {
     ${S.revealed && c.cours && COURS[c.cours] ? `<button class="btn-ghost btn-cours" id="fiche-top">${I.book} Lire la fiche : ${esc(COURS[c.cours].titre)}</button>` : ""}
     ${c.formule ? `<div class="panel"><p class="label">LA FORMULE CLÉ</p><div class="formula">${md(c.formule)}</div></div>` : ""}
     ${widget(c.widget_verso, c.widget_params)}
+    ${c.graphe ? `<div><p class="label">BOUGE LA RÉGLETTE</p>${widget("graphe", c.graphe)}</div>` : ""}
     <div><p class="label gold">POURQUOI ?</p><div class="text">${md(c.explication)}</div></div>
     ${c.calcul ? `<details class="calc"><summary>Le calcul, pour le refaire</summary><div class="text">${md(c.calcul)}</div></details>` : ""}
     ${c.pratique ? `<div class="text"><b>En pratique :</b> ${md(c.pratique).replace(/^<p>/, "")}</div>` : ""}

@@ -9,6 +9,7 @@ niveau: 2
 statut: brouillon
 cours: cours-fonctions-speciales
 tags: [Hankel, source linéique, champ proche, singularité logarithmique]
+graphe: {y: abs(2/pi*ln(x/2)), x: [x, 0.0001, 0.3, kr, log], axe: '|Y₀(kr)|', en: 0.01}
 choix:
   - texte: En $1/\sqrt{r}$
     pourquoi: 'Comportement en champ lointain ($kr \gg 1$), pas près de l''axe.'

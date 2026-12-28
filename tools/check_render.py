@@ -3,6 +3,7 @@
 Pour chaque carte (recto et verso) et chaque fiche de cours, à chaque largeur :
   - formule KaTeX cassée (texte rouge ou erreur) ;
   - élément qui déborde horizontalement (formule trop large, code trop long…) ;
+  - légende de schéma ou de graphe coupée par le bord, ou deux légendes qui se chevauchent ;
   - erreur JavaScript.
 
 Usage :
@@ -45,6 +46,20 @@ OVERFLOW = """() => [...document.querySelectorAll(
   '.formula, .statement, .question, .text, .choice, .code, .figure, .verdict, .unit, .numeric, .ref, .cours section')]
   .filter(e => e.scrollWidth > e.clientWidth + 2)
   .map(e => (e.className.split(' ')[0] || e.tagName.toLowerCase()) + ' +' + (e.scrollWidth - e.clientWidth) + ' px')"""
+
+LEGENDES = """() => {
+  const out = [];
+  for (const s of document.querySelectorAll('.schema svg, svg.graphe')) {
+    const v = s.viewBox.baseVal, t = [...s.querySelectorAll('text')].map(e => [e.textContent, e.getBBox()]);
+    t.forEach(([a, p], i) => {
+      if (p.x < 0 || p.y < 0 || p.x + p.width > v.width || p.y + p.height > v.height) out.push('coupée : ' + a);
+      t.slice(i + 1).forEach(([b, q]) => {
+        if (p.x < q.x + q.width && q.x < p.x + p.width && p.y + 3 < q.y + q.height && q.y + 3 < p.y + p.height) out.push(a + ' / ' + b);
+      });
+    });
+  }
+  return out;
+}"""
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -111,6 +126,7 @@ def main() -> int:
                     page.evaluate("document.querySelectorAll('details').forEach(d => { d.open = true; })")
                     found = [f"formule cassée : {t}" for t in page.evaluate(BROKEN)]
                     found += [f"déborde : {o}" for o in page.evaluate(OVERFLOW)]
+                    found += [f"légende : {t}" for t in page.evaluate(LEGENDES)]
                     found += [f"erreur JS : {e}" for e in errors]
                     if a.captures:
                         page.screenshot(path=str(a.captures / f"{cid}-{side}-{w}.png"), full_page=True)

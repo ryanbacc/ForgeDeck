@@ -11,6 +11,7 @@ cours: cours-sdof
 widget_verso: transmissibilite
 widget_params: {r: 3.5714, zeta: 0.05, zeta2: 0.1}
 tags: [transmissibilité, amortissement, isolation]
+schema: [masse-ressort, ↕machine, 'plots k, c', sol]
 choix:
   - texte: Elle baisse nettement
     pourquoi: L'amortissement ne réduit la force transmise qu'au voisinage de la résonance, sous r = √2.

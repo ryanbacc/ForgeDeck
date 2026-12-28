@@ -9,6 +9,8 @@ niveau: 1
 statut: brouillon
 cours: cours-ondes
 tags: [compréhension, fréquence, longueur d'onde, changement de milieu]
+schema: [interface, air, eau]
+graphe: {y: c/f, x: [f, 100, 10000, fréquence (Hz), log], p: [c, 340, 1500, 343, célérité (m/s)], axe: [longueur d'onde (m), log], en: 1000}
 choix:
   - texte: La fréquence
     correct: true

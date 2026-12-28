@@ -9,6 +9,8 @@ niveau: 1
 statut: brouillon
 cours: cours-aleatoire
 tags: [compréhension, loi gaussienne, 3 sigma, ordre de grandeur]
+schema: [signal, bruit, bruit gaussien]
+graphe: {y: 360000*exp(-a**2/2), x: [a, 0, 5, seuil / valeur efficace], axe: [dépassements en 1 h, 1, 1000000.0, log], en: 3}
 choix:
   - texte: 'Jamais, 3σ est le maximum'
     pourquoi: '3σ n''est pas une borne. Une loi gaussienne n''a pas de maximum.'

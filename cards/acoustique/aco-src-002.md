@@ -9,6 +9,7 @@ niveau: 1
 statut: brouillon
 cours: cours-sources
 tags: [facteur de directivité, coin, source image]
+graphe: {y: 10*log10(Q), x: [Q, 1, 8, facteur de directivité Q], axe: gain (dB), en: 1}
 choix:
   - texte: +3 dB
     pourquoi: "C'est le cas d'une source posée sur un seul plan rigide (Q = 2)."

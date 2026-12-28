@@ -9,6 +9,7 @@ niveau: 1
 statut: brouillon
 cours: cours-ondes-planes
 tags: [divergence sphérique, champ libre]
+schema: [source, source, toi, '2 m, puis 8 m']
 choix:
   - texte: −6 dB
     pourquoi: C'est l'effet d'un seul doublement de distance. Ici la distance est multipliée par 4.

@@ -9,6 +9,8 @@ niveau: 2
 statut: brouillon
 cours: cours-edo-analyse
 tags: [résonance, solution particulière, terme séculaire, sans amortissement]
+schema: [masse-ressort, ↕masse, ressort, bâti]
+graphe: {y: t/(2*w)*sin(w*t), x: [t, 0, 40, temps (s)], p: [w, 0.8, 3, 1, pulsation ω₀ (rad/s)], axe: [x(t), -25, 25]}
 choix:
   - texte: Elle croît linéairement avec le temps
     detail: '$x_p = \dfrac{t\sin\omega_0 t}{2\omega_0}$'

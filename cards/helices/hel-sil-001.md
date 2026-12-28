@@ -9,6 +9,7 @@ niveau: 2
 statut: brouillon
 cours: cours-sillage
 tags: [sillage nominal, sillage effectif, égalité de poussée]
+schema: [helice, maquette, hélice, sillage]
 choix:
   - texte: L'hélice aspire et accélère la couche limite de la coque
     correct: true

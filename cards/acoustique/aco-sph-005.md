@@ -10,6 +10,8 @@ statut: brouillon
 cle: true
 cours: cours-ondes-spheriques
 tags: [compréhension, champ proche, champ lointain, kr, analogie]
+graphe: {y: sqrt(1+1/(2*pi*x)**2), x: [x, 0.01, 2, distance / longueur d'onde, log], axe: [vitesse × ρc / pression, log], en: 0.16}
+schema: [source, petite source, toi, bien moins que λ/6]
 choix:
   - texte: "Il se comprime et emporte l'énergie au loin"
     pourquoi: "C'est le champ lointain. Tout près, la plus grande part de l'énergie va et vient sans partir."

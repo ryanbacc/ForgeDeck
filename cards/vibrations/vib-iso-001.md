@@ -9,6 +9,8 @@ niveau: 1
 statut: brouillon
 cours: cours-isolation
 tags: [double étage, transmissibilité, pente]
+graphe: {y: "-40*n*log10(r)", x: [r, 2, 20, fréquence / fréquence propre, log], p: [n, 1, 2, 2, étages, entier], axe: force transmise (dB), en: 4}
+schema: [masse-ressort, ↕machine, plots, massif, ressorts, sol]
 choix:
   - texte: 24 dB par octave
     correct: true

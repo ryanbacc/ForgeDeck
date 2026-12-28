@@ -9,6 +9,7 @@ niveau: 1
 statut: brouillon
 cours: cours-mesure
 tags: [compréhension, intensimétrie, sonde p-p, erreur de phase]
+graphe: {y: 360*f*d/343000, x: [f, 20, 2000, fréquence (Hz), log], p: [d, 6, 50, 12, écart des micros (mm)], axe: [déphasage (°), log], en: 50}
 choix:
   - texte: 'Les micros n''entendent plus les graves'
     pourquoi: 'Un micro de mesure capte très bien 100 Hz. C''est la différence entre les deux qui pose problème.'

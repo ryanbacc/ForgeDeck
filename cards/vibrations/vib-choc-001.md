@@ -9,6 +9,8 @@ niveau: 1
 statut: brouillon
 cours: cours-chocs
 tags: [compréhension, choc, impulsion, réponse libre]
+schema: [masse-ressort, ↕masse, ressort, bâti]
+graphe: {y: I/m, x: [m, 0.5, 10, masse (kg)], p: [I, 1, 10, 5, impulsion (N·s)], axe: [vitesse (m/s), 0, 20], en: 2}
 choix:
   - texte: 'La force maximale divisée par la raideur'
     pourquoi: 'C''est la réponse à une force lente. Ici, le ressort n''a pas encore eu le temps de se comprimer.'

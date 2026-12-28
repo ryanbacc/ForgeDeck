@@ -9,6 +9,7 @@ niveau: 2
 statut: brouillon
 cours: cours-fonctions-speciales
 tags: [Hankel, onde cylindrique, convention temporelle, champ lointain]
+graphe: {y: sqrt(2/(pi*x)), x: [x, 1, 100, kr, log], axe: [amplitude, log], en: 10}
 choix:
   - texte: '$J_0(kr)$, amplitude en $1/\sqrt{r}$'
     pourquoi: J0 est réelle. Elle est la demi-somme d'une onde entrante et d'une onde sortante, donc une onde stationnaire.

@@ -9,6 +9,7 @@ niveau: 1
 statut: brouillon
 cours: cours-sea
 tags: [compréhension, densité modale, plaque, tendance]
+graphe: {y: S*sqrt(3)/(5422*h/1000), x: [h, 1, 30, épaisseur (mm)], p: [S, 0.5, 10, 2, surface (m²)], axe: [modes par hertz, 0, 1], en: 2}
 choix:
   - texte: 'Il est divisé par 2'
     correct: true

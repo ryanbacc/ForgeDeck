@@ -179,3 +179,11 @@ Complète D11 et D18.
 3. 125 cartes de calcul sont masquées (`masque: true`) : 42 parce qu'une autre carte couvre leur notion dans ces trois domaines, le reste dans l'attente d'une conversion. Elles ne sont pas supprimées et leur progression est gardée.
 4. Section `## Calcul` : le calcul détaillé, replié au verso.
 5. `tools/convertir.py` : conversion par lot à partir d'un texte court.
+
+## D23 – Schémas et graphes à réglette partagés — 2026-12-28
+
+1. Constat : le contexte de certaines cartes n'était pas clair pour Ryan. Un dessin par carte coûte trop de tokens.
+2. Recto : `schema`, 18 dessins fixes et paramétrables (`app/js/schemas.js`). Il montre la situation, jamais la réponse.
+3. Verso : `graphe`, un seul modèle de courbe avec réglette (`app/js/graphes.js`). Il montre l'effet d'un paramètre.
+4. Une carte appelle chaque modèle en une ligne. Ces modèles ne comptent pas dans la limite de 10 % de cartes riches.
+5. Contrôles : `build.py` valide les légendes et la formule ; `check_render.py` signale une légende coupée ou deux légendes qui se chevauchent.

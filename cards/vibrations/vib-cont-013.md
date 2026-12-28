@@ -11,6 +11,7 @@ niveau: 2
 statut: brouillon
 cours: cours-continus
 tags: [poutre bi-appuyée, pulsation, fréquence]
+schema: [poutre, appuye-appuye, aucune, poutre en acier, 2 m]
 ligne_bug: 11
 ---
 

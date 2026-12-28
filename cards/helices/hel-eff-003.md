@@ -9,6 +9,7 @@ niveau: 2
 statut: brouillon
 cours: cours-efforts-instationnaires
 tags: [ligne d'arbres, butée, résonance axiale, resonance changer]
+schema: [helice, coque, hélice, sillage]
 choix:
   - texte: Rigidifier les paliers transverses
     pourquoi: "Le mode en cause est axial : les paliers transverses ne le touchent pas."

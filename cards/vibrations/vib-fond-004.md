@@ -9,6 +9,7 @@ niveau: 2
 statut: brouillon
 cours: cours-dynamique
 tags: [somme modale, résidus, antirésonance, point direct]
+graphe: {y: abs(1/(1-r**2)+a/(4-r**2)), x: [r, 0, 3, fréquence / 1re résonance], p: [a, -1, 1, 1, 'mode 2 (point direct : > 0)'], axe: ['|H| (relatif)', 0.01, 100, log]}
 choix:
   - texte: "Une antirésonance, ou un minimum, selon la position du point"
     pourquoi: "C'est le cas d'une FRF de transfert. Au point direct, l'antirésonance est garantie."

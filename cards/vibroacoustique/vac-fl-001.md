@@ -8,6 +8,8 @@ notions: [1, 2]
 niveau: 1
 statut: brouillon
 tags: [compréhension, masse ajoutée, immersion, ordre de grandeur]
+graphe: {y: 100*x/(2*pi), x: [x, 0.1, 3, longueur d'onde (m)], axe: eau entraînée (cm), en: 1}
+schema: [plaque, air, eau, λ = 1 m]
 choix:
   - texte: "Environ 1 cm"
     pourquoi: "Ce film mince pèserait 10 kg/m². L'effet de l'eau sur les fréquences serait alors faible, ce que la mesure contredit."

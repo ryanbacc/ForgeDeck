@@ -9,6 +9,7 @@ niveau: 1
 statut: brouillon
 cours: cours-ondes
 tags: [compréhension, célérité, compressibilité, eau]
+graphe: {y: sqrt(K*1e9/rho), x: [rho, 500, 3000, masse volumique (kg/m³)], p: [K, 0.5, 10, 2.2, rigidité K (GPa)], axe: célérité (m/s), en: 1000}
 choix:
   - texte: L'eau est beaucoup moins compressible que l'air
     correct: true

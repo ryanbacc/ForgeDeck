@@ -9,6 +9,8 @@ niveau: 1
 statut: brouillon
 cours: cours-ondes
 tags: [compréhension, absorption atmosphérique, relaxation, fréquence]
+schema: [source, éclair, toi, près ou loin]
+graphe: {y: d*f**2, x: [f, 0.1, 4, fréquence (kHz)], p: [d, 0.1, 10, 1, distance (km)], axe: [perte (relatif), 0, 20], en: 2}
 choix:
   - texte: 'Ils vont moins vite et arrivent après'
     pourquoi: 'Toutes les fréquences vont presque à la même vitesse dans l''air.'

@@ -9,6 +9,7 @@ niveau: 1
 statut: brouillon
 cours: cours-isolation
 tags: [absorbeur dynamique, antirésonance, deux pics]
+schema: [masse-ressort, absorbeur, ressort, ↕structure, 'k, c', sol]
 choix:
   - texte: Deux pics apparaissent, de part et d'autre de l'ancienne résonance
     correct: true

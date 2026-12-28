@@ -9,6 +9,7 @@ niveau: 1
 statut: brouillon
 cours: cours-energie
 tags: [degré d'hyperstatisme, poutre continue, appuis]
+schema: [poutre, quatre-appuis, aucune, 'un appui articulé, trois à rouleau']
 choix:
   - texte: "1"
     pourquoi: "Ce serait le cas de trois appuis : 4 inconnues moins 3 équations."

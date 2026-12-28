@@ -9,6 +9,8 @@ niveau: 1
 statut: brouillon
 cours: cours-rdm
 tags: [profilé en I, moment quadratique, Huygens]
+schema: [section, plein, pleine, i, en I]
+graphe: {y: 1+12*d**2, x: [d, 0, 3, distance à l'axe / épaisseur], axe: inertie (× au centre), en: 0}
 choix:
   - texte: L'acier d'un profilé en I est plus résistant
     pourquoi: Le matériau est le même. Seule la forme change.

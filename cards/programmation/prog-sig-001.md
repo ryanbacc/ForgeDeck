@@ -9,6 +9,7 @@ niveau: 1
 statut: brouillon
 cours: cours-traitement-signal
 tags: [Welch, résolution, variance]
+graphe: {y: 100*sqrt(M/N), x: [M, 256, 16384, taille de bloc (points), log], p: [N, 20000, 1000000, 100000, signal (points), log], axe: erreur du spectre (%), en: 1024}
 choix:
   - texte: Meilleure résolution, mais estimation plus bruitée
     correct: true

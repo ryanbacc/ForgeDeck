@@ -9,6 +9,8 @@ niveau: 1
 statut: brouillon
 cours: cours-traitements
 tags: [compréhension, matériau poreux, quart d'onde, vitesse particulaire]
+graphe: {y: abs(sin(2*pi*f*e/34300)), x: [f, 50, 3000, fréquence (Hz)], p: [e, 2, 30, 5, épaisseur (cm)], axe: [vitesse d'air (relatif), 0, 1], en: 100}
+schema: [absorbant, mousse, 5 cm]
 choix:
   - texte: 'Les graves portent trop d''énergie pour elle'
     pourquoi: 'L''absorption est une fraction de l''énergie reçue. Elle ne dépend pas du niveau, aux niveaux courants.'

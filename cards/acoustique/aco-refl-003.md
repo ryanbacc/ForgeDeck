@@ -9,6 +9,8 @@ niveau: 1
 statut: brouillon
 cours: cours-ondes-planes
 tags: [compréhension, angle critique, réfraction, interface air-eau]
+graphe: {y: asin(n*sin(a*pi/180))*180/pi, x: [a, 0, 90, angle incident (°)], p: [n, 0.5, 5, 4.3, célérité 2 / célérité 1], axe: [angle transmis (°), 0, 90], en: 10}
+schema: [interface, air, eau, 45°]
 choix:
   - texte: 'Il entre en se rapprochant de la verticale'
     pourquoi: 'Il faudrait un milieu plus lent. L''eau est plus rapide : l''onde s''écarte de la verticale.'

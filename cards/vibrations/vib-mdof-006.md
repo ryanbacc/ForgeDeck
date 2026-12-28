@@ -9,6 +9,7 @@ niveau: 2
 statut: brouillon
 cours: cours-mdof
 tags: [amortissement proportionnel à la raideur, Rayleigh, modes élevés]
+graphe: {y: z*f/10, x: [f, 0, 500, fréquence (Hz)], p: [z, 0.5, 5, 2, ζ calé à 10 Hz (%)], axe: amortissement (%), en: 200}
 choix:
   - texte: "2 %"
     pourquoi: "Un ζ constant demande un amortissement modal, pas C = βK. Avec C = βK, ζ croît avec la fréquence."

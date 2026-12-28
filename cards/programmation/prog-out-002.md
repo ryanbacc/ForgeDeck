@@ -9,6 +9,7 @@ niveau: 1
 statut: brouillon
 cours: cours-outils
 tags: [git bisect, dichotomie, régression]
+graphe: {y: log2(N), x: [N, 2, 10000, nombre de commits N, log], axe: essais, en: 200}
 reponse: 8
 unite: ''
 tolerance: 2%

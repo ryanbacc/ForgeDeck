@@ -9,6 +9,7 @@ niveau: 1
 statut: brouillon
 cours: cours-coques
 tags: [compréhension, fréquence d'anneau, cylindre, sens physique]
+graphe: {y: c/(2*pi*a), x: [a, 0.05, 5, rayon (m), log], p: [c, 1500, 5500, 5400, célérité dans la paroi (m/s)], axe: [fréquence d'anneau (Hz), log], en: 1}
 choix:
   - texte: "La flexion de la paroi va aussi vite que le son dans l'air"
     pourquoi: "Ça, c'est la coïncidence, à la fréquence critique. Elle dépend de l'épaisseur, pas du rayon."

@@ -9,6 +9,7 @@ niveau: 2
 statut: brouillon
 cours: cours-continus
 tags: [poutre console, conditions aux limites, rapport de fréquences]
+schema: [poutre, encastre-libre, aucune, console]
 choix:
   - texte: Environ 6,3
     correct: true

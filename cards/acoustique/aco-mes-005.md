@@ -9,6 +9,8 @@ niveau: 1
 statut: brouillon
 cours: cours-mesure
 tags: [compréhension, puissance acoustique, surface de mesure, méthode]
+graphe: {y: 10*log10(S), x: [S, 1, 100, surface de mesure (m²)], axe: à ajouter (dB), en: 6.3}
+schema: [surface, machine, "", sol réfléchissant]
 choix:
   - texte: "Rien, les deux niveaux sont égaux"
     pourquoi: "C'est vrai seulement si la surface vaut 1 m², soit un hémisphère de 40 cm de rayon."

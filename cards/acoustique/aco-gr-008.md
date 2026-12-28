@@ -9,6 +9,7 @@ niveau: 1
 statut: brouillon
 cours: cours-grandeurs
 tags: [compréhension, vitesse particulaire, célérité]
+graphe: {y: 20e-6*10**(L/20)/Z*1000, x: [L, 40, 140, 'niveau (dB, réf. 20 µPa)'], p: [Z, 413, 1500000.0, 413, ρc (Pa·s/m), log], axe: [vitesse (mm/s), log], en: 94}
 choix:
   - texte: La vitesse d'oscillation des particules autour de leur position moyenne
     correct: true

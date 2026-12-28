@@ -9,6 +9,7 @@ niveau: 1
 statut: brouillon
 cours: cours-rotors
 tags: [compréhension, vitesse critique, balourd, autocentrage]
+schema: [rotor, palier, rotor souple, palier]
 widget_verso: jeffcott
 choix:
   - texte: 'Elle continue de croître avec la vitesse'

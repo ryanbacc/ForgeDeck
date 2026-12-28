@@ -9,6 +9,7 @@ niveau: 1
 statut: brouillon
 cours: cours-perception
 tags: [compréhension, exposition au bruit, dose, règle des 3 dB]
+graphe: {y: 8/2**((L-85)/3), x: [L, 80, 100, niveau au poste (dB(A))], axe: durée à dose égale (h), en: 85}
 choix:
   - texte: 'La diviser par 2'
     correct: true
