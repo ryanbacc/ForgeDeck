@@ -1,8 +1,9 @@
 /* Figures du widget Android : exécute les dessins de l'appli (schemas.js, graphes.js) et les réduit
    à des traits simples (M L Q C Z, coordonnées absolues) que le widget sait tracer.
-   Appelé par tools/build_widget.py. Entrée (stdin) : [{id, schema, graphe}]. Sortie : {id: {s, g}}.
-     s = {h, a: description, d: [[couleur, épaisseur, trait (0 plein, 1 pointillé, 2 bouts ronds), opacité du fond, tracé]], t: [[x, y, ancre, taille, couleur, texte]]}
-     g = même forme, avec n (nom du paramètre), i (cran de départ), v : [[valeur, lecture, tracé, [x, y]]]
+   Appelé par tools/build_widget.py. Entrée (stdin) : [{id, schema, graphe}].
+   Sortie : {schemas: {traits, cartes: {id: [h, rangs dans traits, t]}}, graphes: {id: g}}.
+     h : hauteur (largeur 320) ; d: [[couleur, épaisseur, trait (0 plein, 1 pointillé, 2 bouts ronds), opacité du fond, tracé]], t: [[x, y, ancre, taille, couleur, texte]], ou [x, y, ancre, texte] pour une graduation}
+     g = {h, a: description, d, t}, avec n (nom du paramètre), i (cran de départ), v : [[valeur, lecture, tracé, [x, y]]]
    Couleurs : une lettre, voir PALETTE dans widget/widget.js. */
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
@@ -58,10 +59,10 @@ function lire(d) {   // tracé SVG → liste de commandes absolues
   return out;
 }
 const pas = t => t.match(/[MLQCZ]/g).length, MAX_PAS = 190;   // le widget refuse un tracé de plus de 200 pas
-const ecrire = cs => cs.map(([c, ...p]) => c + p.map(r1).join(" ")).join("");
+const ecrire = (cs, r = Math.round) => cs.map(([c, ...p]) => c + p.map(r).join(" ")).join("");   // au pixel près : le widget est petit
 
 // Ligne brisée : coupe hors du cadre [haut, bas], puis retire les points alignés (Douglas-Peucker).
-function alleger(cs, haut, bas, tol = .35) {
+function alleger(cs, haut, bas, tol = .7) {
   const traits = []; let t = null, a = null;
   const couper = (a, b) => {
     const [xa, ya] = a, [xb, yb] = b; let u = 0, v = 1; const d = yb - ya;
@@ -99,7 +100,7 @@ function reduire(svg) {
     if (nom === "text") t.push([r1(n("x")), r1(n("y")), { start: 0, middle: 1, end: 2 }[a["text-anchor"] ?? "start"], a.class === "t" ? 11 : 13, a.class === "v" ? "p" : a.class === "t" ? "l" : couleur(a.fill) ?? "t", texte(contenu)]);
     else if (nom === "path") ajoute(ecrire(lire(a.d)), a);
     else if (nom === "rect") ajoute(ecrire(lire(`M${a.x} ${a.y}h${a.width}v${a.height}h${-a.width}z`)), a);
-    else if (nom === "circle" && n("r") < 4) { const c = couleur(a.fill), w = 2 * n("r"), p = d.at(-1), m = `M${r1(n("cx"))} ${r1(n("cy"))}L${r1(n("cx") + .1)} ${r1(n("cy"))}`; if (p?.[2] === 2 && p[0] === c && p[1] === w) p[4] += m; else d.push([c, w, 2, 0, m]); }   // grain : point à bout rond
+    else if (nom === "circle" && n("r") <= 12 && !a.stroke) { const c = couleur(a.fill), w = 2 * n("r"), p = d.at(-1), m = `M${r1(n("cx"))} ${r1(n("cy"))}L${r1(n("cx") + .1)} ${r1(n("cy"))}`; if (p?.[2] === 2 && p[0] === c && p[1] === w) p[4] += m; else d.push([c, w, 2, 0, m]); }   // point : un trait à bout rond, car un téléphone peut noircir les aplats
     else { const rx = n("r") || n("rx"), ry = n("r") || n("ry"); ajoute(ecrire(lire(`M${n("cx") - rx} ${a.cy}a${rx} ${ry} 0 1 1 ${2 * rx} 0a${rx} ${ry} 0 1 1 ${-2 * rx} 0z`)), a); }
   }
   return { a: texte(svg.match(/aria-label="([^"]*)"/)?.[1] ?? ""), d, t };
@@ -115,13 +116,13 @@ function crans(g, plage) {
   return { vs: [...new Set([0, .25, .5, .75, 1].map(u => log ? a * (b / a) ** u : a + (b - a) * u).filter(v => Math.abs(pos(v) - pos(def)) > 8).concat(def))].sort((x, y) => x - y), def, pos };
 }
 
-function graphe(g) {
+function graphe(g, seuil) {
   if (!g.p && g.en === undefined) return null;
   let { vs, def, pos } = crans(g);
   const essai = dessiner(g, vs, def, pos);
   if (vs.length > 3 && g.p && g.en !== undefined && new Set(essai.v.map(x => x[1])).size < 3) { ({ vs, def, pos } = crans(g, true)); return dessiner(g, vs, def, pos); }   // doubler ne montre rien : 5 valeurs sur toute la plage
-  const long = JSON.stringify(essai).length > 3500, i = essai.i;
-  return long ? dessiner(g, vs.slice(Math.max(0, i - 1), i + 2), def, pos) : essai;
+  const i = essai.i, n = JSON.stringify(essai).length > seuil ? 1 : 2;
+  return dessiner(g, vs.slice(Math.max(0, Math.min(i - n, vs.length - 1 - 2 * n)), Math.max(i + n, 2 * n) + 1), def, pos);
 }
 function dessiner(g, vs, def, pos) {
   const regl = ctx.WIDGET_SLIDERS.graphe(g), v = [];
@@ -131,18 +132,26 @@ function dessiner(g, vs, def, pos) {
     const [, interieur] = svg.match(/<svg x=[^>]*>([\s\S]*?)<\/svg>/), trace = [...interieur.matchAll(/ d="([^"]*)"[^>]*var\(--gold\)/g)][0][1];
     const reste = reduire(svg.replace(/<svg x=[\s\S]*?<\/svg>/, "").replace(/<circle[^>]*>/, "")), point = svg.match(/<circle cx="([\d.-]+)" cy="([\d.-]+)"/);
     const lu = reste.t.find(x => x[4] === "p")?.[5] ?? "";
+    const court = t => t.filter(x => x[4] !== "p").map(([x, y, a, taille, c, texte]) => taille === 11 ? [Math.round(x), Math.round(y), a, texte] : [x, y, a, taille, c, texte]);
     v.push([regl.f(pos(val)), lu, ecrire(alleger(lire(trace), 27, 159)), point ? [r1(+point[1]), r1(+point[2])] : null]);
-    if (val === def) fond = { h: 194, a: reste.a, d: reste.d, t: reste.t.filter(x => x[4] !== "p") };
+    if (val === def) fond = { h: 194, a: reste.a, d: reste.d, t: court(reste.t) };
   }
   if (!g.p) v.forEach((x, i) => { if (i) x[2] = 0; });   // une seule courbe : seul le point bouge
   return { ...fond, n: regl.label, i: vs.indexOf(def), v };
 }
 
-const sortie = {};
-for (const { id, schema, graphe: g } of JSON.parse(readFileSync(0, "utf8"))) {
-  const f = {};
-  if (schema) { const html = ctx.schemaHTML(schema); if (!html) throw Error(`${id} : schéma inconnu ${schema[0]}`); f.s = { h: +html.match(/viewBox="0 0 320 (\d+)"/)[1], ...reduire(html) }; }
-  if (g) { const x = graphe(g); if (x) f.g = x; }
-  if (f.s || f.g) sortie[id] = f;
+const traits = [], cartes = {}, rang = t => { const k = JSON.stringify(t); let i = traits.indexOf(k); if (i < 0) i = traits.push(k) - 1; return i; };
+const entree = JSON.parse(readFileSync(0, "utf8"));
+for (const { id, schema } of entree) {
+  if (schema) {
+    const html = ctx.schemaHTML(schema); if (!html) throw Error(`${id} : schéma inconnu ${schema[0]}`);
+    const { d, t } = reduire(html); cartes[id] = [+html.match(/viewBox="0 0 320 (\d+)"/)[1], d.map(rang), t.map(([x, y, ...r]) => [Math.round(x), Math.round(y), ...r])];
+  }
 }
-process.stdout.write(JSON.stringify(sortie));
+let graphes;
+for (const seuil of [1500, 1100, 900, 0]) {   // moins de crans si besoin : tous les graphes tiennent dans le stockage du widget (64 Ko)
+  graphes = {};
+  for (const { id, graphe: g } of entree) { const x = g && graphe(g, seuil); if (x) graphes[id] = x; }
+  if (Buffer.byteLength(JSON.stringify(graphes)) < 57000) break;
+}
+process.stdout.write(JSON.stringify({ schemas: { traits: traits.map(t => JSON.parse(t)), cartes }, graphes }));

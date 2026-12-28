@@ -199,7 +199,11 @@ Complète D11 et D18.
 ## D25 – Schémas et graphes dans le widget Android — 2026-12-28
 
 1. Grand format seulement (au moins 250 × 280 dp). Le schéma accompagne la question, le graphe accompagne la réponse. Les petits formats gardent le texte seul.
-2. `tools/widget_figures.mjs` exécute les dessins de l'appli (D23) et les réduit à des traits simples dans `widget/figures.json`. Aucun dessin n'est refait. `build_widget.py` le lance : Node est nécessaire.
-3. Un widget n'a pas de réglette. Les boutons − et + changent le paramètre par crans, le plus souvent ×2 ou ÷2. La courbe de départ reste en pointillé.
-4. Le fichier complet dépasse la mémoire du widget (64 Ko). Le widget garde la carte affichée et les suivantes, puis recharge au besoin.
-5. Un champ `schema` dans `widget/questions.yaml` remplace le schéma de la carte, ou en donne un.
+2. L'écran garde l'essentiel : question, figure, choix, réponse, pourquoi. Ni compteur ni liste de domaines. « Suivante » est toujours en bas à gauche.
+3. `tools/widget_figures.mjs` exécute les dessins de l'appli (D23) et les réduit à des traits simples. Aucun dessin n'est refait. `build_widget.py` le lance : Node est nécessaire.
+4. Les schémas (`widget/schemas.json`) sont recopiés dans `widget.js` : ils s'affichent sans réseau. Un nouveau schéma demande donc une nouvelle version du widget. Les graphes (`widget/graphes.json`) sont lus sur `main` et gardés sur le téléphone.
+5. Aucun toucher n'attend le réseau.
+6. Un widget n'a pas de réglette. Les boutons − et + changent le paramètre par crans, le plus souvent ×2 ou ÷2. La courbe de départ reste en pointillé.
+7. Certains téléphones noircissent les fonds. Le fond est donc presque noir, les textes et les traits sont clairs, et aucun dessin ne repose sur un aplat.
+8. Le numéro de version, en haut à droite, dit quelle version le téléphone montre. L'augmenter à chaque publication (`VERSION` dans `widget.js`).
+9. Un champ `schema` dans `widget/questions.yaml` remplace le schéma de la carte, ou en donne un.

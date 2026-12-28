@@ -1,5 +1,5 @@
 """Questions du widget Android : valide widget/questions.yaml et écrit app/data/widget.json
-et widget/figures.json (schéma et graphe de chaque carte, tirés de l'appli par widget_figures.mjs, avec Node).
+widget/schemas.json et widget/graphes.json (dessins de l'appli, réduits par widget_figures.mjs, avec Node).
 
 Le widget lit ce fichier sur la branche main. Une question fusionnée arrive donc sur le téléphone
 sans republier le widget.
@@ -20,7 +20,9 @@ ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "widget" / "questions.yaml"
 CARDS = ROOT / "app" / "data" / "cards.json"
 OUT = ROOT / "app" / "data" / "widget.json"
-FIGURES = ROOT / "widget" / "figures.json"
+SCHEMAS = ROOT / "widget" / "schemas.json"     # recopié dans widget.js : une version du widget à publier
+GRAPHES = ROOT / "widget" / "graphes.json"     # lu par le widget sur la branche main
+MAX_GRAPHES = 60_000                           # stockage du widget : 64 Ko
 
 LIMITES = {"q": 64, "r": 38, "p": 155}   # au-delà, le texte ne tient pas dans le petit format
 NB_FAUX = 2                              # mauvais choix par question
@@ -72,15 +74,15 @@ def alterner(questions: list[dict], cartes: dict[str, dict]) -> list[dict]:
     return [e for _, e in sorted(zip(cles, questions), key=lambda x: x[0])]
 
 
-def figures(questions: list[dict], cartes: dict[str, dict]) -> str:
+def figures(questions: list[dict], cartes: dict[str, dict]) -> dict[str, str]:
     entree = [{"id": e["id"], "schema": e.get("schema") or cartes[e["id"]].get("schema"), "graphe": cartes[e["id"]].get("graphe")}
               for e in questions]
     r = subprocess.run(["node", str(ROOT / "tools" / "widget_figures.mjs")], input=json.dumps(entree),
                        capture_output=True, text=True, encoding="utf-8")
     if r.returncode:
         raise RuntimeError(r.stderr.strip()[-600:])
-    lignes = [f"{json.dumps(k)}:{json.dumps(v, ensure_ascii=False, separators=(',', ':'))}" for k, v in json.loads(r.stdout).items()]
-    return "{" + ",\n".join(lignes) + "}\n"
+    compact = lambda v: json.dumps(v, ensure_ascii=False, separators=(",", ":"))
+    return {nom: compact(v).replace('],"', '],\n"').replace('},"', '},\n"') + "\n" for nom, v in json.loads(r.stdout).items()}
 
 
 def main() -> int:
@@ -107,14 +109,18 @@ def main() -> int:
     except (OSError, RuntimeError) as err:
         print(f"ERR figures : {err}")
         return 1
+    if len(fig["graphes"].encode()) > MAX_GRAPHES:
+        print(f"ERR graphes.json dépasse {MAX_GRAPHES} octets")
+        return 1
     if not args.check:
         OUT.write_text(texte, encoding="utf-8")
-        FIGURES.write_text(fig, encoding="utf-8")
+        SCHEMAS.write_text(fig["schemas"], encoding="utf-8")
+        GRAPHES.write_text(fig["graphes"], encoding="utf-8")
     prevues = {e["id"] for e in questions}
     manquantes = [c["id"] for c in cartes.values() if "compréhension" in c.get("tags", []) and c["id"] not in prevues]
     if manquantes:
         print("À AJOUTER : cartes de compréhension sans question dans le widget : " + ", ".join(manquantes))
-    print(f"{len(paquet)} questions valides, {len(texte.encode())} octets ; figures : {len(fig.encode()) // 1024} Ko")
+    print(f"{len(paquet)} questions valides, {len(texte.encode())} octets ; schémas : {len(fig["schemas"].encode())}, graphes : {len(fig["graphes"].encode())}")
     return 0
 
 
