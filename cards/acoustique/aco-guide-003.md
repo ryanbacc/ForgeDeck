@@ -9,6 +9,8 @@ niveau: 1
 statut: brouillon
 cours: cours-guides
 tags: [compréhension, vitesse de groupe, mode guidé, coupure]
+schema: [conduit, mode non plan, '', 'vitesse ?']
+graphe: {y: sqrt(1-1/r**2), x: [r, 1, 4, fréquence / coupure], axe: [vitesse énergie / c, 0, 1], en: 1.05}
 choix:
   - texte: 'À la célérité du son, c'
     pourquoi: 'C''est vrai pour l''onde plane, ou très loin au-dessus de la coupure.'

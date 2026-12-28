@@ -9,6 +9,8 @@ niveau: 2
 statut: brouillon
 cours: cours-traitements
 tags: [panneau perforé, Helmholtz, taux de perforation]
+schema: [absorbant, panneau percé, '', lame d'air]
+graphe: {y: 343/(2*pi)*sqrt(e/100/(d/100*0.01)), x: [e, 0.5, 20, taux de perforation (%)], p: [d, 2, 20, 5, lame d'air (cm)], axe: résonance (Hz), en: 2}
 choix:
   - texte: Elle baisse
     pourquoi: "Plus de trous, c'est plus de section de col par cellule, donc une masse acoustique plus faible."

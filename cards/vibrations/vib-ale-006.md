@@ -9,6 +9,7 @@ niveau: 2
 statut: brouillon
 cours: cours-aleatoire
 tags: [stationnarité, DSP moyenne, essai routier]
+schema: [signal, bruit-fort, 'pavés, 5 min', bruit, 'route, 55 min']
 choix:
   - texte: Elle dilue les phases sévères et sous-estime leur effet
     correct: true

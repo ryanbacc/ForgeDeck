@@ -9,6 +9,7 @@ niveau: 2
 statut: brouillon
 cours: cours-materiaux
 tags: [boulon, précharge, fatigue]
+graphe: {y: 100/(1+r), x: [r, 0, 10, raideur pièces / boulon], axe: [part au boulon (%), 0, 100], en: 5}
 choix:
   - texte: Le boulon ne voit qu'une petite fraction de l'effort variable
     detail: Φ = k_b/(k_b+k_p)

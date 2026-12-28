@@ -9,6 +9,7 @@ niveau: 1
 statut: brouillon
 cours: cours-impedance-mecanique
 tags: [compréhension, accélérance, réceptance, phase]
+graphe: {y: -r**2/(1-r**2), x: [r, 0, 0.9, fréquence / fréquence propre], axe: accélération / force, en: 0.3}
 choix:
   - texte: 'En phase avec la force'
     pourquoi: 'C''est le cas bien au-dessus de la résonance, quand la masse domine.'

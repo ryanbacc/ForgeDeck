@@ -9,6 +9,7 @@ niveau: 1
 statut: brouillon
 cours: cours-edo-analyse
 tags: [régime transitoire, solution particulière, régime permanent]
+schema: [masse-ressort, ↕masse, 'k, c', bâti]
 choix:
   - texte: Une solution libre amortie, plus la réponse forcée à la fréquence d'excitation
     correct: true

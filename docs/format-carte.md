@@ -30,6 +30,46 @@ Statut : testé sur 7 cartes (dossier `cards/`). Ce document décrit exactement 
 | `widget` | non | figure du recto : `piston`, `masse-ressort`, `rayonnement`, `impedance`, `transmissibilite`, `onde-plane`, `tuyau-modes`, `hydrophone`, `poutre-modes`, `onde-spherique`, `onde-stationnaire`, `deux-sources`, `doppler`, `helmholtz`, `dipole`, `guide-coupure`, `cavite-modes`, `regimes`, `bode-sdof`, `deux-ddl`, `battements`, `absorbeur`, `onde-flexion`, `nyquist`, `jeffcott`, `phaseur`, `fourier-gibbs`, `repliement`, `fuite-spectrale`, `convolution`, `moyennage`. Avec curseur : `onde-stationnaire` (R), `guide-coupure` (r = f/fc), `regimes` et `bode-sdof` (z = ζ), `fourier-gibbs` (n), `repliement` (r = f/fs), `fuite-spectrale` (d), `moyennage` (N) ; le paramètre donne la position de départ |
 | `widget_verso` | non | figure du verso (mêmes noms) |
 | `widget_params` | non | paramètres des widgets : `{m: 2.0, k: 8.0e5, c: 40, f: 150}` ; `tuyau-modes` : `{bouts: ferme-ouvert, n: 2}` ; `poutre-modes` : `{bouts: appuye-appuye, n: 3}` (bouts : `appuye-appuye`, `encastre-libre`, `encastre-encastre`, `libre-libre` ; n de 1 à 4) |
+| `schema` | non | schéma de situation au recto, en une ligne (voir 2.1) |
+| `graphe` | non | graphe à réglette au verso, en une ligne (voir 2.2) |
+
+### 2.1 `schema` : la situation (recto)
+
+`schema: [nom, légende 1, légende 2, …]`. Texte simple, sans formule. Une légende vide s'écrit `""`. Dessins : `app/js/schemas.js`. Le schéma ne donne jamais la réponse. Pas de `schema` sur une carte qui a déjà un `widget`.
+
+| Schéma | Légendes, dans l'ordre |
+|---|---|
+| `interface` | milieu du haut, milieu du bas, angle (`45°`), `bas` si l'onde vient du bas |
+| `paroi` | côté, plaque, côté ; paroi double : côté, plaque, lame, plaque, côté |
+| `absorbant` | matériau, épaisseur ; avec une 3e légende (lame d'air) : panneau percé |
+| `source` | source, point d'écoute, distance |
+| `surface` | machine, source extérieure, sol (vide : surface fermée) |
+| `conduit` | entrée, chambre large (vide : conduit droit), sortie |
+| `masse-ressort` | de haut en bas : masse, liaison, (masse, liaison,) sol. `↕` devant ce qui est excité. Liaison `k, c` : ressort et amortisseur |
+| `mesure` | point frappé, point mesuré, structure |
+| `plaque` | milieu au-dessus, milieu au-dessous, longueur d'onde |
+| `ecoulement` | écoulement, taille des tourbillons, paroi |
+| `coque` | raidisseur, espacement |
+| `rotor` | palier, rotor central, palier, disque en porte-à-faux |
+| `signal` | forme, légende, (forme, légende). Temps : `sinus`, `carre`, `bruit`, `bruit-fort`, `amorti`, `tronque`, `battement`, `echelon`, `choc`, `demi-sinus`, `demi-sinus-court`, `impulsion-tard`. Fréquence : `spectre-raies`, `spectre-blanc`, `spectre-pic` |
+| `chaine` | entrée, système, sortie |
+| `poutre` | appuis (`encastre-libre`, `appuye-appuye`, `encastre-encastre`, `libre-libre`, `quatre-appuis`), charge (`force`, `repartie`, `traction`, `compression`, `aucune`), légende, portée |
+| `section` | profil, légende, (profil, légende). Profils : `plat`, `chant`, `demi`, `plein`, `i`, `rond`, `tube`, `trou` |
+| `mer` | source, récepteur ou cible, fond (vide : eau profonde) |
+| `helice` | coque, hélice, ce qui arrive sur l'hélice |
+
+### 2.2 `graphe` : l'effet d'un paramètre (verso)
+
+```yaml
+graphe: {y: '20*log10(m*f) - 47', x: [f, 100, 5000, fréquence (Hz), log], p: [m, 5, 80, 20, masse (kg/m²)], axe: R (dB), en: 1000}
+```
+
+- `y` : formule en Python. Fonctions : `sqrt log10 log2 ln sin cos tan asin exp abs min max J1`, et `pi`. `build.py` la contrôle et la traduit en JavaScript.
+- `x` : nom, min, max, légende, `log` au choix.
+- `p` : paramètre de la réglette : nom, min, max, départ, légende, `log` ou `entier` au choix. Sans `p`, la réglette déplace un point sur la courbe.
+- `axe` : légende, ou `[légende, min, max, log]` (bornes et `log` au choix).
+- `en` : valeur de `x` repérée par un point et lue en haut à droite. Obligatoire sans `p` : c'est le point de départ.
+- La courbe suit la formule de la carte. Pas de `graphe` sur une carte qui a déjà un `widget_verso`.
 
 ## 3. En-tête : champs par type
 

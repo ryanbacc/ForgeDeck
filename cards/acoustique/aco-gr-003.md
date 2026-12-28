@@ -9,6 +9,7 @@ niveau: 1
 statut: brouillon
 cours: cours-grandeurs
 tags: [compréhension, seuil d'audition, déplacement particulaire, ordre de grandeur]
+graphe: {y: 20e-6*10**(L/20)/(413*2*pi*f)*1e12, x: [f, 20, 20000, fréquence (Hz), log], p: [L, 0, 100, 0, niveau (dB)], axe: [déplacement (pm), log], en: 1000}
 choix:
   - texte: "L'épaisseur d'un cheveu"
     pourquoi: "Un cheveu fait environ 70 µm : dix millions de fois trop. Même à 120 dB, le mouvement reste sous 10 µm à 1 kHz."

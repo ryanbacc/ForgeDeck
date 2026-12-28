@@ -9,6 +9,8 @@ niveau: 1
 statut: brouillon
 cours: cours-guides
 tags: [compréhension, fréquence de coupure, conduit, sens physique]
+schema: [conduit, gaine, '', onde plane]
+graphe: {y: 1.841*343/(pi*d), x: [d, 0.1, 1, diamètre (m)], axe: coupure (Hz), en: 0.3}
 choix:
   - texte: 'Quand la gaine est plus longue que la longueur d''onde'
     pourquoi: 'La longueur ne joue pas. C''est la largeur qui limite les modes.'

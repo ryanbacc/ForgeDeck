@@ -9,6 +9,7 @@ niveau: 1
 statut: brouillon
 cours: cours-torsion
 tags: [angle de torsion, diamètre, moment polaire]
+graphe: {y: d**(-n), x: [d, 1, 3, diamètre (× départ)], p: [n, 3, 4, 3, '3 : contrainte, 4 : angle', entier], axe: [valeur (× départ), 0.01, 1, log], en: 2}
 choix:
   - texte: Angle divisé par 16, contrainte divisée par 8
     correct: true

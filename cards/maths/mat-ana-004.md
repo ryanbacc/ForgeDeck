@@ -9,6 +9,7 @@ niveau: 1
 statut: brouillon
 cours: cours-edo-analyse
 tags: [logarithmes, calcul mental, décibels]
+graphe: {y: 10*log10(x), x: [x, 1, 100, puissance (×), log], axe: gain (dB), en: 50}
 reponse: 17
 unite: '\mathrm{dB}'
 tolerance: 1%

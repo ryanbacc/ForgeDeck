@@ -9,6 +9,8 @@ niveau: 2
 statut: brouillon
 cours: cours-rayonnement-sous-marin
 tags: [miroir de Lloyd, surface libre, source image]
+schema: [mer, source, hydrophone]
+graphe: {y: 2*abs(sin(2*pi*20/1500*d*sin(a*pi/180))), x: [a, 0, 90, angle de rasance (°)], p: [d, 1, 100, 5, profondeur source (m), log], axe: [pression / source seule, 0, 2], en: 10}
 choix:
   - texte: Elle double la pression reçue (+6 dB)
     pourquoi: "Ce serait vrai pour une paroi rigide. La surface libre donne une image de signe opposé."

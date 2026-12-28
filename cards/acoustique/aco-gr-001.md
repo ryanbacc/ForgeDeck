@@ -9,6 +9,7 @@ niveau: 1
 statut: brouillon
 cours: cours-grandeurs
 tags: [valeur efficace, valeur crête, sinus]
+graphe: {y: sqrt(2)*20e-6*10**(L/20), x: [L, 40, 140, niveau (dB)], axe: [crête (Pa), log], en: 94}
 choix:
   - texte: 1,41 Pa
     correct: true

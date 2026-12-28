@@ -9,6 +9,7 @@ niveau: 2
 statut: brouillon
 cours: cours-fondements
 tags: [conservation de l'énergie, intensité active, flux, intensimétrie]
+schema: [surface, machine, ventilateur]
 choix:
   - texte: La puissance de la machine plus une part de celle du ventilateur
     pourquoi: "Le ventilateur est hors de la surface : en régime stationnaire, son énergie entre et ressort, le flux net de sa contribution est nul."

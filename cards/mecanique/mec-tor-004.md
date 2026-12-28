@@ -9,6 +9,8 @@ niveau: 1
 statut: brouillon
 cours: cours-torsion
 tags: [effort tranchant, cisaillement en flexion, section rectangulaire]
+schema: [section, plein, 'aire A, effort V']
+graphe: {y: 1.5*(1-4*y**2), x: [y, -0.5, 0.5, hauteur dans la section], axe: cisaillement (× V/A), en: 0}
 choix:
   - texte: V/A, uniforme sur la section
     pourquoi: "C'est la contrainte moyenne. Le cisaillement est nul sur les faces libres, il ne peut pas être uniforme."

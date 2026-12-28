@@ -9,6 +9,7 @@ niveau: 1
 statut: brouillon
 cours: cours-fondements
 tags: [compréhension, monopôle, débit volumique, tendance]
+graphe: {y: 20*log10(f/100), x: [f, 50, 800, fréquence (Hz), log], axe: 'pression (dB, relatif)', en: 100}
 choix:
   - texte: 'Elle ne change pas'
     pourquoi: 'Le débit est le même, mais il s''inverse deux fois plus vite. Le son suit cette variation, pas le débit.'

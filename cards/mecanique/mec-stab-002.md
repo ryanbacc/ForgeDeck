@@ -9,6 +9,8 @@ niveau: 1
 statut: brouillon
 cours: cours-stabilite
 tags: [longueur de flambement, conditions d'appui, console]
+schema: [poutre, encastre-libre, compression, charge centrée, L]
+graphe: {y: 1/k**2, x: [k, 0.5, 2, longueur de flambement / L], axe: [charge critique (×), 0, 4], en: 1}
 choix:
   - texte: Divisée par 2
     pourquoi: "La longueur de flambement double, et elle intervient au carré."

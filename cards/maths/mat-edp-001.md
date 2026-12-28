@@ -9,6 +9,7 @@ niveau: 1
 statut: brouillon
 cours: cours-algebre-edp
 tags: [d'Alembert, onde progressive, sens de propagation]
+graphe: {y: exp(-(x-2-t)**2), x: [x, 0, 12, position x], p: [t, 0, 8, 0, temps t (c = 1)], axe: profil f}
 choix:
   - texte: Vers les x croissants, sans changer de forme
     correct: true

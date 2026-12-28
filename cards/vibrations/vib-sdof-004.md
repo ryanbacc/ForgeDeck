@@ -9,6 +9,7 @@ niveau: 3
 statut: brouillon
 cours: cours-sdof
 tags: [amortissement structural, hystérétique, causalité]
+graphe: {y: w**n, x: [w, 0.2, 3, pulsation (relatif)], p: [n, 0, 1, 1, '0 : structural, 1 : visqueux', entier], axe: énergie par cycle, en: 2}
 choix:
   - texte: Il est valable aussi pour une réponse temporelle quelconque
     pourquoi: Sa transformée inverse n'est pas causale. Il ne convient pas à un calcul temporel direct.

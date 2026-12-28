@@ -9,6 +9,8 @@ niveau: 2
 statut: brouillon
 cours: cours-materiaux
 tags: [contrainte thermique, longueur, dilatation empêchée]
+schema: [poutre, encastre-encastre, aucune, barre chauffée de ΔT, longueur L]
+graphe: {y: E*1000*12e-6*T, x: [T, 0, 100, échauffement (°C)], p: [E, 70, 210, 210, module E (GPa)], axe: contrainte (MPa), en: 50}
 choix:
   - texte: Elle double
     pourquoi: "L'allongement libre double, mais la déformation α ΔT, elle, ne change pas."

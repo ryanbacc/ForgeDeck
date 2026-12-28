@@ -9,6 +9,7 @@ niveau: 1
 statut: brouillon
 cours: cours-sea
 tags: [compréhension, SEA, facteur de couplage, réciprocité]
+schema: [chaine, pièce, couplage, panneau]
 choix:
   - texte: 'Du panneau vers la pièce'
     pourquoi: 'C''est l''inverse. L''énergie du panneau est répartie sur beaucoup de modes, peu trouvent la sortie.'

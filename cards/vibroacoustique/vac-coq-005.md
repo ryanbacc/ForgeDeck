@@ -9,6 +9,7 @@ niveau: 2
 statut: brouillon
 cours: cours-coques
 tags: [coque immergée, masse ajoutée, ordre circonférentiel]
+graphe: {y: 1025*a/n, x: [n, 1, 20, ordre circonférentiel n], p: [a, 0.5, 5, 3, rayon (m)], axe: [eau entraînée (kg/m²), log], en: 2}
 choix:
   - texte: Les modes à fort n circonférentiel
     pourquoi: "À fort n, la pression change de signe sur de courtes distances. Le fluide est peu entraîné : peu de masse ajoutée."

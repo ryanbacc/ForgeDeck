@@ -9,6 +9,7 @@ niveau: 2
 statut: brouillon
 cours: cours-traitements
 tags: [résistivité, impédance de surface, matériau poreux]
+schema: [absorbant, laine dense, épaisseur égale]
 choix:
   - texte: L'impédance de surface est trop forte, l'onde se réfléchit avant d'entrer
     correct: true

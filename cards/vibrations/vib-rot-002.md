@@ -9,6 +9,7 @@ niveau: 1
 statut: brouillon
 cours: cours-rotors
 tags: [équilibrage dynamique, balourd de couple, plans de correction]
+schema: [rotor, palier, rotor long, palier]
 choix:
   - texte: Le rotor est équilibré, il ne vibrera pas
     pourquoi: "Le banc statique détecte seulement le décalage du centre de gravité, pas l'inclinaison de l'axe d'inertie."

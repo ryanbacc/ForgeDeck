@@ -9,6 +9,7 @@ niveau: 2
 statut: brouillon
 cours: cours-coques
 tags: [fréquence d'anneau, isolation, creux de transmission]
+graphe: {y: c/(2*pi*a), x: [a, 0.05, 5, rayon (m), log], p: [c, 1500, 5500, 5400, célérité dans la paroi (m/s)], axe: [fréquence d'anneau (Hz), log], en: 1}
 choix:
   - texte: À la fréquence de coïncidence seulement
     pourquoi: "Ce creux existe aussi, mais une coque en a un second, propre à la courbure."

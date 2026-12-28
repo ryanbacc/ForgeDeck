@@ -9,6 +9,8 @@ niveau: 3
 statut: brouillon
 cours: cours-isolation
 tags: [fondation souple, mobilité, efficacité d'isolation]
+schema: [masse-ressort, ↕pompe, plots, pont léger]
+graphe: {y: 20*log10((1+i+f)/(1+f)), x: [f, 0.01, 100, souplesse pont / machine, log], p: [i, 1, 1000, 100, souplesse plots / machine, log], axe: isolation (dB), en: 1}
 choix:
   - texte: Elle surestime l'isolation obtenue
     correct: true

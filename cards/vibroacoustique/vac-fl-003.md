@@ -8,6 +8,8 @@ notions: [4]
 niveau: 2
 statut: brouillon
 tags: [impédance de rayonnement, masse ajoutée, résistance de rayonnement]
+widget: piston
+graphe: {y: 16/(3*pi*x), x: [x, 0.01, 0.5, ka, log], axe: [masse / rayonnement, log], en: 0.1}
 choix:
   - texte: Surtout réactive, de type masse
     detail: Im ≫ Re

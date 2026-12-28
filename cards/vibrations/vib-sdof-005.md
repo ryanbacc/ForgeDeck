@@ -9,6 +9,8 @@ niveau: 1
 statut: brouillon
 cours: cours-sdof
 tags: [compréhension, flèche statique, fréquence propre, suspension]
+schema: [masse-ressort, machine, −5 mm, sol]
+graphe: {y: sqrt(9.81/(d/1000))/(2*pi), x: [d, 0.1, 100, enfoncement (mm), log], axe: [fréquence propre (Hz), log], en: 5}
 choix:
   - texte: 'La plus lourde'
     pourquoi: 'Elle a plus de masse, mais ses plots sont aussi 10 fois plus raides, puisqu''elle s''enfonce autant.'

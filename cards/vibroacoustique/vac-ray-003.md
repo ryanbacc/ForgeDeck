@@ -9,6 +9,8 @@ niveau: 1
 statut: brouillon
 cours: cours-rayonnement
 tags: [compréhension, excitation ponctuelle, plaque, masse surfacique]
+schema: [plaque, air, air]
+graphe: {y: -20*log10(m/10), x: [m, 5, 200, masse (kg/m²), log], axe: 'rayonnement (dB, relatif)', en: 10}
 choix:
   - texte: 'Sa raideur'
     pourquoi: 'Elle fixe les ondes qui partent au loin. Sous la fréquence critique, ces ondes ne rayonnent presque pas.'

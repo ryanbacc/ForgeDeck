@@ -9,6 +9,8 @@ niveau: 2
 statut: brouillon
 cours: cours-fourier
 tags: [transformée de Fourier, retard, phase linéaire]
+schema: [signal, demi-sinus-court, x(t), impulsion-tard, retard τ]
+graphe: {y: -0.36*f*T, x: [f, 0, 200, fréquence (Hz)], p: [T, 0.5, 10, 2, retard τ (ms)], axe: phase ajoutée (°), en: 100}
 choix:
   - texte: Module inchangé, phase qui décroît linéairement avec f
     correct: true

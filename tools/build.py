@@ -15,6 +15,7 @@ Code de sortie : 0 si toutes les cartes sont valides, 1 sinon.
 from __future__ import annotations
 
 import argparse
+import ast
 import json
 import math
 import re
@@ -40,10 +41,22 @@ WIDGETS = {"piston", "masse-ressort", "rayonnement", "impedance", "transmissibil
            "guide-coupure", "regimes", "bode-sdof", "deux-ddl", "battements", "absorbeur",
            "onde-flexion", "nyquist", "phaseur", "fourier-gibbs", "repliement", "fuite-spectrale",
            "convolution", "moyennage", "cavite-modes", "jeffcott"}
+# Schémas de situation (app/js/schemas.js) : nombres de légendes possibles.
+SCHEMAS = {"interface": {2, 3, 4}, "paroi": {3, 5}, "absorbant": {1, 2, 3}, "source": {2, 3}, "surface": {1, 2, 3},
+           "conduit": {3}, "masse-ressort": {3, 5}, "mesure": {2, 3}, "plaque": {2, 3}, "ecoulement": {3},
+           "coque": {2}, "rotor": {3, 4}, "signal": {2, 4}, "chaine": {3}, "poutre": {2, 3, 4}, "section": {2, 4},
+           "mer": {2, 3}, "helice": {2, 3}}
+# Légendes qui sont des mots-clés : position -> valeurs permises.
+FORMES = {"sinus", "carre", "bruit", "bruit-fort", "amorti", "tronque", "battement", "echelon", "choc", "demi-sinus",
+          "demi-sinus-court", "impulsion-tard", "spectre-raies", "spectre-blanc", "spectre-pic"}
+PROFILS = {"plat", "chant", "demi", "plein", "i", "rond", "tube", "trou"}
+MOTS_CLES = {"signal": {1: FORMES, 3: FORMES}, "section": {1: PROFILS, 3: PROFILS},
+             "poutre": {1: {"encastre-libre", "appuye-appuye", "encastre-encastre", "libre-libre", "quatre-appuis"},
+                        2: {"force", "repartie", "traction", "compression", "aucune"}}}
 XP_PAR_NIVEAU = {1: 10, 2: 15, 3: 20}
 
 COMMUNS = {"schema_version", "id", "type", "domaine", "sous_domaine", "niveau", "statut"}
-OPTIONNELS = {"tags", "cours", "widget", "widget_verso", "widget_params", "notions", "cle", "parametres", "masque"}
+OPTIONNELS = {"tags", "cours", "widget", "widget_verso", "widget_params", "notions", "cle", "parametres", "masque", "schema", "graphe"}
 PAR_TYPE = {
     "qcm": ({"choix"}, set()),
     "numerique": ({"reponse", "unite", "tolerance"}, set()),
@@ -221,6 +234,83 @@ def write_registre(cards: list[dict]) -> None:
     REGISTRE.write_text("\n".join(out) + "\n", encoding="utf-8")
 
 
+# ------------------------------------------------------------ graphe à réglette
+def bessel_j1(x: float) -> float:
+    return sum(math.cos(t - x * math.sin(t)) for t in (math.pi * (i + .5) / 64 for i in range(64))) / 64
+
+
+FONCTIONS = {"sqrt": math.sqrt, "log10": math.log10, "log2": math.log2, "ln": math.log, "sin": math.sin, "cos": math.cos,
+             "tan": math.tan, "asin": math.asin, "exp": math.exp, "abs": abs, "min": min, "max": max, "J1": bessel_j1}
+OPERATEURS = {ast.Add: "+", ast.Sub: "-", ast.Mult: "*", ast.Div: "/"}
+
+
+def formule_js(n: ast.AST, noms: set[str]) -> str:
+    """Traduit une formule Python en JavaScript. N'accepte que nombres, variables, opérations et fonctions connues."""
+    if isinstance(n, ast.Constant) and type(n.value) in (int, float):
+        return repr(n.value)
+    if isinstance(n, ast.Name) and n.id in noms | {"pi"}:
+        return n.id
+    if isinstance(n, ast.UnaryOp) and isinstance(n.op, ast.USub):
+        return f"(-{formule_js(n.operand, noms)})"
+    if isinstance(n, ast.BinOp) and isinstance(n.op, ast.Pow):
+        return f"pow({formule_js(n.left, noms)},{formule_js(n.right, noms)})"
+    if isinstance(n, ast.BinOp) and type(n.op) in OPERATEURS:
+        return f"({formule_js(n.left, noms)}{OPERATEURS[type(n.op)]}{formule_js(n.right, noms)})"
+    if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id in FONCTIONS and not n.keywords:
+        return f"{n.func.id}({','.join(formule_js(a, noms) for a in n.args)})"
+    raise CardError(f"graphe : « {ast.unparse(n)} » n'est pas permis dans la formule")
+
+
+def fonction_graphe(g: dict):
+    """La formule du graphe en Python : f(x, p). Renvoie nan hors du domaine de définition."""
+    code, nx, np_ = compile(g["y"], "<graphe>", "eval"), g["x"][0], g["p"][0] if "p" in g else None
+
+    def f(x, p=None):
+        try:
+            v = eval(code, {"__builtins__": {}, "pi": math.pi, **FONCTIONS}, {nx: x, np_: p})
+            return v if isinstance(v, (int, float)) else math.nan
+        except (ValueError, ZeroDivisionError, OverflowError):
+            return math.nan
+    return f
+
+
+def check_graphe(g: dict) -> dict:
+    def nombre(v):
+        return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+    if not isinstance(g, dict) or not {"y", "x", "axe"} <= g.keys() <= {"y", "x", "p", "axe", "en"}:
+        raise CardError("graphe : champs y, x, axe, et au choix p et en")
+    x, p, axe = g["x"], g.get("p"), g["axe"] if isinstance(g["axe"], list) else [g["axe"]]
+    if not (isinstance(x, list) and len(x) in (4, 5) and nombre(x[1]) and nombre(x[2]) and x[1] < x[2] and x[4:] in ([], ["log"])):
+        raise CardError("graphe x : [nom, min, max, légende] et au choix log")
+    if p is not None and not (isinstance(p, list) and len(p) in (5, 6) and all(map(nombre, p[1:4]))
+                              and p[1] <= p[3] <= p[2] and p[1] < p[2] and p[5:] in ([], ["log"], ["entier"])):
+        raise CardError("graphe p : [nom, min, max, départ, légende] et au choix log ou entier, départ entre min et max")
+    bornes = [v for v in axe[1:] if v != "log"]
+    if not isinstance(axe[0], str) or len(bornes) not in (0, 2) or not all(map(nombre, bornes)):
+        raise CardError("graphe axe : légende, ou [légende, min, max, log] (bornes et log au choix)")
+    if ("log" in x[4:] and x[1] <= 0) or (p and "log" in p[5:] and p[1] <= 0):
+        raise CardError("graphe : une échelle log demande un minimum positif")
+    if ("en" in g and not (nombre(g["en"]) and x[1] <= g["en"] <= x[2])) or (p is None and "en" not in g):
+        raise CardError("graphe en : valeur de x repérée par un point, entre min et max (obligatoire sans p)")
+    noms = {x[0]} | ({p[0]} if p else set())
+    if noms & (FONCTIONS.keys() | {"pi"}) or not all(re.fullmatch(r"[A-Za-z]\w*", n) for n in noms) or (p and p[0] == x[0]):
+        raise CardError("graphe : nom de variable invalide")
+    try:
+        js = formule_js(ast.parse(str(g["y"]), mode="eval").body, noms)
+    except SyntaxError:
+        raise CardError(f"graphe : formule illisible « {g['y']} »") from None
+    f = fonction_graphe(g)
+    xs = [x[1] * (x[2] / x[1]) ** (i / 100) if "log" in x[4:] else x[1] + (x[2] - x[1]) * i / 100 for i in range(101)]
+    for v in ([p[1], p[3], p[2]] if p else [None]):
+        ys = [y for y in (f(a, v) for a in xs) if math.isfinite(y) and ("log" not in axe[1:] or y > 0)]
+        if not ys or max(ys) == min(ys) and v == (p[3] if p else None):
+            raise CardError(f"graphe : courbe vide ou plate{f' pour {p[0]} = {v}' if p else ''}")
+    if p and all(f(a, p[1]) == f(a, p[2]) for a in xs if math.isfinite(f(a, p[1]))):
+        raise CardError(f"graphe : la réglette {p[0]} ne change rien")
+    return {**g, "axe": axe, "js": js}
+
+
 # ---------------------------------------------------------------- validations
 def check_fields(h: dict) -> None:
     missing = COMMUNS - h.keys()
@@ -268,6 +358,28 @@ def check_fields(h: dict) -> None:
     for w in ("widget", "widget_verso"):
         if w in h and h[w] not in WIDGETS:
             raise CardError(f"{w} « {h[w]} » inconnu ({', '.join(sorted(WIDGETS))})")
+
+    if "schema" in h:
+        sc = h["schema"]
+        if not isinstance(sc, list) or not sc or not all(isinstance(x, str) for x in sc):
+            raise CardError("schema : liste de textes, par exemple [interface, air, eau, 45°]")
+        if sc[0] not in SCHEMAS:
+            raise CardError(f"schema « {sc[0]} » inconnu ({', '.join(sorted(SCHEMAS))})")
+        if len(sc) - 1 not in SCHEMAS[sc[0]]:
+            attendu = " ou ".join(map(str, sorted(SCHEMAS[sc[0]])))
+            raise CardError(f"schema {sc[0]} : {len(sc) - 1} légende(s), {attendu} attendue(s)")
+        for i, mots in MOTS_CLES.get(sc[0], {}).items():
+            if i < len(sc) and sc[i] not in mots:
+                raise CardError(f"schema {sc[0]} : « {sc[i]} » inconnu ({', '.join(sorted(mots))})")
+        if any("$" in x for x in sc):
+            raise CardError("schema : légendes en texte simple, sans formule")
+        if h["type"] == "cours" or "widget" in h:
+            raise CardError("schema : une question sans widget au recto (une seule figure par face)")
+
+    if "graphe" in h:
+        if h["type"] == "cours" or "widget_verso" in h:
+            raise CardError("graphe : une question sans widget_verso (une seule figure par face)")
+        h["graphe"] = check_graphe(h["graphe"])
 
     t = h["type"]
     if t == "qcm":
@@ -643,6 +755,8 @@ def build(check_only: bool, detail: bool = False, no_cache: bool = False) -> int
     part = len(riches) / max(1, len(questions))
     print(f"\nCartes riches (figure animée ou simulation) : {len(riches)} / {len(questions)} = {100 * part:.0f} %"
           + (f"   ATT : au-dessus de {100 * RICHE_MAX:.0f} %" if part > RICHE_MAX else "   ok"))
+    print(f"Modèles partagés : {sum('schema' in c for c in questions)} schémas (recto), "
+          f"{sum('graphe' in c for c in questions)} graphes à réglette (verso)")
     if not check_only:
         OUT.parent.mkdir(parents=True, exist_ok=True)
         OUT.write_text(json.dumps({"schema_version": SCHEMA_VERSION, "programme": PROGRAMMES, "cards": cards},

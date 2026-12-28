@@ -9,6 +9,8 @@ niveau: 1
 statut: brouillon
 cours: cours-experimental
 tags: [compréhension, masse ajoutée, accéléromètre, ordre de grandeur]
+schema: [mesure, marteau, accéléromètre, panneau léger]
+graphe: {y: 100*(1/sqrt(1+m/100)-1), x: [m, 0, 50, masse ajoutée (%)], axe: écart de fréquence (%), en: 5}
 choix:
   - texte: 'D''environ 5 %'
     pourquoi: 'La fréquence suit la racine de la masse. Un petit pourcentage est donc divisé par 2.'

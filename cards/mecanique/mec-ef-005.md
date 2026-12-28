@@ -9,6 +9,7 @@ niveau: 2
 statut: brouillon
 cours: cours-elements-finis
 tags: [verrouillage en cisaillement, éléments linéaires, flexion]
+schema: [poutre, encastre-libre, force, charge, poutre mince]
 choix:
   - texte: Trop raide, à cause du verrouillage en cisaillement
     correct: true

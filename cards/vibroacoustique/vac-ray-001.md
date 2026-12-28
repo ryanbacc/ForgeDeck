@@ -9,6 +9,7 @@ niveau: 1
 statut: brouillon
 cours: cours-rayonnement
 tags: [facteur de rayonnement, fréquence critique]
+graphe: {y: 1/sqrt(1-1/r), x: [r, 1, 5, fréquence / fréq. critique], axe: [facteur σ, 0, 6], en: 1.1}
 choix:
   - texte: Au voisinage de la fréquence critique
     correct: true

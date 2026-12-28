@@ -9,6 +9,8 @@ niveau: 1
 statut: brouillon
 cours: cours-couche-limite
 tags: [compréhension, Corcos, longueur de corrélation, tendance]
+graphe: {y: U/(0.12*2*pi*f)*100, x: [f, 50, 5000, fréquence (Hz), log], p: [U, 1, 20, 7, vitesse U_c (m/s)], axe: [taille (cm), log], en: 500}
+schema: [ecoulement, écoulement, "taille ?", coque]
 choix:
   - texte: 'Elle est divisée par 2'
     correct: true

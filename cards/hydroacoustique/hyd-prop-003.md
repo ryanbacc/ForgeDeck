@@ -9,6 +9,7 @@ niveau: 1
 statut: brouillon
 cours: cours-propagation
 tags: [réfraction, gradient de célérité, zone d'ombre]
+schema: [mer, source, récepteur]
 choix:
   - texte: Vers le fond, avec une zone d'ombre près de la surface au loin
     correct: true

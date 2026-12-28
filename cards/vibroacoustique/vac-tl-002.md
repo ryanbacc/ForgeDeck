@@ -9,6 +9,8 @@ niveau: 2
 statut: brouillon
 cours: cours-transmission
 tags: [coïncidence, amortissement, revêtement amortissant]
+schema: [paroi, bruit, paroi et revêtement, calme]
+graphe: {y: 10*log10(2*n*r/pi), x: [r, 1.2, 10, fréquence / fréq. critique, log], p: [n, 0.001, 0.3, 0.01, facteur de perte η, log], axe: écart à la loi de masse (dB), en: 2}
 choix:
   - texte: Autour et au-dessus de la fréquence critique
     correct: true

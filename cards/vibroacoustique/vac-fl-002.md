@@ -9,6 +9,8 @@ niveau: 1
 statut: brouillon
 cours: cours-rayonnement
 tags: [compréhension, fréquence critique, eau, ordre de grandeur]
+schema: [plaque, eau, eau]
+graphe: {y: c**2*sqrt(3)/(pi*5422*h/1000), x: [c, 300, 1600, célérité du fluide (m/s)], p: [h, 2, 30, 10, épaisseur (mm)], axe: [fréquence critique (Hz), log], en: 343}
 choix:
   - texte: 'Environ 4 fois plus haut'
     pourquoi: '4 est le rapport des célérités. La fréquence critique varie comme son carré.'

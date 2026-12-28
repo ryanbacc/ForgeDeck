@@ -8,6 +8,7 @@ notions: [1]
 niveau: 1
 statut: brouillon
 tags: [variance, somme de variables indépendantes, écart-type]
+graphe: {y: sqrt(a**2+b**2), x: [b, 0, 10, deuxième écart-type], p: [a, 0, 10, 3, premier écart-type], axe: écart-type somme, en: 4}
 reponse: 5
 unite: ''
 tolerance: 1%

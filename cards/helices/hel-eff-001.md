@@ -9,6 +9,7 @@ niveau: 2
 statut: brouillon
 cours: cours-efforts-instationnaires
 tags: [pression sur la coque, hull pressure, cavitation de poche]
+schema: [helice, coque, hélice, pic de sillage]
 choix:
   - texte: Elles baissent, car la poche décharge la pale
     pourquoi: "La perte de portance est faible. L'effet de volume de la poche domine."

@@ -9,6 +9,7 @@ niveau: 2
 statut: brouillon
 cours: cours-ef-elements
 tags: [poutre, Timoshenko, Euler-Bernoulli, cisaillement]
+graphe: {y: 312/r**2, x: [r, 2, 20, portée / hauteur], axe: [cisaillement (% flexion), 0, 80], en: 3}
 choix:
   - texte: Euler-Bernoulli, car il est plus précis
     pourquoi: Il néglige le cisaillement. Pour une poutre courte ou des modes élevés, il surestime la raideur.

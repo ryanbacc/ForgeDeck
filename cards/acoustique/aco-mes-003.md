@@ -9,6 +9,7 @@ niveau: 2
 statut: brouillon
 cours: cours-mesure
 tags: [sonomètre, bruit impulsionnel, niveau crête]
+schema: [signal, choc, coup de marteau]
 choix:
   - texte: Le niveau Fast maximal, L_AFmax
     pourquoi: "La constante de 125 ms lisse un choc de quelques ms. Elle sous-estime le crête de 10 à 20 dB."

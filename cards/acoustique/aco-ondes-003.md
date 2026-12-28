@@ -9,6 +9,7 @@ niveau: 1
 statut: brouillon
 cours: cours-ondes
 tags: [longueur d'onde, eau]
+graphe: {y: c/f, x: [f, 20, 100000, fréquence (Hz), log], p: [c, 340, 5000, 1500, célérité (m/s)], axe: [longueur d'onde (m), log], en: 1000}
 reponse: 1.5
 unite: '\mathrm{m}'
 facteur: 1.5

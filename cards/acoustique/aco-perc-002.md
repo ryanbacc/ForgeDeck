@@ -9,6 +9,7 @@ niveau: 1
 statut: brouillon
 cours: cours-perception
 tags: [sonie, sones, phones]
+graphe: {y: 2**((P-40)/10), x: [P, 40, 100, niveau d'isosonie (phones)], axe: sonie (sones), en: 60}
 reponse: 4
 unite: ''
 tolerance: 2%

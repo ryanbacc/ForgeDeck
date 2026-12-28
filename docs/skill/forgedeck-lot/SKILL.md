@@ -30,6 +30,9 @@ Ryan compte sur Claude pour produire les cartes. Objectif : des cartes justes, b
 - Niveaux 1 et 2 surtout ; niveau 3 pour quelques pièges.
 - **Cartes dorées** : `cle: true` pour les notions vraiment centrales (2 à 4 par lot). Une carte dorée reçoit une animation (`widget` ou `widget_verso`) si l'animation aide vraiment à comprendre. Mettre le widget au verso s'il donne la réponse.
 - **Au moins 90 % de cartes de base** : pas de `widget`. Un widget seulement pour un concept majeur qui se montre bien. `build.py` signale si la part de cartes riches dépasse 10 %.
+- **Schéma au recto** : `schema: [paroi, bruit, plaque, air, plaque, calme]` dès que la situation est difficile à se représenter. Une ligne, sans donner la réponse. Liste : `docs/format-carte.md`, section 2.1.
+- **Graphe à réglette au verso** : `graphe: {y: …, x: […], p: […], axe: …}` dès que la carte porte sur l'effet d'un paramètre (section 2.2). Vérifier que la courbe redonne la réponse de la carte.
+- Ces deux modèles sont partagés et coûtent une ligne : la limite de 10 % ne les concerne pas. Ne jamais dessiner un SVG pour une seule carte.
 - Identifiants : `<préfixe>-<chapitre court>-NNN`. Préfixes : `aco` acoustique, `vib` vibrations, `vac` vibroacoustique, `mat` maths, `prog` programmation, `hyd` hydroacoustique, `hel` hélices, `mec` mécanique. Fiches : `cours-<sujet>`.
 - QCM : varier la place de la bonne réponse dans le fichier. L'appli mélange les choix, mais l'ordre du fichier reste celui de l'aperçu.
 

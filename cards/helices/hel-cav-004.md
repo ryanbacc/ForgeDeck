@@ -9,6 +9,7 @@ niveau: 2
 statut: brouillon
 cours: cours-cavitation
 tags: [inception, effets d'échelle, teneur en gaz, Reynolds]
+graphe: {y: r**0.4, x: [r, 1, 100, Reynolds réel / modèle, log], axe: σ inception réel / modèle, en: 30}
 choix:
   - texte: Le modèle cavite au même nombre de cavitation que le réel
     pourquoi: "Ce serait vrai si $\\sigma$ seul pilotait l'inception. Le Reynolds et les germes comptent aussi."

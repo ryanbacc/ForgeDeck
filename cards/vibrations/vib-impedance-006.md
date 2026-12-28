@@ -9,6 +9,8 @@ niveau: 1
 statut: brouillon
 cours: cours-impedance-mecanique
 tags: [compréhension, régime de masse, régime de raideur]
+schema: [masse-ressort, ↕masse, 'k, c', bâti]
+graphe: {y: sqrt(4*z**2+(r-1/r)**2), x: [r, 0.03, 30, fréquence / fréquence propre, log], p: [z, 0.02, 1, 0.05, amortissement ζ, log], axe: [impédance / √(km), 0.03, 100, log], en: 25}
 choix:
   - texte: La masse
     correct: true
