@@ -34,7 +34,7 @@ Détails : [docs/decisions.md](docs/decisions.md) et [docs/format-carte.md](docs
 | `app/sw.js`, `app/manifest.webmanifest`, `app/icons/` | Mode hors ligne et installation |
 | `cards/` | Cartes en Markdown, un sous-dossier par domaine |
 | `tools/` | `build.py` : validation, couverture, `cards.json`, version hors ligne. `build_pc.py` : version PC en un seul fichier. `check_render.py` : rendu sur largeurs de téléphone. `review.py` : avis de relecture |
-| `widget/` | Widget Android : `questions.yaml` (questions de tête), code du widget. Export : `tools/build_widget.py` |
+| `widget/` | Widget Android : `questions.yaml` (questions courtes), code du widget. Export : `tools/build_widget.py` |
 | `docs/skill/` | Skill `forgedeck-lot` : méthode pour produire un lot de cartes |
 | `docs/programme/` | Programme de chaque domaine : poids et chapitres |
 | `docs/` | Format des cartes, décisions techniques |
@@ -49,7 +49,7 @@ Tester en local : `python -m http.server -d app`, puis ouvrir `http://localhost:
 
 Raccourcis clavier sur PC : 1-4 ou A-D pour choisir, Entrée pour valider et passer, H pour « J'ai hésité », ? pour « Je ne sais pas ».
 
-Aperçu d'une carte précise, sans toucher à la progression : `…/#/carte/<id>` (recto) ou `…/#/carte/<id>/verso`.
+Aperçu d'une carte précise, sans toucher à la progression : `…/#/carte/<id>` (recto) ou `…/#/carte/<id>/verso`. Lien du widget, qui joue la carte puis continue la session : `…/?jouer#/carte/<id>`.
 
 Contrôle du rendu (formules cassées, débordements) : `python tools/check_render.py` (prérequis : `pip install playwright`, puis `playwright install chromium`).
 
@@ -63,8 +63,8 @@ En ligne : https://ryanbacc.github.io/ForgeDeck/
 
 ## Widget Android
 
-1. Ajouter une question : une ligne dans `widget/questions.yaml`, liée à une carte existante, avec la réponse et 2 mauvais choix.
-2. `python tools/build_widget.py` valide et écrit `app/data/widget.json`. Commit et push.
+1. Le widget montre une question ; la toucher ouvre la carte dans l'appli. Pour une question plus courte que celle de la carte : une ligne `id: "question"` dans `widget/questions.yaml` (64 caractères max).
+2. `python tools/build_widget.py` valide et écrit `app/data/widget.json`. Puis `python tools/build.py`, commit et push.
 3. Après fusion dans `main`, le widget prend la nouvelle liste à sa prochaine mise à jour (environ 3 heures).
 
 ## Version PC sans installation

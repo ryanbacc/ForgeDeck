@@ -195,3 +195,17 @@ Complète D11 et D18.
 3. Un symbole à plusieurs sens (k : raideur ou nombre d'onde) est fixé par la carte, dans le champ `symboles`. Pas de sens par défaut selon le domaine : une erreur passerait inaperçue.
 4. `build.py` refuse une carte dont un symbole n'est pas défini.
 5. Les lignes `symboles:` ne comptent pas dans l'empreinte de la carte : les relectures déjà faites restent valables.
+
+## D25 – Le widget Android devient une porte d'entrée — 2026-12-28
+
+Demande de Ryan : « juste la question et quand je clique dessus j'arrive sur l'appli ». Remplace les points 2, 4, 5, 7 et 9 de D21.
+
+1. Le widget montre une question et « Suivante ». Pas de choix, de corrigé, de figure ni de révision dans le widget.
+2. Toucher la question ouvre `…/?jouer#/carte/<id>`. L'appli joue la carte pour de vrai : une seule progression, celle de l'appli. `#/carte/<id>` sans `?jouer` reste un aperçu qui n'enregistre rien.
+3. La session continue ensuite. Session du jour déjà commencée : la carte s'y insère. Sinon : la carte, puis la session du jour.
+4. Le widget ne connaît pas la progression. Il peut donc proposer une carte avant sa date. Une réussite en avance ne fait pas monter la boîte.
+5. Tirage pseudo-aléatoire, mêlé par domaine, rebattu toutes les 4 semaines. La question change toutes les 3 heures ou avec « Suivante ».
+6. `widget/questions.yaml` donne une question courte (64 caractères). Les autres QCM actifs entrent avec leur énoncé et leur question, si le tout passe en texte simple et tient en 200 caractères. Cartes de code et de calcul écartées. `build_widget.py` liste les cartes absentes.
+7. Seules les questions qui tiennent entières dans la case entrent dans la file.
+8. Certains téléphones noircissent les fonds : textes et traits clairs, aucun texte ne repose sur un aplat.
+9. Le numéro de version, en haut à droite, dit quelle version le téléphone montre. L'augmenter à chaque publication (`VERSION` dans `widget.js`).

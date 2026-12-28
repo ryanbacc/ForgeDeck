@@ -1,12 +1,13 @@
-{"harness": "2.0", "platform": "android", 
+{
+ "harness": "2.0",
+ "platform": "android",
  "name": "Questions ForgeDeck",
  "prompt": "Il serait possible d'avoir un widget avec directement des questions sur la page d'accueil du téléphone pour toujours avoir une vue et puis mémoriser au fur et à mesure. Et que ce widget se mette à jour automatiquement.",
  "look": {
   "level": 2,
   "style": "Bande de domaine",
-  "move": "colors",
-  "idea": "Une question de physique, puis sa réponse et le pourquoi",
-  "hero": "La question en gras, puis la réponse",
+  "idea": "Une question de physique à la fois",
+  "hero": "La question en gras",
   "archetype": "headline",
   "palette": "indigo, or et couleurs de domaine de ForgeDeck",
   "type": "Default, question en Bold"
