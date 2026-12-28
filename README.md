@@ -64,7 +64,7 @@ En ligne : https://ryanbacc.github.io/ForgeDeck/
 ## Widget Android
 
 1. Ajouter une question : une ligne dans `widget/questions.yaml`, liée à une carte existante, avec la réponse et 2 mauvais choix.
-2. `python tools/build_widget.py` valide et écrit `app/data/widget.json`. Commit et push.
+2. `python tools/build_widget.py` (avec Node) valide et écrit `app/data/widget.json` et `widget/figures.json`. Commit et push.
 3. Après fusion dans `main`, le widget prend la nouvelle liste à sa prochaine mise à jour (environ 3 heures).
 
 ## Version PC sans installation

@@ -1,4 +1,5 @@
-"""Questions du widget Android : valide widget/questions.yaml et écrit app/data/widget.json.
+"""Questions du widget Android : valide widget/questions.yaml et écrit app/data/widget.json
+et widget/figures.json (schéma et graphe de chaque carte, tirés de l'appli par widget_figures.mjs, avec Node).
 
 Le widget lit ce fichier sur la branche main. Une question fusionnée arrive donc sur le téléphone
 sans republier le widget.
@@ -9,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -18,6 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "widget" / "questions.yaml"
 CARDS = ROOT / "app" / "data" / "cards.json"
 OUT = ROOT / "app" / "data" / "widget.json"
+FIGURES = ROOT / "widget" / "figures.json"
 
 LIMITES = {"q": 64, "r": 38, "p": 155}   # au-delà, le texte ne tient pas dans le petit format
 NB_FAUX = 2                              # mauvais choix par question
@@ -28,8 +31,8 @@ def valider(questions: list[dict], cartes: dict[str, dict]) -> list[str]:
     erreurs, vus = [], set()
     for n, e in enumerate(questions, 1):
         nom = e.get("id", f"entrée {n}")
-        if set(e) != {"id", "x", *LIMITES}:
-            erreurs.append(f"{nom} : champs attendus id, q, r, x, p")
+        if set(e) - {"schema"} != {"id", "x", *LIMITES}:
+            erreurs.append(f"{nom} : champs attendus id, q, r, x, p (schema facultatif)")
             continue
         if nom in vus:
             erreurs.append(f"{nom} : en double")
@@ -69,6 +72,17 @@ def alterner(questions: list[dict], cartes: dict[str, dict]) -> list[dict]:
     return [e for _, e in sorted(zip(cles, questions), key=lambda x: x[0])]
 
 
+def figures(questions: list[dict], cartes: dict[str, dict]) -> str:
+    entree = [{"id": e["id"], "schema": e.get("schema") or cartes[e["id"]].get("schema"), "graphe": cartes[e["id"]].get("graphe")}
+              for e in questions]
+    r = subprocess.run(["node", str(ROOT / "tools" / "widget_figures.mjs")], input=json.dumps(entree),
+                       capture_output=True, text=True, encoding="utf-8")
+    if r.returncode:
+        raise RuntimeError(r.stderr.strip()[-600:])
+    lignes = [f"{json.dumps(k)}:{json.dumps(v, ensure_ascii=False, separators=(',', ':'))}" for k, v in json.loads(r.stdout).items()]
+    return "{" + ",\n".join(lignes) + "}\n"
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--check", action="store_true", help="valide sans écrire")
@@ -88,13 +102,19 @@ def main() -> int:
     if len(texte.encode()) > MAX_OCTETS:
         print(f"ERR widget.json dépasse {MAX_OCTETS} octets")
         return 1
+    try:
+        fig = figures(questions, cartes)
+    except (OSError, RuntimeError) as err:
+        print(f"ERR figures : {err}")
+        return 1
     if not args.check:
         OUT.write_text(texte, encoding="utf-8")
+        FIGURES.write_text(fig, encoding="utf-8")
     prevues = {e["id"] for e in questions}
     manquantes = [c["id"] for c in cartes.values() if "compréhension" in c.get("tags", []) and c["id"] not in prevues]
     if manquantes:
         print("À AJOUTER : cartes de compréhension sans question dans le widget : " + ", ".join(manquantes))
-    print(f"{len(paquet)} questions valides, {len(texte.encode())} octets")
+    print(f"{len(paquet)} questions valides, {len(texte.encode())} octets ; figures : {len(fig.encode()) // 1024} Ko")
     return 0
 
 

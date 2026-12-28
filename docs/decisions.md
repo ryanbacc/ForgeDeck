@@ -187,3 +187,11 @@ Complète D11 et D18.
 3. Verso : `graphe`, un seul modèle de courbe avec réglette (`app/js/graphes.js`). Il montre l'effet d'un paramètre.
 4. Une carte appelle chaque modèle en une ligne. Ces modèles ne comptent pas dans la limite de 10 % de cartes riches.
 5. Contrôles : `build.py` valide les légendes et la formule ; `check_render.py` signale une légende coupée ou deux légendes qui se chevauchent.
+
+## D24 – Schémas et graphes dans le widget Android — 2026-12-28
+
+1. Grand format seulement (au moins 250 × 280 dp). Le schéma accompagne la question, le graphe accompagne la réponse. Les petits formats gardent le texte seul.
+2. `tools/widget_figures.mjs` exécute les dessins de l'appli (D23) et les réduit à des traits simples dans `widget/figures.json`. Aucun dessin n'est refait. `build_widget.py` le lance : Node est nécessaire.
+3. Un widget n'a pas de réglette. Les boutons − et + changent le paramètre par crans, le plus souvent ×2 ou ÷2. La courbe de départ reste en pointillé.
+4. Le fichier complet dépasse la mémoire du widget (64 Ko). Le widget garde la carte affichée et les suivantes, puis recharge au besoin.
+5. Un champ `schema` dans `widget/questions.yaml` remplace le schéma de la carte, ou en donne un.
