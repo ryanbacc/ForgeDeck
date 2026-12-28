@@ -7,6 +7,7 @@ sous_domaine: bruit
 notions: [2]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-bruit-ambiant
 tags: [niveau spectral, tiers d'octave, conversion de bande]
 reponse: 83.65

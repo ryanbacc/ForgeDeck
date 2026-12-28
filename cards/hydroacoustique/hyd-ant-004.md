@@ -7,6 +7,7 @@ sous_domaine: antennes
 notions: [4]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-antennes
 tags: [lobes de réseau, échantillonnage spatial, demi-longueur d'onde]
 reponse: 3000

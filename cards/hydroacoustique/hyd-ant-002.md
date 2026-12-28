@@ -7,6 +7,7 @@ sous_domaine: antennes
 notions: [2]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-antennes
 tags: [indice de directivité, gain d'antenne, bruit isotrope]
 reponse: 15.05

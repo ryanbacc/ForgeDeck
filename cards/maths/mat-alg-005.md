@@ -9,6 +9,7 @@ sous_domaine: algebre-lineaire
 notions: [4]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-algebre-edp
 tags: [lstsq, droite de régression]
 sortie: '2.0 1.0'

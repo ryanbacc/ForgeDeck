@@ -7,6 +7,7 @@ sous_domaine: elements-finis
 notions: [7, 2]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-ef-gauss
 tags: [quadrature de Gauss, jacobien, intégration numérique]
 reponse: 18.667

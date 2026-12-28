@@ -7,6 +7,7 @@ sous_domaine: probabilites
 notions: [2]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-probabilites
 tags: [propagation des incertitudes, niveau de pression, décibel]
 reponse: 0.4343

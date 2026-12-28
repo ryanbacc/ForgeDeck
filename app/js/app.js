@@ -36,7 +36,8 @@ const I = {
 };
 
 const app = document.getElementById("app");
-let DECK = [], COURS = {}, DOMAINS = [], WEIGHTS = {}, PROG = {};
+// MASQUEES : cartes de calcul hors sessions (masque: true). Un lien direct les ouvre encore.
+let DECK = [], MASQUEES = [], COURS = {}, DOMAINS = [], WEIGHTS = {}, PROG = {};
 let S = null;            // session en cours
 
 /* ================================================================ outils */
@@ -377,7 +378,7 @@ function renderSession() { S.answered ? renderBack(false) : renderFront(); }
 /** Aperçu d'une carte (#/carte/<id> ou #/carte/<id>/verso) : rien n'est enregistré. */
 function renderPreview(id, verso) {
   if (COURS[id]) return renderCours(COURS[id]);
-  const c = DECK.find(x => x.id === id);
+  const c = DECK.find(x => x.id === id) || MASQUEES.find(x => x.id === id);
   if (!c) { app.innerHTML = `<div class="end"><h1>INTROUVABLE</h1><p>Aucune carte « ${esc(id)} ».</p></div>`; return; }
   const sel = c.type === "qcm" ? c.choix.findIndex(x => x.correct) : c.type === "code" && c.mode === "bug" ? c.ligne_bug : null;
   S = { cards: [c], i: 0, answered: verso, correct: true, sel, gains: {}, won: 0, levelups: [], preview: true, total: 1, done: false };
@@ -547,6 +548,7 @@ function renderBack(animate) {
     ${c.formule ? `<div class="panel"><p class="label">LA FORMULE CLÉ</p><div class="formula">${md(c.formule)}</div></div>` : ""}
     ${widget(c.widget_verso, c.widget_params)}
     <div><p class="label gold">POURQUOI ?</p><div class="text">${md(c.explication)}</div></div>
+    ${c.calcul ? `<details class="calc"><summary>Le calcul, pour le refaire</summary><div class="text">${md(c.calcul)}</div></details>` : ""}
     ${c.pratique ? `<div class="text"><b>En pratique :</b> ${md(c.pratique).replace(/^<p>/, "")}</div>` : ""}
     ${c.reference ? `<div class="ref">${I.book}<span>${mdInline(c.reference)}</span></div>` : ""}
     ${reviewPanel(c)}
@@ -787,7 +789,7 @@ async function start() {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       data = await r.json();
     }
-    for (const c of data.cards) (c.type === "cours" ? (COURS[c.id] = c) : DECK.push(c));
+    for (const c of data.cards) (c.type === "cours" ? (COURS[c.id] = c) : (c.masque ? MASQUEES : DECK).push(c));
     PROG = data.programme || {};
     for (const [d, p] of Object.entries(PROG)) WEIGHTS[d] = p.poids;
     DOMAINS = [...new Set([...Object.keys(data.programme || {}), ...DECK.map(c => c.domaine)])].sort((a, b) => domName(a).localeCompare(domName(b)));

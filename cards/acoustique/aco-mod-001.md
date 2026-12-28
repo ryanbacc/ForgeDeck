@@ -7,6 +7,7 @@ sous_domaine: modes
 notions: [1]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-modes
 tags: [tuyau quart d'onde, correction de bout]
 reponse: 167.4

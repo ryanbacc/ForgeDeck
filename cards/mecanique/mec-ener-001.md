@@ -7,6 +7,7 @@ sous_domaine: energie
 notions: [1]
 niveau: 3
 statut: brouillon
+masque: true
 cours: cours-energie
 tags: [Castigliano, effort tranchant, poutre courte]
 reponse: 8.667

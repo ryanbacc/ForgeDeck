@@ -1,26 +1,32 @@
 ---
 schema_version: 0
 id: aco-ondes-006
-type: ordre-grandeur
+type: qcm
 domaine: acoustique
 sous_domaine: ondes
 notions: [5]
-niveau: 2
+niveau: 1
 statut: brouillon
 cours: cours-ondes
-tags: [absorption atmosphérique, relaxation moléculaire, ISO 9613-1]
-reponse: 14.83
-unite: '\mathrm{dB}'
-facteur: 2
+tags: [compréhension, absorption atmosphérique, relaxation, fréquence]
+choix:
+  - texte: 'Ils vont moins vite et arrivent après'
+    pourquoi: 'Toutes les fréquences vont presque à la même vitesse dans l''air.'
+  - texte: 'Ils se sont étalés plus que les graves'
+    pourquoi: 'La divergence géométrique est la même pour toutes les fréquences.'
+  - texte: 'L''air les a absorbés en route'
+    correct: true
+  - texte: 'Ils sont là, mais les graves ont été amplifiés'
+    pourquoi: 'L''air n''amplifie rien. Les graves sont seulement moins absorbés.'
 ---
 
 ## Enonce
 
-Un son pur à $4\,\mathrm{kHz}$ se propage dans l'air à $20\,{}^\circ\mathrm{C}$, avec une humidité relative de 50 % et une pression de 1 atm. On ignore la divergence géométrique et le sol.
+Un éclair proche claque. Un éclair lointain gronde.
 
 ## Question
 
-Quel est l'ordre de grandeur de l'atténuation due à l'absorption de l'air sur $500\,\mathrm{m}$, en dB ?
+Où sont passés les aigus ?
 
 ## Formule
 
@@ -29,6 +35,18 @@ $$A = \alpha\,d$$
 $$\alpha_{\mathrm{classique}} \propto f^2$$
 
 ## Explication
+
+**Le mot.** La relaxation est le retard avec lequel les molécules d'air rendent l'énergie reçue. Ce retard transforme du son en chaleur.
+
+**L'image.** Une taxe prélevée à chaque oscillation. Un son aigu oscille plus de fois par mètre, donc il paie plus.
+
+**Ce qui joue.** Distance ×2 : perte en dB ×2. Fréquence ×2 : perte jusqu'à ×4. Humidité et température déplacent fortement la perte, car la vapeur d'eau change la relaxation des molécules.
+
+**La même idée ailleurs.** Un matériau viscoélastique amortit pour la même raison : sa réponse est en retard sur l'effort.
+
+## Calcul
+
+**Données.** Un son pur à $4\,\mathrm{kHz}$ se propage dans l'air à $20\,{}^\circ\mathrm{C}$, avec une humidité relative de 50 % et une pression de 1 atm. On ignore la divergence géométrique et le sol.
 
 La norme ISO 9613-1 donne $\alpha \approx 29{,}7\,\mathrm{dB/km}$ dans ces conditions. Sur $500\,\mathrm{m}$, on perd environ $15\,\mathrm{dB}$.
 
@@ -40,7 +58,7 @@ La vapeur d'eau accélère ces relaxations. L'absorption dépend donc fortement 
 
 ## En pratique
 
-Au-delà de quelques centaines de mètres, l'air coupe les aigus. Un tonnerre lointain gronde au lieu de claquer. Pour un calcul de bruit en champ lointain, appliquer α par bande de tiers d'octave.
+Repère : à 4 kHz, compte environ 30 dB par kilomètre dans l'air à 20 °C et 50 % d'humidité.
 
 ## Reference
 
@@ -61,4 +79,6 @@ def alpha(f, Tc=20, hr=50):
         0.01275*math.exp(-2239.1/T)/(frO+f**2/frO)
         + 0.1068*math.exp(-3352/T)/(frN+f**2/frN)))
 reponse = alpha(4000) * 500
+assert abs(reponse - 14.83) <= 0.02*abs(reponse)
+correct = 2
 ```

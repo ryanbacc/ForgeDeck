@@ -7,6 +7,7 @@ sous_domaine: geometrie
 notions: [1]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-helice
 tags: [pas, rapport pas/diamètre, angle de pas]
 reponse: 24.45

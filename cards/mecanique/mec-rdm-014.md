@@ -7,6 +7,7 @@ sous_domaine: rdm
 notions: [5]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-rdm
 tags: [von Mises, cisaillement pur, limite élastique]
 choix:

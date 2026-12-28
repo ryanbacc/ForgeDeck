@@ -7,6 +7,7 @@ sous_domaine: reflexion
 notions: [1, 3]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-ondes-planes
 tags: [transmission, interface air-eau, impédance]
 reponse: 29.5

@@ -7,6 +7,7 @@ sous_domaine: continus
 notions: [3]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-continus
 tags: [poutre bi-appuyée, Euler-Bernoulli, fréquence propre]
 reponse: 5.86

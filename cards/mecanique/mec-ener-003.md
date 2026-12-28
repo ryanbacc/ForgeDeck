@@ -9,6 +9,7 @@ sous_domaine: energie
 notions: [3]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-energie
 tags: [Rayleigh, console, fréquence propre]
 sortie: '3.57 3.52'

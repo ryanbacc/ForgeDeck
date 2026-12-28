@@ -7,6 +7,7 @@ sous_domaine: systemes-lineaires
 notions: [3]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-systemes-lineaires
 tags: [Laplace, pôles, amortissement réduit]
 reponse: 0.06353

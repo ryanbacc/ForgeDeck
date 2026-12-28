@@ -7,6 +7,7 @@ sous_domaine: sdof
 notions: [1]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-sdof
 tags: [identification, masse ajoutée, fréquence propre]
 reponse: 1.1364

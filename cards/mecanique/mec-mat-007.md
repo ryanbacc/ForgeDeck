@@ -7,6 +7,7 @@ sous_domaine: materiaux
 notions: [4]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-materiaux
 tags: [couple de serrage, précharge, coefficient K]
 reponse: 72

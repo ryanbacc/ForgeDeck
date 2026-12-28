@@ -1,30 +1,32 @@
 ---
 schema_version: 0
 id: aco-fond-002
-type: ordre-grandeur
+type: qcm
 domaine: acoustique
 sous_domaine: fondements
 notions: [2]
 niveau: 1
 statut: brouillon
 cours: cours-fondements
-tags: [fonction de Green, monopôle, débit]
-reponse: 0.03025
-unite: '\mathrm{Pa}'
-facteur: 2
-parametres:
-  QL: [1, 2, 0.5, 1, 3, 0.1]
-  f: [100, 50, 200, 500, 80, 1000]
-  r: [2, 3, 4, 8, 3, 1]
+tags: [compréhension, monopôle, débit volumique, tendance]
+choix:
+  - texte: 'Elle ne change pas'
+    pourquoi: 'Le débit est le même, mais il s''inverse deux fois plus vite. Le son suit cette variation, pas le débit.'
+  - texte: 'Elle est divisée par 2'
+    pourquoi: 'C''est l''inverse. À débit fixé, une petite source rayonne mieux dans les aigus.'
+  - texte: 'Elle est multipliée par 4'
+    pourquoi: 'C''est la puissance qui quadruple, car elle varie comme le carré de la pression.'
+  - texte: 'Elle double (+6 dB)'
+    correct: true
 ---
 
 ## Enonce
 
-Une petite source pulsante a un débit volumique d'amplitude $Q = [[QL]]\,\mathrm{L/s}$, à $[[f]]\,\mathrm{Hz}$. Elle rayonne dans l'air en champ libre ($\rho = 1{,}21\,\mathrm{kg/m^3}$). On se place à $[[r]]\,\mathrm{m}$.
+Une petite source pulse dans l'air. Son débit volumique reste le même, mais la fréquence **double**.
 
 ## Question
 
-Ordre de grandeur de l'amplitude de la pression acoustique ?
+Que fait la pression rayonnée ?
 
 ## Formule
 
@@ -34,7 +36,21 @@ $$|p| = \frac{\omega\rho Q}{4\pi r}$$
 
 ## Explication
 
-La fonction de Green en champ libre donne la pression d'une source ponctuelle. Ici : $|p| = 2\pi \times [[f]] \times 1{,}21 \times [[Q]]/(4\pi \times [[r]]) \approx [[p]]\,\mathrm{Pa}$. Cela fait environ [[Lp]] dB re 20 µPa en valeur efficace. La pression croît avec $\omega$ : à débit fixé, un monopôle rayonne mieux en haute fréquence.
+**Le mot.** Le débit volumique est la surface qui vibre multipliée par sa vitesse.
+
+**L'image.** Une porte poussée lentement ne fait pas de bruit. La même porte claquée en fait. C'est l'accélération de l'air qui sonne, pas sa vitesse.
+
+**Ce qui joue.** Fréquence ×2 : +6 dB. Débit ×2 : +6 dB. Distance ×2 : −6 dB.
+
+**La limite.** La source doit rester petite devant la longueur d'onde.
+
+**La même idée ailleurs.** En électromagnétisme, une charge rayonne aussi quand elle accélère, pas quand elle avance à vitesse constante.
+
+## Calcul
+
+**Données.** Une petite source pulsante a un débit volumique d'amplitude $Q = 1\,\mathrm{L/s}$, à $100\,\mathrm{Hz}$. Elle rayonne dans l'air en champ libre ($\rho = 1{,}21\,\mathrm{kg/m^3}$). On se place à $2\,\mathrm{m}$.
+
+La fonction de Green en champ libre donne la pression d'une source ponctuelle. Ici : $|p| = 2\pi \times 100 \times 1{,}21 \times 0{,}001/(4\pi \times 2) \approx 0{,}0302\,\mathrm{Pa}$. Cela fait environ 61 dB re 20 µPa en valeur efficace. La pression croît avec $\omega$ : à débit fixé, un monopôle rayonne mieux en haute fréquence.
 
 ## En pratique
 
@@ -47,9 +63,14 @@ Pierce, *Acoustics: An Introduction to Its Physical Principles and Applications*
 ## Verification
 
 ```python
+QL = 1
+f = 100
+r = 2
 import numpy as np
 g3 = lambda x: float(f"{x:.3g}")
 Q = QL*1e-3
 reponse = 2*np.pi*f*1.21*Q/(4*np.pi*r)
 affiche = {"Q": Q, "p": g3(reponse), "Lp": round(20*np.log10(reponse/np.sqrt(2)/2e-5))}
+assert abs(reponse - 0.03025) <= 0.02*abs(reponse)
+correct = 3
 ```

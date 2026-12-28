@@ -1,40 +1,56 @@
 ---
 schema_version: 0
 id: aco-gr-003
-type: ordre-grandeur
+type: qcm
 domaine: acoustique
 sous_domaine: grandeurs
 notions: [2]
 niveau: 1
 statut: brouillon
 cours: cours-grandeurs
-tags: [seuil d'audition, déplacement particulaire]
-reponse: 7.7
-unite: '\mathrm{pm}'
-facteur: 3
+tags: [compréhension, seuil d'audition, déplacement particulaire, ordre de grandeur]
+choix:
+  - texte: "L'épaisseur d'un cheveu"
+    pourquoi: "Un cheveu fait environ 70 µm : dix millions de fois trop. Même à 120 dB, le mouvement reste sous 10 µm à 1 kHz."
+  - texte: "La taille d'une bactérie"
+    pourquoi: "Une bactérie fait environ 1 µm. Ce mouvement correspond à un son d'environ 100 dB à 1 kHz."
+  - texte: "La taille d'un virus"
+    pourquoi: "Un virus fait environ 0,1 µm. Ce mouvement correspond à un son d'environ 80 dB à 1 kHz."
+  - texte: "Une fraction d'atome"
+    correct: true
 ---
 
 ## Enonce
 
-Une onde plane à $1\,\mathrm{kHz}$ arrive au seuil d'audition : $0\,\mathrm{dB}$ re $20\,\mathrm{\mu Pa}$. Air : $\rho c \approx 413\,\mathrm{Pa{\cdot}s/m}$.
+Un son à $1\,\mathrm{kHz}$ est juste audible : $0\,\mathrm{dB}$ dans l'air. L'air oscille autour de sa position.
 
 ## Question
 
-Quel est l'ordre de grandeur du déplacement particulaire efficace, en picomètres ?
+Quelle est la taille de ce mouvement ?
 
 ## Formule
 
-$$\xi = \frac{p}{\rho c\, \omega}$$
+$$\xi = \frac{p}{\rho c\,\omega}$$
 
 ## Explication
 
-$u = 2\cdot10^{-5}/413 \approx 4{,}8\cdot10^{-8}\,\mathrm{m/s}$. Puis $\xi = u/(2\pi \times 1000) \approx 7{,}7\cdot10^{-12}\,\mathrm{m}$, soit environ $8\,\mathrm{pm}$.
+**Le mot.** Le déplacement particulaire est la distance dont l'air s'écarte de sa position moyenne au passage du son.
 
-C'est environ un dixième du diamètre d'un atome.
+**L'image.** Grossis un atome jusqu'à la taille d'un terrain de football, 100 m. L'air bouge alors de moins de 10 m.
+
+**L'ordre de grandeur.** $\xi$ vaut environ $8\,\mathrm{pm}$, soit un dixième d'atome. C'est un mouvement moyen : l'agitation thermique de chaque molécule est bien plus grande.
+
+**Le sens de la formule.** $\omega$ est au dénominateur. À pression égale, un son grave déplace donc plus d'air : dix fois plus à $100\,\mathrm{Hz}$ qu'à $1\,\mathrm{kHz}$.
+
+**La même idée ailleurs.** C'est le lien entre déplacement et vitesse d'un vibromètre : à vitesse égale, un mouvement grave est plus ample.
+
+## Calcul
+
+$u = p/\rho c = 2 \times 10^{-5}/413 = 4{,}8 \times 10^{-8}\,\mathrm{m/s}$. Puis $\xi = u/(2\pi \times 1000) = 7{,}7 \times 10^{-12}\,\mathrm{m}$.
 
 ## En pratique
 
-L'oreille détecte des mouvements plus petits qu'un atome. Le bruit thermique de l'air fixe une limite proche.
+C'est pourquoi un caisson de basses a une grande membrane et une grande course, et un tweeter une petite.
 
 ## Reference
 
@@ -43,6 +59,13 @@ Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd.
 ## Verification
 
 ```python
-import numpy as np
-reponse = 2e-5 / 413 / (2*np.pi*1000) * 1e12
+import math
+xi = lambda L, f: 2e-5*10**(L/20)/413/(2*math.pi*f)
+assert abs(xi(0, 1000)*1e12 - 7.7) < 0.1
+assert abs(xi(0, 100)/xi(0, 1000) - 10) < 1e-9
+assert xi(120, 1000) < 10e-6
+assert 0.5e-6 < xi(100, 1000) < 1.5e-6
+assert 0.05e-6 < xi(80, 1000) < 0.15e-6
+assert 5e6 < 70e-6/xi(0, 1000) < 2e7
+correct = 3
 ```

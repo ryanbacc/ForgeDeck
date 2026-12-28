@@ -7,6 +7,7 @@ sous_domaine: numerique
 notions: [3]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-calcul-numerique
 tags: [différence finie, pas optimal, erreur d'arrondi]
 reponse: 1.5e-8

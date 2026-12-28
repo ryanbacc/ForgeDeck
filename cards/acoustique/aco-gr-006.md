@@ -9,6 +9,7 @@ sous_domaine: grandeurs
 notions: [4]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-grandeurs
 tags: [intensité active, intensité apparente, numpy]
 sortie: '1.5 3.0'

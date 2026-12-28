@@ -165,7 +165,17 @@ Complète D11 et D18.
 1. Le widget passe par l'appli Claude (artifact « Android widget »). Une PWA ne peut pas poser de widget sur l'écran d'accueil Android.
 2. Questions de tête, sans calcul : `widget/questions.yaml`. Chaque question pointe vers une carte existante. Texte simple, sans LaTeX, longueurs limitées.
 3. `tools/build_widget.py` valide ces questions et écrit `app/data/widget.json`. Le widget lit ce fichier sur `main` toutes les 3 heures environ. Une question fusionnée arrive donc sans republier le widget.
-4. Tirage pseudo-aléatoire, mêlé par domaine, rebattu toutes les 4 semaines. Les cartes dues passent d'abord, puis les nouvelles. La question affichée change toutes les 3 heures et après chaque réponse. « À revoir » et « Je savais » suivent les mêmes intervalles de Leitner que l'appli. Une révision en avance ne fait pas monter la boîte.
+4. Tirage pseudo-aléatoire, mêlé par domaine, rebattu toutes les 4 semaines. Les cartes dues passent d'abord, puis les nouvelles. La question affichée change toutes les 3 heures et après chaque réponse. Un bon ou un mauvais choix suit les mêmes intervalles de Leitner que l'appli. Une révision en avance ne fait pas monter la boîte.
 5. La progression du widget est séparée de celle de l'appli : le widget n'a pas accès au `localStorage` de la PWA.
 6. `widget/widget.js` et `widget/widget.json` sont la copie de référence du code publié dans l'artifact. Une modification du code demande une nouvelle version de l'artifact.
-7. Une carte de compréhension n'arrive pas seule dans le widget : il lui faut une ligne courte dans `widget/questions.yaml`. `build_widget.py` liste les cartes tag `compréhension` qui n'en ont pas.
+7. Trois choix par question : la réponse et 2 erreurs courantes (`x` dans le YAML). Toucher un choix corrige tout de suite et fixe la révision. L'ordre des choix change d'une révision à l'autre. « Autre question » passe la question sans compter d'erreur.
+8. Certains téléphones en thème sombre noircissent les grands fonds de couleur. Aucun texte ne compte donc sur un fond : contours et textes clairs, et la correction est écrite (« Exact », « Raté »).
+9. Une carte de compréhension n'arrive pas seule dans le widget : il lui faut une ligne courte dans `widget/questions.yaml`. `build_widget.py` liste les cartes tag `compréhension` qui n'en ont pas.
+
+## D22 – Sessions sans calcul — 2026-12-28
+
+1. Constat : 173 cartes sur 389 demandaient un calcul posé. Ryan les sautait, donc les notions n'étaient pas revues.
+2. 48 cartes d'acoustique, de vibrations et de vibroacoustique sont converties : tendance, ordre de grandeur, sens physique ou méthode.
+3. 125 cartes de calcul sont masquées (`masque: true`) : 42 parce qu'une autre carte couvre leur notion dans ces trois domaines, le reste dans l'attente d'une conversion. Elles ne sont pas supprimées et leur progression est gardée.
+4. Section `## Calcul` : le calcul détaillé, replié au verso.
+5. `tools/convertir.py` : conversion par lot à partir d'un texte court.

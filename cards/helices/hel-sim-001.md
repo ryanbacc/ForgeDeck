@@ -7,6 +7,7 @@ sous_domaine: similitude
 notions: [1]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-similitude
 tags: [similitude de Froude, échelle, vitesse du modèle]
 reponse: 1.725

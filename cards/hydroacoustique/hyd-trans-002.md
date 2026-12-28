@@ -7,6 +7,7 @@ sous_domaine: transducteurs
 notions: [2]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-transducteurs
 tags: [Tonpilz, résonance, bande passante]
 reponse: 2516

@@ -7,6 +7,7 @@ sous_domaine: similitude
 notions: [2]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-similitude
 tags: [Reynolds, Froude, effet d'échelle]
 reponse: 89.44

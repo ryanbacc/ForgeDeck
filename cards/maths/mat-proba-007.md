@@ -7,6 +7,7 @@ sous_domaine: probabilites
 notions: [3]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-probabilites
 tags: [densité spectrale, Welch, erreur aléatoire, durée d'acquisition]
 reponse: 100

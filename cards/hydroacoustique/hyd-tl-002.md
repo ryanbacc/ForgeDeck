@@ -7,6 +7,7 @@ sous_domaine: pertes
 notions: [2]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-propagation
 tags: [absorption, Thorp, sulfate de magnésium]
 reponse: 26

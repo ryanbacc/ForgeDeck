@@ -7,6 +7,7 @@ sous_domaine: edo
 notions: [3]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-edo-analyse
 tags: [premier ordre, régime sinusoïdal, déphasage, filtre passe-bas]
 reponse: 72.34

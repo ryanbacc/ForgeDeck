@@ -7,6 +7,7 @@ sous_domaine: edp
 notions: [2]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-algebre-edp
 tags: [corde vibrante, séparation de variables, modes]
 reponse: 143

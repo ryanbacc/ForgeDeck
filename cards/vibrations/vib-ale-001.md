@@ -7,6 +7,7 @@ sous_domaine: aleatoire
 notions: [1]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-aleatoire
 tags: [DSP, valeur efficace, spécification d'essai]
 reponse: 2.79

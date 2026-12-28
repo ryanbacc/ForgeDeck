@@ -7,6 +7,7 @@ sous_domaine: antennes
 notions: [1]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-antennes
 tags: [antenne linéaire, lobe principal, ouverture]
 reponse: 3.173

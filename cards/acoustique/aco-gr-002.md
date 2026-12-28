@@ -7,6 +7,7 @@ sous_domaine: grandeurs
 notions: [2]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-grandeurs
 tags: [déplacement particulaire, vitesse particulaire, onde plane]
 reponse: 0.386

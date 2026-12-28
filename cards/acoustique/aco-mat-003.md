@@ -7,6 +7,7 @@ sous_domaine: materiaux
 notions: [2]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-traitements
 tags: [absorbant à membrane, résonance, lame d'air]
 reponse: 84.71

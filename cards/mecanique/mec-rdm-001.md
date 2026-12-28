@@ -7,6 +7,7 @@ sous_domaine: rdm
 notions: [1]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-rdm
 tags: [traction, loi de Hooke, allongement]
 reponse: 0.606

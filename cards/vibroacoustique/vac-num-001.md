@@ -1,35 +1,32 @@
 ---
 schema_version: 0
 id: vac-num-001
-type: code
-mode: sortie
-langage: python
+type: qcm
 domaine: vibroacoustique
 sous_domaine: numerique
 notions: [1]
 niveau: 1
 statut: brouillon
-tags: [maillage, éléments par longueur d'onde, éléments finis]
-sortie: '123'
+cours: cours-simulation
+tags: [compréhension, maillage, longueur d'onde, coût de calcul]
+choix:
+  - texte: 'Il est multiplié par 8'
+    correct: true
+  - texte: 'Il double'
+    pourquoi: 'Il double dans chaque direction. Un volume en a trois.'
+  - texte: 'Il est multiplié par 4'
+    pourquoi: 'C''est vrai pour une surface, comme une tôle ou un maillage de frontière.'
+  - texte: 'Il ne change pas, seule la précision baisse'
+    pourquoi: 'Avec 3 éléments par longueur d''onde, le calcul ne vaut plus rien. Il faut raffiner.'
 ---
 
 ## Enonce
 
-On prépare un maillage éléments finis d'un domaine d'eau. On applique la règle de 6 éléments linéaires par longueur d'onde à la fréquence maximale.
+Tu mailles un volume d'eau avec 6 éléments par longueur d'onde. Tu **doubles la fréquence maximale**.
 
 ## Question
 
-Qu'affiche ce code ?
-
-## Code
-
-```python
-c, fmax = 1480.0, 2000.0
-n_par_lambda = 6
-lam = c / fmax
-h = lam / n_par_lambda
-print(round(h * 1000))
-```
+Que devient le nombre d'éléments ?
 
 ## Formule
 
@@ -37,9 +34,19 @@ $$h \le \frac{c}{n\, f_\mathrm{max}}$$
 
 ## Explication
 
-$\lambda = 1480/2000 = 0{,}74\,\mathrm{m}$. $h = 0{,}74/6 = 0{,}123\,\mathrm{m}$. Le code affiche la taille en millimètres : 123.
+**Le mot.** La règle des 6 éléments par longueur d'onde est un minimum pour que le maillage dessine bien l'onde.
 
-La règle de 6 éléments contrôle l'erreur locale. Sur de grands domaines, l'erreur de dispersion s'accumule : il faut alors plus d'éléments.
+**L'image.** Des dés dans une boîte. Des dés deux fois plus petits : il en faut 8 fois plus.
+
+**Ce qui joue.** Fréquence ×2 : taille ÷2, nombre ×8. Milieu 4 fois plus rapide : éléments 4 fois plus grands. C'est pourquoi l'air demande un maillage plus fin que l'eau.
+
+**La limite.** Sur un grand domaine, l'erreur de dispersion s'accumule. Il faut alors plus de 6 éléments.
+
+**La même idée ailleurs.** C'est le cousin spatial de l'échantillonnage : Shannon demande plus de 2 points par période, un calcul en demande davantage.
+
+## Calcul
+
+Dans l'eau à 2 kHz : $\lambda = 1480/2000 = 0{,}74\,\mathrm{m}$. Avec 6 éléments par longueur d'onde : $h = 0{,}74/6 = 0{,}123\,\mathrm{m}$, soit 123 mm.
 
 ## En pratique
 
@@ -48,3 +55,10 @@ Pour une structure, applique la règle à la longueur d'onde de **flexion**, sou
 ## Reference
 
 Ihlenburg, *Finite Element Analysis of Acoustic Scattering*.
+
+## Verification
+
+```python
+assert round(1480/2000/6*1000) == 123
+correct = 0
+```

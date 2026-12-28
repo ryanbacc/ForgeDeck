@@ -7,6 +7,7 @@ sous_domaine: ondes
 notions: [3]
 niveau: 1
 statut: brouillon
+masque: true
 cours: cours-ondes
 tags: [célérité, solide, onde longitudinale, acier]
 reponse: 6001

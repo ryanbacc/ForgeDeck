@@ -7,6 +7,7 @@ sous_domaine: continus
 notions: [3]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-continus
 tags: [poutre console, encastrée-libre, fréquence propre]
 reponse: 16.76

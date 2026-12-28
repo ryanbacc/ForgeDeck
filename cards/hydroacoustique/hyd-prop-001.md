@@ -7,6 +7,7 @@ sous_domaine: propagation
 notions: [1]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-propagation
 tags: [célérité, Mackenzie]
 reponse: 1491.4

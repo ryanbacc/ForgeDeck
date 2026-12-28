@@ -108,6 +108,7 @@ def main() -> int:
                     page.evaluate(f"location.hash = {json.dumps(url)}")
                     page.wait_for_timeout(120)
                     page.evaluate("document.fonts.ready")
+                    page.evaluate("document.querySelectorAll('details').forEach(d => { d.open = true; })")
                     found = [f"formule cassée : {t}" for t in page.evaluate(BROKEN)]
                     found += [f"déborde : {o}" for o in page.evaluate(OVERFLOW)]
                     found += [f"erreur JS : {e}" for e in errors]

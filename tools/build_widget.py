@@ -20,6 +20,7 @@ CARDS = ROOT / "app" / "data" / "cards.json"
 OUT = ROOT / "app" / "data" / "widget.json"
 
 LIMITES = {"q": 64, "r": 38, "p": 155}   # au-delà, le texte ne tient pas dans le petit format
+NB_FAUX = 2                              # mauvais choix par question
 MAX_OCTETS = 40_000                      # l'état du widget est limité à 64 Ko, progression comprise
 
 
@@ -27,16 +28,23 @@ def valider(questions: list[dict], cartes: dict[str, dict]) -> list[str]:
     erreurs, vus = [], set()
     for n, e in enumerate(questions, 1):
         nom = e.get("id", f"entrée {n}")
-        if set(e) != {"id", *LIMITES}:
-            erreurs.append(f"{nom} : champs attendus id, q, r, p")
+        if set(e) != {"id", "x", *LIMITES}:
+            erreurs.append(f"{nom} : champs attendus id, q, r, x, p")
             continue
         if nom in vus:
             erreurs.append(f"{nom} : en double")
         vus.add(nom)
         if nom not in cartes:
             erreurs.append(f"{nom} : carte inconnue")
-        for champ, limite in LIMITES.items():
-            texte = e[champ]
+        faux = e["x"]
+        if not isinstance(faux, list) or len(faux) != NB_FAUX:
+            erreurs.append(f"{nom} : x attend {NB_FAUX} mauvais choix")
+            continue
+        choix = {str(t).strip().casefold() for t in (e["r"], *faux)}
+        if len(choix) != NB_FAUX + 1:
+            erreurs.append(f"{nom} : deux choix identiques")
+        champs = [(c, e[c], LIMITES[c]) for c in LIMITES] + [("x", t, LIMITES["r"]) for t in faux]
+        for champ, texte, limite in champs:
             if not isinstance(texte, str) or not texte.strip():
                 erreurs.append(f"{nom} : {champ} vide")
             elif len(texte) > limite:
@@ -73,8 +81,9 @@ def main() -> int:
         print("\n".join("ERR " + e for e in erreurs))
         return 1
 
-    paquet = [[e["id"], cartes[e["id"]]["domaine"], e["q"], e["r"], e["p"]] for e in alterner(questions, cartes)]
-    texte = json.dumps({"version": 1, "cards": paquet}, ensure_ascii=False, separators=(",", ":"))
+    ordre = alterner(questions, cartes)
+    paquet = [[e["id"], cartes[e["id"]]["domaine"], e["q"], e["r"], e["p"]] for e in ordre]
+    texte = json.dumps({"version": 1, "cards": paquet, "faux": [e["x"] for e in ordre]}, ensure_ascii=False, separators=(",", ":"))
     texte = texte.replace("],[", "],\n[") + "\n"
     if len(texte.encode()) > MAX_OCTETS:
         print(f"ERR widget.json dépasse {MAX_OCTETS} octets")

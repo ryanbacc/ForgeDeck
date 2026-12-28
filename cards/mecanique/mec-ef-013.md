@@ -7,6 +7,7 @@ sous_domaine: elements-finis
 notions: [9]
 niveau: 2
 statut: brouillon
+masque: true
 cours: cours-ef-dynamique
 tags: [amortissement de Rayleigh, modes élevés, réglage]
 choix:
