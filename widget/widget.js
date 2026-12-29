@@ -2,7 +2,7 @@
 // Le paquet vient de tools/build_widget.py (app/data/widget.json), servi par le site de l'appli : un seul hôte à autoriser.
 const SITE = "https://ryanbacc.github.io/ForgeDeck/app/", DECK_URL = SITE + "data/widget.json";
 const cardUrl = id => SITE + "?jouer#/carte/" + id;
-const VERSION = "v14";      // en haut à droite : dit quelle version le téléphone montre
+const VERSION = "v15";      // en haut à droite : dit quelle version le téléphone montre
 const TURN = 3 * 3600000;   // une nouvelle question toutes les 3 heures
 // Copie du paquet, pour afficher une question avant la première lecture du dépôt : id, domaine, question.
 const START = [
@@ -174,17 +174,19 @@ const domainOf = d => DOMAINS[d] ?? [d, "#C9C7F0", d];
 const say = (text, size, weight, color, m = M, more) => Text(text, m, { fontSize: size, fontWeight: weight, color, letterSpacing: 0, maxLines: 1, overflow: TextOverflow.Ellipsis, ...(more?.maxLines > 1 ? { lineHeight: size * LEAD } : {}), ...more });
 
 // Nombre de lignes d'un texte dans une largeur, compté large ; Infinity si un mot ne tient pas.
-const linesOf = (text, size, room) => { let n = 1, x = 0; for (const w of text.split(/ (?![?:;!])|(?<=-)/)) { const l = w.length * size * 0.56; if (l > room) return Infinity; if (x && x + size * 0.3 + l > room) { n++; x = l; } else x += (x ? size * 0.3 : 0) + l; } return n; };
-// Plus grande taille qui montre la question entière. Sous 15, la taille ne suit plus l'agrandissement du système : le texte doit tenir. Plancher : 9.
+const wideOf = w => { let x = 0; for (const c of w) x += /[iîïljtfrI'’.,:;!()\-]/.test(c) ? 0.38 : /[mwMW×]/.test(c) ? 0.93 : /[A-ZÉÀΑ-Ω]/.test(c) ? 0.7 : 0.59; return x; };
+const linesOf = (text, size, room) => { let n = 1, x = 0; for (const w of text.split(/ (?![?:;!])|(?<=-)/)) { const l = wideOf(w) * size; if (l > room) return Infinity; if (x && x + size * 0.3 + l > room) { n++; x = l; } else x += (x ? size * 0.3 : 0) + l; } return n; };
+// Plus grande taille qui montre la question entière. Sous 15, la taille ne suit plus l'agrandissement du système : le texte doit tenir.
+// Ryan préfère une police minuscule à une question coupée (29 déc. 2026) : on descend par demi-point jusqu'à 4, et aucune question n'est écartée.
 const fit = (text, room, high, scale) => {
-  for (const real of [...[34, 28, 24, 20, 17, 15].map(z => z * scale), 15, 14, 13, 12, 11, 10, 9]) { const n = linesOf(text, real, room); if (n * real * LEAD <= high) return { size: real / scale, lines: n }; }
-  return null;
+  for (const real of [...[34, 28, 24, 20, 17, 15].map(z => z * scale), ...Array.from({ length: 23 }, (_, i) => 15 - i / 2)]) { const n = linesOf(text, real, room); if (n * real * LEAD <= high) return { size: real / scale, lines: n }; }
+  return { size: 4 / scale, lines: 30 };
 };
 
-// Place de la question. flat : une ligne, flèche à droite. tight : petite case, ni domaine ni version, « Suivante » devient une flèche.
+// Place de la question. flat : une ligne, flèche à droite. tight : petite case, ni domaine ni version, « Suivante » devient une flèche. mini : sous 2 cases, la question seule.
 const frame = ({ width: W, height: H, fontScale: F }) => {
-  const flat = W >= 160 && H < 160, tight = !flat && (W < 220 || H < 220), E = flat || tight ? 12 : 20, head = tight ? 0 : 18 * F + 10;
-  return { E, flat, tight, head, room: W - 2 * E - (flat ? 48 : 0), base: flat ? H - 2 * E : tight ? H - E - 46 : H - E - head - 64 };
+  const mini = W < 120 || H < 75, flat = !mini && W >= 160 && H < 160, tight = !mini && !flat && (W < 220 || H < 220), E = mini ? 9 : flat || tight ? 12 : 20, head = mini || tight ? 0 : 18 * F + 10;
+  return { E, mini, flat, tight, head, room: W - 2 * E - (flat ? 48 : 0), base: mini || flat ? H - 2 * E : tight ? H - E - 46 : H - E - head - 64 };
 };
 
 // Ordre pseudo-aléatoire, mêlé par domaine, rebattu toutes les 4 semaines. Fixe entre deux battages : render() doit rester stable.
@@ -196,9 +198,8 @@ const shuffled = (deck, now) => {
   return Object.entries(groups).flatMap(([d, g]) => g.sort((a, b) => a[0] - b[0]).map(([, c], i) => [(i + hash(d + i + seed)) / g.length, c])).sort((a, b) => a[0] - b[0]).map(x => x[1]);
 };
 // La file avance d'une carte par créneau de 3 heures, et d'une carte par « Suivante ».
-// Seules les questions qui tiennent entières dans la case entrent dans la file.
 const current = ctx => {
-  const { room, base } = frame(ctx), order = shuffled(ctx.state.cards ?? START, ctx.now), whole = order.filter(c => fit(c[2], room, base, ctx.fontScale)), ring = whole.length ? whole : order;
+  const ring = shuffled(ctx.state.cards ?? START, ctx.now);
   return ring[(Math.floor(ctx.now / TURN) + ctx.state.skips) % ring.length];
 };
 
@@ -216,13 +217,19 @@ widget = {
   timeline(ctx) { const first = (Math.floor(ctx.now / TURN) + 1) * TURN; return Array.from({ length: 8 }, (_, i) => ({ at: first + i * TURN + 1000 })); },
   actions: { skip(ctx) { ctx.state.skips += 1; } },
   render(ctx) {
-    const F = ctx.fontScale, { E, flat, tight, head, room, base } = frame(ctx), [id, domain, question] = current(ctx), [name, tint, short] = domainOf(domain), mate = P(tint, tint);
+    const F = ctx.fontScale, { E, mini, flat, tight, head, room, base } = frame(ctx), [id, domain, question] = current(ctx), [name, tint, short] = domainOf(domain), mate = P(tint, tint);
     const open = M.clickable(openUrl(cardUrl(id)));
     const shell = child => Surface({ color: K.ground, contentColor: K.ink }, Box(M.fillMaxSize().border(3, mate, WidgetCornerShape), child));
-    const ask = () => { const q = fit(question, room, base, F) ?? { size: 9 / F, lines: 30 }; return say(question, q.size, Bold, K.ink, M, { maxLines: q.lines + 1, lineHeight: q.size * LEAD }); };
+    // Le moteur du widget remonte à 11 toute police plus petite, ce qui coupait le texte. Sous 11 : texte posé à 11 dans une boîte agrandie, puis réduit d'un bloc.
+    const ask = () => {
+      const q = fit(question, room, base, F), k = Math.min(1, q.size / 11), size = q.size / k;
+      const words = say(question, size, Bold, K.ink, M, { maxLines: q.lines + 1, lineHeight: size * LEAD });
+      return k < 1 ? Box(M.requiredSize(room / k, base / k).scale(k), { contentAlignment: Alignment.CenterStart }, words) : words;
+    };
     const next = (m, words) => Box(m.border(1, K.line, CircleShape).clip(CircleShape).clickable(action("skip")), { contentAlignment: Alignment.Center },
       words ? say("Suivante", 15, SemiBold, K.ink) : Icon("arrowRight", M.size(18), { bold: true, tint: K.ink, contentDescription: "Question suivante" }));
 
+    if (mini) return shell(Box(M.fillMaxSize().then(open).padding(E), { contentAlignment: Alignment.CenterStart }, ask()));
     if (flat) return shell(Row(M.fillMaxSize(), { verticalAlignment: Alignment.CenterVertically },
       Box(M.weight(1).fillMaxHeight().then(open).padding({ start: E, end: 8, vertical: E }), { contentAlignment: Alignment.CenterStart }, ask()), next(M.padding({ end: E }).size(40))));
     if (tight) return shell(Column(M.fillMaxSize(),
