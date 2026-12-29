@@ -1,0 +1,154 @@
+# Tête du verso (décision D26) : l'idée d'abord, puis l'image, puis ce qu'il faut voir sur le graphe.
+#   idee  : une ou deux phrases qui disent le pourquoi. Texte simple, sans formule $…$. Symbole nommé (« pulsation propre ω₀ »).
+#   voir  : quoi faire avec la réglette et quoi regarder. Seulement si la carte a une figure au verso.
+#   image : seulement si la carte n'a pas de paragraphe « **L'image.** », ou pour le remplacer.
+# Une carte sans ligne ici s'ouvre sur son explication. Contrôle et export : python tools/build.py
+
+# acoustique
+aco-aero-002:
+  idee: "Le vent joue **deux fois** : il pousse plus fort et il fait varier l'effort plus vite. C'est cette variation qui sonne."
+  voir: "Passe de 10 à 20 m/s : +18 dB."
+aco-fond-002:
+  idee: "C'est l'**accélération** de l'air qui sonne. À débit égal, une fréquence double donne une accélération double."
+  voir: "Passe de 100 à 200 Hz : +6 dB. Chaque octave en ajoute autant."
+aco-fond-005:
+  idee: "La source ne change pas de note. Son mouvement **serre** les ondes devant elle et les **écarte** derrière."
+aco-gr-003:
+  idee: "L'oreille est d'une sensibilité extrême : au seuil, l'air bouge **moins qu'un atome**."
+  voir: "Monte de 20 dB : le mouvement est dix fois plus grand. À niveau égal, il est plus grand dans les graves."
+aco-guide-001:
+  idee: "Un mode transversal a besoin de **place** : une demi-longueur d'onde environ doit tenir dans la largeur du conduit."
+  voir: "Double le diamètre : la coupure est divisée par 2."
+aco-guide-003:
+  idee: "Juste au-dessus de la coupure, l'onde rebondit presque **en travers** du conduit. Elle va vite, mais son énergie n'avance presque pas."
+  voir: "À 1, l'énergie est à l'arrêt. À deux fois la coupure, elle atteint déjà 87 % de la vitesse du son."
+aco-guide-004:
+  idee: "Sans absorbant, la chambre **renvoie** le son au lieu de l'absorber. Plus le changement de section est brusque, plus elle en renvoie."
+  voir: "Augmente le rapport des sections : les bosses montent, mais restent aux mêmes fréquences."
+aco-imp-002:
+  idee: "Le décibel compte des **multiplications** : ajouter 10 dB, c'est multiplier l'énergie par 10."
+  voir: "À 10 dB : ×10. À 20 dB : ×100."
+aco-mat-001:
+  idee: "Une mousse freine l'air **qui bouge**. Contre un mur rigide, l'air ne bouge pas, et la zone calme est large dans les graves."
+  voir: "Épaissis la mousse : l'air bouge à sa surface dès des fréquences plus basses."
+aco-mes-004:
+  idee: "La sonde lit une **différence** entre deux micros. Dans les graves, cette différence devient plus petite que l'erreur des micros."
+  voir: "Écarte les micros : le déphasage à mesurer grandit à toutes les fréquences."
+aco-mes-005:
+  idee: "Le niveau de pression dit ce qui passe par **mètre carré**. La puissance est le total sur toute la surface."
+  voir: "À 1 m², rien à ajouter. À 10 m², il faut ajouter 10 dB."
+aco-mod-003:
+  idee: "La plus grande dimension accueille la plus **grande onde**, donc la fréquence la plus basse."
+aco-mod-004:
+  idee: "L'air du goulot est une masse, l'air de la bouteille est un **ressort**. Moins d'air fait un ressort plus raide, donc une note plus aiguë."
+aco-ondes-006:
+  idee: "L'air prélève un peu d'énergie à chaque oscillation. Les aigus oscillent plus souvent : ils **s'éteignent en premier**."
+  voir: "Éloigne l'éclair : la perte grimpe partout, mais surtout dans les aigus."
+aco-perc-004:
+  idee: "La dose est une **énergie** : intensité fois durée. Ajouter 3 dB double l'intensité, donc il faut deux fois moins de temps."
+  voir: "À 85 dB(A) : 8 h. À 88 dB(A) : 4 h."
+aco-refl-003:
+  idee: "Le son va plus vite dans l'eau, donc le rayon s'écarte de la verticale. Au-delà de 13°, il ne peut plus s'écarter assez et **rien n'entre**."
+  voir: "La courbe s'arrête vers 13° : c'est l'angle critique. Rapproche les célérités : elle s'arrête plus loin."
+aco-refl-004:
+  idee: "Les creux et les bosses viennent de l'onde réfléchie. **Sans retour**, il n'y a rien à superposer : l'amplitude est la même partout."
+aco-refl-006:
+  idee: "Le son passe bien entre deux milieux d'impédances **proches**. Celle de l'eau est 3600 fois plus grande que celle de l'air : presque tout rebondit."
+  image: "Lance une balle de ping-pong contre une boule de pétanque. La balle repart avec presque toute son énergie, la boule bouge à peine."
+  voir: "À 1, les impédances sont égales : tout passe. À 3600 (air vers eau), il reste 0,1 %."
+aco-sal-001:
+  idee: "La salle est un **réservoir d'énergie** sonore. Doubler l'absorption, c'est le vider deux fois plus vite."
+  voir: "Passe de 20 à 40 m² : la durée est divisée par 2. Double le volume : elle double."
+aco-sal-003:
+  idee: "Le son direct faiblit avec la distance. Le son renvoyé par les murs est **le même partout**. À environ 1 m, le second prend le dessus."
+  voir: "La courbe descend, puis devient plate : là, tu entends la salle. Ajoute de l'absorption : le plat commence plus loin."
+aco-sph-005:
+  idee: "Tout près d'une petite source, l'air a la place de **s'écarter** au lieu de se comprimer. Il se comporte comme une masse, pas comme un ressort."
+  voir: "Descends sous 0,16 : la courbe s'envole. Beaucoup de mouvement, peu de pression."
+aco-src-001:
+  idee: "L'avant pousse l'air pendant que l'arrière l'aspire. Dans les basses, l'air a le temps de **faire le tour** : les deux faces s'annulent."
+aco-src-003:
+  idee: "L'air est bien trop **léger** pour la membrane. Presque toute l'électricité devient de la chaleur, très peu devient du son."
+
+# vibrations
+vib-ale-004:
+  idee: "Un amortissement plus faible rend le pic plus haut, mais aussi **plus étroit**. L'énergie ne fait que doubler, donc la valeur efficace est multipliée par √2."
+  voir: "Passe de 10 à 20 : la réponse est multipliée par 1,4, pas par 2."
+vib-ale-005:
+  idee: "Dépasser 3 fois la valeur efficace est rare à chaque cycle. Mais en une heure, il y a **360 000 cycles**."
+  voir: "À 3 : environ 4000 dépassements. À 4 : environ 120."
+vib-choc-001:
+  idee: "Le choc est fini avant que le ressort ne se comprime. La masse ne retient que l'**élan** reçu."
+  voir: "Double l'impulsion : la vitesse double. Double la masse : la vitesse est divisée par 2."
+vib-choc-003:
+  idee: "Un choc **bref** contient des variations rapides, donc des fréquences plus hautes."
+  voir: "Raccourcis le choc : le spectre s'étale vers les hautes fréquences."
+vib-exp-006:
+  idee: "Le capteur ajoute de la **masse** sans ajouter de raideur. La fréquence suit la racine de la masse : 5 % de masse en plus, 2,5 % de fréquence en moins."
+  voir: "Double la masse ajoutée : l'écart double presque."
+vib-fond-001:
+  idee: "En roulant, le cylindre doit aussi **tourner**. C'est de l'inertie en plus pour le même ressort, donc une oscillation plus lente."
+vib-impedance-002:
+  idee: "Dans un mouvement sinusoïdal, l'accélération est toujours **opposée** au déplacement. Ici le déplacement suit la force, donc l'accélération s'y oppose."
+  voir: "La courbe reste négative : c'est l'opposition. Elle plonge à l'approche de la résonance."
+vib-impedance-003:
+  idee: "Les ondes partent et ne reviennent pas. Pour toi, l'énergie est **perdue**, comme dans un amortisseur."
+  voir: "Double l'épaisseur : la mobilité est divisée par 4."
+vib-rot-003:
+  idee: "Au-dessus de la vitesse critique, le rotor tourne autour de son **centre de masse**. Il ne reste que le petit décalage du balourd."
+vib-rot-005:
+  idee: "Chaque dent qui passe donne **un choc**. Deux fois plus de dents par tour, deux fois plus de chocs par seconde."
+  voir: "Passe de 20 à 40 dents : 500 Hz deviennent 1000 Hz."
+vib-sdof-001:
+  idee: "Le pic de déplacement arrive un peu **avant** la pulsation propre ω₀. Plus l'amortissement est fort, plus il arrive tôt."
+  image: "Une balançoire va le plus vite quand tu pousses à son rythme. Pousse un peu plus lentement : elle va un peu moins vite, mais elle a plus de temps pour aller loin."
+  voir: "Augmente ζ : le pic baisse et glisse vers la gauche. Vers 0,7, il disparaît."
+vib-sdof-005:
+  idee: "L'enfoncement mesure le rapport **poids sur raideur**. C'est ce même rapport qui fixe la fréquence propre."
+  voir: "À 5 mm : 7 Hz. À 20 mm : 3,5 Hz. Quatre fois plus d'enfoncement, deux fois moins de fréquence."
+
+# vibroacoustique
+vac-cl-001:
+  idee: "Les tourbillons **défilent** devant la coque. À vitesse égale, une fréquence double veut dire des tourbillons deux fois plus petits."
+  voir: "Double la vitesse : à la même fréquence, les tourbillons sont deux fois plus gros."
+vac-cl-003:
+  idee: "Un grand capteur fait la **moyenne** sur sa surface. Les petits tourbillons s'y compensent. Le son, lui, pousse partout en même temps."
+vac-coincidence-001:
+  idee: "La fréquence critique est celle où l'onde de flexion **rattrape** le son. Une plaque plus épaisse porte une flexion plus rapide, donc elle le rattrape plus tôt."
+  voir: "Passe de 10 à 20 mm : 1200 Hz deviennent 600 Hz. Un fluide plus rapide remonte toute la courbe."
+vac-coq-001:
+  idee: "La paroi s'étire en rond et l'onde **se retrouve elle-même** après un tour. Tout le cercle respire en même temps."
+  voir: "Double le rayon : le tour est deux fois plus long, donc la fréquence est divisée par 2."
+vac-coq-004:
+  idee: "Deux fois plus d'espace, c'est une onde de flexion deux fois plus longue. En flexion, la fréquence varie comme l'**inverse du carré** de la longueur d'onde."
+  voir: "Passe de 0,6 à 1,2 m : la fréquence est divisée par 4."
+vac-fl-001:
+  idee: "La flexion est trop lente pour lancer un son dans l'eau. L'eau proche fait donc des **allers-retours** avec la tôle et s'ajoute à sa masse."
+  voir: "Double la longueur d'onde : la couche d'eau entraînée double."
+vac-fl-002:
+  idee: "Dans l'eau, l'onde de flexion doit rattraper un son **4,3 fois plus rapide**. Elle n'accélère que comme la racine de la fréquence, donc il lui faut 4,3² ≈ 19 fois plus de fréquence."
+  image: "Une course où ton adversaire va 4 fois plus vite. Tu n'accélères que lentement : tu le rattrapes, mais bien plus tard."
+  voir: "De 343 à 1500 m/s : la fréquence critique passe d'environ 1,2 kHz à 23 kHz."
+vac-num-001:
+  idee: "L'onde est deux fois plus courte, donc l'élément aussi. Et il faut le diviser dans les **trois directions** : 2 × 2 × 2."
+  voir: "En 3 dimensions, doubler la fréquence donne ×8. En 2 dimensions, ×4."
+vac-num-005:
+  idee: "Le maillage doit suivre l'onde **la plus courte**. Ici, la flexion de la tôle est plus courte que le son dans l'air."
+  voir: "Amincis la tôle : l'onde raccourcit, donc le maillage doit être plus fin."
+vac-num-008:
+  idee: "En un pas de temps, l'onde ne doit pas traverser un élément entier. **Le plus petit** élément impose donc son pas à tout le modèle."
+  voir: "Divise la plus petite maille par 10 : le pas de temps est divisé par 10."
+vac-ray-003:
+  idee: "Autour du point frappé, la tôle réagit surtout par son **inertie**. Plus il y a de masse à pousser, moins elle rayonne."
+  voir: "Passe de 10 à 20 kg/m² : −6 dB."
+vac-sea-002:
+  idee: "Le facteur de couplage dit à quel point un sous-système **perd vite** son énergie vers l'autre. Avec peu de modes, la pièce la cède plus vite."
+vac-sea-003:
+  idee: "Une tôle épaisse est plus **raide** : ses ondes sont plus longues. Il en tient moins sur la même surface."
+  voir: "Double l'épaisseur : deux fois moins de modes. Double la surface : deux fois plus."
+vac-tl-001:
+  idee: "La tôle isole par son **inertie**. À fréquence double, sa vitesse est divisée par 2 : elle transmet 6 dB de moins."
+  voir: "Double la masse : toute la courbe monte de 6 dB. Masse et fréquence jouent le même rôle."
+vac-tl-003:
+  idee: "Les deux plaques sont des masses, l'air entre elles est un **ressort**. Une lame plus large fait un ressort plus mou, donc une résonance plus basse."
+  voir: "Passe de 5 à 20 cm : la résonance est divisée par 2."

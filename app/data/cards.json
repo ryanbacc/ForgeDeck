@@ -637,8 +637,26 @@
     ],
     "explication": [
      [
+      "T_{ij}",
+      "tenseur de Lighthill : source due à la turbulence (Pa)"
+     ],
+     [
       "\\rho_{0}",
       "masse volumique au repos (kg/m³)"
+     ],
+     [
+      "u_{i}",
+      "vitesse du fluide selon la direction $i$ (m/s)"
+     ],
+     [
+      "u_{j}",
+      "vitesse du fluide selon la direction $j$ (m/s)"
+     ]
+    ],
+    "pratique": [
+     [
+      "T_{ij}",
+      "tenseur de Lighthill : source due à la turbulence (Pa)"
      ]
     ]
    },
@@ -713,6 +731,12 @@
       "U",
       "vitesse de l'écoulement (m/s)"
      ]
+    ],
+    "explication": [
+     [
+      "U",
+      "vitesse de l'écoulement (m/s)"
+     ]
     ]
    },
    "enonce": "Un petit appendice rigide est placé dans un écoulement lent devant la vitesse du son. Son bruit vient des efforts fluctuants sur sa surface. La vitesse de l'écoulement **double**.",
@@ -721,7 +745,9 @@
    "explication": "**Le mot.** Un dipôle, ici, est le son d'une force qui varie sur une surface solide.\n\n**L'image.** Un drapeau dans le vent. Le vent double : la force est quatre fois plus grande, et le drapeau claque deux fois plus vite.\n\n**D'où vient le 6.** L'effort varie en $U^2$. Sa fréquence varie en $U$. Le son suit la **variation** de l'effort par seconde : la pression varie donc en $U^3$, et la puissance en $U^6$. Doubler $U$ multiplie la pression par 8, soit $+18\\,\\mathrm{dB}$.\n\n**La limite.** La loi suppose un appendice petit devant la longueur d'onde.\n\n**La même idée ailleurs.** Une hélice dans un sillage irrégulier est aussi un dipôle : ce sont les variations d'effort qui rayonnent.",
    "pratique": "Trace le niveau en fonction du logarithme de la vitesse. La pente désigne la source : 40 par décade pour un monopôle, 60 pour un dipôle, 80 pour un quadripôle.",
    "calcul": "De 12 à 15 nœuds : $60\\log_{10}(15/12) = 5{,}8\\,\\mathrm{dB}$.",
-   "reference": "Blake, *Mechanics of Flow-Induced Sound and Vibration*."
+   "reference": "Blake, *Mechanics of Flow-Induced Sound and Vibration*.",
+   "idee": "Le vent joue **deux fois** : il pousse plus fort et il fait varier l'effort plus vite. C'est cette variation qui sonne.",
+   "voir": "Passe de 10 à 20 m/s : +18 dB."
   },
   {
    "schema_version": 0,
@@ -794,6 +820,30 @@
      [
       "\\theta",
       "angle par rapport à l'axe (rad)"
+     ]
+    ],
+    "explication": [
+     [
+      "m",
+      "ordre de l'harmonique (entier)"
+     ],
+     [
+      "Z",
+      "nombre de pales"
+     ],
+     [
+      "M",
+      "nombre de Mach"
+     ]
+    ],
+    "pratique": [
+     [
+      "m",
+      "ordre de l'harmonique (entier)"
+     ],
+     [
+      "Z",
+      "nombre de pales"
      ]
     ]
    },
@@ -1102,6 +1152,12 @@
      [
       "L_{i}",
       "niveau de la source ou de l'intervalle $i$ (dB)"
+     ]
+    ],
+    "pratique": [
+     [
+      "L_{\\mathrm{eq}}",
+      "niveau équivalent sur la durée (dB)"
      ]
     ]
    },
@@ -1422,6 +1478,12 @@
       "W_{\\mathrm{int}}",
       "puissance des sources à l'intérieur (W)"
      ]
+    ],
+    "explication": [
+     [
+      "\\mathbf{I}",
+      "intensité acoustique : puissance par m² (W/m²)"
+     ]
     ]
    },
    "enonce": "On mesure l'intensité active sur une surface fermée qui entoure une machine. Un ventilateur bruyant fonctionne à l'extérieur de la surface. Le régime est stationnaire. L'air entre la machine et la surface n'absorbe rien.",
@@ -1512,6 +1574,24 @@
       "r",
       "distance à la source (m)"
      ]
+    ],
+    "calcul": [
+     [
+      "Q",
+      "débit volumique de la source (m³/s)"
+     ],
+     [
+      "\\rho",
+      "masse volumique du fluide (kg/m³)"
+     ],
+     [
+      "p",
+      "pression acoustique (Pa)"
+     ],
+     [
+      "\\omega",
+      "pulsation, $2\\pi f$ (rad/s)"
+     ]
     ]
    },
    "enonce": "Une petite source pulse dans l'air. Son débit volumique reste le même, mais la fréquence **double**.",
@@ -1520,7 +1600,9 @@
    "explication": "**Le mot.** Le débit volumique est la surface qui vibre multipliée par sa vitesse.\n\n**L'image.** Une porte poussée lentement ne fait pas de bruit. La même porte claquée en fait. C'est l'accélération de l'air qui sonne, pas sa vitesse.\n\n**Ce qui joue.** Fréquence ×2 : +6 dB. Débit ×2 : +6 dB. Distance ×2 : −6 dB.\n\n**La limite.** La source doit rester petite devant la longueur d'onde.\n\n**La même idée ailleurs.** En électromagnétisme, une charge rayonne aussi quand elle accélère, pas quand elle avance à vitesse constante.",
    "pratique": "Le débit volumique est la bonne grandeur pour une petite source : surface vibrante × vitesse normale. Une plaque de $0{,}01\\,\\mathrm{m^2}$ à $0{,}1\\,\\mathrm{m/s}$ donne déjà $1\\,\\mathrm{L/s}$, si elle n'a pas de court-circuit acoustique.",
    "calcul": "**Données.** Une petite source pulsante a un débit volumique d'amplitude $Q = 1\\,\\mathrm{L/s}$, à $100\\,\\mathrm{Hz}$. Elle rayonne dans l'air en champ libre ($\\rho = 1{,}21\\,\\mathrm{kg/m^3}$). On se place à $2\\,\\mathrm{m}$.\n\nLa fonction de Green en champ libre donne la pression d'une source ponctuelle. Ici : $|p| = 2\\pi \\times 100 \\times 1{,}21 \\times 0{,}001/(4\\pi \\times 2) \\approx 0{,}0302\\,\\mathrm{Pa}$. Cela fait environ 61 dB re 20 µPa en valeur efficace. La pression croît avec $\\omega$ : à débit fixé, un monopôle rayonne mieux en haute fréquence.",
-   "reference": "Pierce, *Acoustics: An Introduction to Its Physical Principles and Applications*."
+   "reference": "Pierce, *Acoustics: An Introduction to Its Physical Principles and Applications*.",
+   "idee": "C'est l'**accélération** de l'air qui sonne. À débit égal, une fréquence double donne une accélération double.",
+   "voir": "Passe de 100 à 200 Hz : +6 dB. Chaque octave en ajoute autant."
   },
   {
    "schema_version": 0,
@@ -1591,6 +1673,20 @@
      [
       "S",
       "aire de la surface (m²)"
+     ]
+    ],
+    "explication": [
+     [
+      "p",
+      "pression acoustique (Pa)"
+     ],
+     [
+      "k",
+      "nombre d'onde, $2\\pi/\\lambda$ (rad/m)"
+     ],
+     [
+      "R",
+      "distance entre un point de la plaque et l'écoute (m)"
      ]
     ]
    },
@@ -1731,7 +1827,51 @@
       "célérité de l'onde (m/s)"
      ]
     ],
+    "explication": [
+     [
+      "v",
+      "vitesse de la source vers l'écoute (m/s)"
+     ],
+     [
+      "c",
+      "célérité de l'onde (m/s)"
+     ]
+    ],
     "calcul": [
+     [
+      "f_{+}",
+      "fréquence reçue quand la source approche (Hz)"
+     ],
+     [
+      "f_{-}",
+      "fréquence reçue quand la source s'éloigne (Hz)"
+     ],
+     [
+      "f_{0}",
+      "fréquence émise (Hz)"
+     ],
+     [
+      "v",
+      "vitesse de la source vers l'écoute (m/s)"
+     ],
+     [
+      "c",
+      "célérité de l'onde (m/s)"
+     ]
+    ],
+    "pratique": [
+     [
+      "f_{0}",
+      "fréquence émise (Hz)"
+     ],
+     [
+      "v",
+      "vitesse de la source vers l'écoute (m/s)"
+     ],
+     [
+      "c",
+      "célérité de l'onde (m/s)"
+     ],
      [
       "f_{+}",
       "fréquence reçue quand la source approche (Hz)"
@@ -1748,7 +1888,8 @@
    "explication": "**L'image.** Un tapis roulant qui dépose des colis à cadence fixe. Si tu avances vers eux, les colis arrivent plus serrés. Si tu recules, ils arrivent plus espacés.\n\n**Ce qui joue.** Vitesse ×2 : écart ×2. Fréquence émise ×2 : écart ×2 en Hz, mais le même en pourcentage. Seul le rapport $v/c$ compte.\n\n**La même idée ailleurs.** Même effet pour un radar de vitesse, et pour la lumière des galaxies qui s'éloignent.",
    "pratique": "L'écart donne la vitesse de la source sans connaître $f_0$ : $v \\approx c\\,(f_+ - f_-)/(f_+ + f_-)$. Un sonar passif fait la même chose avec les raies d'un navire, avec $c \\approx 1500\\,\\mathrm{m/s}$.",
    "calcul": "**Données.** Un véhicule passe à $20\\,\\mathrm{m/s}$ devant un observateur immobile. Il émet un son pur à $500\\,\\mathrm{Hz}$. La célérité du son vaut $343\\,\\mathrm{m/s}$. L'observateur est presque sur la trajectoire.\n\nÀ l'approche : $f_+ = 500 \\times 343/323 \\approx 531\\,\\mathrm{Hz}$. À l'éloignement : $f_- = 500 \\times 343/363 \\approx 472{,}5\\,\\mathrm{Hz}$. L'écart vaut $58{,}5\\,\\mathrm{Hz}$, soit environ 12 % de $f_0$. Au premier ordre, l'écart vaut $2f_0 v/c$.",
-   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd.",
+   "idee": "La source ne change pas de note. Son mouvement **serre** les ondes devant elle et les **écarte** derrière."
   },
   {
    "schema_version": 0,
@@ -1817,6 +1958,16 @@
      [
       "L",
       "niveau total (dB)"
+     ],
+     [
+      "\\hat{p}",
+      "amplitude complexe de la pression (Pa)"
+     ]
+    ],
+    "explication": [
+     [
+      "p_{\\mathrm{eff}}",
+      "pression efficace (Pa)"
      ],
      [
       "\\hat{p}",
@@ -1981,10 +2132,36 @@
       "pulsation, $2\\pi f$ (rad/s)"
      ]
     ],
+    "explication": [
+     [
+      "\\xi",
+      "déplacement des particules (m)"
+     ],
+     [
+      "\\omega",
+      "pulsation, $2\\pi f$ (rad/s)"
+     ]
+    ],
     "calcul": [
      [
       "u",
       "vitesse des particules du fluide (m/s)"
+     ],
+     [
+      "p",
+      "pression acoustique (Pa)"
+     ],
+     [
+      "\\rho",
+      "masse volumique du fluide (kg/m³)"
+     ],
+     [
+      "c",
+      "célérité de l'onde (m/s)"
+     ],
+     [
+      "\\xi",
+      "déplacement des particules (m)"
      ]
     ]
    },
@@ -1994,7 +2171,9 @@
    "explication": "**Le mot.** Le déplacement particulaire est la distance dont l'air s'écarte de sa position moyenne au passage du son.\n\n**L'image.** Grossis un atome jusqu'à la taille d'un terrain de football, 100 m. L'air bouge alors de moins de 10 m.\n\n**L'ordre de grandeur.** $\\xi$ vaut environ $8\\,\\mathrm{pm}$, soit un dixième d'atome. C'est un mouvement moyen : l'agitation thermique de chaque molécule est bien plus grande.\n\n**Le sens de la formule.** $\\omega$ est au dénominateur. À pression égale, un son grave déplace donc plus d'air : dix fois plus à $100\\,\\mathrm{Hz}$ qu'à $1\\,\\mathrm{kHz}$.\n\n**La même idée ailleurs.** C'est le lien entre déplacement et vitesse d'un vibromètre : à vitesse égale, un mouvement grave est plus ample.",
    "pratique": "C'est pourquoi un caisson de basses a une grande membrane et une grande course, et un tweeter une petite.",
    "calcul": "$u = p/\\rho c = 2 \\times 10^{-5}/413 = 4{,}8 \\times 10^{-8}\\,\\mathrm{m/s}$. Puis $\\xi = u/(2\\pi \\times 1000) = 7{,}7 \\times 10^{-12}\\,\\mathrm{m}$.",
-   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd.",
+   "idee": "L'oreille est d'une sensibilité extrême : au seuil, l'air bouge **moins qu'un atome**.",
+   "voir": "Monte de 20 dB : le mouvement est dix fois plus grand. À niveau égal, il est plus grand dans les graves."
   },
   {
    "schema_version": 0,
@@ -2063,6 +2242,30 @@
      ]
     ],
     "explication": [
+     [
+      "u",
+      "vitesse des particules du fluide (m/s)"
+     ],
+     [
+      "p",
+      "pression acoustique (Pa)"
+     ],
+     [
+      "\\rho",
+      "masse volumique du fluide (kg/m³)"
+     ],
+     [
+      "c",
+      "célérité de l'onde (m/s)"
+     ],
+     [
+      "w_{c}",
+      "densité d'énergie cinétique (J/m³)"
+     ],
+     [
+      "w_{p}",
+      "densité d'énergie potentielle (J/m³)"
+     ],
      [
       "I",
       "intensité acoustique : puissance par m² (W/m²)"
@@ -2140,12 +2343,28 @@
     ],
     "explication": [
      [
+      "p",
+      "pression acoustique (Pa)"
+     ],
+     [
       "t",
       "temps (s)"
      ],
      [
+      "u",
+      "vitesse des particules du fluide (m/s)"
+     ],
+     [
       "\\omega",
       "pulsation, $2\\pi f$ (rad/s)"
+     ],
+     [
+      "\\hat{p}",
+      "amplitude complexe de la pression (Pa)"
+     ],
+     [
+      "\\hat{u}",
+      "amplitude complexe de la vitesse (m/s)"
      ],
      [
       "\\varphi",
@@ -2287,6 +2506,20 @@
       "t",
       "temps (s)"
      ]
+    ],
+    "explication": [
+     [
+      "p",
+      "pression acoustique (Pa)"
+     ],
+     [
+      "u",
+      "vitesse des particules du fluide (m/s)"
+     ],
+     [
+      "\\xi",
+      "déplacement des particules (m)"
+     ]
     ]
    },
    "enonce": "Une onde plane sinusoïdale progresse dans l'air. On regarde l'onde à un instant donné.",
@@ -2371,6 +2604,16 @@
      [
       "\\rho",
       "masse volumique du fluide (kg/m³)"
+     ],
+     [
+      "c",
+      "célérité de l'onde (m/s)"
+     ]
+    ],
+    "explication": [
+     [
+      "u",
+      "vitesse des particules du fluide (m/s)"
      ],
      [
       "c",
@@ -2466,8 +2709,24 @@
     ],
     "calcul": [
      [
+      "c",
+      "célérité de l'onde (m/s)"
+     ],
+     [
       "J'_{1}",
       "dérivée de la fonction de Bessel $J_1$"
+     ],
+     [
+      "j'_{11}",
+      "premier zéro de la dérivée de $J_1$ : 1,841"
+     ],
+     [
+      "a",
+      "rayon (m)"
+     ],
+     [
+      "f_{c}",
+      "fréquence de coupure (Hz)"
      ],
      [
       "\\theta",
@@ -2485,7 +2744,9 @@
    "explication": "**Le mot.** La coupure est la fréquence au-dessous de laquelle un mode s'éteint au lieu de se propager.\n\n**L'image.** De l'eau qui balance d'un bord à l'autre d'une bassine. Pour ce balancement, il faut la place d'une demi-vague.\n\n**Ce qui joue.** Diamètre ×2 : coupure ÷2. Célérité ×2 : coupure ×2. La longueur du conduit ne joue pas.\n\n**La même idée ailleurs.** Un guide d'ondes radio et une fibre optique ont la même règle : c'est la largeur, comparée à la longueur d'onde, qui choisit les modes.",
    "pratique": "Repère : 30 cm de diamètre dans l'air donnent 670 Hz. Une mesure en onde plane doit rester sous cette fréquence.",
    "calcul": "**Données.** Une gaine de ventilation circulaire a un diamètre de $0{,}3\\,\\mathrm{m}$. Ses parois sont rigides. L'air est à $20\\,{}^\\circ\\mathrm{C}$ ($c = 343\\,\\mathrm{m/s}$). Le premier zéro de $J_1'$ vaut $j'_{11} = 1{,}841$.\n\nLe rayon vaut $a = 0{,}15\\,\\mathrm{m}$. On obtient $f_c = 1{,}841 \\times 343/(2\\pi \\times 0{,}15) \\approx 670\\,\\mathrm{Hz}$. C'est le mode $(1,1)$ : une variation en $\\cos\\theta$ sur la circonférence. Sous cette fréquence, seule l'onde plane se propage. Le mode axisymétrique $(0,1)$ coupe plus haut, avec $j'_{01} = 3{,}832$.",
-   "reference": "Munjal, *Acoustics of Ducts and Mufflers*, 2e éd."
+   "reference": "Munjal, *Acoustics of Ducts and Mufflers*, 2e éd.",
+   "idee": "Un mode transversal a besoin de **place** : une demi-longueur d'onde environ doit tenir dans la largeur du conduit.",
+   "voir": "Double le diamètre : la coupure est divisée par 2."
   },
   {
    "schema_version": 0,
@@ -2568,6 +2829,14 @@
      [
       "f_{c}",
       "fréquence de coupure (Hz)"
+     ],
+     [
+      "k_{z}",
+      "nombre d'onde le long du guide (rad/m)"
+     ],
+     [
+      "k_{11}",
+      "nombre d'onde de coupure du mode (1,1) (rad/m)"
      ]
     ]
    },
@@ -2661,6 +2930,40 @@
     ],
     "explication": [
      [
+      "f_{c}",
+      "fréquence de coupure (Hz)"
+     ],
+     [
+      "c",
+      "célérité de l'onde (m/s)"
+     ],
+     [
+      "c_{\\varphi}",
+      "vitesse de phase : vitesse des crêtes (m/s)"
+     ],
+     [
+      "c_{g}",
+      "vitesse de groupe : vitesse de l'énergie (m/s)"
+     ]
+    ],
+    "calcul": [
+     [
+      "c",
+      "célérité de l'onde (m/s)"
+     ],
+     [
+      "f_{c}",
+      "fréquence de coupure (Hz)"
+     ],
+     [
+      "f",
+      "fréquence (Hz)"
+     ],
+     [
+      "c_{g}",
+      "vitesse de groupe : vitesse de l'énergie (m/s)"
+     ],
+     [
       "c_{\\varphi}",
       "vitesse de phase : vitesse des crêtes (m/s)"
      ]
@@ -2672,7 +2975,9 @@
    "explication": "**Le mot.** La vitesse de groupe est celle de l'énergie. La vitesse de phase est celle des crêtes de l'onde.\n\n**L'image.** Une balle qui rebondit entre deux murs. Près de la coupure, elle fait presque des allers-retours sur place : elle va vite, mais n'avance pas dans le couloir.\n\n**Ce qui joue.** Plus la fréquence monte, plus le trajet se redresse et plus l'énergie avance. À $1{,}25\\,f_c$, elle va déjà à $0{,}6\\,c$. La vitesse de phase fait l'inverse : $c_\\varphi\\,c_g = c^2$.\n\n**La même idée ailleurs.** Pour une onde de flexion, c'est l'inverse : l'énergie va deux fois plus vite que les crêtes.",
    "pratique": "Une impulsion dans un long conduit arrive d'abord par l'onde plane, puis par les modes supérieurs, plus lents. La dispersion étale les signaux transitoires.",
    "calcul": "**Données.** Dans un conduit rigide rempli d'air ($c = 343\\,\\mathrm{m/s}$), un mode non plan se propage à une fréquence égale à $1{,}25$ fois sa fréquence de coupure.\n\nL'énergie se propage à la vitesse de groupe. Ici $f_c/f = 0{,}8$, donc $c_g = 343 \\times \\sqrt{0{,}36} = 343 \\times 0{,}6 \\approx 206\\,\\mathrm{m/s}$. La vitesse de phase vaut $c/0{,}6 \\approx 572\\,\\mathrm{m/s}$, plus grande que $c$. On vérifie $c_\\varphi\\,c_g = c^2$. Image utile : une onde plane oblique qui rebondit sur les parois, avec un angle qui se ferme près de la coupure.",
-   "reference": "Morse, Ingard, *Theoretical Acoustics*."
+   "reference": "Morse, Ingard, *Theoretical Acoustics*.",
+   "idee": "Juste au-dessus de la coupure, l'onde rebondit presque **en travers** du conduit. Elle va vite, mais son énergie n'avance presque pas.",
+   "voir": "À 1, l'énergie est à l'arrêt. À deux fois la coupure, elle atteint déjà 87 % de la vitesse du son."
   },
   {
    "schema_version": 0,
@@ -2766,12 +3071,46 @@
     ],
     "calcul": [
      [
+      "m",
+      "rapport des deux sections"
+     ],
+     [
+      "k",
+      "nombre d'onde, $2\\pi/\\lambda$ (rad/m)"
+     ],
+     [
+      "L",
+      "longueur (m)"
+     ],
+     [
+      "TL",
+      "perte en transmission (dB)"
+     ],
+     [
       "f",
       "fréquence (Hz)"
      ],
      [
       "c",
       "célérité de l'onde (m/s)"
+     ],
+     [
+      "n",
+      "numéro entier : mode ou harmonique"
+     ]
+    ],
+    "pratique": [
+     [
+      "m",
+      "rapport des deux sections"
+     ],
+     [
+      "k",
+      "nombre d'onde, $2\\pi/\\lambda$ (rad/m)"
+     ],
+     [
+      "L",
+      "longueur (m)"
      ],
      [
       "n",
@@ -2785,7 +3124,9 @@
    "explication": "**Le mot.** La perte en transmission compare l'énergie qui arrive à celle qui passe.\n\n**L'image.** Un écho de couloir. À chaque changement brusque de largeur, une partie de l'onde fait demi-tour.\n\n**Ce qui joue.** Rapport des sections ×2 : environ +6 dB, s'il est déjà grand. Longueur ×2 : même maximum, mais à une fréquence deux fois plus basse. Quand une demi-onde tient juste dans la chambre, elle devient transparente.\n\n**La limite.** La formule suppose une onde plane, donc une fréquence sous la coupure de la chambre.\n\n**La même idée ailleurs.** C'est un problème d'impédance, comme à l'interface air-eau : changer de section brutalement, c'est changer d'impédance.",
    "pratique": "Pour gagner plus, on augmente $m$ ou on met plusieurs chambres. Les creux à $kL = n\\pi$ se comblent avec des tubes prolongés dans la chambre. Au-dessus de la coupure de la chambre, la formule n'est plus valide.",
    "calcul": "**Données.** Un silencieux simple est une chambre d'expansion de $0{,}5\\,\\mathrm{m}$ de long. Son diamètre est 3 fois celui du tuyau d'entrée et de sortie. On reste en onde plane. On néglige l'écoulement et les pertes.\n\nLe rapport des sections vaut $m = 3^2 = 9$. Le maximum a lieu quand $\\sin^2 kL = 1$. On obtient $TL = 10\\log_{10}(1 + 0{,}25 \\times 8{,}89^2) = 10\\log_{10}(20{,}75) \\approx 13{,}2\\,\\mathrm{dB}$. Le premier maximum est à $f = c/4L \\approx 172\\,\\mathrm{Hz}$. La perte est nulle quand $kL = n\\pi$, par exemple à $343\\,\\mathrm{Hz}$.",
-   "reference": "Munjal, *Acoustics of Ducts and Mufflers*, 2e éd."
+   "reference": "Munjal, *Acoustics of Ducts and Mufflers*, 2e éd.",
+   "idee": "Sans absorbant, la chambre **renvoie** le son au lieu de l'absorber. Plus le changement de section est brusque, plus elle en renvoie.",
+   "voir": "Augmente le rapport des sections : les bosses montent, mais restent aux mêmes fréquences."
   },
   {
    "schema_version": 0,
@@ -2934,6 +3275,14 @@
     ],
     "explication": [
      [
+      "\\rho",
+      "masse volumique du fluide (kg/m³)"
+     ],
+     [
+      "c",
+      "célérité de l'onde (m/s)"
+     ],
+     [
       "P",
       "puissance (W)"
      ],
@@ -2948,6 +3297,26 @@
     ],
     "calcul": [
      [
+      "\\rho",
+      "masse volumique du fluide (kg/m³)"
+     ],
+     [
+      "c",
+      "célérité de l'onde (m/s)"
+     ],
+     [
+      "p_{\\mathrm{eff}}",
+      "pression efficace (Pa)"
+     ],
+     [
+      "L_{p}",
+      "niveau de pression (dB)"
+     ],
+     [
+      "I",
+      "intensité acoustique : puissance par m² (W/m²)"
+     ],
+     [
       "L_{I}",
       "niveau d'intensité (dB)"
      ]
@@ -2959,7 +3328,9 @@
    "explication": "**Le mot.** L'intensité est la puissance qui traverse un mètre carré.\n\n**L'image.** Le décibel compte les zéros. Chaque tranche de 10 dB ajoute un zéro à l'énergie.\n\n**Ce qui joue.** Pression ×2 : intensité ×4, soit +6 dB. Milieu d'impédance $\\rho c$ deux fois plus forte : intensité ÷2, à pression égale.\n\n**La même idée ailleurs.** Comme en électricité, où $P = U^2/R$ : la pression joue la tension et $\\rho c$ la résistance.",
    "pratique": "Repère : 100 dB dans l'air donnent environ 10 mW/m². Ce lien entre niveau et intensité ne vaut que pour une onde progressive.",
    "calcul": "**Données.** Une onde plane progressive a un niveau de pression de $100\\,\\mathrm{dB}$ re 20 µPa, dans l'air ($\\rho c = 413\\,\\mathrm{Pa{\\cdot}s/m}$).\n\n$p_\\mathrm{eff} = 20\\cdot10^{-6} \\times 10^{L_p/20} = 2\\,\\mathrm{Pa}$. $I = p_\\mathrm{eff}^2/413 = 9{,}69\\,\\mathrm{mW/m^2}$.\n\nSon niveau d'intensité vaut $L_I = 99{,}9\\,\\mathrm{dB}$ : dans l'air, $L_I \\approx L_p$ car $\\rho c \\approx 400$.",
-   "reference": "Fahy, *Sound Intensity*, 2e éd., chap. 2."
+   "reference": "Fahy, *Sound Intensity*, 2e éd., chap. 2.",
+   "idee": "Le décibel compte des **multiplications** : ajouter 10 dB, c'est multiplier l'énergie par 10.",
+   "voir": "À 10 dB : ×10. À 20 dB : ×100."
   },
   {
    "schema_version": 0,
@@ -3026,12 +3397,28 @@
     ],
     "explication": [
      [
+      "U",
+      "débit volumique, $uS$ (m³/s)"
+     ],
+     [
+      "u",
+      "vitesse des particules du fluide (m/s)"
+     ],
+     [
+      "S",
+      "aire de la surface (m²)"
+     ],
+     [
       "Z_{m}",
       "impédance mécanique : force par unité de vitesse (N·s/m)"
      ],
      [
       "Z_{s}",
       "impédance de surface : pression / vitesse (Pa·s/m)"
+     ],
+     [
+      "Z_{a}",
+      "impédance acoustique : pression par unité de débit (Pa·s/m³)"
      ]
     ]
    },
@@ -3159,8 +3546,20 @@
     ],
     "explication": [
      [
+      "p",
+      "pression acoustique (Pa)"
+     ],
+     [
       "f",
       "forme de l'onde : profil quelconque"
+     ],
+     [
+      "t",
+      "temps (s)"
+     ],
+     [
+      "x",
+      "position (m)"
      ],
      [
       "c",
@@ -3171,8 +3570,34 @@
       "dérivée du profil"
      ],
      [
+      "\\rho",
+      "masse volumique du fluide (kg/m³)"
+     ],
+     [
+      "u_{x}",
+      "vitesse des particules selon $x$ (m/s)"
+     ],
+     [
       "u",
       "vitesse des particules du fluide (m/s)"
+     ]
+    ],
+    "pratique": [
+     [
+      "p",
+      "pression acoustique (Pa)"
+     ],
+     [
+      "u_{x}",
+      "vitesse des particules selon $x$ (m/s)"
+     ],
+     [
+      "\\rho",
+      "masse volumique du fluide (kg/m³)"
+     ],
+     [
+      "c",
+      "célérité de l'onde (m/s)"
      ]
     ],
     "recto": [
@@ -3258,6 +3683,30 @@
       "Z_{c}",
       "impédance caractéristique (Pa·s/m)"
      ],
+     [
+      "\\rho",
+      "masse volumique du fluide (kg/m³)"
+     ],
+     [
+      "c",
+      "célérité de l'onde (m/s)"
+     ]
+    ],
+    "explication": [
+     [
+      "\\rho",
+      "masse volumique du fluide (kg/m³)"
+     ],
+     [
+      "c",
+      "célérité de l'onde (m/s)"
+     ],
+     [
+      "Z_{c}",
+      "impédance caractéristique (Pa·s/m)"
+     ]
+    ],
+    "pratique": [
      [
       "\\rho",
       "masse volumique du fluide (kg/m³)"
@@ -3372,10 +3821,24 @@
       "longueur d'onde (m)"
      ]
     ],
+    "explication": [
+     [
+      "\\lambda",
+      "longueur d'onde (m)"
+     ]
+    ],
     "calcul": [
      [
       "c",
       "célérité de l'onde (m/s)"
+     ],
+     [
+      "\\lambda",
+      "longueur d'onde (m)"
+     ],
+     [
+      "e",
+      "épaisseur du matériau absorbant (m)"
      ],
      [
       "f",
@@ -3389,7 +3852,9 @@
    "explication": "**Le mot.** Un matériau poreux dissipe le son par frottement de l'air dans ses pores.\n\n**L'image.** Un frein ne chauffe que si la roue tourne. La mousse freine l'air : sans mouvement d'air, elle ne dissipe rien.\n\n**Ce qui joue.** La vitesse de l'air est nulle au mur et maximale à $\\lambda/4$. Épaisseur ×2 : la mousse agit une octave plus bas. À 100 Hz, il faudrait 86 cm.\n\n**La même idée ailleurs.** Un amortisseur se place aussi là où la structure bouge le plus, jamais sur un nœud de vibration.",
    "pratique": "Décoller le même panneau de quelques centimètres du mur place la laine là où la vitesse est plus forte. On gagne en basse fréquence sans ajouter de matière.",
    "calcul": "**Données.** Un panneau de laine minérale de $5\\,\\mathrm{cm}$ est collé contre un mur rigide. Air : $c = 343\\,\\mathrm{m/s}$.\n\nContre un mur rigide, la vitesse particulaire est nulle. Elle est maximale à $\\lambda/4$ du mur.\n\nLe poreux dissipe par frottement : il n'agit que là où l'air bouge. Il faut $e \\ge \\lambda/4$.\n\n$f = 343/(4 \\times 0{,}05) = 1715\\,\\mathrm{Hz}$.",
-   "reference": "Cox, D'Antonio, *Acoustic Absorbers and Diffusers*, 3e éd."
+   "reference": "Cox, D'Antonio, *Acoustic Absorbers and Diffusers*, 3e éd.",
+   "idee": "Une mousse freine l'air **qui bouge**. Contre un mur rigide, l'air ne bouge pas, et la zone calme est large dans les graves.",
+   "voir": "Épaissis la mousse : l'air bouge à sa surface dès des fréquences plus basses."
   },
   {
    "schema_version": 0,
@@ -3458,6 +3923,14 @@
      [
       "c",
       "célérité de l'onde (m/s)"
+     ],
+     [
+      "\\sigma",
+      "résistance au passage de l'air (Pa·s/m²)"
+     ],
+     [
+      "e",
+      "épaisseur du matériau absorbant (m)"
      ]
     ]
    },
@@ -3620,6 +4093,20 @@
       "\\ell'",
       "épaisseur du panneau, avec corrections de bout (m)"
      ]
+    ],
+    "explication": [
+     [
+      "\\varepsilon",
+      "taux de perforation : part de surface percée"
+     ],
+     [
+      "\\ell'",
+      "épaisseur du panneau, avec corrections de bout (m)"
+     ],
+     [
+      "f_{0}",
+      "fréquence propre (Hz)"
+     ]
     ]
    },
    "enonce": "Un panneau perforé est posé devant une lame d'air d'épaisseur fixe. On double son taux de perforation, à épaisseur et diamètre de trous égaux.",
@@ -3689,11 +4176,23 @@
     ],
     "explication": [
      [
+      "S",
+      "aire de la surface (m²)"
+     ],
+     [
+      "\\alpha_{s}",
+      "absorption en champ diffus (salle réverbérante)"
+     ],
+     [
       "\\alpha_{0}",
       "absorption en incidence normale (tube)"
      ]
     ],
     "pratique": [
+     [
+      "\\alpha_{s}",
+      "absorption en champ diffus (salle réverbérante)"
+     ],
      [
       "\\alpha_{w}",
       "indice unique d'absorption"
@@ -3891,6 +4390,10 @@
      [
       "L_{Aeq}",
       "niveau équivalent pondéré A (dB(A))"
+     ],
+     [
+      "L_{Cpeak}",
+      "niveau de crête pondéré C (dB(C))"
      ]
     ]
    },
@@ -3984,8 +4487,24 @@
     ],
     "calcul": [
      [
+      "\\Delta r",
+      "écart entre les deux microphones (m)"
+     ],
+     [
       "c",
       "célérité de l'onde (m/s)"
+     ],
+     [
+      "k",
+      "nombre d'onde, $2\\pi/\\lambda$ (rad/m)"
+     ],
+     [
+      "\\varphi_{e}",
+      "erreur de phase entre les deux voies (rad)"
+     ],
+     [
+      "\\delta_{pI0}",
+      "le même écart, quand l'intensité vraie est nulle (dB)"
      ],
      [
       "K",
@@ -3995,6 +4514,16 @@
       "\\delta_{pI}",
       "écart mesuré entre niveau de pression et niveau d'intensité (dB)"
      ]
+    ],
+    "pratique": [
+     [
+      "k",
+      "nombre d'onde, $2\\pi/\\lambda$ (rad/m)"
+     ],
+     [
+      "\\Delta r",
+      "écart entre les deux microphones (m)"
+     ]
     ]
    },
    "enonce": "Une sonde d'intensité utilise deux micros proches. Elle devient peu fiable en **basse fréquence**.",
@@ -4003,7 +4532,9 @@
    "explication": "**Le mot.** Une sonde p-p déduit la vitesse de l'air de la différence de pression entre ses deux micros.\n\n**L'image.** Mesurer la pente d'un terrain presque plat avec deux piquets voisins. La moindre erreur de hauteur fausse tout. Avec des piquets écartés, elle compte moins.\n\n**Ce qui joue.** Fréquence ÷2 : marge −3 dB. Écartement ×2 : marge +3 dB. Erreur de phase ×2 : marge −3 dB.\n\n**La limite.** Un grand écartement fausse les aigus : il doit rester petit devant la longueur d'onde.\n\n**La même idée ailleurs.** Même piège qu'une dérivée numérique : soustraire deux valeurs presque égales amplifie l'erreur.",
    "pratique": "En basse fréquence, on prend un espaceur plus long (50 mm). En haute fréquence, un plus court, pour que $k\\Delta r$ reste petit.",
    "calcul": "**Données.** Une sonde d'intensité p-p a un espaceur $\\Delta r = 12\\,\\mathrm{mm}$. L'erreur de phase entre ses deux voies vaut $0{,}05{}^\\circ$. On mesure à $100\\,\\mathrm{Hz}$. Air : $c = 343\\,\\mathrm{m/s}$.\n\nLa sonde estime le gradient de pression par la différence de phase entre les micros. Cette différence vaut $k\\Delta r$ pour une onde plane axiale.\n\n$k\\Delta r = 1{,}83 \\times 0{,}012 = 0{,}022\\,\\mathrm{rad}$. $\\varphi_e = 8{,}73{\\cdot}10^{-4}\\,\\mathrm{rad}$.\n\nRapport : 25,2, soit $\\delta_{pI0} = 14\\,\\mathrm{dB}$.\n\nAvec $K = 7\\,\\mathrm{dB}$, le champ mesuré doit avoir $\\delta_{pI} < 7\\,\\mathrm{dB}$. Sinon l'erreur dépasse ±1 dB.",
-   "reference": "Fahy, *Sound Intensity*, 2e éd. ; ISO 9614-1."
+   "reference": "Fahy, *Sound Intensity*, 2e éd. ; ISO 9614-1.",
+   "idee": "La sonde lit une **différence** entre deux micros. Dans les graves, cette différence devient plus petite que l'erreur des micros.",
+   "voir": "Écarte les micros : le déphasage à mesurer grandit à toutes les fréquences."
   },
   {
    "schema_version": 0,
@@ -4084,10 +4615,32 @@
       "surface de référence, 1 m²"
      ]
     ],
+    "explication": [
+     [
+      "S",
+      "aire de la surface (m²)"
+     ],
+     [
+      "S_{0}",
+      "surface de référence, 1 m²"
+     ]
+    ],
     "calcul": [
      [
       "r",
       "distance à la source (m)"
+     ],
+     [
+      "\\bar{L}_{p}",
+      "niveau de pression moyen sur la surface (dB)"
+     ],
+     [
+      "S",
+      "aire de la surface (m²)"
+     ],
+     [
+      "L_{W}",
+      "niveau de puissance (dB)"
      ]
     ]
    },
@@ -4097,7 +4650,9 @@
    "explication": "**Le mot.** Le niveau de puissance décrit la machine. Le niveau de pression décrit un point de l'espace.\n\n**L'image.** Un arroseur de jardin. Tu mesures la pluie reçue par mètre carré. Pour trouver le débit total, tu multiplies par la surface arrosée.\n\n**La méthode.** 1) Moyenner les niveaux en énergie. 2) Calculer la surface de mesure. 3) Ajouter $10\\log_{10} S$, avec $S_0 = 1\\,\\mathrm{m^2}$.\n\n**Le contrôle.** Double le rayon : la pression baisse de 6 dB et la surface en ajoute 6. La puissance ne change pas, car elle appartient à la machine.\n\n**La même idée ailleurs.** C'est le théorème de Gauss : le flux à travers une surface fermée ne dépend que de ce qu'elle contient.",
    "pratique": "Si le bruit de fond est fort mais stationnaire, mesure plutôt l'intensité (ISO 9614) : une source extérieure apporte un flux net nul.",
    "calcul": "$r = 2\\,\\mathrm{m}$ et $\\bar L_p = 75\\,\\mathrm{dB}$ : $S = 2\\pi r^2 = 25\\,\\mathrm{m^2}$, donc $L_W = 75 + 14 = 89\\,\\mathrm{dB}$.",
-   "reference": "ISO 3744, *Détermination des niveaux de puissance acoustique — Méthode d'expertise*."
+   "reference": "ISO 3744, *Détermination des niveaux de puissance acoustique — Méthode d'expertise*.",
+   "idee": "Le niveau de pression dit ce qui passe par **mètre carré**. La puissance est le total sur toute la surface.",
+   "voir": "À 1 m², rien à ajouter. À 10 m², il faut ajouter 10 dB."
   },
   {
    "schema_version": 0,
@@ -4286,6 +4841,16 @@
       "L_{y}",
       "largeur du local (m)"
      ]
+    ],
+    "calcul": [
+     [
+      "c",
+      "célérité de l'onde (m/s)"
+     ],
+     [
+      "f",
+      "fréquence (Hz)"
+     ]
     ]
    },
    "enonce": "Une salle vide est plus longue que large, et plus large que haute. Ses parois sont rigides.",
@@ -4294,7 +4859,8 @@
    "explication": "**Le mot.** Un mode est une forme de vibration que la salle entretient à une fréquence précise.\n\n**L'image.** Une harpe : la corde la plus longue donne la note la plus grave. Ici, la corde est l'air entre deux murs.\n\n**Ce qui joue.** Longueur ×2 : fréquence ÷2. Les modes se combinent comme Pythagore : on ajoute les carrés, donc un mode mixte est toujours plus haut que chacun de ses axiaux.\n\n**La même idée ailleurs.** Une plaque appuyée sur ses bords se compte de la même façon, avec des demi-ondes dans chaque direction.",
    "pratique": "Repère : 5 m donnent 34 Hz. Dans une petite salle, ces modes sont séparés et les basses changent selon la place.",
    "calcul": "**Données.** Une salle rectangulaire mesure $5 \\times 4 \\times 3\\,\\mathrm{m}$. Les parois sont rigides. Air : $c = 343\\,\\mathrm{m/s}$.\n\n$f = 171{,}5 \\times \\sqrt{1/25 + 1/16} = 171{,}5 \\times 0{,}32 = 54{,}9\\,\\mathrm{Hz}$.\n\nLes modes axiaux voisins sont $(1,0,0)$ à $34{,}3\\,\\mathrm{Hz}$ et $(0,1,0)$ à $42{,}9\\,\\mathrm{Hz}$.",
-   "reference": "Kuttruff, *Room Acoustics*, 6e éd."
+   "reference": "Kuttruff, *Room Acoustics*, 6e éd.",
+   "idee": "La plus grande dimension accueille la plus **grande onde**, donc la fréquence la plus basse."
   },
   {
    "schema_version": 0,
@@ -4356,10 +4922,28 @@
       "longueur corrigée des effets de bout (m)"
      ]
     ],
+    "explication": [
+     [
+      "V",
+      "volume (m³)"
+     ]
+    ],
     "calcul": [
      [
       "a",
       "rayon (m)"
+     ],
+     [
+      "S",
+      "section du col (m²)"
+     ],
+     [
+      "L'",
+      "longueur corrigée des effets de bout (m)"
+     ],
+     [
+      "f_{0}",
+      "fréquence propre (Hz)"
      ]
     ]
    },
@@ -4369,7 +4953,8 @@
    "explication": "**Le mot.** Un résonateur de Helmholtz est une cavité fermée avec un col ouvert.\n\n**L'image.** Une seringue bouchée. Avec peu d'air, le piston est dur à enfoncer. Avec beaucoup d'air, il est souple.\n\n**Le sens de la formule.** L'air du goulot est la masse. L'air de la bouteille est le ressort. L'eau réduit le volume $V$ : le ressort se raidit et la note monte. Moitié moins d'air multiplie la fréquence par $\\sqrt2$, soit une demi-octave.\n\n**La limite.** L'image tient si la longueur d'onde est bien plus grande que la bouteille.\n\n**La même idée ailleurs.** Masse-ressort en mécanique, bobine-condensateur en électricité : c'est la même équation.",
    "pratique": "Même logique pour un résonateur de salle ou de conduit : grand volume et goulot long et étroit pour viser les graves.",
    "calcul": "Volume 1 L, goulot de 5 cm, rayon $a = 1\\,\\mathrm{cm}$. $S = \\pi a^2 = 3{,}14 \\times 10^{-4}\\,\\mathrm{m^2}$. $L' = 5 + 1{,}7 = 6{,}7\\,\\mathrm{cm}$, avec la correction de bout $1{,}7\\,a$. On trouve $f_0 = 118\\,\\mathrm{Hz}$.",
-   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd.",
+   "idee": "L'air du goulot est une masse, l'air de la bouteille est un **ressort**. Moins d'air fait un ressort plus raide, donc une note plus aiguë."
   },
   {
    "schema_version": 0,
@@ -4490,6 +5075,16 @@
       "\\Delta f",
       "largeur de bande (Hz)"
      ]
+    ],
+    "explication": [
+     [
+      "f",
+      "fréquence (Hz)"
+     ],
+     [
+      "\\Delta N",
+      "nombre de modes dans la bande"
+     ]
     ]
    },
    "enonce": "Dans une grande salle rectangulaire, on compte les modes dans deux bandes de tiers d'octave. L'une est centrée sur $100\\,\\mathrm{Hz}$, l'autre sur $1\\,\\mathrm{kHz}$. On utilise l'approximation asymptotique de la densité modale.",
@@ -4565,8 +5160,20 @@
       "vitesse des particules du fluide (m/s)"
      ],
      [
+      "p",
+      "pression acoustique (Pa)"
+     ],
+     [
+      "L",
+      "longueur (m)"
+     ],
+     [
       "\\lambda",
       "longueur d'onde (m)"
+     ],
+     [
+      "x",
+      "position (m)"
      ]
     ],
     "recto": [
@@ -4681,6 +5288,12 @@
       "rapport des chaleurs spécifiques du gaz (1,4 pour l'air)"
      ]
     ],
+    "explication": [
+     [
+      "\\gamma",
+      "rapport des chaleurs spécifiques du gaz (1,4 pour l'air)"
+     ]
+    ],
     "recto": [
      [
       "c",
@@ -4762,6 +5375,16 @@
      [
       "f",
       "fréquence (Hz)"
+     ]
+    ],
+    "explication": [
+     [
+      "c",
+      "célérité de l'onde (m/s)"
+     ],
+     [
+      "\\lambda",
+      "longueur d'onde (m)"
      ]
     ]
    },
@@ -4864,8 +5487,20 @@
     ],
     "explication": [
      [
+      "\\mathbf{u}",
+      "vitesse des particules du fluide (m/s)"
+     ],
+     [
       "\\rho",
       "masse volumique du fluide (kg/m³)"
+     ],
+     [
+      "t",
+      "temps (s)"
+     ],
+     [
+      "\\rho_{0}",
+      "masse volumique au repos (kg/m³)"
      ],
      [
       "\\rho'",
@@ -4989,6 +5624,12 @@
       "f",
       "fréquence (Hz)"
      ]
+    ],
+    "calcul": [
+     [
+      "\\alpha",
+      "atténuation par unité de distance (dB/m)"
+     ]
     ]
    },
    "enonce": "Un éclair proche claque. Un éclair lointain gronde.",
@@ -4997,7 +5638,9 @@
    "explication": "**Le mot.** La relaxation est le retard avec lequel les molécules d'air rendent l'énergie reçue. Ce retard transforme du son en chaleur.\n\n**L'image.** Une taxe prélevée à chaque oscillation. Un son aigu oscille plus de fois par mètre, donc il paie plus.\n\n**Ce qui joue.** Distance ×2 : perte en dB ×2. Fréquence ×2 : perte jusqu'à ×4. Humidité et température déplacent fortement la perte, car la vapeur d'eau change la relaxation des molécules.\n\n**La même idée ailleurs.** Un matériau viscoélastique amortit pour la même raison : sa réponse est en retard sur l'effort.",
    "pratique": "Repère : à 4 kHz, compte environ 30 dB par kilomètre dans l'air à 20 °C et 50 % d'humidité.",
    "calcul": "**Données.** Un son pur à $4\\,\\mathrm{kHz}$ se propage dans l'air à $20\\,{}^\\circ\\mathrm{C}$, avec une humidité relative de 50 % et une pression de 1 atm. On ignore la divergence géométrique et le sol.\n\nLa norme ISO 9613-1 donne $\\alpha \\approx 29{,}7\\,\\mathrm{dB/km}$ dans ces conditions. Sur $500\\,\\mathrm{m}$, on perd environ $15\\,\\mathrm{dB}$.\n\nTrois mécanismes agissent. La viscosité et la conduction thermique donnent l'absorption classique. Elle ne vaut ici que $2{,}6\\,\\mathrm{dB/km}$, soit 9 % du total.\n\nLe reste vient de la relaxation de vibration des molécules d'O₂ et de N₂. Dans ces conditions, la fréquence de relaxation de O₂ vaut environ $35\\,\\mathrm{kHz}$. Celle de N₂ vaut environ $330\\,\\mathrm{Hz}$.\n\nLa vapeur d'eau accélère ces relaxations. L'absorption dépend donc fortement de l'humidité et de la température.",
-   "reference": "ISO 9613-1, *Atténuation du son lors de sa propagation à l'air libre, partie 1*, 1993."
+   "reference": "ISO 9613-1, *Atténuation du son lors de sa propagation à l'air libre, partie 1*, 1993.",
+   "idee": "L'air prélève un peu d'énergie à chaque oscillation. Les aigus oscillent plus souvent : ils **s'éteignent en premier**.",
+   "voir": "Éloigne l'éclair : la perte grimpe partout, mais surtout dans les aigus."
   },
   {
    "schema_version": 0,
@@ -5089,6 +5732,10 @@
      ]
     ],
     "explication": [
+     [
+      "\\gamma",
+      "rapport des chaleurs spécifiques du gaz (1,4 pour l'air)"
+     ],
      [
       "c_{p}",
       "chaleur massique à pression constante (J/(kg·K))"
@@ -5183,6 +5830,14 @@
      ]
     ],
     "explication": [
+     [
+      "K",
+      "module de compressibilité (Pa)"
+     ],
+     [
+      "\\rho",
+      "masse volumique du milieu (kg/m³)"
+     ],
      [
       "\\gamma",
       "rapport des chaleurs spécifiques du gaz (1,4 pour l'air)"
@@ -5506,6 +6161,12 @@
       "T",
       "durée (s)"
      ]
+    ],
+    "calcul": [
+     [
+      "L_{EX,8h}",
+      "exposition au bruit ramenée à 8 h (dB(A))"
+     ]
     ]
    },
    "enonce": "Un poste de travail devient plus bruyant de **3 dB**. On veut garder la même dose de bruit sur la journée.",
@@ -5514,7 +6175,9 @@
    "explication": "**Le mot.** Le niveau d'exposition ramène tout le bruit d'une journée à un niveau constant sur 8 heures.\n\n**L'image.** Un seau sous un robinet. Si le débit double, le seau se remplit deux fois plus vite. La dose est la quantité d'eau, pas le débit.\n\n**Ce qui joue.** +3 dB : durée ÷2. +10 dB : durée ÷10. Durée ÷4 : niveau d'exposition −6 dB.\n\n**La même idée ailleurs.** La fatigue d'un matériau s'additionne aussi : peu de cycles forts abîment autant que beaucoup de cycles faibles. L'échange n'y suit pas la même loi.",
    "pratique": "Règle des 3 dB : à 92 dB(A), la durée qui donne 85 dB(A) sur 8 h est d'environ 1 h 36.",
    "calcul": "**Données.** Un technicien passe $2\\,\\mathrm{h}$ par jour près d'un banc d'essai à $92\\,\\mathrm{dB(A)}$. Le reste de sa journée est calme (bruit négligeable).\n\n$L_{EX,8h} = 92 + 10\\log_{10}(2/8) = 92 - 6{,}0 = 86{,}0\\,\\mathrm{dB(A)}$.\n\nIl dépasse la valeur d'action supérieure de 85 dB(A). L'employeur doit mettre en place un programme de réduction et faire porter les protecteurs.",
-   "reference": "Code du travail, articles R4431-1 et suivants ; ISO 9612."
+   "reference": "Code du travail, articles R4431-1 et suivants ; ISO 9612.",
+   "idee": "La dose est une **énergie** : intensité fois durée. Ajouter 3 dB double l'intensité, donc il faut deux fois moins de temps.",
+   "voir": "À 85 dB(A) : 8 h. À 88 dB(A) : 4 h."
   },
   {
    "schema_version": 0,
@@ -5631,6 +6294,12 @@
       "\\lambda",
       "longueur d'onde (m)"
      ]
+    ],
+    "pratique": [
+     [
+      "\\lambda",
+      "longueur d'onde (m)"
+     ]
     ]
    },
    "enonce": "Une onde plane arrive en incidence normale sur une paroi parfaitement rigide.",
@@ -5731,6 +6400,24 @@
       "\\theta_{c}",
       "angle critique : au-delà, réflexion totale (rad)"
      ]
+    ],
+    "calcul": [
+     [
+      "c_{1}",
+      "célérité dans le premier milieu (m/s)"
+     ],
+     [
+      "c_{2}",
+      "célérité dans le second milieu (m/s)"
+     ],
+     [
+      "\\theta_{c}",
+      "angle critique : au-delà, réflexion totale (rad)"
+     ],
+     [
+      "\\theta_{2}",
+      "angle de réfraction, compté depuis la normale (rad)"
+     ]
     ]
    },
    "enonce": "Un son arrive de l'air sur l'eau, avec un angle de 45° par rapport à la verticale.",
@@ -5739,7 +6426,9 @@
    "explication": "**Le mot.** L'angle critique est l'angle au-delà duquel plus rien ne se propage de l'autre côté.\n\n**L'image.** Une rangée de marcheurs se tient par la main. Ceux qui entrent dans la zone rapide partent en avant et la ligne pivote. Au-delà d'un certain angle, elle ne peut plus pivoter assez.\n\n**Ce qui joue.** Seul le rapport des célérités compte, pas la fréquence. Célérités proches : l'angle critique s'ouvre vers 90°. Ici, l'eau est 4,3 fois plus rapide : il tombe à 13°.\n\n**La même idée ailleurs.** C'est la réflexion totale des fibres optiques. La lumière y est piégée côté verre, car elle va plus vite dehors.",
    "pratique": "Une source en l'air n'éclaire donc la mer que par un cône étroit sous elle. De l'eau vers l'air, il n'y a pas d'angle critique.",
    "calcul": "**Données.** Une onde plane passe de l'air ($c_1 = 343\\,\\mathrm{m/s}$) à l'eau ($c_2 = 1480\\,\\mathrm{m/s}$). L'angle d'incidence est mesuré par rapport à la normale.\n\n$\\sin\\theta_c = 343/1480 = 0{,}232$, donc $\\theta_c = 13{,}4{}^\\circ$.\n\nAu-delà, $\\sin\\theta_2$ dépasserait 1. L'onde transmise devient évanescente : la réflexion est totale.",
-   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd.",
+   "idee": "Le son va plus vite dans l'eau, donc le rayon s'écarte de la verticale. Au-delà de 13°, il ne peut plus s'écarter assez et **rien n'entre**.",
+   "voir": "La courbe s'arrête vers 13° : c'est l'angle critique. Rapproche les célérités : elle s'arrête plus loin."
   },
   {
    "schema_version": 0,
@@ -5796,6 +6485,20 @@
       "\\alpha",
       "coefficient d'absorption : part d'énergie absorbée"
      ]
+    ],
+    "calcul": [
+     [
+      "R",
+      "coefficient de réflexion en pression"
+     ],
+     [
+      "\\mathrm{TOS}",
+      "taux d'ondes stationnaires : pression max / pression min"
+     ],
+     [
+      "\\alpha",
+      "coefficient d'absorption : part d'énergie absorbée"
+     ]
     ]
    },
    "enonce": "Au bout d'un tube, un matériau absorbe **tout** le son. Une sonde mesure la pression le long du tube.",
@@ -5804,7 +6507,8 @@
    "explication": "**Le mot.** Une onde stationnaire naît quand une onde croise sa propre réflexion. Le rapport maximum/minimum mesure la force de cette réflexion.\n\n**L'image.** Des vagues sur une digue ou sur une plage. La digue les renvoie et l'eau clapote sur place. La plage les avale et rien ne revient.\n\n**Ce qui joue.** Rapport maximum/minimum de 1 : absorption totale. Rapport 3 : 75 % absorbés. Rapport 10 : un tiers environ. Rapport infini : rien.\n\n**La même idée ailleurs.** Les radioélectriciens mesurent le même rapport sur un câble d'antenne : 1 veut dire que tout passe.",
    "pratique": "Cette méthode (ISO 10534-1) est lente : un point par fréquence. La méthode à deux microphones (ISO 10534-2) la remplace souvent.",
    "calcul": "**Données.** Dans un tube à ondes stationnaires (tube de Kundt), un échantillon ferme le bout du tube. Une sonde mobile mesure la pression. Le rapport entre pression maximale et pression minimale vaut 3.\n\n$|R| = (\\mathrm{TOS} - 1)/(\\mathrm{TOS} + 1) = 0{,}5$. Donc $\\alpha = 1 - 0{,}25 = 0{,}75$.\n\nLe TOS ne donne que le module de $R$. La position du premier minimum donne sa phase, donc l'impédance de l'échantillon.",
-   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd.",
+   "idee": "Les creux et les bosses viennent de l'onde réfléchie. **Sans retour**, il n'y a rien à superposer : l'amplitude est la même partout."
   },
   {
    "schema_version": 0,
@@ -5939,6 +6643,10 @@
      [
       "c",
       "célérité de l'onde (m/s)"
+     ],
+     [
+      "\\tau_{I}",
+      "part d'intensité transmise"
      ]
     ]
    },
@@ -5947,7 +6655,10 @@
    "formule": "$$\\tau_I = \\frac{4 Z_1 Z_2}{(Z_1+Z_2)^2}$$",
    "explication": "Le rapport $\\rho c$ eau / air vaut environ 3600. Une onde ne passe bien que si les deux milieux ont des impédances proches. Ici $\\tau_I \\approx 4/3600 \\approx 0{,}1\\,\\%$ : 99,9 % de l'énergie est réfléchie. La transmission perd environ 30 dB.",
    "pratique": "Même raison pour le gel d'échographie : il supprime la couche d'air entre la sonde et la peau.",
-   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd.",
+   "idee": "Le son passe bien entre deux milieux d'impédances **proches**. Celle de l'eau est 3600 fois plus grande que celle de l'air : presque tout rebondit.",
+   "image": "Lance une balle de ping-pong contre une boule de pétanque. La balle repart avec presque toute son énergie, la boule bouge à peine.",
+   "voir": "À 1, les impédances sont égales : tout passe. À 3600 (air vers eau), il reste 0,1 %."
   },
   {
    "schema_version": 0,
@@ -6035,6 +6746,28 @@
       "V",
       "volume (m³)"
      ]
+    ],
+    "calcul": [
+     [
+      "\\bar{\\alpha}",
+      "absorption moyenne des parois"
+     ],
+     [
+      "V",
+      "volume (m³)"
+     ],
+     [
+      "S",
+      "aire de la surface (m²)"
+     ],
+     [
+      "A",
+      "aire d'absorption équivalente (m²)"
+     ],
+     [
+      "T",
+      "durée de réverbération (s)"
+     ]
     ]
    },
    "enonce": "Une salle résonne trop. Tu **doubles** son aire d'absorption, sans changer son volume.",
@@ -6043,7 +6776,9 @@
    "explication": "**Le mot.** Le temps de réverbération est la durée que met le son à baisser de 60 dB. L'aire d'absorption est la surface de fenêtre ouverte équivalente.\n\n**L'image.** Une baignoire qui se vide. Le volume de la salle est l'eau. L'absorption est la taille de la bonde.\n\n**Ce qui joue.** Volume ×2 : durée ×2. Absorption ×2 : durée ÷2, et niveau diffus −3 dB. La position de la source ne joue pas.\n\n**La limite.** Sabine suppose une absorption faible et bien répartie.\n\n**La même idée ailleurs.** C'est un réservoir qui se vide, comme un condensateur dans une résistance. La SEA fait le même bilan pour des vibrations.",
    "pratique": "Pour une salle de réunion, on vise environ 0,6 s. Il faudrait ici presque doubler l'aire d'absorption.",
    "calcul": "**Données.** Une salle mesure $10 \\times 8 \\times 3\\,\\mathrm{m}$. Le coefficient d'absorption moyen des parois vaut $\\bar\\alpha = 0{,}15$.\n\n$V = 240\\,\\mathrm{m^3}$. $S = 2(80 + 30 + 24) = 268\\,\\mathrm{m^2}$. $A = 0{,}15 \\times 268 = 40{,}2\\,\\mathrm{m^2}$.\n\n$T = 0{,}161 \\times 240/40{,}2 = 0{,}96\\,\\mathrm{s}$.\n\n$\\bar\\alpha = 0{,}15$ est faible : Sabine reste valable.",
-   "reference": "Kuttruff, *Room Acoustics*, 6e éd."
+   "reference": "Kuttruff, *Room Acoustics*, 6e éd.",
+   "idee": "La salle est un **réservoir d'énergie** sonore. Doubler l'absorption, c'est le vider deux fois plus vite.",
+   "voir": "Passe de 20 à 40 m² : la durée est divisée par 2. Double le volume : elle double."
   },
   {
    "schema_version": 0,
@@ -6130,6 +6865,18 @@
      [
       "A",
       "aire d'absorption équivalente (m²)"
+     ],
+     [
+      "T",
+      "durée de réverbération (s)"
+     ],
+     [
+      "V",
+      "volume (m³)"
+     ],
+     [
+      "S",
+      "aire de la surface (m²)"
      ]
     ]
    },
@@ -6223,6 +6970,20 @@
       "A",
       "aire d'absorption équivalente (m²)"
      ]
+    ],
+    "calcul": [
+     [
+      "A",
+      "aire d'absorption équivalente (m²)"
+     ],
+     [
+      "Q",
+      "facteur de directivité (1 : source omnidirectionnelle)"
+     ],
+     [
+      "r_{c}",
+      "distance critique : champ direct = champ réverbéré (m)"
+     ]
     ]
    },
    "enonce": "Une personne parle dans une salle de réunion ordinaire. Tu t'éloignes d'elle.",
@@ -6231,7 +6992,9 @@
    "explication": "**Le mot.** Le champ direct vient tout droit de la source. Le champ diffus est la somme des réflexions, presque égale partout.\n\n**L'image.** Une bougie dans une pièce blanche. Tout près, tu vois sa flamme. Plus loin, tu vois surtout la lumière renvoyée par les murs.\n\n**Ce qui joue.** Absorption ×4 : distance ×2. Source quatre fois plus directive : distance ×2. La puissance de la source ne joue pas, car elle augmente les deux champs.\n\n**La même idée ailleurs.** C'est un rapport signal sur bruit, où le bruit est la salle elle-même.",
    "pratique": "Dans un atelier, un écran près d'une machine n'aide que dans la zone de champ direct. Plus loin, il faut absorber.",
    "calcul": "**Données.** Une salle a une aire d'absorption équivalente $A = 40\\,\\mathrm{m^2}$. Une source omnidirectionnelle ($Q = 1$) y fonctionne.\n\n$r_c = \\sqrt{40/(16\\pi)} = \\sqrt{0{,}796} = 0{,}89\\,\\mathrm{m}$.\n\nAu-delà d'un mètre environ, le champ diffus domine. Le niveau devient presque uniforme dans la salle.",
-   "reference": "Kuttruff, *Room Acoustics*, 6e éd."
+   "reference": "Kuttruff, *Room Acoustics*, 6e éd.",
+   "idee": "Le son direct faiblit avec la distance. Le son renvoyé par les murs est **le même partout**. À environ 1 m, le second prend le dessus.",
+   "voir": "La courbe descend, puis devient plate : là, tu entends la salle. Ajoute de l'absorption : le plat commence plus loin."
   },
   {
    "schema_version": 0,
@@ -6396,8 +7159,20 @@
     ],
     "explication": [
      [
+      "W",
+      "puissance acoustique rayonnée (W)"
+     ],
+     [
+      "I",
+      "intensité acoustique : puissance par m² (W/m²)"
+     ],
+     [
       "p",
       "pression acoustique (Pa)"
+     ],
+     [
+      "L_{p}",
+      "niveau de pression (dB)"
      ]
     ],
     "recto": [
@@ -6504,6 +7279,24 @@
      [
       "r",
       "distance à la source (m)"
+     ]
+    ],
+    "explication": [
+     [
+      "k",
+      "nombre d'onde, $2\\pi/\\lambda$ (rad/m)"
+     ],
+     [
+      "r",
+      "distance à la source (m)"
+     ],
+     [
+      "\\rho",
+      "masse volumique du fluide (kg/m³)"
+     ],
+     [
+      "c",
+      "célérité de l'onde (m/s)"
      ]
     ],
     "recto": [
@@ -6705,7 +7498,25 @@
       "longueur d'onde (m)"
      ]
     ],
+    "explication": [
+     [
+      "k",
+      "nombre d'onde, $2\\pi/\\lambda$ (rad/m)"
+     ],
+     [
+      "r",
+      "distance à la source (m)"
+     ],
+     [
+      "\\lambda",
+      "longueur d'onde (m)"
+     ]
+    ],
     "calcul": [
+     [
+      "r",
+      "distance à la source (m)"
+     ],
      [
       "c",
       "célérité de l'onde (m/s)"
@@ -6722,7 +7533,9 @@
    "explication": "**Le mot.** Le champ proche est la zone autour d'une source où l'air bouge beaucoup sans emporter d'énergie.\n\n**L'image.** Un ballon qui gonfle et dégonfle lentement sous l'eau. L'eau proche s'écarte, puis revient. Elle agit comme une masse accrochée au ballon.\n\n**Le sens de la formule.** $kr$ compare la distance à la longueur d'onde. Pour $kr \\ll 1$, l'inertie domine : pression et vitesse sont presque en quadrature, donc presque aucune énergie ne part. Pour $kr \\gg 1$, elles sont en phase et l'onde emporte l'énergie.\n\n**La nuance.** Une petite part active existe toujours en champ proche. C'est elle qui forme le son lointain.\n\n**La même idée ailleurs.** Une antenne radio a la même frontière, à $\\lambda/2\\pi$. L'eau entraînée par une coque est aussi un champ proche.",
    "pratique": "Repère : à $100\\,\\mathrm{Hz}$ dans l'air, la frontière est à environ 55 cm. Plus près, le niveau de vitesse ne donne pas la puissance rayonnée.",
    "calcul": "$r = c/(2\\pi f) = 343/(2\\pi \\times 100) = 0{,}55\\,\\mathrm{m}$. À cette distance, pression et vitesse sont déphasées de $45{}^\\circ$.",
-   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd.",
+   "idee": "Tout près d'une petite source, l'air a la place de **s'écarter** au lieu de se comprimer. Il se comporte comme une masse, pas comme un ressort.",
+   "voir": "Descends sous 0,16 : la courbe s'envole. Beaucoup de mouvement, peu de pression."
   },
   {
    "schema_version": 0,
@@ -6786,8 +7599,40 @@
     ],
     "explication": [
      [
+      "d",
+      "distance entre les deux sources (m)"
+     ],
+     [
+      "k",
+      "nombre d'onde, $2\\pi/\\lambda$ (rad/m)"
+     ],
+     [
       "\\lambda",
       "longueur d'onde (m)"
+     ]
+    ],
+    "calcul": [
+     [
+      "d",
+      "distance entre les deux sources (m)"
+     ],
+     [
+      "k",
+      "nombre d'onde, $2\\pi/\\lambda$ (rad/m)"
+     ],
+     [
+      "W",
+      "puissance acoustique rayonnée (W)"
+     ],
+     [
+      "W_{1}",
+      "puissance d'une source seule (W)"
+     ]
+    ],
+    "pratique": [
+     [
+      "d",
+      "distance entre les deux sources (m)"
      ]
     ]
    },
@@ -6797,7 +7642,8 @@
    "explication": "**Le mot.** Un dipôle est une paire de sources proches qui poussent en sens contraire.\n\n**L'image.** Une rame agitée lentement dans l'eau. L'eau glisse autour du bord et comble le vide derrière : aucune vague ne part. C'est le court-circuit acoustique.\n\n**Le sens de la formule.** $d$ est la distance entre l'avant et l'arrière. Seul compte $kd$, c'est-à-dire $d$ comparée à la longueur d'onde. Si $d$ est petite, l'air a le temps de faire le tour et les deux faces s'annulent.\n\n**La limite.** Quand $d$ approche $\\lambda/2$, l'air n'a plus le temps. L'annulation disparaît.\n\n**La même idée ailleurs.** Une plaque sous sa fréquence critique fait pareil : ses bosses et ses creux voisins s'annulent.",
    "pratique": "Repère : avec $d = 10\\,\\mathrm{cm}$ à $100\\,\\mathrm{Hz}$, la paire rayonne environ 20 dB de moins qu'une seule des deux sources. La caisse isole l'arrière et supprime le court-circuit.",
    "calcul": "$d = 10\\,\\mathrm{cm}$ à $100\\,\\mathrm{Hz}$ : $k = 2\\pi \\times 100/343 = 1{,}83\\,\\mathrm{m^{-1}}$ et $kd = 0{,}183$. Donc $W/W_1 = 0{,}0112$, soit $-19{,}5\\,\\mathrm{dB}$.",
-   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd."
+   "reference": "Kinsler, Frey, Coppens, Sanders, *Fundamentals of Acoustics*, 4e éd.",
+   "idee": "L'avant pousse l'air pendant que l'arrière l'aspire. Dans les basses, l'air a le temps de **faire le tour** : les deux faces s'annulent."
   },
   {
    "schema_version": 0,
@@ -6862,6 +7708,16 @@
      [
       "Q",
       "facteur de directivité (1 : source omnidirectionnelle)"
+     ]
+    ],
+    "explication": [
+     [
+      "Q",
+      "facteur de directivité (1 : source omnidirectionnelle)"
+     ],
+     [
+      "DI",
+      "indice de directivité (dB)"
      ]
     ]
    },
@@ -6937,8 +7793,24 @@
     ],
     "calcul": [
      [
+      "\\rho",
+      "masse volumique du fluide (kg/m³)"
+     ],
+     [
+      "c",
+      "célérité de l'onde (m/s)"
+     ],
+     [
+      "p",
+      "pression acoustique (Pa)"
+     ],
+     [
       "I",
       "intensité acoustique : puissance par m² (W/m²)"
+     ],
+     [
+      "W",
+      "puissance acoustique rayonnée (W)"
      ]
     ]
    },
@@ -6948,7 +7820,8 @@
    "explication": "**Le mot.** La sensibilité est le niveau produit à 1 m pour 1 W électrique.\n\n**L'image.** Une petite rame dans l'air. L'air est trop léger : la membrane patine et bouge surtout sa propre masse.\n\n**Ce qui joue.** Sensibilité +3 dB : rendement ×2. +10 dB : rendement ×10. À sensibilité fixée, puissance électrique ×2 : son +3 dB, même rendement.\n\n**La même idée ailleurs.** C'est un défaut d'adaptation d'impédance. Un pavillon l'améliore, comme un transformateur entre deux circuits.",
    "pratique": "Plus de 99 % de la puissance électrique finit en chaleur dans la bobine. Chaque +3 dB de sensibilité double le rendement.",
    "calcul": "**Données.** Un haut-parleur monté dans un grand baffle a une sensibilité de $88\\,\\mathrm{dB}$ SPL à $1\\,\\mathrm{m}$ pour $1\\,\\mathrm{W}$ électrique. On suppose un rayonnement uniforme dans le demi-espace. $\\rho c = 413\\,\\mathrm{Pa{\\cdot}s/m}$.\n\n$p = 20\\cdot10^{-6} \\times 10^{88/20} = 0{,}502\\,\\mathrm{Pa}$.\n\n$I = p^2/(\\rho c) = 6{,}1\\cdot10^{-4}\\,\\mathrm{W/m^2}$. Surface du demi-espace à $1\\,\\mathrm{m}$ : $2\\pi\\,\\mathrm{m^2}$.\n\n$W = 3{,}84\\,\\mathrm{mW}$. Le rendement vaut donc 0,38 %.",
-   "reference": "Beranek, Mellow, *Acoustics: Sound Fields and Transducers*."
+   "reference": "Beranek, Mellow, *Acoustics: Sound Fields and Transducers*.",
+   "idee": "L'air est bien trop **léger** pour la membrane. Presque toute l'électricité devient de la chaleur, très peu devient du son."
   },
   {
    "schema_version": 0,
@@ -9387,6 +10260,26 @@
       "n",
       "vitesse de rotation (tr/s)"
      ]
+    ],
+    "explication": [
+     [
+      "n",
+      "vitesse de rotation (tr/s)"
+     ],
+     [
+      "f_{\\mathrm{BPF}}",
+      "fréquence de passage des pales (Hz)"
+     ]
+    ],
+    "pratique": [
+     [
+      "Z",
+      "nombre de pales"
+     ],
+     [
+      "n",
+      "vitesse de rotation (tr/s)"
+     ]
     ]
    },
    "enonce": "Une hélice à 5 pales tourne à $120\\,\\mathrm{tr/min}$.",
@@ -9493,6 +10386,16 @@
       "\\theta_{s}",
       "décalage angulaire de la pale au rayon $r$ (rad)"
      ]
+    ],
+    "explication": [
+     [
+      "\\theta_{s}",
+      "décalage angulaire de la pale au rayon $r$ (rad)"
+     ],
+     [
+      "r",
+      "rayon sur la pale (m)"
+     ]
     ]
    },
    "enonce": "Pour réduire le bruit, on augmente fortement le dévers (skew) des pales d'une hélice. Les autres paramètres ne changent pas.",
@@ -9565,6 +10468,12 @@
       "k",
       "fréquence réduite (sans unité)"
      ],
+     [
+      "S",
+      "fonction de Sears : filtre de l'aile face à une rafale"
+     ]
+    ],
+    "explication": [
      [
       "S",
       "fonction de Sears : filtre de l'aile face à une rafale"
@@ -9890,6 +10799,12 @@
       "V_{c}",
       "volume de la poche de cavitation (m³)"
      ]
+    ],
+    "explication": [
+     [
+      "V_{c}",
+      "volume de la poche de cavitation (m³)"
+     ]
     ]
    },
    "enonce": "Un navire à hélice unique navigue d'abord sans cavitation. En accélérant, une poche de cavitation apparaît sur le dos des pales à chaque passage dans le pic de sillage, en haut.",
@@ -10070,8 +10985,30 @@
     ],
     "explication": [
      [
+      "q",
+      "ordre de l'harmonique d'effort (entier)"
+     ],
+     [
+      "k",
+      "numéro de la pale"
+     ],
+     [
+      "Z",
+      "nombre de pales"
+     ],
+     [
+      "m",
+      "ordre de l'harmonique (entier)"
+     ],
+     [
       "\\theta",
       "position angulaire de la pale (rad)"
+     ]
+    ],
+    "pratique": [
+     [
+      "Z",
+      "nombre de pales"
      ]
     ]
    },
@@ -10123,6 +11060,16 @@
      [
       "D",
       "diamètre (m)"
+     ]
+    ],
+    "explication": [
+     [
+      "n",
+      "vitesse de rotation (tr/s)"
+     ],
+     [
+      "J",
+      "paramètre d'avance (sans unité)"
      ]
     ],
     "pratique": [
@@ -10280,6 +11227,18 @@
      [
       "w",
       "coefficient de sillage : ralentissement de l'eau par la carène"
+     ]
+    ],
+    "explication": [
+     [
+      "\\eta_{H}",
+      "rendement de carène"
+     ]
+    ],
+    "pratique": [
+     [
+      "\\eta_{H}",
+      "rendement de carène"
      ]
     ],
     "recto": [
@@ -10523,6 +11482,22 @@
       "Z",
       "nombre de pales"
      ]
+    ],
+    "explication": [
+     [
+      "Z",
+      "nombre de pales"
+     ],
+     [
+      "m",
+      "numéro d'harmonique du sillage (entier)"
+     ]
+    ],
+    "pratique": [
+     [
+      "Z",
+      "nombre de pales"
+     ]
     ]
    },
    "enonce": "Un sous-marin a 4 barres de plongée et de direction en croix, devant l'hélice. Elles créent 4 défauts de sillage identiques, à $90{}^\\circ$ les uns des autres.",
@@ -10688,6 +11663,12 @@
      [
       "V",
       "vitesse de l'eau ou du navire (m/s)"
+     ]
+    ],
+    "explication": [
+     [
+      "\\sigma",
+      "nombre de cavitation : marge avant l'ébullition"
      ]
     ]
    },
@@ -11373,6 +12354,10 @@
      [
       "L",
       "longueur de l'antenne (m)"
+     ],
+     [
+      "\\theta_{0}",
+      "angle de dépointage du faisceau (rad)"
      ]
     ]
    },
@@ -11707,6 +12692,22 @@
     ],
     "explication": [
      [
+      "\\gamma",
+      "rapport des chaleurs spécifiques du gaz (1,4 pour l'air)"
+     ],
+     [
+      "p_{0}",
+      "pression statique (Pa)"
+     ],
+     [
+      "\\rho",
+      "masse volumique du fluide (kg/m³)"
+     ],
+     [
+      "f_{M}",
+      "fréquence de Minnaert : résonance de la bulle (Hz)"
+     ],
+     [
       "f",
       "fréquence (Hz)"
      ]
@@ -11842,8 +12843,28 @@
     ],
     "explication": [
      [
+      "k",
+      "nombre d'onde, $2\\pi/\\lambda$ (rad/m)"
+     ],
+     [
+      "a",
+      "rayon (m)"
+     ],
+     [
       "\\lambda",
       "longueur d'onde (m)"
+     ],
+     [
+      "\\rho",
+      "masse volumique du fluide (kg/m³)"
+     ],
+     [
+      "f",
+      "fréquence (Hz)"
+     ],
+     [
+      "R_{r}",
+      "résistance de rayonnement (N·s/m)"
      ]
     ],
     "recto": [
@@ -12029,6 +13050,16 @@
       "c",
       "célérité de l'onde (m/s)"
      ]
+    ],
+    "explication": [
+     [
+      "c",
+      "célérité de l'onde (m/s)"
+     ],
+     [
+      "\\theta",
+      "angle de rasance, compté depuis l'horizontale"
+     ]
     ]
    },
    "enonce": "En été, l'eau de surface est chaude. La célérité décroît avec la profondeur dans les 100 premiers mètres. Une source est placée à 10 m de profondeur.",
@@ -12117,6 +13148,16 @@
    "chapitre": "Propagation dans l'océan",
    "legendes": {
     "formule": [
+     [
+      "\\lambda",
+      "longueur d'onde (m)"
+     ],
+     [
+      "H",
+      "hauteur d'eau (m)"
+     ]
+    ],
+    "explication": [
      [
       "\\lambda",
       "longueur d'onde (m)"
@@ -12284,6 +13325,24 @@
       "\\varphi",
       "angle sous l'horizontale (rad)"
      ]
+    ],
+    "explication": [
+     [
+      "p",
+      "pression acoustique (Pa)"
+     ],
+     [
+      "k",
+      "nombre d'onde, $2\\pi/\\lambda$ (rad/m)"
+     ],
+     [
+      "h",
+      "immersion : profondeur sous la surface (m)"
+     ],
+     [
+      "\\varphi",
+      "angle sous l'horizontale (rad)"
+     ]
     ]
    },
    "enonce": "Une source ponctuelle émet à $20\\,\\mathrm{Hz}$ à $5\\,\\mathrm{m}$ sous une mer calme. Un hydrophone lointain la reçoit sous une rasance faible, environ $10{}^\\circ$. $c = 1500\\,\\mathrm{m/s}$.",
@@ -12410,6 +13469,12 @@
       "RL",
       "niveau de réverbération sonar (dB)"
      ]
+    ],
+    "explication": [
+     [
+      "SL",
+      "niveau de source (dB)"
+     ]
     ]
    },
    "enonce": "Un sonar actif travaille en petits fonds. Au moment où l'écho de la cible arrive, la réverbération du fond dépasse le bruit ambiant de 20 dB. On augmente le niveau d'émission de 6 dB.",
@@ -12472,6 +13537,12 @@
      [
       "DT",
       "seuil de détection (dB)"
+     ]
+    ],
+    "explication": [
+     [
+      "TL",
+      "perte en transmission (dB)"
      ]
     ]
    },
@@ -13757,6 +14828,16 @@
       "I",
       "matrice identité"
      ]
+    ],
+    "explication": [
+     [
+      "\\lambda",
+      "valeur propre"
+     ],
+     [
+      "A",
+      "matrice du système"
+     ]
     ]
    },
    "enonce": "On considère la matrice $A = \\begin{pmatrix} 2 & 1 \\\\ 1 & 2 \\end{pmatrix}$.",
@@ -13910,6 +14991,16 @@
      [
       "\\omega",
       "pulsation, $2\\pi f$ (rad/s)"
+     ]
+    ],
+    "explication": [
+     [
+      "M",
+      "matrice de masse"
+     ],
+     [
+      "K",
+      "matrice de raideur"
      ]
     ],
     "recto": [
@@ -14201,12 +15292,24 @@
     ],
     "explication": [
      [
+      "\\Delta p",
+      "laplacien de la pression"
+     ],
+     [
       "p''",
       "dérivée seconde de $p$ par rapport à $r$"
      ],
      [
+      "r",
+      "distance à la source (m)"
+     ],
+     [
       "p'",
       "dérivée de $p$ par rapport à $r$"
+     ],
+     [
+      "p",
+      "pression acoustique (Pa)"
      ],
      [
       "c",
@@ -14219,6 +15322,12 @@
      [
       "f",
       "forme de l'onde : profil quelconque"
+     ]
+    ],
+    "pratique": [
+     [
+      "r",
+      "distance à la source (m)"
      ]
     ],
     "recto": [
@@ -14378,8 +15487,24 @@
     ],
     "explication": [
      [
+      "p",
+      "pression acoustique (Pa)"
+     ],
+     [
+      "\\mathbf{u}",
+      "vitesse des particules du fluide (m/s)"
+     ],
+     [
+      "t",
+      "temps (s)"
+     ],
+     [
       "\\varphi",
       "potentiel des vitesses (m²/s)"
+     ],
+     [
+      "\\rho_{0}",
+      "masse volumique au repos (kg/m³)"
      ],
      [
       "\\Delta",
@@ -14437,6 +15562,16 @@
      [
       "z",
       "nombre complexe"
+     ]
+    ],
+    "explication": [
+     [
+      "z",
+      "nombre complexe"
+     ],
+     [
+      "\\varphi",
+      "phase (rad)"
      ]
     ],
     "recto": [
@@ -14516,6 +15651,30 @@
       "pulsation, $2\\pi f$ (rad/s)"
      ]
     ],
+    "explication": [
+     [
+      "x",
+      "signal étudié, fonction du temps"
+     ],
+     [
+      "t",
+      "temps (s)"
+     ],
+     [
+      "\\omega",
+      "pulsation, $2\\pi f$ (rad/s)"
+     ]
+    ],
+    "pratique": [
+     [
+      "\\omega",
+      "pulsation, $2\\pi f$ (rad/s)"
+     ],
+     [
+      "t",
+      "temps (s)"
+     ]
+    ],
     "recto": [
      [
       "x",
@@ -14593,8 +15752,22 @@
     ],
     "explication": [
      [
+      "\\omega",
+      "pulsation, $2\\pi f$ (rad/s)"
+     ],
+     [
       "m",
       "masse (kg)"
+     ]
+    ],
+    "pratique": [
+     [
+      "\\omega",
+      "pulsation, $2\\pi f$ (rad/s)"
+     ],
+     [
+      "t",
+      "temps (s)"
      ]
     ],
     "recto": [
@@ -14713,12 +15886,32 @@
     ],
     "explication": [
      [
+      "x",
+      "signal étudié, fonction du temps"
+     ],
+     [
       "\\omega_{1}",
       "pulsation du premier son (rad/s)"
      ],
      [
+      "t",
+      "temps (s)"
+     ],
+     [
       "\\Delta \\omega",
       "écart entre les deux pulsations (rad/s)"
+     ],
+     [
+      "\\bar{f}",
+      "moyenne des deux fréquences (Hz)"
+     ],
+     [
+      "\\Delta f",
+      "écart entre les deux fréquences (Hz)"
+     ],
+     [
+      "T_{b}",
+      "période des battements (s)"
      ]
     ],
     "recto": [
@@ -14814,6 +16007,10 @@
      ]
     ],
     "explication": [
+     [
+      "r",
+      "racine de l'équation caractéristique (s⁻¹)"
+     ],
      [
       "x",
       "fonction inconnue du temps"
@@ -14971,8 +16168,20 @@
       "pulsation propre sans amortissement (rad/s)"
      ],
      [
+      "t",
+      "temps (s)"
+     ],
+     [
       "\\omega",
       "pulsation, $2\\pi f$ (rad/s)"
+     ],
+     [
+      "x_{h}",
+      "solution libre, qui s'éteint"
+     ],
+     [
+      "x_{p}",
+      "solution particulière, imposée par l'excitation"
      ]
     ]
    },
@@ -15053,6 +16262,10 @@
     ],
     "explication": [
      [
+      "\\lambda",
+      "valeur propre"
+     ],
+     [
       "\\ddot{x}",
       "dérivée seconde de $x$ par rapport au temps"
      ],
@@ -15071,6 +16284,16 @@
      [
       "\\zeta",
       "taux d'amortissement (1 : critique)"
+     ]
+    ],
+    "pratique": [
+     [
+      "\\mathbf{x}",
+      "fonction inconnue du temps"
+     ],
+     [
+      "\\dot{x}",
+      "dérivée de $x$ par rapport au temps"
      ]
     ],
     "recto": [
@@ -15241,6 +16464,22 @@
     ],
     "explication": [
      [
+      "A",
+      "constante fixée par les conditions initiales ou par l'équation"
+     ],
+     [
+      "\\omega_{0}",
+      "pulsation propre sans amortissement (rad/s)"
+     ],
+     [
+      "t",
+      "temps (s)"
+     ],
+     [
+      "B",
+      "constante fixée par les conditions initiales ou par l'équation"
+     ],
+     [
       "\\zeta",
       "taux d'amortissement (1 : critique)"
      ]
@@ -15382,8 +16621,38 @@
     ],
     "explication": [
      [
+      "\\dot{x}",
+      "dérivée de $x$ par rapport au temps"
+     ],
+     [
+      "x",
+      "fonction inconnue du temps"
+     ],
+     [
       "a",
       "accélération (m/s²)"
+     ],
+     [
+      "\\dot{v}",
+      "dérivée de $v$ par rapport au temps"
+     ],
+     [
+      "v",
+      "vitesse, dérivée de $x$"
+     ],
+     [
+      "t",
+      "temps (s)"
+     ]
+    ],
+    "pratique": [
+     [
+      "\\zeta",
+      "taux d'amortissement (1 : critique)"
+     ],
+     [
+      "\\omega_{0}",
+      "pulsation propre sans amortissement (rad/s)"
      ],
      [
       "t",
@@ -15503,7 +16772,37 @@
       "pas de temps (s)"
      ]
     ],
+    "explication": [
+     [
+      "x",
+      "position (m)"
+     ],
+     [
+      "t",
+      "temps (s)"
+     ],
+     [
+      "c",
+      "célérité de l'onde (m/s)"
+     ],
+     [
+      "\\Delta t",
+      "pas de temps (s)"
+     ]
+    ],
     "pratique": [
+     [
+      "x",
+      "position (m)"
+     ],
+     [
+      "c",
+      "célérité de l'onde (m/s)"
+     ],
+     [
+      "t",
+      "temps (s)"
+     ],
      [
       "\\omega",
       "pulsation, $2\\pi f$ (rad/s)"
@@ -15626,6 +16925,14 @@
     ],
     "explication": [
      [
+      "t",
+      "temps (s)"
+     ],
+     [
+      "\\omega",
+      "pulsation, $2\\pi f$ (rad/s)"
+     ],
+     [
       "\\hat{p}",
       "amplitude complexe de la pression (Pa)"
      ],
@@ -15633,6 +16940,12 @@
       "c",
       "célérité de l'onde (m/s)"
      ],
+     [
+      "k",
+      "nombre d'onde, $2\\pi/\\lambda$ (rad/m)"
+     ]
+    ],
+    "pratique": [
      [
       "k",
       "nombre d'onde, $2\\pi/\\lambda$ (rad/m)"
@@ -15812,6 +17125,16 @@
       "f_{0}",
       "fréquence fondamentale du signal (Hz)"
      ]
+    ],
+    "explication": [
+     [
+      "A",
+      "amplitude de l'onde ou du signal"
+     ],
+     [
+      "n",
+      "numéro entier : mode ou harmonique"
+     ]
     ]
    },
    "enonce": "Un signal carré symétrique (valeur moyenne nulle, rapport cyclique 50 %) a une fréquence de $100\\,\\mathrm{Hz}$.",
@@ -15915,6 +17238,14 @@
      [
       "t",
       "temps (s)"
+     ],
+     [
+      "\\tau",
+      "retard (s)"
+     ],
+     [
+      "f",
+      "fréquence (Hz)"
      ]
     ],
     "recto": [
@@ -15993,6 +17324,12 @@
       "k",
       "numéro entier (raie, repliement, pôle ou instant)"
      ],
+     [
+      "f_{s}",
+      "fréquence d'échantillonnage (Hz)"
+     ]
+    ],
+    "explication": [
      [
       "f_{s}",
       "fréquence d'échantillonnage (Hz)"
@@ -16124,6 +17461,10 @@
     ],
     "explication": [
      [
+      "\\Delta t",
+      "pas de temps (s)"
+     ],
+     [
       "f_{s}",
       "fréquence d'échantillonnage (Hz)"
      ]
@@ -16198,6 +17539,14 @@
      ]
     ],
     "explication": [
+     [
+      "\\delta",
+      "écart entre la fréquence et la raie, en raies"
+     ],
+     [
+      "W",
+      "transformée de Fourier de la fenêtre"
+     ],
      [
       "k",
       "numéro entier (raie, repliement, pôle ou instant)"
@@ -16331,6 +17680,18 @@
      [
       "t",
       "temps (s)"
+     ],
+     [
+      "k",
+      "nombre d'onde, $2\\pi/\\lambda$ (rad/m)"
+     ],
+     [
+      "r",
+      "distance à la source (m)"
+     ],
+     [
+      "H_{0}",
+      "fonction de Hankel d'ordre 0, combinaison de $J_0$ et $Y_0$"
      ],
      [
       "L",
@@ -16513,6 +17874,18 @@
      ]
     ],
     "explication": [
+     [
+      "x",
+      "argument de la fonction, ici $kr$"
+     ],
+     [
+      "J_{0}",
+      "fonction de Bessel d'ordre 0"
+     ],
+     [
+      "Y_{0}",
+      "fonction de Bessel de seconde espèce d'ordre 0, infinie en 0"
+     ],
      [
       "k",
       "nombre d'onde, $2\\pi/\\lambda$ (rad/m)"
@@ -16698,6 +18071,18 @@
       "angle par rapport à l'axe (rad)"
      ],
      [
+      "x",
+      "argument de la fonction, ici $ka\\sin\\theta$"
+     ],
+     [
+      "k",
+      "nombre d'onde, $2\\pi/\\lambda$ (rad/m)"
+     ],
+     [
+      "a",
+      "rayon (m)"
+     ],
+     [
       "j_{1n}",
       "zéro numéro $n$ de $J_1$"
      ],
@@ -16708,6 +18093,16 @@
      [
       "D",
       "directivité : pression rapportée à celle de l'axe"
+     ]
+    ],
+    "pratique": [
+     [
+      "k",
+      "nombre d'onde, $2\\pi/\\lambda$ (rad/m)"
+     ],
+     [
+      "a",
+      "rayon (m)"
      ]
     ],
     "recto": [
@@ -16792,6 +18187,12 @@
      [
       "\\mathrm{RSB}",
       "rapport signal sur bruit"
+     ]
+    ],
+    "explication": [
+     [
+      "N",
+      "nombre d'éléments : mesures, capteurs ou échantillons"
      ]
     ]
    },
@@ -16901,6 +18302,12 @@
      [
       "\\sigma_{2}",
       "écart-type du second bruit"
+     ]
+    ],
+    "explication": [
+     [
+      "\\sigma",
+      "écart-type : dispersion autour de la moyenne"
      ]
     ]
    },
@@ -17030,6 +18437,12 @@
      [
       "\\Phi",
       "probabilité qu'une gaussienne réduite soit sous la valeur"
+     ]
+    ],
+    "explication": [
+     [
+      "\\sigma",
+      "écart-type : dispersion autour de la moyenne"
      ]
     ]
    },
@@ -17208,12 +18621,24 @@
     ],
     "explication": [
      [
+      "x",
+      "grandeur mesurée"
+     ],
+     [
       "n",
       "bruit ajouté au signal"
      ],
      [
       "\\sigma",
       "écart-type : dispersion autour de la moyenne"
+     ],
+     [
+      "\\sigma_{y}",
+      "écart-type de $y$"
+     ],
+     [
+      "\\rho",
+      "coefficient de corrélation, de −1 à 1"
      ],
      [
       "\\mathrm{RSB}",
@@ -17300,6 +18725,14 @@
     ],
     "explication": [
      [
+      "t",
+      "temps (s)"
+     ],
+     [
+      "\\delta",
+      "impulsion de Dirac"
+     ],
+     [
       "I",
       "impulsion du choc, aire sous la force (N·s)"
      ],
@@ -17313,6 +18746,14 @@
      ]
     ],
     "pratique": [
+     [
+      "h",
+      "réponse impulsionnelle : réponse à un choc unité"
+     ],
+     [
+      "t",
+      "temps (s)"
+     ],
      [
       "f_{s}",
       "fréquence d'échantillonnage (Hz)"
@@ -17487,6 +18928,16 @@
      [
       "f",
       "fréquence (Hz)"
+     ]
+    ],
+    "explication": [
+     [
+      "B",
+      "largeur de bande (Hz)"
+     ],
+     [
+      "\\tau",
+      "retard (s)"
      ]
     ],
     "recto": [
@@ -18996,6 +20447,12 @@
       "n",
       "nombre de points de Gauss"
      ]
+    ],
+    "explication": [
+     [
+      "n",
+      "nombre de points de Gauss"
+     ]
     ]
    },
    "enonce": "Pour un élément 1D, on doit intégrer exactement un polynôme de degré 5.",
@@ -19815,6 +21272,10 @@
     ],
     "pratique": [
      [
+      "R_{p0{,}2}",
+      "contrainte qui laisse 0,2 % d'allongement (Pa)"
+     ],
+     [
       "R_{e}",
       "limite d'élasticité (Pa)"
      ]
@@ -19902,6 +21363,16 @@
    "chapitre": "Matériaux et thermique",
    "legendes": {
     "formule": [
+     [
+      "E",
+      "module d'Young du matériau (Pa)"
+     ],
+     [
+      "\\rho",
+      "masse volumique du matériau (kg/m³)"
+     ]
+    ],
+    "explication": [
      [
       "E",
       "module d'Young du matériau (Pa)"
@@ -20049,9 +21520,27 @@
     ],
     "explication": [
      [
+      "\\alpha",
+      "coefficient de dilatation thermique (K⁻¹)"
+     ],
+     [
+      "\\Delta T",
+      "variation de température (K)"
+     ],
+     [
+      "E",
+      "module d'Young du matériau (Pa)"
+     ],
+     [
       "A",
       "aire de la section (m²)"
      ],
+     [
+      "L",
+      "longueur (m)"
+     ]
+    ],
+    "pratique": [
      [
       "L",
       "longueur (m)"
@@ -20141,6 +21630,14 @@
      ]
     ],
     "explication": [
+     [
+      "k_{p}",
+      "raideur des pièces serrées (N/m)"
+     ],
+     [
+      "k_{b}",
+      "raideur du boulon (N/m)"
+     ],
      [
       "\\Phi",
       "part de l'effort extérieur reprise par la vis"
@@ -20325,6 +21822,16 @@
       "hauteur de la section (m)"
      ]
     ],
+    "explication": [
+     [
+      "I",
+      "moment quadratique de la section (m⁴)"
+     ],
+     [
+      "h",
+      "hauteur de la section (m)"
+     ]
+    ],
     "pratique": [
      [
       "d",
@@ -20492,6 +21999,16 @@
       "\\sigma_{\\mathrm{nom}}",
       "contrainte nominale, sans l'effet de l'entaille (Pa)"
      ]
+    ],
+    "explication": [
+     [
+      "K_{t}",
+      "facteur de concentration de contrainte"
+     ],
+     [
+      "\\sigma_{\\mathrm{max}}",
+      "contrainte maximale (Pa)"
+     ]
     ]
    },
    "enonce": "Une large plaque est tendue à $50\\,\\mathrm{MPa}$ loin de toute singularité. On y perce un petit trou circulaire. On reste en régime élastique.",
@@ -20614,6 +22131,30 @@
       "\\varepsilon",
       "déformation : allongement relatif"
      ],
+     [
+      "\\nu",
+      "coefficient de Poisson (environ 0,3 pour l'acier)"
+     ]
+    ],
+    "explication": [
+     [
+      "\\varepsilon",
+      "déformation : allongement relatif"
+     ],
+     [
+      "\\nu",
+      "coefficient de Poisson (environ 0,3 pour l'acier)"
+     ],
+     [
+      "\\Delta V",
+      "variation de volume (m³)"
+     ],
+     [
+      "V",
+      "volume (m³)"
+     ]
+    ],
+    "pratique": [
      [
       "\\nu",
       "coefficient de Poisson (environ 0,3 pour l'acier)"
@@ -20799,6 +22340,16 @@
       "d",
       "distance entre l'axe et le centre de gravité (m)"
      ]
+    ],
+    "explication": [
+     [
+      "A",
+      "aire de la section (m²)"
+     ],
+     [
+      "d",
+      "distance entre l'axe et le centre de gravité (m)"
+     ]
     ]
    },
    "enonce": "Deux poutres en acier ont la même masse par mètre et la même hauteur. L'une a une section rectangulaire pleine. L'autre est un profilé en I.",
@@ -20890,6 +22441,20 @@
      [
       "I_{\\text{plat}}",
       "moment quadratique, section à plat (m⁴)"
+     ]
+    ],
+    "explication": [
+     [
+      "I",
+      "moment quadratique de la section (m⁴)"
+     ],
+     [
+      "b",
+      "largeur de la section ou de la plaque (m)"
+     ],
+     [
+      "h",
+      "hauteur de la section (m)"
      ]
     ]
    },
@@ -21255,6 +22820,12 @@
       "\\sigma",
       "contrainte (Pa)"
      ]
+    ],
+    "explication": [
+     [
+      "\\sigma",
+      "contrainte (Pa)"
+     ]
     ]
    },
    "enonce": "Une éprouvette est en traction simple, contrainte $\\sigma$ selon son axe.",
@@ -21412,6 +22983,10 @@
     ],
     "explication": [
      [
+      "L_{f}",
+      "longueur de flambement (m)"
+     ],
+     [
       "L",
       "longueur (m)"
      ]
@@ -21531,6 +23106,26 @@
       "t",
       "épaisseur (m)"
      ],
+     [
+      "b",
+      "largeur de la section ou de la plaque (m)"
+     ]
+    ],
+    "explication": [
+     [
+      "t",
+      "épaisseur (m)"
+     ],
+     [
+      "b",
+      "largeur de la section ou de la plaque (m)"
+     ],
+     [
+      "\\sigma_{\\mathrm{cr}}",
+      "contrainte critique de voilement (Pa)"
+     ]
+    ],
+    "pratique": [
      [
       "b",
       "largeur de la section ou de la plaque (m)"
@@ -21670,6 +23265,16 @@
       "\\tau_{\\mathrm{max}}",
       "contrainte de cisaillement maximale (Pa)"
      ]
+    ],
+    "explication": [
+     [
+      "J",
+      "constante de torsion de la section (m⁴)"
+     ],
+     [
+      "d",
+      "diamètre (m)"
+     ]
     ]
    },
    "enonce": "Un arbre plein transmet un couple constant. On double son diamètre. Longueur et matériau ne changent pas.",
@@ -21798,8 +23403,20 @@
     ],
     "explication": [
      [
+      "S",
+      "moment statique de la partie au-dessus de $y$ (m³)"
+     ],
+     [
+      "y",
+      "distance à la fibre neutre (m)"
+     ],
+     [
       "\\tau_{\\mathrm{max}}",
       "contrainte de cisaillement maximale (Pa)"
+     ],
+     [
+      "V",
+      "effort tranchant (N)"
      ],
      [
       "A",
@@ -22154,6 +23771,16 @@
      [
       "O",
       "ordre de grandeur du coût quand la taille augmente"
+     ]
+    ],
+    "explication": [
+     [
+      "O",
+      "ordre de grandeur du coût quand la taille augmente"
+     ],
+     [
+      "n",
+      "taille du problème : nombre d'éléments"
      ]
     ]
    },
@@ -22818,6 +24445,12 @@
       "x",
       "petit nombre quelconque"
      ]
+    ],
+    "pratique": [
+     [
+      "x",
+      "petit nombre quelconque"
+     ]
     ]
    },
    "enonce": "On calcule $(1 - \\cos x)/x^2$ pour un petit $x$, de deux façons mathématiquement égales. La limite exacte vaut $1/2$.",
@@ -22931,6 +24564,12 @@
       "A",
       "matrice du système"
      ],
+     [
+      "\\varepsilon",
+      "précision machine, $2{,}2\\cdot10^{-16}$ en double"
+     ]
+    ],
+    "explication": [
      [
       "\\varepsilon",
       "précision machine, $2{,}2\\cdot10^{-16}$ en double"
@@ -23119,6 +24758,12 @@
      [
       "N",
       "nombre d'éléments : mesures, capteurs ou échantillons"
+     ]
+    ],
+    "explication": [
+     [
+      "n",
+      "nombre d'essais"
      ]
     ]
    },
@@ -24776,6 +26421,18 @@
       "\\Delta f",
       "pas en fréquence du spectre (Hz)"
      ]
+    ],
+    "explication": [
+     [
+      "\\Delta f",
+      "pas en fréquence du spectre (Hz)"
+     ]
+    ],
+    "pratique": [
+     [
+      "\\Delta f",
+      "pas en fréquence du spectre (Hz)"
+     ]
     ]
    },
    "enonce": "On calcule la valeur efficace d'un bruit blanc de $0{,}01\\,\\mathrm{g^2/Hz}$ entre 20 et 2000 Hz. Le code affiche 1,99 g au lieu de 4,45 g.",
@@ -24876,6 +26533,10 @@
      ]
     ],
     "explication": [
+     [
+      "H",
+      "réponse en fréquence : sortie par unité d'entrée"
+     ],
      [
       "X",
       "transformée de Fourier (ou de Laplace) de l'entrée $x$"
@@ -25006,6 +26667,32 @@
       "S",
       "densité spectrale de puissance (unité²/Hz)"
      ]
+    ],
+    "explication": [
+     [
+      "Q",
+      "facteur de surtension, $1/(2\\zeta)$"
+     ]
+    ],
+    "calcul": [
+     [
+      "f_{n}",
+      "fréquence propre du mode étudié (Hz)"
+     ],
+     [
+      "Q",
+      "facteur de surtension, $1/(2\\zeta)$"
+     ],
+     [
+      "a_{\\mathrm{eff}}",
+      "accélération efficace (m/s²)"
+     ]
+    ],
+    "pratique": [
+     [
+      "f_{n}",
+      "fréquence propre du mode étudié (Hz)"
+     ]
     ]
    },
    "enonce": "Un équipement résonant est secoué par un bruit aléatoire large bande. On réduit son amortissement : son facteur $Q$ **double**.",
@@ -25014,7 +26701,9 @@
    "explication": "**Le mot.** $Q$ est l'amplification à la résonance. La DSP dit comment l'énergie d'un signal se répartit en fréquence. Ce calcul s'appelle la formule de Miles.\n\n**L'image.** Un tas de sable quatre fois plus haut et deux fois plus étroit. Il contient deux fois plus de sable. La valeur efficace en est la racine.\n\n**Ce qui joue.** $Q$ ×2 : ×1,4. Niveau de DSP ×2 : ×1,4. Fréquence propre ×2 : ×1,4, car la bande de résonance s'élargit.\n\n**La même idée ailleurs.** Un filtre électronique étroit fait pareil avec du bruit blanc : sa sortie dépend de la surface sous sa courbe, pas de son seul sommet.",
    "pratique": "Miles suppose une entrée plate autour de $f_n$. Si la DSP a un palier ou une pente près de $f_n$, prends sa valeur à $f_n$.",
    "calcul": "**Données.** Un équipement se comporte comme un oscillateur à 1 DDL : $f_n = 100\\,\\mathrm{Hz}$, $Q = 10$. Sa base reçoit un bruit blanc de $0{,}01\\,\\mathrm{g^2/Hz}$, large devant la bande de résonance.\n\n$a_\\mathrm{eff} = \\sqrt{1{,}571 \\times 100 \\times 10 \\times 0{,}01} = \\sqrt{15{,}7} = 3{,}96\\,\\mathrm{g}$.\n\nLa bande équivalente du résonateur vaut $\\pi f_n/(2Q) = 15{,}7\\,\\mathrm{Hz}$. Elle est amplifiée par $Q^2$.",
-   "reference": "Lalanne, *Mechanical Vibration and Shock Analysis*, vol. 3."
+   "reference": "Lalanne, *Mechanical Vibration and Shock Analysis*, vol. 3.",
+   "idee": "Un amortissement plus faible rend le pic plus haut, mais aussi **plus étroit**. L'énergie ne fait que doubler, donc la valeur efficace est multipliée par √2.",
+   "voir": "Passe de 10 à 20 : la réponse est multipliée par 1,4, pas par 2."
   },
   {
    "schema_version": 0,
@@ -25097,10 +26786,30 @@
       "écart-type : dispersion autour de la moyenne"
      ]
     ],
+    "explication": [
+     [
+      "\\sigma",
+      "écart-type : dispersion autour de la moyenne"
+     ]
+    ],
     "calcul": [
+     [
+      "\\sigma",
+      "écart-type : dispersion autour de la moyenne"
+     ],
      [
       "\\Phi",
       "probabilité qu'une gaussienne réduite soit sous la valeur"
+     ],
+     [
+      "N",
+      "nombre total de crêtes"
+     ]
+    ],
+    "pratique": [
+     [
+      "\\sigma",
+      "écart-type : dispersion autour de la moyenne"
      ]
     ]
    },
@@ -25110,7 +26819,9 @@
    "explication": "**Le mot.** $\\sigma$ est l'écart-type. Pour un signal de moyenne nulle, c'est aussi sa valeur efficace.\n\n**L'image.** Un billet de loterie presque toujours perdant. Achète-en des centaines de milliers et tu gagneras souvent.\n\n**Ce qui joue.** Durée ×2 : dépassements ×2. Seuil plus haut : ils s'effondrent. À 3σ, environ 1 cycle sur 90 dépasse ; à 4σ, environ 1 sur 3000.\n\n**La limite.** Ce compte suppose une réponse à bande étroite, comme celle d'un mode peu amorti.\n\n**La même idée ailleurs.** En détection sonar, c'est le problème des fausses alarmes : un seuil rarement franchi l'est souvent si on attend assez.",
    "pratique": "Dimensionner à $3\\sigma$ convient pour une contrainte statique équivalente. Pour la fatigue, il faut tout l'histogramme des cycles.",
    "calcul": "Part du temps hors de $\\pm 3\\sigma$ : $2(1 - \\Phi(3)) = 0{,}27\\,\\%$, soit 10 s par heure. Cycles : $N = 100 \\times 3600 = 360\\,000$. En bande étroite, les crêtes suivent une loi de Rayleigh : la part au-dessus de $3\\sigma$ vaut $e^{-4{,}5} = 1{,}1\\,\\%$, soit 4000 crêtes. La plus haute crête attendue vaut environ $\\sigma\\sqrt{2\\ln N} \\approx 5\\sigma$.",
-   "reference": "Lalanne, *Mechanical Vibration and Shock Analysis*, vol. 3."
+   "reference": "Lalanne, *Mechanical Vibration and Shock Analysis*, vol. 3.",
+   "idee": "Dépasser 3 fois la valeur efficace est rare à chaque cycle. Mais en une heure, il y a **360 000 cycles**.",
+   "voir": "À 3 : environ 4000 dépassements. À 4 : environ 120."
   },
   {
    "schema_version": 0,
@@ -25275,12 +26986,28 @@
     ],
     "calcul": [
      [
+      "I",
+      "impulsion du choc, aire sous la force (N·s)"
+     ],
+     [
+      "m",
+      "masse (kg)"
+     ],
+     [
       "f_{0}",
       "fréquence propre (Hz)"
      ],
      [
       "v_{0}",
       "vitesse juste après le choc (m/s)"
+     ],
+     [
+      "x_{\\mathrm{max}}",
+      "déplacement maximal (m)"
+     ],
+     [
+      "\\omega_{0}",
+      "pulsation propre sans amortissement (rad/s)"
      ]
     ]
    },
@@ -25290,7 +27017,9 @@
    "explication": "**Le mot.** L'impulsion est la force multipliée par sa durée.\n\n**L'image.** Un coup de pied dans un ballon. Le détail du coup importe peu : le ballon part avec l'élan reçu.\n\n**Ce qui joue.** Impulsion ×2 : déplacement ×2. Raideur ×4 : déplacement ÷2. Masse ×4 : vitesse ÷4, mais déplacement ÷2 seulement, car la fréquence baisse aussi.\n\n**La même idée ailleurs.** C'est la réponse impulsionnelle du traitement du signal : un choc bref révèle le système, pas la forme du choc.",
    "pratique": "Ce modèle vaut si le choc dure nettement moins qu'un quart de période, ici 5 ms. Au-delà, il faut le profil du choc.",
    "calcul": "Avec $I = 1\\,\\mathrm{N{\\cdot}s}$, $m = 2\\,\\mathrm{kg}$ et $f_0 = 50\\,\\mathrm{Hz}$ : $v_0 = I/m = 0{,}5\\,\\mathrm{m/s}$. Puis $x_\\mathrm{max} = v_0/\\omega_0 = 0{,}5/314 = 1{,}59\\,\\mathrm{mm}$.",
-   "reference": "Harris, Piersol, *Harris' Shock and Vibration Handbook*, 6e éd."
+   "reference": "Harris, Piersol, *Harris' Shock and Vibration Handbook*, 6e éd.",
+   "idee": "Le choc est fini avant que le ressort ne se comprime. La masse ne retient que l'**élan** reçu.",
+   "voir": "Double l'impulsion : la vitesse double. Double la masse : la vitesse est divisée par 2."
   },
   {
    "schema_version": 0,
@@ -25342,6 +27071,12 @@
       "f_{n}",
       "fréquence propre du mode étudié (Hz)"
      ],
+     [
+      "T",
+      "durée du choc (s)"
+     ]
+    ],
+    "pratique": [
      [
       "T",
       "durée du choc (s)"
@@ -25431,6 +27166,16 @@
       "T",
       "durée du choc (s)"
      ]
+    ],
+    "calcul": [
+     [
+      "T",
+      "durée du choc (s)"
+     ],
+     [
+      "f_{1}",
+      "fréquence du premier zéro du spectre (Hz)"
+     ]
     ]
    },
    "enonce": "Tu refais un essai de choc avec la même forme, mais **deux fois plus court**.",
@@ -25439,7 +27184,9 @@
    "explication": "**Le mot.** Un choc demi-sinus est une bosse d'accélération, en forme de moitié de sinusoïde.\n\n**L'image.** Un marteau en caoutchouc et un marteau en acier. Le caoutchouc pousse longtemps et fait « boum ». L'acier frappe sec et fait « ting ».\n\n**Ce qui joue.** Durée ÷2 : premier zéro du spectre ×2. Crête ×2 : spectre deux fois plus haut, même étendue. Repère : 11 ms excitent jusqu'à environ 140 Hz.\n\n**La limite.** Un mode bien plus haut n'entre pas en résonance, mais il suit quand même l'accélération du choc.\n\n**La même idée ailleurs.** C'est la règle temps-fréquence de Fourier : plus un signal est court, plus son spectre est large.",
    "pratique": "Plus le choc est court, plus il excite haut. Un choc pyrotechnique, très bref, excite jusqu'à plusieurs kHz.",
    "calcul": "Un demi-sinus de durée $T$ a un spectre qui s'annule pour la première fois à $f_1 = 3/(2T)$. Pour $T = 11\\,\\mathrm{ms}$ : $f_1 = 1{,}5/0{,}011 = 136\\,\\mathrm{Hz}$.",
-   "reference": "Lalanne, *Mechanical Vibration and Shock Analysis*, vol. 2, *Mechanical Shock*."
+   "reference": "Lalanne, *Mechanical Vibration and Shock Analysis*, vol. 2, *Mechanical Shock*.",
+   "idee": "Un choc **bref** contient des variations rapides, donc des fréquences plus hautes.",
+   "voir": "Raccourcis le choc : le spectre s'étale vers les hautes fréquences."
   },
   {
    "schema_version": 0,
@@ -25545,6 +27292,44 @@
      ]
     ],
     "explication": [
+     [
+      "c_{\\varphi}",
+      "vitesse de phase : vitesse des crêtes (m/s)"
+     ],
+     [
+      "\\omega",
+      "pulsation, $2\\pi f$ (rad/s)"
+     ],
+     [
+      "k",
+      "nombre d'onde, $2\\pi/\\lambda$ (rad/m)"
+     ],
+     [
+      "E",
+      "module d'Young du matériau (Pa)"
+     ],
+     [
+      "I",
+      "moment quadratique de la section (m⁴)"
+     ],
+     [
+      "\\rho",
+      "masse volumique du matériau (kg/m³)"
+     ],
+     [
+      "A",
+      "aire de la section (m²)"
+     ],
+     [
+      "c_{g}",
+      "vitesse de groupe : vitesse de l'énergie (m/s)"
+     ]
+    ],
+    "pratique": [
+     [
+      "c_{g}",
+      "vitesse de groupe : vitesse de l'énergie (m/s)"
+     ],
      [
       "c_{\\varphi}",
       "vitesse de phase : vitesse des crêtes (m/s)"
@@ -25659,6 +27444,18 @@
      ]
     ],
     "explication": [
+     [
+      "\\beta_{1}",
+      "nombre d'onde de flexion du mode 1 (rad/m)"
+     ],
+     [
+      "L",
+      "longueur (m)"
+     ],
+     [
+      "\\beta_{2}",
+      "nombre d'onde de flexion du mode 2 (rad/m)"
+     ],
      [
       "f",
       "fréquence (Hz)"
@@ -25778,6 +27575,16 @@
       "\\omega",
       "pulsation, $2\\pi f$ (rad/s)"
      ]
+    ],
+    "pratique": [
+     [
+      "n",
+      "densité modale : nombre de modes par Hz"
+     ],
+     [
+      "h",
+      "épaisseur de la plaque ou de la poutre (m)"
+     ]
     ]
    },
    "enonce": "On considère une plaque mince en flexion, de grande surface. On utilise l'expression asymptotique de la densité modale (nombre de modes par hertz).",
@@ -25853,6 +27660,32 @@
      [
       "c_{R}",
       "célérité des ondes de surface, dites de Rayleigh (m/s)"
+     ]
+    ],
+    "explication": [
+     [
+      "c_{L}",
+      "célérité des ondes de compression dans le solide (m/s)"
+     ],
+     [
+      "c_{T}",
+      "célérité des ondes de cisaillement (m/s)"
+     ],
+     [
+      "c_{R}",
+      "célérité des ondes de surface, dites de Rayleigh (m/s)"
+     ],
+     [
+      "E",
+      "module d'Young du matériau (Pa)"
+     ],
+     [
+      "\\rho",
+      "masse volumique du matériau (kg/m³)"
+     ],
+     [
+      "\\nu",
+      "coefficient de Poisson (environ 0,3 pour l'acier)"
      ]
     ]
    },
@@ -25943,8 +27776,24 @@
     ],
     "explication": [
      [
+      "n",
+      "numéro entier : mode ou harmonique"
+     ],
+     [
+      "x",
+      "position (m)"
+     ],
+     [
+      "L",
+      "longueur (m)"
+     ],
+     [
       "f_{3}",
       "fréquence du troisième mode (Hz)"
+     ],
+     [
+      "f_{1}",
+      "fréquence du premier mode (Hz)"
      ]
     ]
    },
@@ -26029,6 +27878,16 @@
    "chapitre": "Milieux continus",
    "legendes": {
     "formule": [
+     [
+      "\\lambda_{B}",
+      "longueur d'onde de flexion (m)"
+     ],
+     [
+      "h",
+      "épaisseur de la plaque ou de la poutre (m)"
+     ]
+    ],
+    "explication": [
      [
       "\\lambda_{B}",
       "longueur d'onde de flexion (m)"
@@ -26137,6 +27996,26 @@
       "\\beta_{1}",
       "nombre d'onde de flexion du mode 1 (rad/m)"
      ]
+    ],
+    "explication": [
+     [
+      "\\beta",
+      "nombre d'onde de flexion du mode (rad/m)"
+     ],
+     [
+      "L",
+      "longueur (m)"
+     ],
+     [
+      "\\beta_{1}",
+      "nombre d'onde de flexion du mode 1 (rad/m)"
+     ]
+    ],
+    "pratique": [
+     [
+      "L",
+      "longueur (m)"
+     ]
     ]
    },
    "enonce": "Une même poutre d'Euler-Bernoulli est étudiée dans deux cas : libre aux deux bouts, puis encastrée aux deux bouts.",
@@ -26239,6 +28118,28 @@
       "f_{n}",
       "fréquence propre du mode étudié (Hz)"
      ]
+    ],
+    "explication": [
+     [
+      "\\beta_{n}",
+      "nombre d'onde de flexion du mode $n$ (rad/m)"
+     ],
+     [
+      "E",
+      "module d'Young du matériau (Pa)"
+     ],
+     [
+      "I",
+      "moment quadratique de la section (m⁴)"
+     ],
+     [
+      "\\rho",
+      "masse volumique du matériau (kg/m³)"
+     ],
+     [
+      "A",
+      "aire de la section (m²)"
+     ]
     ]
    },
    "enonce": "Ce code calcule la première fréquence propre, en hertz, d'une poutre en acier bi-appuyée de $2\\,\\mathrm{m}$. Il affiche `37.0`. Un essai au marteau mesure $5{,}9\\,\\mathrm{Hz}$.",
@@ -26313,6 +28214,30 @@
      [
       "S_{yx}",
       "densité spectrale croisée sortie-entrée"
+     ]
+    ],
+    "explication": [
+     [
+      "S_{xx}",
+      "densité spectrale de l'entrée (force)"
+     ],
+     [
+      "H_{1}",
+      "estimateur de la réponse en fréquence, peu sensible au bruit de sortie"
+     ],
+     [
+      "H_{2}",
+      "estimateur de la réponse en fréquence, peu sensible au bruit d'entrée"
+     ]
+    ],
+    "pratique": [
+     [
+      "H_{1}",
+      "estimateur de la réponse en fréquence, peu sensible au bruit de sortie"
+     ],
+     [
+      "H_{2}",
+      "estimateur de la réponse en fréquence, peu sensible au bruit d'entrée"
      ]
     ]
    },
@@ -26470,6 +28395,20 @@
       "\\tau_{w}",
       "constante de temps de la fenêtre exponentielle (s)"
      ]
+    ],
+    "explication": [
+     [
+      "\\zeta",
+      "taux d'amortissement (1 : critique)"
+     ],
+     [
+      "\\omega",
+      "pulsation, $2\\pi f$ (rad/s)"
+     ],
+     [
+      "\\tau_{w}",
+      "constante de temps de la fenêtre exponentielle (s)"
+     ]
     ]
    },
    "enonce": "On mesure une structure peu amortie au marteau. La réponse ne s'éteint pas dans la fenêtre d'acquisition. On applique une fenêtre exponentielle sur la réponse, puis on identifie les modes.",
@@ -26589,6 +28528,20 @@
       "m",
       "masse (kg)"
      ]
+    ],
+    "calcul": [
+     [
+      "m_{a}",
+      "masse de l'accéléromètre (kg)"
+     ],
+     [
+      "m",
+      "masse (kg)"
+     ],
+     [
+      "f'",
+      "fréquence mesurée avec l'accéléromètre collé (Hz)"
+     ]
     ]
    },
    "enonce": "Tu colles un accéléromètre sur un panneau léger. Il pèse **5 %** de la masse modale au point de mesure.",
@@ -26597,7 +28550,9 @@
    "explication": "**Le mot.** La masse modale est la masse qui semble vibrer quand on regarde un mode depuis un point.\n\n**L'image.** Une pièce de monnaie collée sur une lame vibrante. La raideur ne change pas, mais il y a plus à secouer.\n\n**Ce qui joue.** Masse du capteur ×2 : décalage ×2. Masse modale ×2 : décalage ÷2. Capteur placé sur un nœud du mode : aucun décalage, mais il ne voit pas le mode.\n\n**La même idée ailleurs.** L'eau autour d'une coque fait la même chose, en bien plus fort : elle ajoute de la masse sans ajouter de raideur.",
    "pratique": "Sur une structure légère, utilise un capteur miniature (moins de 1 g) ou un vibromètre laser. Sinon, déplace le capteur et vérifie que la fréquence ne bouge pas.",
    "calcul": "**Données.** Un panneau léger a un mode à $500\\,\\mathrm{Hz}$. Au point de mesure, sa masse modale vaut $0{,}2\\,\\mathrm{kg}$. On y colle un accéléromètre de $10\\,\\mathrm{g}$.\n\n$m_a/m = 0{,}01/0{,}2 = 0{,}05$. $f' = 500/\\sqrt{1{,}05} = 488\\,\\mathrm{Hz}$.\n\nLe décalage de 12 Hz dépasse la précision attendue d'une analyse modale.",
-   "reference": "Ewins, *Modal Testing*, 2e éd."
+   "reference": "Ewins, *Modal Testing*, 2e éd.",
+   "idee": "Le capteur ajoute de la **masse** sans ajouter de raideur. La fréquence suit la racine de la masse : 5 % de masse en plus, 2,5 % de fréquence en moins.",
+   "voir": "Double la masse ajoutée : l'écart double presque."
   },
   {
    "schema_version": 0,
@@ -26669,11 +28624,23 @@
       "impédance mécanique : force par unité de vitesse (N·s/m)"
      ],
      [
+      "Y",
+      "mobilité : vitesse par unité de force (m/(N·s))"
+     ],
+     [
+      "c",
+      "coefficient d'amortissement visqueux (N·s/m)"
+     ],
+     [
       "f_{0}",
       "fréquence propre (Hz)"
      ]
     ],
     "pratique": [
+     [
+      "f_{0}",
+      "fréquence propre (Hz)"
+     ],
      [
       "\\zeta",
       "taux d'amortissement (1 : critique)"
@@ -26782,8 +28749,36 @@
     ],
     "calcul": [
      [
+      "m",
+      "masse (kg)"
+     ],
+     [
+      "k",
+      "raideur (N/m)"
+     ],
+     [
+      "x",
+      "déplacement (m)"
+     ],
+     [
+      "\\dot{\\theta}",
+      "dérivée de $\\theta$ par rapport au temps"
+     ],
+     [
+      "\\theta",
+      "angle de rotation du cylindre (rad)"
+     ],
+     [
+      "\\dot{x}",
+      "dérivée de $x$ par rapport au temps"
+     ],
+     [
       "R",
       "rayon (m)"
+     ],
+     [
+      "J",
+      "moment d'inertie du cylindre autour de son axe (kg·m²)"
      ],
      [
       "\\omega_{0}",
@@ -26801,7 +28796,8 @@
    "explication": "**Le mot.** La masse équivalente est la masse qui donnerait la même énergie cinétique en simple translation.\n\n**L'image.** Le ressort paie deux factures : avancer et tourner. À énergie égale, le cylindre avance donc moins vite.\n\n**Ce qui joue.** Cylindre plein : tout se passe comme si la masse valait 1,5 fois plus, et la fréquence baisse de 18 %. Tube mince : masse ×2, fréquence −29 %. Raideur ×4 : fréquence ×2.\n\n**La même idée ailleurs.** Un volant ou un engrenage s'ajoute de même à l'inertie d'un moteur, avec le carré du rapport de vitesse.",
    "pratique": "Toute inertie liée par une cinématique (rotor, engrenage, bielle) s'ajoute à la masse équivalente, pondérée par le carré du rapport de vitesse.",
    "calcul": "**Données.** Un cylindre plein homogène, de masse $m = 2\\,\\mathrm{kg}$, roule sans glisser sur un plan horizontal. Son axe est relié à un mur par un ressort de raideur $k = 3000\\,\\mathrm{N/m}$. On note $x$ le déplacement de l'axe.\n\nLe roulement sans glissement impose $\\dot\\theta = \\dot x / R$. Avec $J = mR^2/2$, l'énergie cinétique vaut $\\tfrac34 m\\dot x^2$. L'énergie potentielle vaut $\\tfrac12 kx^2$.\n\nLagrange donne une masse équivalente $3m/2 = 3\\,\\mathrm{kg}$. Donc $\\omega_0 = \\sqrt{2k/(3m)} = 31{,}6\\,\\mathrm{rad/s}$ et $f_0 = 5{,}03\\,\\mathrm{Hz}$.\n\nLa force de contact ne travaille pas : elle n'apparaît pas dans l'équation. C'est l'intérêt de Lagrange par rapport à Newton.",
-   "reference": "Géradin, Rixen, *Mechanical Vibrations*, 3e éd."
+   "reference": "Géradin, Rixen, *Mechanical Vibrations*, 3e éd.",
+   "idee": "En roulant, le cylindre doit aussi **tourner**. C'est de l'inertie en plus pour le même ressort, donc une oscillation plus lente."
   },
   {
    "schema_version": 0,
@@ -26880,6 +28876,28 @@
      ]
     ],
     "explication": [
+     [
+      "M",
+      "matrice de masse"
+     ],
+     [
+      "C",
+      "matrice d'amortissement"
+     ],
+     [
+      "K",
+      "matrice de raideur"
+     ],
+     [
+      "H_{AB}",
+      "réponse en A pour une force en B"
+     ],
+     [
+      "H_{BA}",
+      "réponse en B pour une force en A"
+     ]
+    ],
+    "pratique": [
      [
       "H_{AB}",
       "réponse en A pour une force en B"
@@ -27018,6 +29036,18 @@
     ],
     "explication": [
      [
+      "\\phi_{jr}",
+      "amplitude du mode $r$ au point $j$"
+     ],
+     [
+      "\\omega_{r}",
+      "pulsation propre du mode $r$ (rad/s)"
+     ],
+     [
+      "r",
+      "numéro du mode"
+     ],
+     [
       "\\omega_{r+1}",
       "pulsation propre du mode suivant (rad/s)"
      ],
@@ -27092,8 +29122,22 @@
     ],
     "explication": [
      [
+      "\\Delta t",
+      "pas de temps (s)"
+     ],
+     [
       "f_{s}",
       "fréquence d'échantillonnage (Hz)"
+     ]
+    ],
+    "pratique": [
+     [
+      "f_{s}",
+      "fréquence d'échantillonnage (Hz)"
+     ],
+     [
+      "\\Delta t",
+      "pas de temps (s)"
      ]
     ],
     "recto": [
@@ -27223,6 +29267,26 @@
       "réceptance : déplacement par unité de force (m/N)"
      ]
     ],
+    "explication": [
+     [
+      "\\omega",
+      "pulsation, $2\\pi f$ (rad/s)"
+     ]
+    ],
+    "calcul": [
+     [
+      "H",
+      "réceptance : déplacement par unité de force (m/N)"
+     ],
+     [
+      "\\omega",
+      "pulsation, $2\\pi f$ (rad/s)"
+     ],
+     [
+      "A",
+      "accélérance : accélération par unité de force (kg⁻¹)"
+     ]
+    ],
     "pratique": [
      [
       "m",
@@ -27236,7 +29300,9 @@
    "explication": "**Le mot.** La réceptance est le déplacement par newton. La mobilité est la vitesse par newton. L'accélérance est l'accélération par newton.\n\n**L'image.** Une balançoire tout en haut à droite. Elle est à droite, mais elle accélère déjà vers la gauche.\n\n**Ce qui joue.** Chaque dérivée ajoute 90° et multiplie par $\\omega$. À déplacement égal, fréquence ×2 : vitesse ×2, accélération ×4.\n\n**La même idée ailleurs.** En notation complexe, dériver revient à multiplier par $j\\omega$ : un quart de tour. Deux quarts de tour changent le signe.",
    "pratique": "Sous la résonance (régime raideur), l'accélérance est en opposition de phase avec la force. Au-dessus (régime masse), elle tend vers $+1/m$.",
    "calcul": "Pour une réceptance $H = 10^{-6}\\,\\mathrm{m/N}$ à $100\\,\\mathrm{Hz}$ : $\\omega^2 = (628)^2 = 3{,}95 \\times 10^5$. Donc $A = -\\omega^2 H = -0{,}395\\,\\mathrm{(m/s^2)/N}$.",
-   "reference": "Ewins, *Modal Testing*, 2e éd."
+   "reference": "Ewins, *Modal Testing*, 2e éd.",
+   "idee": "Dans un mouvement sinusoïdal, l'accélération est toujours **opposée** au déplacement. Ici le déplacement suit la force, donc l'accélération s'y oppose.",
+   "voir": "La courbe reste négative : c'est l'opposition. Elle plonge à l'approche de la résonance."
   },
   {
    "schema_version": 0,
@@ -27330,16 +29396,36 @@
     ],
     "calcul": [
      [
+      "h",
+      "épaisseur de la plaque ou de la poutre (m)"
+     ],
+     [
       "E",
       "module d'Young du matériau (Pa)"
+     ],
+     [
+      "\\rho",
+      "masse volumique du matériau (kg/m³)"
      ],
      [
       "\\nu",
       "coefficient de Poisson (environ 0,3 pour l'acier)"
      ],
      [
+      "D",
+      "rigidité de flexion de la plaque, $Eh^3/12(1-\\nu^2)$ (N·m)"
+     ],
+     [
+      "Y",
+      "mobilité : vitesse par unité de force (m/(N·s))"
+     ],
+     [
       "f",
       "fréquence (Hz)"
+     ],
+     [
+      "P",
+      "puissance (W)"
      ]
     ]
    },
@@ -27349,7 +29435,9 @@
    "explication": "**Le mot.** La mobilité est la vitesse obtenue par newton. Plus elle est grande, plus le point est facile à secouer.\n\n**L'image.** Un caillou dans un lac. Les vagues partent et ne reviennent jamais : le lac avale l'énergie comme un amortisseur, même sans frottement.\n\n**Ce qui joue.** Épaisseur ×2 : mobilité ÷4, donc puissance injectée −6 dB. Force ×2 : +6 dB. Fréquence : aucun effet.\n\n**La même idée ailleurs.** Un câble électrique très long se comporte aussi comme une simple résistance, sans rien dissiper lui-même.",
    "pratique": "Une plaque finie a une mobilité qui oscille autour de cette valeur. La plaque infinie en donne la moyenne en fréquence.",
    "calcul": "**Données.** Une force harmonique d'amplitude crête $10\\,\\mathrm{N}$ agit en un point d'une grande plaque d'acier. Épaisseur $h = 10\\,\\mathrm{mm}$, $E = 210\\,\\mathrm{GPa}$, $\\rho = 7850\\,\\mathrm{kg/m^3}$, $\\nu = 0{,}3$. On modélise la plaque comme infinie.\n\n$D = Eh^3/(12(1-\\nu^2)) = 1{,}92\\cdot10^4\\,\\mathrm{N{\\cdot}m}$. $\\rho h = 78{,}5\\,\\mathrm{kg/m^2}$.\n\n$Y = 1/(8 \\times 1229) = 1{,}02\\cdot10^{-4}\\,\\mathrm{m/(N{\\cdot}s)}$, réelle et indépendante de $f$.\n\n$P = 0{,}5 \\times 100 \\times 1{,}02\\cdot10^{-4} = 5{,}1\\,\\mathrm{mW}$.",
-   "reference": "Cremer, Heckl, Petersson, *Structure-Borne Sound*, 3e éd."
+   "reference": "Cremer, Heckl, Petersson, *Structure-Borne Sound*, 3e éd.",
+   "idee": "Les ondes partent et ne reviennent pas. Pour toi, l'énergie est **perdue**, comme dans un amortisseur.",
+   "voir": "Double l'épaisseur : la mobilité est divisée par 4."
   },
   {
    "schema_version": 0,
@@ -27422,6 +29510,18 @@
      ]
     ],
     "explication": [
+     [
+      "\\omega",
+      "pulsation, $2\\pi f$ (rad/s)"
+     ],
+     [
+      "m",
+      "masse (kg)"
+     ],
+     [
+      "L",
+      "inductance (H)"
+     ],
      [
       "k",
       "raideur (N/m)"
@@ -27571,6 +29671,18 @@
     ],
     "explication": [
      [
+      "\\omega",
+      "pulsation, $2\\pi f$ (rad/s)"
+     ],
+     [
+      "m",
+      "masse (kg)"
+     ],
+     [
+      "k",
+      "raideur (N/m)"
+     ],
+     [
       "f_{0}",
       "fréquence propre (Hz)"
      ]
@@ -27666,6 +29778,16 @@
      [
       "f_{2}",
       "fréquence propre du second étage (Hz)"
+     ],
+     [
+      "f",
+      "fréquence (Hz)"
+     ]
+    ],
+    "explication": [
+     [
+      "T",
+      "transmissibilité : force transmise / force appliquée"
      ],
      [
       "f",
@@ -27974,6 +30096,20 @@
       "Y_{f}",
       "mobilité de la fondation (m/(N·s))"
      ]
+    ],
+    "explication": [
+     [
+      "Y_{m}",
+      "mobilité de la machine (m/(N·s))"
+     ],
+     [
+      "Y_{i}",
+      "mobilité du plot isolant (m/(N·s))"
+     ],
+     [
+      "Y_{f}",
+      "mobilité de la fondation (m/(N·s))"
+     ]
     ]
    },
    "enonce": "Une pompe repose sur des plots. On calcule l'isolation par la transmissibilité classique, qui suppose une fondation infiniment raide. En réalité, la fondation est un pont léger en tôle, avec de nombreux modes.",
@@ -28055,6 +30191,18 @@
       "f_{\\mathrm{exc}}",
       "fréquence d'excitation (Hz)"
      ],
+     [
+      "f_{0}",
+      "fréquence propre (Hz)"
+     ]
+    ],
+    "explication": [
+     [
+      "f_{0}",
+      "fréquence propre (Hz)"
+     ]
+    ],
+    "pratique": [
      [
       "f_{0}",
       "fréquence propre (Hz)"
@@ -28173,12 +30321,26 @@
       "forme propre du mode 1"
      ],
      [
+      "K",
+      "matrice de raideur"
+     ],
+     [
+      "M",
+      "matrice de masse"
+     ],
+     [
       "\\omega_{1}",
       "pulsation du premier mode (rad/s)"
      ],
      [
       "\\omega_{2}",
       "pulsation du deuxième mode (rad/s)"
+     ]
+    ],
+    "pratique": [
+     [
+      "M",
+      "matrice de masse"
      ]
     ],
     "recto": [
@@ -28322,12 +30484,32 @@
     ],
     "explication": [
      [
+      "\\omega",
+      "pulsation, $2\\pi f$ (rad/s)"
+     ],
+     [
       "\\omega_{i}",
       "pulsation propre du mode $i$ (rad/s)"
      ],
      [
       "q_{i}",
       "coordonnée généralisée ou modale $i$"
+     ],
+     [
+      "\\varphi_{i}",
+      "forme propre du mode $i$"
+     ],
+     [
+      "{}^{T}",
+      "transposée : lignes et colonnes échangées"
+     ],
+     [
+      "F",
+      "vecteur des forces (N)"
+     ],
+     [
+      "k_{i}",
+      "raideur modale du mode $i$ (N/m)"
      ]
     ]
    },
@@ -28452,8 +30634,20 @@
       "matrice d'amortissement"
      ],
      [
+      "\\beta",
+      "coefficient d'amortissement lié à la raideur (s)"
+     ],
+     [
       "\\mathbf{K}",
       "matrice de raideur"
+     ],
+     [
+      "\\zeta_{i}",
+      "taux d'amortissement du mode $i$"
+     ],
+     [
+      "\\omega_{i}",
+      "pulsation propre du mode $i$ (rad/s)"
      ],
      [
       "\\zeta",
@@ -28468,6 +30662,18 @@
      [
       "\\mathbf{M}",
       "matrice de masse"
+     ],
+     [
+      "\\beta",
+      "coefficient d'amortissement lié à la raideur (s)"
+     ],
+     [
+      "\\mathbf{K}",
+      "matrice de raideur"
+     ],
+     [
+      "\\zeta",
+      "taux d'amortissement (1 : critique)"
      ],
      [
       "f",
@@ -28559,6 +30765,16 @@
       "\\mathbf{M}",
       "matrice de masse"
      ],
+     [
+      "\\mathbf{r}",
+      "vecteur de direction de l'excitation"
+     ],
+     [
+      "m_{\\mathrm{eff},i}",
+      "masse modale effective du mode $i$ (kg)"
+     ]
+    ],
+    "explication": [
      [
       "\\mathbf{r}",
       "vecteur de direction de l'excitation"
@@ -28664,6 +30880,24 @@
      [
       "\\phi_{i}",
       "forme propre du mode $i$"
+     ]
+    ],
+    "explication": [
+     [
+      "\\omega_{i}",
+      "pulsation propre du mode $i$ (rad/s)"
+     ],
+     [
+      "\\phi_{i}",
+      "forme propre du mode $i$"
+     ],
+     [
+      "M",
+      "matrice de masse"
+     ],
+     [
+      "K",
+      "matrice de raideur"
      ]
     ]
    },
@@ -28830,6 +31064,16 @@
       "m",
       "masse (kg)"
      ]
+    ],
+    "calcul": [
+     [
+      "k",
+      "raideur (N/m)"
+     ],
+     [
+      "\\Omega_{c}",
+      "vitesse critique de l'arbre (rad/s)"
+     ]
     ]
    },
    "enonce": "Un rotor souple a un léger balourd. Tu le fais tourner **bien au-dessus** de sa vitesse critique.",
@@ -28838,7 +31082,8 @@
    "explication": "**Le mot.** Le balourd est l'écart entre le centre de masse et l'axe. À la vitesse critique, la rotation excite la flexion de l'arbre à sa fréquence propre.\n\n**L'image.** Une essoreuse. Elle tremble fort en montant en vitesse, puis se calme : elle s'est mise à tourner autour de son centre de masse.\n\n**Ce qui joue.** Raideur de l'arbre ×4 : vitesse critique ×2. Masse du disque ×4 : vitesse critique ÷2. Balourd ×2 : vibration ×2, mais même vitesse critique.\n\n**La même idée ailleurs.** C'est la suspension d'une machine : bien au-dessus de la résonance, la masse ne suit plus l'excitation.",
    "pratique": "Un rotor surcritique traverse sa critique au démarrage. Il faut la passer vite et avoir de l'amortissement aux paliers.",
    "calcul": "**Données.** Un disque de $20\\,\\mathrm{kg}$ est monté au milieu d'un arbre souple sur paliers rigides. La raideur en flexion de l'arbre au droit du disque vaut $k = 2\\cdot10^6\\,\\mathrm{N/m}$. On néglige la masse de l'arbre et les effets gyroscopiques.\n\n$\\Omega_c = \\sqrt{2\\cdot10^6/20} = 316{,}2\\,\\mathrm{rad/s}$, soit $50{,}3\\,\\mathrm{Hz}$ ou $3020\\,\\mathrm{tr/min}$.\n\nÀ cette vitesse, la force de balourd excite la flexion à sa fréquence propre. Amplitude maximale, phase de 90°.\n\nAu-dessus, le rotor s'autocentre : le centre de gravité se rapproche de l'axe des paliers.",
-   "reference": "Vance, Zeidan, Murphy, *Machinery Vibration and Rotordynamics*."
+   "reference": "Vance, Zeidan, Murphy, *Machinery Vibration and Rotordynamics*.",
+   "idee": "Au-dessus de la vitesse critique, le rotor tourne autour de son **centre de masse**. Il ne reste que le petit décalage du balourd."
   },
   {
    "schema_version": 0,
@@ -28984,6 +31229,16 @@
       "f_{r2}",
       "fréquence de rotation de la roue (Hz)"
      ]
+    ],
+    "calcul": [
+     [
+      "f_{r1}",
+      "fréquence de rotation du pignon (Hz)"
+     ],
+     [
+      "f_{e}",
+      "fréquence d'engrènement (Hz)"
+     ]
     ]
    },
    "enonce": "Un pignon tourne à vitesse constante. Tu le remplaces par un pignon qui a **deux fois plus de dents**, à la même vitesse.",
@@ -28992,7 +31247,9 @@
    "explication": "**Le mot.** La raie d'engrènement est le son produit par les contacts successifs des dents.\n\n**L'image.** Une carte dans les rayons d'un vélo. Chaque rayon fait un clic. Deux fois plus de rayons : le son monte d'une octave.\n\n**Ce qui joue.** Dents ×2 : fréquence ×2. Vitesse ×2 : fréquence ×2. Un défaut sur une dent ajoute des raies autour, espacées de la fréquence de rotation de l'arbre fautif.\n\n**La même idée ailleurs.** Une hélice donne la même loi : nombre de pales multiplié par la vitesse de rotation.",
    "pratique": "L'espacement des bandes latérales identifie l'arbre défectueux : 25 Hz pour le pignon, 9,4 Hz pour la roue.",
    "calcul": "**Données.** Un pignon de 23 dents tourne à $1500\\,\\mathrm{tr/min}$. Il engrène avec une roue de 61 dents.\n\n$f_{r1} = 1500/60 = 25\\,\\mathrm{Hz}$. $f_e = 23 \\times 25 = 575\\,\\mathrm{Hz}$.\n\nLa roue donne le même résultat : elle tourne à $25 \\times 23/61 = 9{,}43\\,\\mathrm{Hz}$, et $61 \\times 9{,}43 = 575\\,\\mathrm{Hz}$.\n\nUn défaut sur une dent du pignon module l'engrènement à chaque tour : bandes latérales à $575 \\pm 25\\,\\mathrm{Hz}$.",
-   "reference": "Randall, *Vibration-based Condition Monitoring*."
+   "reference": "Randall, *Vibration-based Condition Monitoring*.",
+   "idee": "Chaque dent qui passe donne **un choc**. Deux fois plus de dents par tour, deux fois plus de chocs par seconde.",
+   "voir": "Passe de 20 à 40 dents : 500 Hz deviennent 1000 Hz."
   },
   {
    "schema_version": 0,
@@ -29094,8 +31351,26 @@
     ],
     "explication": [
      [
+      "r",
+      "fréquence d'excitation / fréquence propre"
+     ],
+     [
+      "\\zeta",
+      "taux d'amortissement (1 : critique)"
+     ],
+     [
       "\\omega_{0}",
       "pulsation propre sans amortissement (rad/s)"
+     ]
+    ],
+    "pratique": [
+     [
+      "\\omega_{0}",
+      "pulsation propre sans amortissement (rad/s)"
+     ],
+     [
+      "\\zeta",
+      "taux d'amortissement (1 : critique)"
      ]
     ],
     "recto": [
@@ -29126,7 +31401,10 @@
    "formule": "$$|X| = \\frac{F/k}{\\sqrt{(1-r^2)^2 + (2\\zeta r)^2}}$$\n\n$$D(r) = (1-r^2)^2 + (2\\zeta r)^2$$\n\n$$D'(r) = 0 \\;\\Rightarrow\\; r^2 = 1 - 2\\zeta^2$$",
    "explication": "Le dénominateur est minimal pour $r = \\sqrt{1-2\\zeta^2}$. Avec $\\zeta = 0{,}2$ : $r = 0{,}959$.\n\nLes trois pics se séparent quand $\\zeta$ grandit : déplacement sous $\\omega_0$, vitesse à $\\omega_0$, accélération au-dessus. Les pics en déplacement et en accélération n'existent que si $\\zeta < 1/\\sqrt2$. Celui de la vitesse existe toujours.",
    "pratique": "Sur une FRF mesurée en accélérance, le pic est légèrement au-dessus de $\\omega_0$. Pour $\\zeta$ de quelques pourcents, l'écart est négligeable.",
-   "reference": "Thomson, Dahleh, *Theory of Vibration with Applications*, 5e éd., chap. 3."
+   "reference": "Thomson, Dahleh, *Theory of Vibration with Applications*, 5e éd., chap. 3.",
+   "idee": "Le pic de déplacement arrive un peu **avant** la pulsation propre ω₀. Plus l'amortissement est fort, plus il arrive tôt.",
+   "image": "Une balançoire va le plus vite quand tu pousses à son rythme. Pousse un peu plus lentement : elle va un peu moins vite, mais elle a plus de temps pour aller loin.",
+   "voir": "Augmente ζ : le pic baisse et glisse vers la gauche. Vers 0,7, il disparaît."
   },
   {
    "schema_version": 0,
@@ -29281,6 +31559,20 @@
       "pulsation, $2\\pi f$ (rad/s)"
      ]
     ],
+    "explication": [
+     [
+      "k",
+      "raideur (N/m)"
+     ],
+     [
+      "\\eta",
+      "facteur de pertes du matériau"
+     ],
+     [
+      "\\omega",
+      "pulsation, $2\\pi f$ (rad/s)"
+     ]
+    ],
     "recto": [
      [
       "k",
@@ -29375,6 +31667,18 @@
       "\\delta",
       "écrasement statique sous le poids (m)"
      ]
+    ],
+    "calcul": [
+     [
+      "f_{0}",
+      "fréquence propre (Hz)"
+     ]
+    ],
+    "pratique": [
+     [
+      "f_{0}",
+      "fréquence propre (Hz)"
+     ]
     ]
    },
    "enonce": "Deux machines reposent sur leurs plots. L'une pèse 10 fois plus que l'autre. Les deux s'enfoncent de 5 mm sous leur poids.",
@@ -29383,7 +31687,9 @@
    "explication": "**Le mot.** La flèche statique est l'enfoncement des plots sous le poids de la machine.\n\n**L'image.** Un pendule : sa période dépend de sa longueur, pas de sa masse. La machine oscille comme un pendule long de 5 mm.\n\n**Ce qui joue.** Enfoncement ×4 : fréquence ÷2. Masse seule : aucun effet, à enfoncement égal. Repère : 5 mm donnent 7 Hz, 1 mm donne 16 Hz.\n\n**La limite.** Un élastomère est plus raide en vibration qu'au repos. La fréquence réelle est un peu plus haute.\n\n**La même idée ailleurs.** C'est exactement la formule du pendule, où l'enfoncement remplace la longueur du fil.",
    "pratique": "Pour isoler une machine qui tourne à 1500 tr/min (25 Hz), il faut $f_0 < 25/\\sqrt2 \\approx 18\\,\\mathrm{Hz}$, donc une flèche d'au moins $0{,}8\\,\\mathrm{mm}$. En pratique on vise 3 à 5 fois moins que la fréquence d'excitation.",
    "calcul": "**Données.** On pose une machine sur ses plots élastiques. Elle s'enfonce de $5\\,\\mathrm{mm}$ sous son propre poids. On ne connaît ni sa masse ni la raideur des plots.\n\nLa masse disparaît : seule la flèche statique compte. $f_0 = \\sqrt{9{,}81/0{,}005}/2\\pi = 7{,}0\\,\\mathrm{Hz}$.\n\nLimite : la raideur dynamique d'un élastomère dépasse sa raideur statique (souvent de 1,2 à 2 fois). La fréquence réelle est donc un peu plus haute.",
-   "reference": "Harris, Piersol, *Harris' Shock and Vibration Handbook*, 5e éd., chapitre sur l'isolation des vibrations."
+   "reference": "Harris, Piersol, *Harris' Shock and Vibration Handbook*, 5e éd., chapitre sur l'isolation des vibrations.",
+   "idee": "L'enfoncement mesure le rapport **poids sur raideur**. C'est ce même rapport qui fixe la fréquence propre.",
+   "voir": "À 5 mm : 7 Hz. À 20 mm : 3,5 Hz. Quatre fois plus d'enfoncement, deux fois moins de fréquence."
   },
   {
    "schema_version": 0,
@@ -29529,6 +31835,10 @@
     ],
     "explication": [
      [
+      "r",
+      "fréquence d'excitation / fréquence propre"
+     ],
+     [
       "c",
       "coefficient d'amortissement visqueux (N·s/m)"
      ],
@@ -29539,6 +31849,10 @@
      [
       "x",
       "déplacement (m)"
+     ],
+     [
+      "T",
+      "transmissibilité : force transmise / force appliquée"
      ]
     ],
     "pratique": [
@@ -29639,6 +31953,16 @@
       "r",
       "fréquence d'excitation / fréquence propre"
      ]
+    ],
+    "explication": [
+     [
+      "r",
+      "fréquence d'excitation / fréquence propre"
+     ],
+     [
+      "\\zeta",
+      "taux d'amortissement (1 : critique)"
+     ]
     ]
    },
    "enonce": "Cette fonction doit renvoyer la phase du déplacement d'un oscillateur, de 0° à −180°. Au-dessus de la résonance, elle renvoie de petites valeurs **positives**.",
@@ -29726,6 +32050,22 @@
      [
       "\\omega_{0}",
       "pulsation propre sans amortissement (rad/s)"
+     ],
+     [
+      "k",
+      "raideur (N/m)"
+     ],
+     [
+      "m",
+      "masse (kg)"
+     ],
+     [
+      "H",
+      "réceptance : déplacement par unité de force (m/N)"
+     ],
+     [
+      "c",
+      "coefficient d'amortissement visqueux (N·s/m)"
      ],
      [
       "\\zeta",
@@ -29851,6 +32191,12 @@
       "m",
       "masse (kg)"
      ]
+    ],
+    "explication": [
+     [
+      "f_{0}",
+      "fréquence propre (Hz)"
+     ]
     ]
    },
    "enonce": "Un capteur fixé sur une tôle forme un système masse-ressort. On remplace ce capteur par un modèle plus lourd. La raideur ne change pas.",
@@ -29920,6 +32266,18 @@
      [
       "m",
       "masse (kg)"
+     ]
+    ],
+    "explication": [
+     [
+      "\\zeta",
+      "taux d'amortissement (1 : critique)"
+     ]
+    ],
+    "pratique": [
+     [
+      "\\zeta",
+      "taux d'amortissement (1 : critique)"
      ]
     ]
    },
@@ -30022,6 +32380,10 @@
      [
       "\\ddot{x}",
       "dérivée seconde de $x$ par rapport au temps"
+     ],
+     [
+      "\\zeta",
+      "taux d'amortissement (1 : critique)"
      ]
     ]
    },
@@ -30669,8 +33031,24 @@
       "vitesse de l'écoulement loin de la paroi (m/s)"
      ],
      [
+      "U_{c}",
+      "vitesse de convection des tourbillons (m/s)"
+     ],
+     [
+      "\\alpha_{x}",
+      "taux de décroissance de Corcos, sens de l'écoulement"
+     ],
+     [
       "\\alpha_{y}",
       "taux de décroissance de Corcos, en travers"
+     ],
+     [
+      "\\omega",
+      "pulsation, $2\\pi f$ (rad/s)"
+     ],
+     [
+      "L_{x}",
+      "longueur de corrélation dans le sens de l'écoulement (m)"
      ],
      [
       "L_{y}",
@@ -30680,6 +33058,12 @@
       "f",
       "fréquence (Hz)"
      ]
+    ],
+    "pratique": [
+     [
+      "L_{y}",
+      "longueur de corrélation en travers de l'écoulement (m)"
+     ]
     ]
    },
    "enonce": "Un écoulement turbulent longe une coque. À la même vitesse, tu regardes une fréquence **deux fois plus haute**.",
@@ -30688,7 +33072,9 @@
    "explication": "**Le mot.** La longueur de corrélation est la distance sur laquelle la pression reste cohérente. Le modèle de Corcos la donne à partir de la vitesse et de la fréquence.\n\n**L'image.** Des nuages portés par le vent. Un petit nuage passe vite devant le soleil, un gros passe lentement. La fréquence donne la taille.\n\n**Ce qui joue.** Vitesse ×2 : taille ×2. Fréquence ×2 : taille ÷2. En travers de l'écoulement, la corrélation est environ 6 fois plus courte.\n\n**La même idée ailleurs.** La même relation taille = vitesse/fréquence donne la fréquence des tourbillons derrière un câble (Strouhal).",
    "pratique": "Ces longueurs fixent la taille utile d'un hydrophone. Un capteur plus grand que $L_y$ moyenne la pression et réduit le bruit d'écoulement mesuré.",
    "calcul": "**Données.** Une coque avance dans l'eau à $U_\\infty = 10\\,\\mathrm{m/s}$. La couche limite est turbulente. On prend $U_c = 0{,}7\\,U_\\infty$ et les coefficients de Corcos $\\alpha_x = 0{,}11$, $\\alpha_y = 0{,}7$.\n\nLa vitesse de convection vaut $U_c = 7\\,\\mathrm{m/s}$. La pulsation vaut $\\omega = 3142\\,\\mathrm{rad/s}$.\n\n$L_x = 7/(0{,}11 \\times 3142) \\approx 0{,}020\\,\\mathrm{m}$, soit environ $20\\,\\mathrm{mm}$.\n\nEn transversal, $L_y = 7/(0{,}7 \\times 3142) \\approx 3{,}2\\,\\mathrm{mm}$. Les structures sont allongées dans le sens de l'écoulement, d'un facteur $\\alpha_y/\\alpha_x \\approx 6$.\n\nLa longueur d'onde convective vaut $U_c/f = 14\\,\\mathrm{mm}$. $L_x$ couvre donc environ une longueur d'onde et demie : les tourbillons perdent leur cohérence après peu de cycles.",
-   "reference": "Corcos, « The structure of the turbulent pressure field in boundary-layer flows », *Journal of Fluid Mechanics*, 1964."
+   "reference": "Corcos, « The structure of the turbulent pressure field in boundary-layer flows », *Journal of Fluid Mechanics*, 1964.",
+   "idee": "Les tourbillons **défilent** devant la coque. À vitesse égale, une fréquence double veut dire des tourbillons deux fois plus petits.",
+   "voir": "Double la vitesse : à la même fréquence, les tourbillons sont deux fois plus gros."
   },
   {
    "schema_version": 0,
@@ -30766,6 +33152,26 @@
      [
       "D",
       "rigidité de flexion de la plaque, $Eh^3/12(1-\\nu^2)$ (N·m)"
+     ]
+    ],
+    "explication": [
+     [
+      "k_{f}",
+      "nombre d'onde de flexion (rad/m)"
+     ],
+     [
+      "k_{c}",
+      "nombre d'onde de convection : celui des tourbillons (rad/m)"
+     ]
+    ],
+    "pratique": [
+     [
+      "k_{f}",
+      "nombre d'onde de flexion (rad/m)"
+     ],
+     [
+      "k_{c}",
+      "nombre d'onde de convection : celui des tourbillons (rad/m)"
      ]
     ]
    },
@@ -30845,6 +33251,10 @@
     ],
     "calcul": [
      [
+      "D",
+      "diamètre du capteur (m)"
+     ],
+     [
       "U",
       "vitesse de l'écoulement (m/s)"
      ],
@@ -30877,8 +33287,26 @@
       "pulsation, $2\\pi f$ (rad/s)"
      ],
      [
+      "\\Lambda_{x}",
+      "longueur de corrélation, sens de l'écoulement (m)"
+     ],
+     [
+      "\\Lambda_{z}",
+      "longueur de corrélation, en travers (m)"
+     ],
+     [
       "\\lambda",
       "longueur d'onde (m)"
+     ]
+    ],
+    "pratique": [
+     [
+      "f",
+      "fréquence (Hz)"
+     ],
+     [
+      "\\Lambda",
+      "longueur de corrélation des tourbillons (m)"
      ]
     ]
    },
@@ -30888,7 +33316,8 @@
    "explication": "**Le mot.** Le moyennage spatial est la moyenne de la pression que fait un capteur sur toute sa surface.\n\n**L'image.** Un grand navire et une petite bouée. Le clapot secoue la bouée, mais le navire l'ignore. La longue houle soulève les deux.\n\n**Ce qui joue.** Côté ×2 : bruit d'écoulement −6 dB. Fréquence ×2 : encore −6 dB de réduction, car les tourbillons rétrécissent. Vitesse ×2 : le capteur perd 6 dB d'avantage.\n\n**La limite.** Le côté doit rester grand devant les tourbillons et petit devant la longueur d'onde du son.\n\n**La même idée ailleurs.** Une antenne sonar trie de même : elle garde les ondes longues et cohérentes. Une moyenne temporelle fait pareil avec le bruit.",
    "pratique": "Le gain croît comme $f^2$, car $\\Lambda \\propto 1/f$. En basse fréquence, les tourbillons deviennent grands et le capteur perd son avantage. On agrandit alors la surface (hydrophones en bande, réseaux) ou on éloigne le capteur de la paroi derrière un dôme.",
    "calcul": "**Données.** Un hydrophone carré de côté $D = 5\\,\\mathrm{cm}$ affleure sur une coque. Vitesse $U = 5\\,\\mathrm{m/s}$, vitesse de convection $U_c = 0{,}7\\,U$. On regarde $f = 1\\,\\mathrm{kHz}$. Modèle de Corcos : $\\alpha_x = 0{,}116$, $\\alpha_z = 0{,}7$.\n\nLongueurs de corrélation : $\\Lambda = U_c/(\\alpha\\,\\omega)$. Pour $D \\gg \\Lambda$, le moyennage divise la puissance par $D/(2\\Lambda)$ dans chaque direction.\n\n$\\omega = 6283\\,\\mathrm{rad/s}$ et $U_c = 3{,}5\\,\\mathrm{m/s}$. On trouve $\\Lambda_x = 4{,}8\\,\\mathrm{mm}$ et $\\Lambda_z = 0{,}80\\,\\mathrm{mm}$. Le facteur vaut $(50/9{,}6)(50/1{,}6) \\approx 164$, soit $-22\\,\\mathrm{dB}$. Les tourbillons sont petits devant $D$ : leurs pressions de signes opposés s'annulent sur la surface. L'onde acoustique a $\\lambda = 1{,}5\\,\\mathrm{m} \\gg D$ : elle reste en phase sur le capteur et n'est pas atténuée.",
-   "reference": "Corcos, *The structure of the turbulent pressure field in boundary-layer flows*, J. Fluid Mech., 1964."
+   "reference": "Corcos, *The structure of the turbulent pressure field in boundary-layer flows*, J. Fluid Mech., 1964.",
+   "idee": "Un grand capteur fait la **moyenne** sur sa surface. Les petits tourbillons s'y compensent. Le son, lui, pousse partout en même temps."
   },
   {
    "schema_version": 0,
@@ -30977,7 +33406,17 @@
       "épaisseur de la plaque ou de la poutre (m)"
      ]
     ],
+    "explication": [
+     [
+      "f_{c}",
+      "fréquence critique : la flexion va aussi vite que le son (Hz)"
+     ]
+    ],
     "calcul": [
+     [
+      "c_{0}",
+      "célérité du son au repos (m/s)"
+     ],
      [
       "E",
       "module d'Young du matériau (Pa)"
@@ -30993,6 +33432,28 @@
      [
       "\\omega",
       "pulsation, $2\\pi f$ (rad/s)"
+     ],
+     [
+      "f_{c}",
+      "fréquence critique : la flexion va aussi vite que le son (Hz)"
+     ],
+     [
+      "c_{L}",
+      "célérité des ondes de compression dans le solide (m/s)"
+     ],
+     [
+      "h",
+      "épaisseur de la plaque ou de la poutre (m)"
+     ]
+    ],
+    "pratique": [
+     [
+      "f_{c}",
+      "fréquence critique : la flexion va aussi vite que le son (Hz)"
+     ],
+     [
+      "h",
+      "épaisseur de la plaque ou de la poutre (m)"
      ]
     ]
    },
@@ -31002,7 +33463,9 @@
    "explication": "**Le mot.** La fréquence critique est celle où l'onde de flexion va aussi vite que le son. On parle aussi de coïncidence.\n\n**L'image.** Une course entre l'onde de flexion et le son. Le son garde sa vitesse. L'onde de flexion accélère quand la fréquence monte. $f_c$ est le moment où elle le rattrape.\n\n**Ce qui joue.** Épaisseur ×2 : $f_c$ ÷2. Son deux fois plus rapide dans le fluide : $f_c$ ×4. Au-dessus de $f_c$, la plaque rayonne bien.\n\n**La limite.** L'épaisseur doit rester petite devant la longueur d'onde de flexion.\n\n**La même idée ailleurs.** Un bateau ou un avion qui rattrape ses propres ondes change aussi de régime : c'est le rapport des vitesses qui commande.",
    "pratique": "Repère : $f_c\\,h \\approx 12\\,\\mathrm{Hz{\\cdot}m}$ pour l'acier ou l'aluminium dans l'air. Donc 10 mm donnent 1,2 kHz.",
    "calcul": "**Données.** Une plaque d'acier de $10\\,\\mathrm{mm}$ rayonne dans l'air ($c_0 = 343\\,\\mathrm{m/s}$). Acier : $E = 210\\,\\mathrm{GPa}$, $\\rho = 7800\\,\\mathrm{kg/m^3}$, $\\nu = 0{,}3$.\n\nLa vitesse des ondes de flexion croît comme $\\sqrt{\\omega}$. À $f_c$, elle égale $c_0$ et la plaque rayonne efficacement. Ici $c_L \\approx 5440\\,\\mathrm{m/s}$, donc $f_c \\approx 343^2/(1{,}81 \\times 54{,}4)$, soit $f_c \\approx 1{,}2\\,\\mathrm{kHz}$.\n\nRetenir : $f_c\\,h \\approx 12\\,\\mathrm{Hz{\\cdot}m}$ pour l'acier ou l'aluminium dans l'air.",
-   "reference": "Fahy, Gardonio, *Sound and Structural Vibration*, 2e éd., chap. 1 et 3."
+   "reference": "Fahy, Gardonio, *Sound and Structural Vibration*, 2e éd., chap. 1 et 3.",
+   "idee": "La fréquence critique est celle où l'onde de flexion **rattrape** le son. Une plaque plus épaisse porte une flexion plus rapide, donc elle le rattrape plus tôt.",
+   "voir": "Passe de 10 à 20 mm : 1200 Hz deviennent 600 Hz. Un fluide plus rapide remonte toute la courbe."
   },
   {
    "schema_version": 0,
@@ -31082,7 +33545,25 @@
       "rayon (m)"
      ]
     ],
+    "explication": [
+     [
+      "a",
+      "rayon (m)"
+     ],
+     [
+      "c_{L}",
+      "célérité des ondes de compression dans le solide (m/s)"
+     ],
+     [
+      "f_{r}",
+      "fréquence d'anneau : une onde fait juste le tour de la coque (Hz)"
+     ]
+    ],
     "calcul": [
+     [
+      "c_{L}",
+      "célérité des ondes de compression dans le solide (m/s)"
+     ],
      [
       "E",
       "module d'Young du matériau (Pa)"
@@ -31094,6 +33575,10 @@
      [
       "\\nu",
       "coefficient de Poisson (environ 0,3 pour l'acier)"
+     ],
+     [
+      "f_{r}",
+      "fréquence d'anneau : une onde fait juste le tour de la coque (Hz)"
      ]
     ]
    },
@@ -31103,7 +33588,9 @@
    "explication": "**Le mot.** La fréquence d'anneau est celle où tout le cercle se dilate et se contracte ensemble.\n\n**L'image.** Une cage thoracique qui respire : tout le cercle se dilate, puis se contracte.\n\n**Le sens de la formule.** $2\\pi a$ est le tour du cylindre et $c_L$ la vitesse de l'onde de compression dans la paroi. $f_r$ compte donc les tours par seconde. Un rayon double donne une fréquence moitié. L'épaisseur n'intervient pas.\n\n**La frontière.** Sous $f_r$, la courbure raidit la paroi. Bien au-dessus, la coque se comporte comme une plaque plane.\n\n**La même idée ailleurs.** Une résonance naît toujours quand l'onde revient en phase après un tour : tuyau, corde ou anneau.",
    "pratique": "Repère pour l'acier : environ 860 Hz divisés par le rayon en mètres. Un rayon de 3 m donne un peu moins de 300 Hz.",
    "calcul": "Acier, rayon de 3 m : $c_L = \\sqrt{E/(\\rho(1-\\nu^2))} = 5422\\,\\mathrm{m/s}$. Donc $f_r = 5422/(2\\pi \\times 3) = 288\\,\\mathrm{Hz}$.",
-   "reference": "Leissa, *Vibration of Shells*, NASA SP-288."
+   "reference": "Leissa, *Vibration of Shells*, NASA SP-288.",
+   "idee": "La paroi s'étire en rond et l'onde **se retrouve elle-même** après un tour. Tout le cercle respire en même temps.",
+   "voir": "Double le rayon : le tour est deux fois plus long, donc la fréquence est divisée par 2."
   },
   {
    "schema_version": 0,
@@ -31147,6 +33634,12 @@
    "chapitre": "Coques cylindriques",
    "legendes": {
     "explication": [
+     [
+      "n",
+      "nombre d'ondes sur la circonférence"
+     ]
+    ],
+    "pratique": [
      [
       "n",
       "nombre d'ondes sur la circonférence"
@@ -31234,6 +33727,12 @@
      [
       "a",
       "rayon (m)"
+     ]
+    ],
+    "explication": [
+     [
+      "f_{r}",
+      "fréquence d'anneau : une onde fait juste le tour de la coque (Hz)"
      ]
     ]
    },
@@ -31343,6 +33842,14 @@
     ],
     "calcul": [
      [
+      "E",
+      "module d'Young du matériau (Pa)"
+     ],
+     [
+      "\\rho",
+      "masse volumique du matériau (kg/m³)"
+     ],
+     [
       "\\nu",
       "coefficient de Poisson (environ 0,3 pour l'acier)"
      ],
@@ -31351,8 +33858,16 @@
       "rigidité de flexion de la plaque, $Eh^3/12(1-\\nu^2)$ (N·m)"
      ],
      [
+      "h",
+      "épaisseur de la plaque ou de la poutre (m)"
+     ],
+     [
       "k_{b}",
       "nombre d'onde de flexion (rad/m)"
+     ],
+     [
+      "f",
+      "fréquence (Hz)"
      ]
     ]
    },
@@ -31362,7 +33877,9 @@
    "explication": "**Le mot.** Un couple est un raidisseur circulaire de coque. Un mode de panneau est une vibration de la tôle entre deux raidisseurs.\n\n**L'image.** Une planche posée sur deux tréteaux. Écarte les tréteaux et elle devient vite très molle.\n\n**Ce qui joue.** Espacement ×2 : fréquence ÷4. Épaisseur ×2 : fréquence ×2. Changer l'acier pour l'aluminium ne change presque rien, car $E/\\rho$ est presque le même.\n\n**La même idée ailleurs.** C'est la loi des poutres en flexion : portée ×2, fréquence ÷4. La corde ou l'air d'un tuyau ne font que ÷2.",
    "pratique": "Sous cette fréquence, il faut modéliser la coque raidie globalement. Au-dessus, un modèle de panneaux (ou la SEA) convient.",
    "calcul": "**Données.** Une coque en acier de $8\\,\\mathrm{mm}$ est raidie par des couples espacés de $0{,}6\\,\\mathrm{m}$. $E = 210\\,\\mathrm{GPa}$, $\\rho = 7850\\,\\mathrm{kg/m^3}$, $\\nu = 0{,}3$. On néglige la courbure pour les panneaux.\n\n$D = 9846\\,\\mathrm{N{\\cdot}m}$ et $\\rho h = 62{,}8\\,\\mathrm{kg/m^2}$. Donc $\\sqrt{D/\\rho h} = 12{,}5\\,\\mathrm{m^2/s}$.\n\n$k_b = 2\\pi/0{,}6 = 10{,}47\\,\\mathrm{rad/m}$.\n\n$f = k_b^2 \\times 12{,}5/(2\\pi) = 219\\,\\mathrm{Hz}$.\n\nAu-dessus, les panneaux entre couples vibrent presque indépendamment. Les couples deviennent des lignes quasi fixes.",
-   "reference": "Fahy, Gardonio, *Sound and Structural Vibration*, 2e éd."
+   "reference": "Fahy, Gardonio, *Sound and Structural Vibration*, 2e éd.",
+   "idee": "Deux fois plus d'espace, c'est une onde de flexion deux fois plus longue. En flexion, la fréquence varie comme l'**inverse du carré** de la longueur d'onde.",
+   "voir": "Passe de 0,6 à 1,2 m : la fréquence est divisée par 4."
   },
   {
    "schema_version": 0,
@@ -31436,6 +33953,16 @@
       "\\rho_{e}",
       "masse volumique de l'eau (kg/m³)"
      ],
+     [
+      "a",
+      "rayon (m)"
+     ],
+     [
+      "n",
+      "nombre d'ondes sur la circonférence"
+     ]
+    ],
+    "explication": [
      [
       "a",
       "rayon (m)"
@@ -31528,10 +34055,24 @@
       "longueur d'onde (m)"
      ]
     ],
+    "explication": [
+     [
+      "\\lambda",
+      "longueur d'onde (m)"
+     ]
+    ],
     "calcul": [
      [
       "k",
       "nombre d'onde, $2\\pi/\\lambda$ (rad/m)"
+     ],
+     [
+      "\\lambda",
+      "longueur d'onde (m)"
+     ],
+     [
+      "m_{a}",
+      "masse d'eau entraînée par m² (kg/m²)"
      ]
     ]
    },
@@ -31541,7 +34082,9 @@
    "explication": "**Le mot.** La masse ajoutée est l'eau que la tôle doit déplacer quand elle vibre.\n\n**L'image.** Agite ta main dans une baignoire. L'eau proche suit la main, l'eau lointaine ne bouge pas. La tôle porte ainsi un manteau d'eau.\n\n**Le sens de la formule.** L'épaisseur de ce manteau vaut $\\lambda/2\\pi$, soit environ $\\lambda/6$. Plus la longueur d'onde est grande, plus le manteau est lourd. La masse monte, la raideur ne change pas : la fréquence propre baisse.\n\n**La même idée ailleurs.** Le pendule et la bulle en ont aussi : tout corps qui accélère dans un fluide entraîne une part de ce fluide.",
    "pratique": "Un recalage fait dans l'air ne vaut pas pour l'eau. Les premiers modes, à grande longueur d'onde, baissent le plus.",
    "calcul": "$k = 2\\pi/\\lambda = 6{,}28\\,\\mathrm{m^{-1}}$, donc $m_a = 1000/6{,}28 = 159\\,\\mathrm{kg/m^2}$. Une tôle d'acier de 10 mm pèse $78{,}5\\,\\mathrm{kg/m^2}$. Un mode à 100 Hz dans l'air passe à $100/\\sqrt{1 + 159/78{,}5} = 57\\,\\mathrm{Hz}$.",
-   "reference": "Junger, Feit, *Sound, Structures, and Their Interaction*, 2e éd."
+   "reference": "Junger, Feit, *Sound, Structures, and Their Interaction*, 2e éd.",
+   "idee": "La flexion est trop lente pour lancer un son dans l'eau. L'eau proche fait donc des **allers-retours** avec la tôle et s'ajoute à sa masse.",
+   "voir": "Double la longueur d'onde : la couche d'eau entraînée double."
   },
   {
    "schema_version": 0,
@@ -31628,6 +34171,22 @@
       "D",
       "rigidité de flexion de la plaque, $Eh^3/12(1-\\nu^2)$ (N·m)"
      ]
+    ],
+    "explication": [
+     [
+      "f_{c}",
+      "fréquence critique : la flexion va aussi vite que le son (Hz)"
+     ]
+    ],
+    "calcul": [
+     [
+      "c",
+      "célérité de l'onde (m/s)"
+     ],
+     [
+      "f_{c}",
+      "fréquence critique : la flexion va aussi vite que le son (Hz)"
+     ]
     ]
    },
    "enonce": "Une tôle a sa fréquence critique vers 1,2 kHz dans l'air. On la plonge dans l'eau, où le son va environ 4 fois plus vite.",
@@ -31636,7 +34195,10 @@
    "explication": "**Le mot.** Sous la fréquence critique, la tôle rayonne mal : ses creux et ses bosses se compensent.\n\n**L'image.** La même course, mais contre un son 4 fois plus rapide. L'onde de flexion n'accélère que comme la racine de la fréquence : il lui faut $4{,}3^2$ fois plus de fréquence.\n\n**Ce qui joue.** Célérité du fluide ×2 : $f_c$ ×4. Épaisseur ×2 : $f_c$ ÷2. Une coque de navire reste donc sous $f_c$ presque partout en basse fréquence.\n\n**La limite.** On néglige ici la masse d'eau ajoutée, qui ralentit encore la flexion.\n\n**La même idée ailleurs.** Même carré que pour une distance de freinage : rouler 2 fois plus vite demande 4 fois plus de route.",
    "pratique": "Dans l'eau, le rayonnement d'une coque vient surtout des discontinuités : raidisseurs, bords, points d'attache des machines.",
    "calcul": "**Données.** Une plaque d'acier de $10\\,\\mathrm{mm}$ a une fréquence critique d'environ $1{,}2\\,\\mathrm{kHz}$ dans l'air. On la place dans l'eau ($c = 1480\\,\\mathrm{m/s}$). On néglige l'effet de la masse ajoutée sur la vitesse des ondes de flexion.\n\n$f_c$ varie comme $c^2$. Rapport : $(1480/343)^2 = 18{,}6$. Donc $f_c \\approx 1{,}2 \\times 18{,}6 \\approx 22\\,\\mathrm{kHz}$.\n\nDans la bande sonar basse fréquence, une coque est donc presque toujours sous sa fréquence critique.",
-   "reference": "Junger, Feit, *Sound, Structures, and Their Interaction*, 2e éd."
+   "reference": "Junger, Feit, *Sound, Structures, and Their Interaction*, 2e éd.",
+   "idee": "Dans l'eau, l'onde de flexion doit rattraper un son **4,3 fois plus rapide**. Elle n'accélère que comme la racine de la fréquence, donc il lui faut 4,3² ≈ 19 fois plus de fréquence.",
+   "image": "Une course où ton adversaire va 4 fois plus vite. Tu n'accélères que lentement : tu le rattrapes, mais bien plus tard.",
+   "voir": "De 343 à 1500 m/s : la fréquence critique passe d'environ 1,2 kHz à 23 kHz."
   },
   {
    "schema_version": 0,
@@ -31723,12 +34285,24 @@
     ],
     "explication": [
      [
+      "k",
+      "nombre d'onde, $2\\pi/\\lambda$ (rad/m)"
+     ],
+     [
+      "a",
+      "rayon (m)"
+     ],
+     [
       "\\omega",
       "pulsation, $2\\pi f$ (rad/s)"
      ],
      [
       "m_{a}",
       "masse d'eau entraînée (kg)"
+     ],
+     [
+      "\\rho",
+      "masse volumique du fluide (kg/m³)"
      ]
     ],
     "recto": [
@@ -31834,6 +34408,10 @@
      [
       "\\lambda",
       "longueur d'onde (m)"
+     ],
+     [
+      "h",
+      "taille d'une maille (m)"
      ]
     ]
    },
@@ -31843,7 +34421,9 @@
    "explication": "**Le mot.** La règle des 6 éléments par longueur d'onde est un minimum pour que le maillage dessine bien l'onde.\n\n**L'image.** Des dés dans une boîte. Des dés deux fois plus petits : il en faut 8 fois plus.\n\n**Ce qui joue.** Fréquence ×2 : taille ÷2, nombre ×8. Milieu 4 fois plus rapide : éléments 4 fois plus grands. C'est pourquoi l'air demande un maillage plus fin que l'eau.\n\n**La limite.** Sur un grand domaine, l'erreur de dispersion s'accumule. Il faut alors plus de 6 éléments.\n\n**La même idée ailleurs.** C'est le cousin spatial de l'échantillonnage : Shannon demande plus de 2 points par période, un calcul en demande davantage.",
    "pratique": "Pour une structure, applique la règle à la longueur d'onde de **flexion**, souvent bien plus courte que la longueur d'onde acoustique.",
    "calcul": "Dans l'eau à 2 kHz : $\\lambda = 1480/2000 = 0{,}74\\,\\mathrm{m}$. Avec 6 éléments par longueur d'onde : $h = 0{,}74/6 = 0{,}123\\,\\mathrm{m}$, soit 123 mm.",
-   "reference": "Ihlenburg, *Finite Element Analysis of Acoustic Scattering*."
+   "reference": "Ihlenburg, *Finite Element Analysis of Acoustic Scattering*.",
+   "idee": "L'onde est deux fois plus courte, donc l'élément aussi. Et il faut le diviser dans les **trois directions** : 2 × 2 × 2.",
+   "voir": "En 3 dimensions, doubler la fréquence donne ×8. En 2 dimensions, ×4."
   },
   {
    "schema_version": 0,
@@ -32146,8 +34726,16 @@
       "module d'Young du matériau (Pa)"
      ],
      [
+      "h",
+      "épaisseur de la plaque ou de la poutre (m)"
+     ],
+     [
       "\\nu",
       "coefficient de Poisson (environ 0,3 pour l'acier)"
+     ],
+     [
+      "\\lambda_{f}",
+      "longueur d'onde de flexion (m)"
      ],
      [
       "\\rho",
@@ -32156,6 +34744,10 @@
      [
       "\\omega",
       "pulsation, $2\\pi f$ (rad/s)"
+     ],
+     [
+      "h_{e}",
+      "taille d'élément (m)"
      ]
     ]
    },
@@ -32165,7 +34757,9 @@
    "explication": "**Le mot.** La flexion est le mouvement d'une tôle qui se plie. Sa longueur d'onde est la distance entre deux bosses.\n\n**L'image.** Un filet de pêche : la maille se règle sur le plus petit poisson à attraper. Ici, c'est l'onde la plus courte de la tôle.\n\n**La méthode.** 1) Prendre la fréquence la plus haute. 2) Calculer la longueur d'onde de flexion. 3) La diviser par 6 pour des éléments linéaires.\n\n**Le sens de la formule.** Quatre fois plus haut en fréquence : l'onde est deux fois plus courte. En surface, il faut donc quatre fois plus d'éléments.\n\n**La même idée ailleurs.** C'est la règle de l'échantillonnage : on choisit le pas d'après la variation la plus rapide.",
    "pratique": "Maille la tôle sur sa longueur d'onde de flexion, et le fluide sur sa longueur d'onde acoustique. Les deux maillages peuvent différer à l'interface.",
    "calcul": "$D = Eh^3/(12(1-\\nu^2)) = 154\\,\\mathrm{N{\\cdot}m}$. Puis $\\lambda_f = 2\\pi\\,(D/(\\rho h\\,\\omega^2))^{1/4} = 140\\,\\mathrm{mm}$. Donc $h_e = 140/6 = 23\\,\\mathrm{mm}$.",
-   "reference": "Ihlenburg, *Finite Element Analysis of Acoustic Scattering*."
+   "reference": "Ihlenburg, *Finite Element Analysis of Acoustic Scattering*.",
+   "idee": "Le maillage doit suivre l'onde **la plus courte**. Ici, la flexion de la tôle est plus courte que le son dans l'air.",
+   "voir": "Amincis la tôle : l'onde raccourcit, donc le maillage doit être plus fin."
   },
   {
    "schema_version": 0,
@@ -32365,6 +34959,24 @@
       "\\rho",
       "masse volumique du matériau (kg/m³)"
      ]
+    ],
+    "calcul": [
+     [
+      "E",
+      "module d'Young du matériau (Pa)"
+     ],
+     [
+      "\\rho",
+      "masse volumique du matériau (kg/m³)"
+     ],
+     [
+      "c",
+      "célérité de l'onde (m/s)"
+     ],
+     [
+      "\\Delta t",
+      "pas de temps (s)"
+     ]
     ]
    },
    "enonce": "Un calcul explicite tourne bien. Tu ajoutes un petit congé, maillé **10 fois plus fin** que le reste.",
@@ -32373,7 +34985,9 @@
    "explication": "**Le mot.** Un schéma explicite calcule l'instant suivant sans résoudre de système. Le critère CFL limite son pas : l'onde ne doit pas sauter un élément.\n\n**L'image.** Un convoi avance à la vitesse du plus lent. Ici, le plus petit élément dicte son rythme à tous.\n\n**Ce qui joue.** Plus petit élément ÷2 : pas ÷2. Raideur ×4 : pas ÷2, car l'onde va deux fois plus vite. Masse volumique ×4 : pas ×2, d'où la mise à l'échelle de masse.\n\n**La même idée ailleurs.** C'est une condition de stabilité, comme pour Euler explicite : au-delà du seuil, l'erreur explose au lieu de grandir un peu.",
    "pratique": "Repère les plus petits éléments avant de lancer : un congé maillé finement peut multiplier le temps de calcul par 10. Les codes utilisent parfois la mise à l'échelle de masse, au prix d'une erreur.",
    "calcul": "**Données.** Un calcul temporel explicite porte sur une pièce en acier ($E = 210\\,\\mathrm{GPa}$, $\\rho = 7850\\,\\mathrm{kg/m^3}$). Le plus petit élément mesure $5\\,\\mathrm{mm}$.\n\n$c = \\sqrt{210\\cdot10^9/7850} = 5170\\,\\mathrm{m/s}$. $\\Delta t \\le 0{,}005/5170 = 0{,}97\\,\\mathrm{\\mu s}$.\n\nL'onde ne doit pas traverser plus d'un élément par pas. Sinon, le schéma diverge.\n\nUn seul petit élément impose ce pas à tout le modèle.",
-   "reference": "Cook, Malkus, Plesha, Witt, *Concepts and Applications of Finite Element Analysis*, 4e éd."
+   "reference": "Cook, Malkus, Plesha, Witt, *Concepts and Applications of Finite Element Analysis*, 4e éd.",
+   "idee": "En un pas de temps, l'onde ne doit pas traverser un élément entier. **Le plus petit** élément impose donc son pas à tout le modèle.",
+   "voir": "Divise la plus petite maille par 10 : le pas de temps est divisé par 10."
   },
   {
    "schema_version": 0,
@@ -32442,6 +35056,26 @@
      [
       "f",
       "fréquence (Hz)"
+     ]
+    ],
+    "explication": [
+     [
+      "f_{c}",
+      "fréquence critique : la flexion va aussi vite que le son (Hz)"
+     ],
+     [
+      "\\sigma",
+      "efficacité de rayonnement (1 : comme un piston plan)"
+     ],
+     [
+      "f",
+      "fréquence (Hz)"
+     ]
+    ],
+    "pratique": [
+     [
+      "f_{c}",
+      "fréquence critique : la flexion va aussi vite que le son (Hz)"
      ]
     ]
    },
@@ -32520,6 +35154,12 @@
       "f",
       "fréquence (Hz)"
      ],
+     [
+      "f_{c}",
+      "fréquence critique : la flexion va aussi vite que le son (Hz)"
+     ]
+    ],
+    "pratique": [
      [
       "f_{c}",
       "fréquence critique : la flexion va aussi vite que le son (Hz)"
@@ -32618,8 +35258,30 @@
     ],
     "calcul": [
      [
+      "m''",
+      "masse surfacique de la plaque (kg/m²)"
+     ],
+     [
+      "\\rho_{0}",
+      "masse volumique au repos (kg/m³)"
+     ],
+     [
+      "c_{0}",
+      "célérité du son au repos (m/s)"
+     ],
+     [
+      "W",
+      "puissance acoustique rayonnée (W)"
+     ],
+     [
       "L_{W}",
       "niveau de puissance (dB)"
+     ]
+    ],
+    "pratique": [
+     [
+      "m''",
+      "masse surfacique de la plaque (kg/m²)"
      ]
     ]
    },
@@ -32629,7 +35291,9 @@
    "explication": "**Le mot.** La masse surfacique est la masse d'un mètre carré de tôle.\n\n**L'image.** Donner un coup de poing dans un rideau ou dans un tapis épais. Près du poing, seule la masse à pousser compte.\n\n**Ce qui joue.** Masse surfacique ×2 : −6 dB. Force ×2 : +6 dB. Fréquence et raideur : aucun effet.\n\n**La limite.** Sur une tôle finie et peu amortie, les bords et les modes ajoutent leur propre rayonnement.\n\n**La même idée ailleurs.** C'est la même inertie que dans la loi de masse d'une cloison : là aussi, doubler la masse donne 6 dB.",
    "pratique": "Doubler $m''$ autour du point d'attache d'une machine baisse ce rayonnement de 6 dB. D'où l'intérêt des masses locales sous les supports.",
    "calcul": "**Données.** Une force ponctuelle harmonique de $1\\,\\mathrm{N}$ efficace agit sur une grande tôle d'acier de $2\\,\\mathrm{mm}$ ($m'' = 15{,}7\\,\\mathrm{kg/m^2}$). La fréquence est sous la fréquence critique. La plaque rayonne d'un seul côté dans l'air : $\\rho_0 = 1{,}2\\,\\mathrm{kg/m^3}$, $c_0 = 343\\,\\mathrm{m/s}$.\n\n$W = 1{,}2/(2\\pi \\times 343 \\times 15{,}7^2) = 2{,}26\\cdot10^{-6}\\,\\mathrm{W}$, soit $L_W \\approx 63{,}5\\,\\mathrm{dB}$.\n\nCe rayonnement vient du champ proche autour du point d'excitation. Il ne dépend ni de la fréquence ni de la raideur : seulement de la masse surfacique.",
-   "reference": "Cremer, Heckl, Petersson, *Structure-Borne Sound*, 3e éd."
+   "reference": "Cremer, Heckl, Petersson, *Structure-Borne Sound*, 3e éd.",
+   "idee": "Autour du point frappé, la tôle réagit surtout par son **inertie**. Plus il y a de masse à pousser, moins elle rayonne.",
+   "voir": "Passe de 10 à 20 kg/m² : −6 dB."
   },
   {
    "schema_version": 0,
@@ -32692,6 +35356,10 @@
      ]
     ],
     "explication": [
+     [
+      "v_{B}",
+      "vitesse vibratoire au point B (m/s)"
+     ],
      [
       "a_{B}",
       "accélération mesurée au point B (m/s²)"
@@ -32829,6 +35497,24 @@
       "\\eta_{21}",
       "facteur de couplage de 2 vers 1"
      ]
+    ],
+    "calcul": [
+     [
+      "n_{1}",
+      "densité modale du sous-système 1 (modes/Hz)"
+     ],
+     [
+      "n_{2}",
+      "densité modale du sous-système 2 (modes/Hz)"
+     ],
+     [
+      "\\eta_{12}",
+      "facteur de couplage de 1 vers 2"
+     ],
+     [
+      "\\eta_{21}",
+      "facteur de couplage de 2 vers 1"
+     ]
     ]
    },
    "enonce": "En SEA, une petite pièce rigide a peu de modes. Elle est couplée à un grand panneau qui en a beaucoup.",
@@ -32837,7 +35523,8 @@
    "explication": "**Le mot.** La SEA, ou analyse statistique de l'énergie, suit l'énergie entre sous-systèmes. Le facteur de couplage est la part d'énergie cédée à chaque radian.\n\n**L'image.** Un placard qui ouvre sur un grand hall. Dans le placard, tu trouves la porte tout de suite. Dans le hall, tu la croises rarement.\n\n**Ce qui joue.** Densité modale du panneau ×2 : son facteur de couplage vers la pièce ÷2. L'énergie va du sous-système aux modes les plus chargés vers l'autre, comme la chaleur du chaud vers le froid.\n\n**La même idée ailleurs.** C'est l'équilibre thermique : l'énergie par mode joue la température, et le nombre de modes la capacité thermique.",
    "pratique": "On ne calcule qu'un des deux facteurs. La réciprocité donne l'autre et assure la cohérence du modèle.",
    "calcul": "**Données.** Deux sous-systèmes sont couplés. Le sous-système 1 a une densité modale $n_1 = 0{,}5\\,\\mathrm{modes/Hz}$, le 2 a $n_2 = 2\\,\\mathrm{modes/Hz}$. Le facteur de couplage de 1 vers 2 vaut $\\eta_{12} = 0{,}01$.\n\n$\\eta_{21} = n_1\\,\\eta_{12}/n_2 = 0{,}5 \\times 0{,}01/2 = 0{,}0025$.\n\nLe sous-système qui a le plus de modes a le plus petit facteur de couplage vers l'autre. La puissance échangée, elle, ne dépend que de l'écart d'énergie modale.",
-   "reference": "Lyon, DeJong, *Theory and Application of Statistical Energy Analysis*, 2e éd."
+   "reference": "Lyon, DeJong, *Theory and Application of Statistical Energy Analysis*, 2e éd.",
+   "idee": "Le facteur de couplage dit à quel point un sous-système **perd vite** son énergie vers l'autre. Avec peu de modes, la pièce la cède plus vite."
   },
   {
    "schema_version": 0,
@@ -32935,6 +35622,26 @@
     ],
     "calcul": [
      [
+      "E",
+      "module d'Young du matériau (Pa)"
+     ],
+     [
+      "\\rho",
+      "masse volumique du matériau (kg/m³)"
+     ],
+     [
+      "\\nu",
+      "coefficient de Poisson (environ 0,3 pour l'acier)"
+     ],
+     [
+      "c_{L}",
+      "célérité des ondes de compression dans le solide (m/s)"
+     ],
+     [
+      "n",
+      "densité modale : nombre de modes par Hz"
+     ],
+     [
       "N",
       "nombre de modes"
      ]
@@ -32952,7 +35659,9 @@
    "explication": "**Le mot.** La densité modale est le nombre de modes par hertz.\n\n**L'image.** Plier une feuille de papier ou une planche. La feuille accepte des dizaines de plis serrés, la planche quelques-uns seulement.\n\n**Ce qui joue.** Surface ×2 : modes ×2. Épaisseur ×2 : modes ÷2. Fréquence : aucun effet sur la densité, mais les bandes s'élargissent et contiennent plus de modes.\n\n**La même idée ailleurs.** Plus il y a de modes dans une bande, plus la SEA est fiable. Une tôle mince s'y prête donc mieux qu'une tôle épaisse.",
    "pratique": "La densité modale d'une plaque ne dépend pas de la fréquence. Mais la largeur des bandes croît : le nombre de modes par tiers d'octave croît comme $f$.",
    "calcul": "**Données.** Une plaque d'acier de $2\\,\\mathrm{m^2}$ et de $5\\,\\mathrm{mm}$ d'épaisseur. $E = 210\\,\\mathrm{GPa}$, $\\rho = 7850\\,\\mathrm{kg/m^3}$, $\\nu = 0{,}3$.\n\n$c_L = 5422\\,\\mathrm{m/s}$. $n = 2 \\times 1{,}732/(5422 \\times 0{,}005) = 0{,}128\\,\\mathrm{modes/Hz}$.\n\nLargeur de la bande : $1000\\,(2^{1/6} - 2^{-1/6}) = 231{,}6\\,\\mathrm{Hz}$.\n\n$N = 0{,}128 \\times 231{,}6 = 29{,}6$ modes. La SEA est bien adaptée.",
-   "reference": "Lyon, DeJong, *Theory and Application of Statistical Energy Analysis*, 2e éd."
+   "reference": "Lyon, DeJong, *Theory and Application of Statistical Energy Analysis*, 2e éd.",
+   "idee": "Une tôle épaisse est plus **raide** : ses ondes sont plus longues. Il en tient moins sur la même surface.",
+   "voir": "Double l'épaisseur : deux fois moins de modes. Double la surface : deux fois plus."
   },
   {
    "schema_version": 0,
@@ -33100,6 +35809,30 @@
       "f",
       "fréquence (Hz)"
      ]
+    ],
+    "explication": [
+     [
+      "m''",
+      "masse surfacique de la plaque (kg/m²)"
+     ],
+     [
+      "f",
+      "fréquence (Hz)"
+     ],
+     [
+      "R",
+      "indice d'affaiblissement de la paroi (dB)"
+     ]
+    ],
+    "calcul": [
+     [
+      "m''",
+      "masse surfacique de la plaque (kg/m²)"
+     ],
+     [
+      "R",
+      "indice d'affaiblissement de la paroi (dB)"
+     ]
     ]
    },
    "enonce": "Une tôle simple sépare deux locaux. On reste sous sa fréquence critique. La fréquence du son **double**.",
@@ -33108,7 +35841,9 @@
    "explication": "**Le mot.** L'indice d'affaiblissement est le nombre de décibels perdus en traversant la paroi.\n\n**L'image.** Pousse un chariot lourd d'avant en arrière. Plus tu le secoues vite, moins il bouge. La paroi fait pareil : c'est son inertie qui isole.\n\n**Le sens de la formule.** La fréquence et la masse jouent le même rôle : seul le produit $m'' f$ compte. Doubler l'une ou l'autre divise la vitesse de la paroi par 2, donc $+6\\,\\mathrm{dB}$.\n\n**La limite.** Près de la fréquence critique, la flexion de la tôle prend le relais et $R$ chute.\n\n**La même idée ailleurs.** Une bobine électrique bloque aussi les hautes fréquences : la masse joue l'inductance, la vitesse joue le courant.",
    "pratique": "La loi de masse est un plafond pour une paroi simple. Les fuites et les transmissions latérales réduisent l'isolement réel.",
    "calcul": "Acier de 2 mm à 1 kHz : $m'' = 7850 \\times 0{,}002 = 15{,}7\\,\\mathrm{kg/m^2}$. En champ diffus, la constante vaut $-47$ : $R = 20\\log_{10}(15\\,700) - 47 \\approx 37\\,\\mathrm{dB}$.",
-   "reference": "Fahy, Gardonio, *Sound and Structural Vibration*, 2e éd."
+   "reference": "Fahy, Gardonio, *Sound and Structural Vibration*, 2e éd.",
+   "idee": "La tôle isole par son **inertie**. À fréquence double, sa vitesse est divisée par 2 : elle transmet 6 dB de moins.",
+   "voir": "Double la masse : toute la courbe monte de 6 dB. Masse et fréquence jouent le même rôle."
   },
   {
    "schema_version": 0,
@@ -33196,6 +35931,22 @@
       "f",
       "fréquence (Hz)"
      ],
+     [
+      "f_{c}",
+      "fréquence critique : la flexion va aussi vite que le son (Hz)"
+     ]
+    ],
+    "explication": [
+     [
+      "f_{c}",
+      "fréquence critique : la flexion va aussi vite que le son (Hz)"
+     ],
+     [
+      "\\eta",
+      "facteur de pertes du matériau"
+     ]
+    ],
+    "pratique": [
      [
       "f_{c}",
       "fréquence critique : la flexion va aussi vite que le son (Hz)"
@@ -33306,6 +36057,38 @@
       "m_{2}",
       "masse surfacique de la seconde paroi (kg/m²)"
      ]
+    ],
+    "calcul": [
+     [
+      "\\rho",
+      "masse volumique du fluide (kg/m³)"
+     ],
+     [
+      "c",
+      "célérité de l'onde (m/s)"
+     ],
+     [
+      "d",
+      "épaisseur de la lame d'air (m)"
+     ],
+     [
+      "m_{1}",
+      "masse surfacique de la première paroi (kg/m²)"
+     ],
+     [
+      "m_{2}",
+      "masse surfacique de la seconde paroi (kg/m²)"
+     ],
+     [
+      "f_{0}",
+      "fréquence propre (Hz)"
+     ]
+    ],
+    "pratique": [
+     [
+      "f_{0}",
+      "fréquence propre (Hz)"
+     ]
     ]
    },
    "enonce": "Une cloison double isole mal vers 100 Hz, à sa résonance masse-air-masse. Tu veux descendre cette résonance **sans alourdir** les plaques.",
@@ -33314,7 +36097,9 @@
    "explication": "**Le mot.** À la résonance masse-air-masse, les deux plaques vibrent en opposition et compriment l'air entre elles.\n\n**L'image.** Deux chariots reliés par un ressort. L'air est le ressort : plus la lame est épaisse, plus il est mou.\n\n**Ce qui joue.** Lame ×4 : fréquence ÷2. Masse des deux plaques ×4 : fréquence ÷2. L'isolation ne devient vraiment bonne qu'au-dessus de cette fréquence.\n\n**La même idée ailleurs.** C'est l'isolation d'une machine sur plots : on descend la résonance pour bien isoler au-dessus.",
    "pratique": "On place $f_0$ sous la bande utile : lame plus épaisse ou plaques plus lourdes. Un absorbant dans la lame amortit la résonance.",
    "calcul": "**Données.** Une cloison double est faite de deux plaques de $10\\,\\mathrm{kg/m^2}$ chacune. Elles sont séparées par une lame d'air de $70\\,\\mathrm{mm}$. Air : $\\rho = 1{,}2\\,\\mathrm{kg/m^3}$, $c = 343\\,\\mathrm{m/s}$.\n\n$\\rho c^2/d = 1{,}2 \\times 343^2/0{,}07 = 2{,}02\\cdot10^6\\,\\mathrm{Pa/m}$. $(m_1 + m_2)/(m_1 m_2) = 0{,}2\\,\\mathrm{m^2/kg}$.\n\n$f_0 = \\sqrt{4{,}03\\cdot10^5}/(2\\pi) = 101\\,\\mathrm{Hz}$.\n\nLa lame d'air agit comme un ressort entre deux masses.",
-   "reference": "Fahy, Gardonio, *Sound and Structural Vibration*, 2e éd."
+   "reference": "Fahy, Gardonio, *Sound and Structural Vibration*, 2e éd.",
+   "idee": "Les deux plaques sont des masses, l'air entre elles est un **ressort**. Une lame plus large fait un ressort plus mou, donc une résonance plus basse.",
+   "voir": "Passe de 5 à 20 cm : la résonance est divisée par 2."
   },
   {
    "schema_version": 0,
@@ -33395,6 +36180,14 @@
      [
       "\\tau",
       "part d'énergie transmise"
+     ],
+     [
+      "\\tau_{\\mathrm{moy}}",
+      "part d'énergie transmise, moyenne sur la paroi"
+     ],
+     [
+      "R",
+      "indice d'affaiblissement de la paroi (dB)"
      ]
     ]
    },

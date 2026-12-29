@@ -76,11 +76,23 @@ graphe: {y: '20*log10(m*f) - 47', x: [f, 100, 5000, fréquence (Hz), log], p: [m
 
 `symboles: {k: raideur, c: amortissement, V: "vitesse mesurée (m/s)"}`
 
-- L'appli affiche le nom et l'unité de chaque symbole : sous la formule clé, sous l'explication, dans le calcul, au recto s'il pose une formule, et dans les fiches. Un symbole déjà défini plus haut n'est pas répété.
+- L'appli affiche le nom et l'unité de chaque symbole : sous la formule clé, sous l'explication, dans le calcul, au recto s'il pose une formule, et dans les fiches. Au verso, chaque section repliée définit tous ses symboles.
 - Glossaire commun : `docs/symboles.yaml`. Un symbole à un seul sens n'a pas besoin de ce champ.
 - Valeur : un sens du glossaire, un texte libre (au moins deux mots), ou `""` pour ne rien afficher.
 - Clé : `k`, `omega`, `f_c`, `hat p`, `Delta f`, `m''`. `tools/symboles.py` lit les formules.
 - `build.py` refuse un symbole non défini, un sens inconnu et une clé absente des formules. Exceptions : `i` et `j` (indice ou unité imaginaire), et les cartes masquées.
+
+### 2.4 `cards/idees.yaml` : la tête du verso
+
+```yaml
+vac-tl-001:
+  idee: "La tôle isole par son **inertie**. …"
+  voir: "Double la masse : toute la courbe monte de 6 dB."
+```
+
+- `idee` : le pourquoi, en une ou deux phrases. `voir` : quoi regarder sur la figure du verso. `image` : l'analogie, si la carte n'a pas de paragraphe « **L'image.** » (ou pour le remplacer).
+- Texte simple, sans formule `$…$`, 200 caractères au plus. Nommer tout symbole : « pulsation propre ω₀ ».
+- Une carte sans ligne ici s'ouvre sur son explication.
 
 ## 3. En-tête : champs par type
 

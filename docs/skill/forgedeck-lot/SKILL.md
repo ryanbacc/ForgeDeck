@@ -56,6 +56,8 @@ But : solidifier et élargir les connaissances d'un expert en vibroacoustique, e
 
 Le calcul complet va dans `## Calcul` : l'appli le replie. Il sert à savoir le refaire.
 
+**Tête du verso** : chaque carte du lot a une ligne dans `cards/idees.yaml` (`idee`, et `voir` si elle a une figure au verso). `idee` dit le pourquoi, sans formule, en 200 caractères au plus. L'appli reprend l'image de l'explication. Vérifier que `voir` correspond à la courbe.
+
 ### Convertir une carte de calcul
 
 1. `docs/tri-cartes.md` liste les cartes de calcul. Celles qui restent portent `masque: true` : elles sont hors des sessions, mais un lien direct les ouvre.
