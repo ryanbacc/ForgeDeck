@@ -289,3 +289,21 @@ button.tile-name svg { width: 16px; height: 16px; opacity: .8; }
 .legend dd { margin: 0; }
 .calc .legend { margin: 0 0 12px; }
 .legend .katex { font-size: 1.05em; }
+
+/* Verso : l'idée d'abord, le reste à déplier (D26) */
+.idee { display: flex; flex-direction: column; gap: 8px; }
+.idee .grand { margin: 0; font-size: 17px; line-height: 1.4; font-weight: 600; color: #fff; }
+.idee .image { margin: 0; font-size: 14px; line-height: 1.45; color: var(--text-2); }
+.idee .image b { color: var(--gold); }
+.voir { margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: var(--text-2); }
+.plis { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.plis .calc { border: 0; border-radius: 0; }
+.plis .calc + .calc { border-top: 1px solid var(--line); }
+.plis .formula { padding-bottom: 4px; }
+.plis .ref, .plis .review, .plis .btn-cours { margin-bottom: 12px; }
+.plis .btn-cours { width: 100%; }
+.actions.fixe {
+  position: sticky; bottom: 0; z-index: 2; padding-top: 14px;
+  margin-bottom: calc(-16px - env(safe-area-inset-bottom)); padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, var(--bg) 14px);
+}

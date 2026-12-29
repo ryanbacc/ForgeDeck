@@ -209,3 +209,12 @@ Demande de Ryan : « juste la question et quand je clique dessus j'arrive sur l'
 7. Seules les questions qui tiennent entières dans la case entrent dans la file.
 8. Certains téléphones noircissent les fonds : textes et traits clairs, aucun texte ne repose sur un aplat.
 9. Le numéro de version, en haut à droite, dit quelle version le téléphone montre. L'augmenter à chaque publication (`VERSION` dans `widget.js`).
+
+## D26 – Le verso commence par l'idée — 2026-12-29
+
+1. Constat : le verso était long (deux écrans pour la carte sur la résonance) et la formule passait avant l'idée. Ryan a validé une maquette avant/après.
+2. Ordre : réponse, idée, image, figure avec une phrase « à voir ». Le reste se déplie au toucher : formule et symboles, détail, calcul, en pratique, fiche, source et relecture. Rien n'est supprimé.
+3. Textes dans un seul fichier, `cards/idees.yaml`. Les fichiers des cartes ne changent pas : les relectures déjà faites restent valables.
+4. Une carte sans ligne dans ce fichier s'ouvre sur son explication, puis la figure. Les phrases s'écrivent par lots.
+5. Chaque section repliée définit tous ses symboles, même si une autre section les définit aussi (complète D24).
+6. Les boutons du bas restent visibles pendant le défilement.

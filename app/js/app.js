@@ -466,7 +466,7 @@ function answer(c, giveUp = false) {
   S.answered = true;
   S.revealed = giveUp;
   S.correct = giveUp ? false : check(c, S.sel);
-  if (S.preview) { S.answered = true; return renderBack(false); }
+  if (S.preview) { S.answered = true; renderBack(false); return window.scrollTo({ top: 0 }); }
   S.hesite = false;
   if (!c.rejeu) {
     // Progression enregistrée tout de suite : quitter la session ne perd rien.
@@ -498,7 +498,7 @@ function answer(c, giveUp = false) {
   setTimeout(() => {
     if (location.hash !== "#/session") return;   // l'utilisateur a quitté entre-temps
     card.classList.add("flip-out");
-    setTimeout(() => renderBack(true), 220);
+    setTimeout(() => { renderBack(true); window.scrollTo({ top: 0 }); }, 220);
   }, giveUp ? 0 : 650);
 }
 
@@ -562,6 +562,23 @@ function skipCard() {
   persist(); renderFront(); window.scrollTo({ top: 0 });
 }
 
+/** Section repliée du verso. */
+const pli = (titre, html) => html ? `<details class="calc"><summary>${titre}</summary>${html}</details>` : "";
+
+/** Haut du verso : l'idée et l'image (cards/idees.yaml). Sans elles, l'explication reste ouverte.
+    detail : le reste de l'explication, sans le paragraphe « L'image » déjà montré. */
+function tete(c, L) {
+  if (!c.idee) return { haut: `<div><p class="label gold">POURQUOI ?</p><div class="text">${md(c.explication)}</div>${legend(L.explication)}</div>`, detail: "" };
+  const estImage = p => /^\*\*L'image\.\*\*/.test(p);
+  const pars = c.explication.split(/\n\s*\n/);
+  const image = c.image || (pars.find(estImage) || "").replace(/^\*\*L'image\.\*\*\s*/, "");
+  const reste = pars.filter(p => !estImage(p)).join("\n\n");
+  return {
+    haut: `<div class="idee"><p class="label gold">L'IDÉE</p><p class="grand">${mdInline(c.idee)}</p><p class="image"><b>L'image.</b> ${mdInline(image)}</p></div>`,
+    detail: reste && `<div class="text">${md(reste)}</div>${legend(L.explication)}`
+  };
+}
+
 function renderBack(animate) {
   const c = S.cards[S.i];
   const L = c.legendes || {};
@@ -571,6 +588,8 @@ function renderBack(animate) {
   const canHesitate = S.correct && !S.preview && !c.rejeu && !S.hesite;
   const wrongWhy = c.type === "qcm" && !S.correct && c.choix[S.sel] && c.choix[S.sel].pourquoi
     ? `<div class="panel warn"><p class="label pink">TON CHOIX</p><div class="text">${md(c.choix[S.sel].pourquoi)}</div></div>` : "";
+  const { haut, detail } = tete(c, L);
+  const voir = c.voir ? `<p class="voir">${mdInline(c.voir)}</p>` : "";
   app.innerHTML = `${hud()}
   <div class="scene"><article class="card ${c.cle ? "cle" : ""} ${animate ? "flip-in" : ""}" style="${domStyle(c.domaine)}">
     <div class="verdict ${S.correct ? "" : "lost"}">${S.correct ? I.ok : I.ko}<div>
@@ -579,17 +598,20 @@ function renderBack(animate) {
     </div></div>
     ${wrongWhy}
     ${S.revealed && c.cours && COURS[c.cours] ? `<button class="btn-ghost btn-cours" id="fiche-top">${I.book} Lire la fiche : ${esc(COURS[c.cours].titre)}</button>` : ""}
-    ${c.formule ? `<div class="panel"><p class="label">LA FORMULE CLÉ</p><div class="formula">${md(c.formule)}</div>${legend(L.formule)}</div>` : ""}
-    ${widget(c.widget_verso, c.widget_params)}
-    ${c.graphe ? `<div><p class="label">BOUGE LA RÉGLETTE</p>${widget("graphe", c.graphe)}</div>` : ""}
-    <div><p class="label gold">POURQUOI ?</p><div class="text">${md(c.explication)}</div>${legend(L.explication)}</div>
-    ${c.calcul ? `<details class="calc"><summary>Le calcul, pour le refaire</summary><div class="text">${md(c.calcul)}</div>${legend(L.calcul)}</details>` : ""}
-    ${c.pratique ? `<div class="text"><b>En pratique :</b> ${md(c.pratique).replace(/^<p>/, "")}${legend(L.pratique)}</div>` : ""}
-    ${c.reference ? `<div class="ref">${I.book}<span>${mdInline(c.reference)}</span></div>` : ""}
-    ${reviewPanel(c)}
-    ${c.cours && COURS[c.cours] ? `<button class="btn-ghost btn-cours" id="fiche">${I.book} Voir la fiche : ${esc(COURS[c.cours].titre)}</button>` : ""}
+    ${haut}
+    ${c.widget_verso ? `<div>${widget(c.widget_verso, c.widget_params)}${voir}</div>` : ""}
+    ${c.graphe ? `<div><p class="label">BOUGE LA RÉGLETTE</p>${widget("graphe", c.graphe)}${voir}</div>` : ""}
+    <div class="plis">
+      ${pli("La formule et ses symboles", c.formule && `<div class="formula">${md(c.formule)}</div>${legend(L.formule)}`)}
+      ${pli("Le détail", detail)}
+      ${pli("Le calcul, pour le refaire", c.calcul && `<div class="text">${md(c.calcul)}</div>${legend(L.calcul)}`)}
+      ${pli("En pratique", c.pratique && `<div class="text">${md(c.pratique)}</div>${legend(L.pratique)}`)}
+      ${pli("Fiche, source et relecture", `${c.cours && COURS[c.cours] ? `<button class="btn-ghost btn-cours" id="fiche">${I.book} Voir la fiche : ${esc(COURS[c.cours].titre)}</button>` : ""}
+        ${c.reference ? `<div class="ref">${I.book}<span>${mdInline(c.reference)}</span></div>` : ""}
+        ${reviewPanel(c)}`)}
+    </div>
   </article></div>
-  <div class="actions">
+  <div class="actions fixe">
     ${canHesitate ? `<button class="btn-ghost" id="hesite" title="Raccourci : H">J'AI HÉSITÉ</button>` : ""}
     <button class="btn-main" id="next">${last ? "TERMINER" : "CARTE SUIVANTE"}</button>
   </div>`;
@@ -798,7 +820,7 @@ document.addEventListener("keydown", e => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   const tag = e.target.tagName, key = e.key.toLowerCase();
   if (tag === "INPUT" || tag === "TEXTAREA") return;
-  if (tag === "BUTTON" && (key === "enter" || key === " ")) return;   // le bouton ciblé réagit seul
+  if ((tag === "BUTTON" || tag === "SUMMARY") && (key === "enter" || key === " ")) return;   // le bouton ciblé réagit seul
   const play = app.querySelector("#play"), next = app.querySelector("#next");
   if (play) {
     const k = "1234abcd".indexOf(key);
