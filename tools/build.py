@@ -81,6 +81,11 @@ class CardError(Exception):
     pass
 
 
+IDEES = CARDS_DIR / "idees.yaml"
+IDEE_MAX = 200    # caractères : la réponse, l'idée et le graphe tiennent sur le premier écran
+IMAGE = re.compile(r"^\*\*L'image\.\*\*", re.M)
+
+
 def norm(s: str) -> str:
     s = unicodedata.normalize("NFD", s.strip().lower())
     return "".join(c for c in s if unicodedata.category(c) != "Mn")
@@ -433,7 +438,14 @@ def legendes(h: dict, s: dict[str, str], order: list[str], gloss: dict) -> dict:
                  "calcul": s.get("calcul", ""), "pratique": s.get("en pratique", "")}
     vus: set[str] = set()
     try:
-        out = {z: legende(t, gloss, choix, vus) for z, t in zones.items()}
+        if h["type"] == "cours":
+            out = {z: legende(t, gloss, choix, vus) for z, t in zones.items()}
+        else:                    # verso : zones repliées (D26), donc chacune définit tous ses symboles
+            out = {}
+            for z, t in zones.items():
+                vus_zone: set[str] = set()
+                out[z] = legende(t, gloss, choix, vus_zone)
+                vus |= vus_zone
         if h["type"] != "cours":                    # recto : seulement s'il pose une vraie formule
             recto = [f"{s.get('enonce', '')}\n\n{s['question']}"] + [str(c["texte"]) for c in h.get("choix", [])]
             noms = sigles(gloss)
@@ -645,6 +657,31 @@ def jeux(h: dict, s: dict[str, str], variantes: list[dict]) -> list[dict]:
 
 
 # ------------------------------------------------------------------- export
+def ajoute_idees(cards: list[dict]) -> list[str]:
+    """Tête du verso (décision D26) : « idee », « image » et « voir », lus dans cards/idees.yaml. Renvoie les erreurs."""
+    par_id = {c["id"]: c for c in cards if c["type"] != "cours"}
+    erreurs = []
+    for cid, t in (yaml.safe_load(IDEES.read_text(encoding="utf-8")) or {}).items():
+        c = par_id.get(cid)
+        if c is None:
+            erreurs.append(f"{cid} : carte inconnue")
+            continue
+        if not isinstance(t, dict) or "idee" not in t or set(t) - {"idee", "image", "voir"}:
+            erreurs.append(f"{cid} : champ idee, et au choix image et voir")
+            continue
+        for k, v in t.items():
+            if not isinstance(v, str) or not v.strip() or "$" in v:
+                erreurs.append(f"{cid} : {k} est un texte simple, sans formule")
+            elif len(v) > IDEE_MAX:
+                erreurs.append(f"{cid} : {k} trop long ({len(v)} caractères, {IDEE_MAX} au plus)")
+        if "voir" in t and not (c.get("graphe") or c.get("widget_verso")):
+            erreurs.append(f"{cid} : voir demande une figure au verso")
+        if "image" not in t and not IMAGE.search(c["explication"]):
+            erreurs.append(f"{cid} : pas d'image, ni ici ni dans l'explication")
+        c.update(t)
+    return erreurs
+
+
 def card_hash(path: Path) -> str:
     """Empreinte du contenu : une relecture ne vaut que pour cette version de la carte.
 
@@ -787,6 +824,10 @@ def build(check_only: bool, detail: bool = False, no_cache: bool = False) -> int
         pass
     if errors:
         return 1
+    err_idees = ajoute_idees(cards)
+    if err_idees:
+        print("\n".join(f"  ERR  cards/idees.yaml : {e}" for e in err_idees))
+        return 1
     coverage(cards, detail)
     questions = [c for c in cards if c["type"] != "cours"]
     masquees = sum(bool(c.get("masque")) for c in questions)
@@ -798,6 +839,8 @@ def build(check_only: bool, detail: bool = False, no_cache: bool = False) -> int
           + (f"   ATT : au-dessus de {100 * RICHE_MAX:.0f} %" if part > RICHE_MAX else "   ok"))
     print(f"Modèles partagés : {sum('schema' in c for c in questions)} schémas (recto), "
           f"{sum('graphe' in c for c in questions)} graphes à réglette (verso)")
+    jouees = [c for c in questions if not c.get("masque")]
+    print(f"Versos avec idée et image : {sum('idee' in c for c in jouees)} / {len(jouees)}")
     if not check_only:
         OUT.parent.mkdir(parents=True, exist_ok=True)
         OUT.write_text(json.dumps({"schema_version": SCHEMA_VERSION, "programme": PROGRAMMES, "cards": cards},
